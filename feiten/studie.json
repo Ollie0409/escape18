@@ -4,7 +4,7 @@
       "id": "basisbeurs-mbo-thuis",
       "thema": "studie",
       "titel": "Basisbeurs mbo, thuiswonend",
-      "zin": "Doe je mbo en woon je thuis? Dan is de basisbeurs € 110,76 per maand.",
+      "zin": "Doe je mbo en woon je thuis? Dan is de basisbeurs in 2027 € 110,76 per maand.",
       "waarde": 110.76,
       "eenheid": "euro per maand",
       "geldig_van": "2027-01-01",
@@ -24,13 +24,14 @@
       "eerder": [
         {"waarde": 107.26, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "Basisbeurs € 107,26", "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp"}
       ],
-      "letop": "Controleer bij DUO ook de bedragen per augustus."
+      "letop": "Het begint in het kwartaal na je 18e verjaardag. Ben je jarig op de 1e dag van een kwartaal? Dan begint het op die dag. Controleer bij DUO ook de bedragen per augustus.",
+      "uitzondering": {"naam": "Wet studiefinanciering 2000, artikel 2.3", "url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11", "citaat": "de eerste dag van de maand volgend op het kwartaal waarin hij de leeftijd van 18 jaren heeft bereikt; of (...) de eerste dag van het kwartaal indien hij op die dag de leeftijd van 18 jaren heeft bereikt"}
     },
     {
       "id": "basisbeurs-mbo-uit",
       "thema": "studie",
       "titel": "Basisbeurs mbo, uitwonend",
-      "zin": "Doe je mbo en woon je op jezelf? Dan is de basisbeurs € 361,44 per maand.",
+      "zin": "Doe je mbo en woon je op jezelf? Dan is de basisbeurs in 2027 € 361,44 per maand.",
       "waarde": 361.44,
       "eenheid": "euro per maand",
       "geldig_van": "2027-01-01",
@@ -49,13 +50,15 @@
       ],
       "eerder": [
         {"waarde": 350.03, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "€ 107,26 € 350,03", "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp"}
-      ]
+      ],
+      "letop": "Het begint in het kwartaal na je 18e verjaardag. Ben je jarig op de 1e dag van een kwartaal? Dan begint het op die dag.",
+      "uitzondering": {"naam": "Wet studiefinanciering 2000, artikel 2.3", "url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11", "citaat": "de eerste dag van de maand volgend op het kwartaal waarin hij de leeftijd van 18 jaren heeft bereikt; of (...) de eerste dag van het kwartaal indien hij op die dag de leeftijd van 18 jaren heeft bereikt"}
     },
     {
       "id": "basisbeurs-ho-thuis",
       "thema": "studie",
       "titel": "Basisbeurs hbo en universiteit, thuiswonend",
-      "zin": "Studeer je aan hbo of universiteit en woon je thuis? Dan is de basisbeurs € 134,45 per maand.",
+      "zin": "Studeer je aan hbo of universiteit en woon je thuis? Dan is de basisbeurs in 2027 € 134,45 per maand.",
       "waarde": 134.45,
       "eenheid": "euro per maand",
       "geldig_van": "2027-01-01",
@@ -70,13 +73,15 @@
       "gebruikt": [
         {"bestand": "tools/lesfabriek/src/lesdata/en__studiefinanciering.json", "velden": ["rooms[1].docs.tabel.rows[0][2]", "rooms[1].questions[1].explain", "rooms[1].teacherNote"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering.json", "velden": ["rooms[1].docs.tabel.rows[0][2]", "rooms[1].questions[1].explain", "rooms[1].teacherNote"]}
-      ]
+      ],
+      "letop": "Je krijgt de basisbeurs 4 jaar. Bij sommige opleidingen is dat langer.",
+      "uitzondering": {"naam": "Wet studiefinanciering 2000, artikel 5.2", "url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11", "citaat": "De prestatiebeurs hoger onderwijs wordt eenmalig aan een ho-student verstrekt gedurende 4 jaar, vermeerderd met"}
     },
     {
       "id": "basisbeurs-ho-uit",
       "thema": "studie",
       "titel": "Basisbeurs hbo en universiteit, uitwonend",
-      "zin": "Studeer je aan hbo of universiteit en woon je op jezelf? Dan is de basisbeurs € 335,10 per maand.",
+      "zin": "Studeer je aan hbo of universiteit en woon je op jezelf? Dan is de basisbeurs in 2027 € 335,10 per maand.",
       "waarde": 335.1,
       "eenheid": "euro per maand",
       "geldig_van": "2027-01-01",
@@ -92,7 +97,9 @@
         {"bestand": "jaarwissel-2027/index.html", "velden": ["regel 280"]},
         {"bestand": "tools/lesfabriek/src/lesdata/en__studiefinanciering.json", "velden": ["rooms[1].docs.tabel.rows[1][2]", "rooms[1].questions[0].explain", "rooms[1].questions[1].explain", "rooms[1].teacherNote", "teacher.answers.rows[4][2]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering.json", "velden": ["rooms[1].docs.tabel.rows[1][2]", "rooms[1].questions[0].explain", "rooms[1].questions[1].explain", "rooms[1].teacherNote", "teacher.answers.rows[4][2]"]}
-      ]
+      ],
+      "letop": "Je krijgt de basisbeurs 4 jaar. Bij sommige opleidingen is dat langer.",
+      "uitzondering": {"naam": "Wet studiefinanciering 2000, artikel 5.2", "url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11", "citaat": "De prestatiebeurs hoger onderwijs wordt eenmalig aan een ho-student verstrekt gedurende 4 jaar, vermeerderd met"}
     },
     {
       "id": "lesgeld-mbo",
@@ -114,7 +121,8 @@
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__studiefinanciering-mbo.json", "velden": ["rooms[1].teacherDetail", "teacher.faq[5].a"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["rooms[1].teacherDetail", "teacher.faq[5].a"]}
       ],
-      "letop": "Voor 2027-2028 noemt Rijksoverheid.nl € 1.554."
+      "letop": "Voor 2027-2028 noemt Rijksoverheid.nl € 1.554. Begin je later in het schooljaar? Dan betaal je vaak minder. Stop je? Dan krijg je misschien geld terug.",
+      "uitzondering": {"naam": "DUO, Lesgeld betalen", "url": "https://duo.nl/particulier/lesgeld/lesgeld-betalen.jsp", "citaat": "Begint u later in het schooljaar? Dan betaalt u vaak minder lesgeld. Stopt u met uw opleiding? Dan kunt u misschien lesgeld terugkrijgen."}
     },
     {
       "id": "rente-studieschuld",
@@ -125,7 +133,7 @@
       "eenheid": "procent",
       "geldig_van": "2027-01-01",
       "geldig_tot": "2027-12-31",
-      "voor_wie": "Wie nu studiefinanciering krijgt en in hoogstens 35 jaar terugbetaalt (SF35).",
+      "voor_wie": "Wie onder SF35 valt. Meestal kreeg je dan voor het eerst studiefinanciering in of na studiejaar 2023-2024. Voor hbo of universiteit was dat in of na 2015-2016.",
       "bron": {"naam": "DUO, Rente bij DUO", "url": "https://duo.nl/rente-bij-duo/"},
       "citaat": "SF35: 2,70%",
       "gelezen": "2026-12-23",
@@ -143,13 +151,14 @@
       "eerder": [
         {"waarde": 2.33, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "SF35: 2,33%", "url": "https://duo.nl/rente-bij-duo/"}
       ],
-      "letop": "Voor een kleinere groep (SF15) is het 3,28% (2026: 2,29%)."
+      "letop": "Voor een kleinere groep (SF15) is het 3,28% (2026: 2,29%). In Mijn DUO staat welke regels voor jou gelden. Betaal je al terug? Dan staat je rente telkens 5 jaar vast.",
+      "uitzondering": {"naam": "DUO, Terugbetalingsregels", "url": "https://duo.nl/particulier/studieschuld-terugbetalen/terugbetalingsregels.jsp", "citaat": "voor het eerst studiefinanciering krijgt in of na studiejaar 2023-2024 (...) voor het eerst studiefinanciering kreeg voor een opleiding hbo of universiteit in of na studiejaar 2015-2016"}
     },
     {
       "id": "ov-schuld-eerste-maand",
       "thema": "studie",
       "titel": "Ov-schuld in de eerste maand",
-      "zin": "Reis je door zonder recht? Dan is je ov-schuld in de 1e maand € 96,09 per halve maand.",
+      "zin": "Reis je door zonder recht? Dan is je ov-schuld in 2026 in de 1e maand € 96,09 per halve maand.",
       "waarde": 96.09,
       "eenheid": "euro per halve maand",
       "geldig_van": "2026-01-01",
@@ -175,7 +184,7 @@
       "id": "ov-schuld-daarna",
       "thema": "studie",
       "titel": "Ov-schuld na de eerste maand",
-      "zin": "Reis je daarna nog door? Dan is je ov-schuld € 192,21 per halve maand.",
+      "zin": "Reis je daarna nog door? Dan is je ov-schuld in 2026 € 192,21 per halve maand.",
       "waarde": 192.21,
       "eenheid": "euro per halve maand",
       "geldig_van": "2026-01-01",
@@ -220,13 +229,15 @@
         {"bestand": "tools/lesfabriek/src/lesdata/route-18.json", "velden": ["rooms[1].teacherDetail"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["rooms[3].teacherNote"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering.json", "velden": ["rooms[3].teacherNote"]}
-      ]
+      ],
+      "letop": "Heb je het reisproduct nooit opgehaald? Dan hoef je het niet stop te zetten.",
+      "uitzondering": {"naam": "DUO, Studentenreisproduct stopzetten", "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp", "citaat": "Hebt u uw studentenreisproduct nooit opgehaald? Dan is stopzetten niet nodig."}
     },
     {
       "id": "eerstejaarsregeling",
       "thema": "studie",
       "titel": "Stoppen in je eerste jaar",
-      "zin": "Stopt je studiefinanciering vóór 1 februari van je 1e jaar? Dan hoef je je prestatiebeurs niet terug te betalen.",
+      "zin": "Stopt je studiefinanciering vóór 1 februari van je 1e jaar? Dan hoef je je prestatiebeurs niet terug te betalen. Krijg je in datzelfde studiejaar opnieuw prestatiebeurs? Dan geldt dit meestal niet.",
       "waarde": "1 februari",
       "eenheid": "datum",
       "geldig_van": null,
@@ -251,7 +262,8 @@
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["rooms[3].questions[1].explain", "rooms[3].questions[1].options[1][1]", "rooms[3].rules.lines[2][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "teacher.answers.rows[13][2]", "teacher.answers.rows[13][3]", "teacher.faq[12].a"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering.json", "velden": ["rooms[3].docs.overzicht.rows[4][2]", "rooms[3].teacherNote"]}
       ],
-      "letop": "Begon je per 1 februari aan hbo of universiteit? Dan is de grens 1 september."
+      "letop": "Wat je leende, betaal je altijd terug. Begon je per 1 februari aan hbo of universiteit? Dan is de grens 1 september.",
+      "uitzondering": {"naam": "DUO, Stoppen in uw 1e jaar", "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp", "citaat": "Als u stopt met mbo 3 of 4, krijgt u in hetzelfde studiejaar niet opnieuw prestatiebeurs voor een mbo-opleiding op niveau 3 of 4. (...) Als u stopt met hbo of universiteit, krijgt u in hetzelfde studiejaar niet opnieuw prestatiebeurs voor een opleiding aan hbo of universiteit. (...) Een rentedragende lening moet u altijd terugbetalen."}
     },
     {
       "id": "prestatiebeurs-termijn",
@@ -270,7 +282,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["diploma binnen {getal} jaar", "binnen {getal} jaar (?:een|je|uw|het) diploma", "diploma within {getal} years", "within {getal} years"]},
       "gebruikt": [
-        {"bestand": "docenten/leerdoelenkaart-studiefinanciering.html", "velden": ["regel 41"]},
+        {"bestand": "docenten/leerdoelenkaart-studiefinanciering.html", "velden": ["regel 42"]},
         {"bestand": "les/studiefinanciering-mbo.html", "velden": ["regel 61"]},
         {"bestand": "les/studiefinanciering.html", "velden": ["regel 64"]},
         {"bestand": "route-18-cycli/bord-data.js", "velden": ["regel 317"]},
@@ -282,13 +294,15 @@
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["check.A[2].prompt", "check.B[2].prompt", "fast.a", "rooms[2].docs.tabel.title", "rooms[2].remember", "rooms[2].teacherDetail", "rooms[2].teacherNote", "rooms[3].questions[2].prompt", "rooms[3].questions[2].retry"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering.json", "velden": ["check.A[3].options[2][1]", "check.B[3].options[1][1]", "rooms[3].docs.overzicht.rows[0][2]", "rooms[3].docs.overzicht.rows[1][2]", "rooms[3].docs.overzicht.rows[2][2]", "rooms[3].questions[0].explain", "rooms[3].questions[0].prompt", "rooms[3].remember", "rooms[3].teacherNote", "teacher.answers.after", "teacher.goal"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studieschuld.json", "velden": ["rooms[0].teacherDetail"]}
-      ]
+      ],
+      "letop": "Lukt het niet in 10 jaar door ziekte, een beperking of iets anders bijzonders? Dan kun je om meer tijd vragen, via je opleiding.",
+      "uitzondering": {"naam": "DUO, Verlenging van de diplomatermijn", "url": "https://duo.nl/particulier/studievertraging/verlenging-van-de-diplomatermijn.jsp", "citaat": "de studievertraging het directe gevolg is van bijzondere medische of niet-medische omstandigheden."}
     },
     {
       "id": "studiefinanciering-mbo-start",
       "thema": "studie",
       "titel": "Studiefinanciering op het mbo: vanaf wanneer?",
-      "zin": "Op het mbo gaat je studiefinanciering in vanaf het kwartaal na je 18e verjaardag.",
+      "zin": "Op het mbo gaat je studiefinanciering in vanaf het kwartaal na je 18e verjaardag. Ben je jarig op 1 januari, 1 april, 1 juli of 1 oktober? Dan gaat het in op je verjaardag.",
       "waarde": "kwartaal na je 18e verjaardag",
       "eenheid": "",
       "geldig_van": null,
@@ -301,11 +315,11 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?P<w>kwartaal na(?: je 18e verjaardag| je verjaardag|dat je 18 wordt))", "(?P<w>kwartaal waarin je 18 wordt)", "eerste dag van het (?P<w>kwartaal na)"], "ook_goed": ["kwartaal na je verjaardag", "kwartaal nadat je 18 wordt", "kwartaal waarin je 18 wordt", "kwartaal na"]},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 164", "regel 166", "regel 381", "regel 386"]},
+        {"bestand": "18-check.html", "velden": ["regel 165", "regel 167", "regel 383", "regel 388"]},
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__studiefinanciering-mbo.json", "velden": ["rooms[0].teacherDetail", "rooms[0].teacherNote"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["rooms[0].teacherDetail", "rooms[0].teacherNote"]}
       ],
-      "letop": "Word je 18 op 1 januari, 1 april, 1 juli of 1 oktober? Dan start het op je verjaardag (DUO, duo.nl/particulier/mbo-er)."
+      "uitzondering": {"naam": "Wet studiefinanciering 2000, artikel 2.3", "url": "https://wetten.overheid.nl/BWBR0011453/2026-12-11", "citaat": "de eerste dag van de maand volgend op het kwartaal waarin hij de leeftijd van 18 jaren heeft bereikt; of (...) de eerste dag van het kwartaal indien hij op die dag de leeftijd van 18 jaren heeft bereikt"}
     },
     {
       "id": "aanmelden-mbo",
@@ -329,7 +343,9 @@
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1102", "regel 1104", "regel 1105", "regel 1106"]},
         {"bestand": "tools/lesfabriek/src/lesdata/route-18-cycli.json", "velden": ["boss.items[9].fix", "cycli.missions[2].steps[1].why.t2", "rooms[2].rules.lines[2][1]", "v13.transfer.why.mbo"]},
         {"bestand": "tools/lesfabriek/src/lesdata/route-18.json", "velden": ["boss.items[9].fix", "rooms[2].questions[1].explain", "rooms[2].rules.lines[2][1]"]}
-      ]
+      ],
+      "letop": "Sommige opleidingen vragen meer dan een diploma, zoals een sportopleiding. En soms is er niet genoeg plek.",
+      "uitzondering": {"naam": "Rijksoverheid, Hoe meld ik mij aan voor een mbo-opleiding?", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/middelbaar-beroepsonderwijs/aanmelden-mbo", "citaat": "Sommige opleidingen vragen meer dan alleen een diploma. Bijvoorbeeld kunst- of sportopleidingen. (...) Bij sommige opleidingen is er onvoldoende plek voor iedereen"}
     },
     {
       "id": "aanmelden-ho",
@@ -353,7 +369,9 @@
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1100", "regel 1102"]},
         {"bestand": "tools/lesfabriek/src/lesdata/route-18-cycli.json", "velden": ["cycli.missions[2].steps[0].why.i3", "cycli.missions[2].steps[0].why.i5", "cycli.missions[2].steps[1].lines[2][2]", "fast.a", "rooms[2].questions[1].lines[2][1]", "rooms[2].rules.lines[1][1]", "v13.transfer.why.bach"]},
         {"bestand": "tools/lesfabriek/src/lesdata/route-18.json", "velden": ["fast.a", "rooms[2].questions[1].lines[2][1]", "rooms[2].rules.lines[1][1]"]}
-      ]
+      ],
+      "letop": "Kreeg je na 1 mei een negatief studieadvies? Dan mag je je ook daarna nog voor een andere opleiding aanmelden.",
+      "uitzondering": {"naam": "Rijksoverheid, Wanneer moet ik me aanmelden?", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/deadline-aanmelden-opleiding-hogeschool-of-universiteit", "citaat": "Heeft u na 1 mei een negatief bindend studieadvies (bsa) gekregen? Dan heeft u nog steeds recht op toelating tot een andere opleiding."}
     },
     {
       "id": "aanmelden-fixus",

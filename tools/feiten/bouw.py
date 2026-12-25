@@ -13,7 +13,7 @@ import kern
 MND = 'januari februari maart april mei juni juli augustus september oktober november december'.split()
 LICENTIE = 'Voorstel: CC BY 4.0. Nog niet besloten.'
 KOLOMMEN = ['id', 'thema', 'titel', 'zin', 'waarde', 'eenheid', 'geldig_van', 'geldig_tot', 'voor_wie', 'bron', 'bron_url', 'citaat', 'gelezen', 'volgende_check', 'risico',
-            'vorige_waarde', 'vorige_van', 'vorige_tot', 'let_op']
+            'vorige_waarde', 'vorige_van', 'vorige_tot', 'let_op', 'uitzondering_bron', 'uitzondering_url', 'uitzondering_citaat']
 e = lambda s: html.escape(str(s), quote=True)
 
 
@@ -56,6 +56,8 @@ def feit_html(f):
         r.append(f'<div class="nu"><dt>Hiervoor</dt><dd>{e(kern.toon(eerder[0]["waarde"], f["eenheid"]))} (tot en met {dag(eerder[0]["tot"])})</dd></div>')
     if f.get('letop'):
         r.append(f'<div><dt>Let op</dt><dd>{e(f["letop"])}</dd></div>')
+    if f.get('uitzondering'):
+        r.append(f'<div><dt>Zie ook</dt><dd><a href="{e(f["uitzondering"]["url"])}" rel="noopener">{e(f["uitzondering"]["naam"])}</a></dd></div>')
     r += ['</dl>', f'<p class="ft-b"><a href="{e(f["bron"]["url"])}" rel="noopener">{e(f["bron"]["naam"])}</a>'
           f'<span>Gelezen op {dag(f["gelezen"])}. Volgende controle: uiterlijk {dag(f["volgende_check"])}.</span><q>{e(f["citaat"])}</q></p>', '</div>', '</article>']
     return '\n'.join(r)
@@ -63,10 +65,10 @@ def feit_html(f):
 
 def publiek(f):
     """Wat er in de downloads staat: zonder zoekpatronen en zonder de lijst met onze bestanden."""
-    x = (f.get('eerder') or [{}])[0]
+    x, u = (f.get('eerder') or [{}])[0], f.get('uitzondering') or {}
     return dict(zip(KOLOMMEN, [f['id'], kern.THEMAS[f['thema']], f['titel'], f['zin'], f['waarde'], f['eenheid'], f['geldig_van'], f['geldig_tot'], f['voor_wie'],
                                f['bron']['naam'], f['bron']['url'], f['citaat'], f['gelezen'], f['volgende_check'], f['risico'],
-                               x.get('waarde'), x.get('van'), x.get('tot'), f.get('letop')]))
+                               x.get('waarde'), x.get('van'), x.get('tot'), f.get('letop'), u.get('naam'), u.get('url'), u.get('citaat')]))
 
 
 def csv_tekst(feiten):

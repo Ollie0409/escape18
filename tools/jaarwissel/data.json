@@ -165,7 +165,7 @@
    "id": "huurtoeslag-jong",
    "blad": "tien",
    "groep": "Toeslagen",
-   "onderwerp": "Huurtoeslag, iedereen in huis jonger dan 21: hoogste huur die meetelt",
+   "onderwerp": "Huurtoeslag, iedereen in huis jonger dan 21, zonder kind of handicap: hoogste huur die meetelt",
    "oud": "€ 498,20",
    "nieuw": "€ 517,14",
    "bron_nieuw": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
@@ -247,7 +247,7 @@
    "id": "toeslag-achteraf",
    "blad": "extra",
    "groep": "Toeslagen",
-   "onderwerp": "Zorgtoeslag, huurtoeslag of kindgebonden budget over vorig jaar aanvragen",
+   "onderwerp": "Zorgtoeslag, huurtoeslag of kindgebonden budget over vorig jaar aanvragen (met uitstel voor de aangifte kan het langer)",
    "oud": "Over 2025, tot en met 31 december 2026",
    "nieuw": "Over 2026, tot en met 31 december 2027",
    "bron_nieuw": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
@@ -754,7 +754,7 @@
     }
    ],
    "waarom": "Tot 21 jaar telt de huur mee tot een maximum, en dat maximum is voor 2027 verhoogd.",
-   "letop": "Is iemand in huis 21 jaar of ouder? Dan is het maximum € 959,71. Is de huur lager dan het maximum? Dan telt de huur die iemand echt betaalt."
+   "letop": "Is iemand in huis 21 jaar of ouder, woont er een kind in huis of heeft een van de bewoners een handicap? Dan is het maximum € 959,71. Is de huur lager dan het maximum? Dan telt de huur die iemand echt betaalt."
   },
   {
    "id": "zorgtoeslag-inkomen",

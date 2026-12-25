@@ -4,7 +4,7 @@
       "id": "minimumloon-15",
       "thema": "loon",
       "titel": "Minimumloon per uur, 15 jaar",
-      "zin": "Je bent 15 jaar. Dan verdien je minstens € 4,59 bruto per uur.",
+      "zin": "Ben je 15? Dan verdien je vanaf 1 januari 2027 minstens € 4,59 bruto per uur.",
       "waarde": 4.59,
       "eenheid": "euro per uur",
       "geldig_van": "2027-01-01",
@@ -32,13 +32,14 @@
         {"waarde": 4.5, "van": "2026-07-01", "tot": "2026-12-31", "citaat": "15 jaar € 4,50", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"},
         {"waarde": 4.41, "van": "2026-01-01", "tot": "2026-06-30", "citaat": "15 jaar € 4,41", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"}
       ],
-      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+      "uitzondering": {"naam": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA", "url": "https://www.uwv.nl/nl/loondispensatie", "citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."}
     },
     {
       "id": "minimumloon-16",
       "thema": "loon",
       "titel": "Minimumloon per uur, 16 jaar",
-      "zin": "Je bent 16 jaar. Dan verdien je minstens € 6,12 bruto per uur.",
+      "zin": "Ben je 16? Dan verdien je vanaf 1 januari 2027 minstens € 6,12 bruto per uur.",
       "waarde": 6.12,
       "eenheid": "euro per uur",
       "geldig_van": "2027-01-01",
@@ -66,13 +67,14 @@
         {"waarde": 5.17, "van": "2026-07-01", "tot": "2026-12-31", "citaat": "16 jaar € 5,17", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"},
         {"waarde": 5.07, "van": "2026-01-01", "tot": "2026-06-30", "citaat": "16 jaar € 5,07", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"}
       ],
-      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+      "uitzondering": {"naam": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA", "url": "https://www.uwv.nl/nl/loondispensatie", "citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."}
     },
     {
       "id": "minimumloon-17",
       "thema": "loon",
       "titel": "Minimumloon per uur, 17 jaar",
-      "zin": "Je bent 17 jaar. Dan verdien je minstens € 7,65 bruto per uur.",
+      "zin": "Ben je 17? Dan verdien je vanaf 1 januari 2027 minstens € 7,65 bruto per uur.",
       "waarde": 7.65,
       "eenheid": "euro per uur",
       "geldig_van": "2027-01-01",
@@ -100,13 +102,14 @@
         {"waarde": 5.92, "van": "2026-07-01", "tot": "2026-12-31", "citaat": "17 jaar € 5,92", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"},
         {"waarde": 5.81, "van": "2026-01-01", "tot": "2026-06-30", "citaat": "17 jaar € 5,81", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"}
       ],
-      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+      "uitzondering": {"naam": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA", "url": "https://www.uwv.nl/nl/loondispensatie", "citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."}
     },
     {
       "id": "minimumloon-18",
       "thema": "loon",
       "titel": "Minimumloon per uur, 18 jaar",
-      "zin": "Je bent 18 jaar. Dan verdien je minstens € 9,56 bruto per uur.",
+      "zin": "Ben je 18? Dan verdien je vanaf 1 januari 2027 minstens € 9,56 bruto per uur.",
       "waarde": 9.56,
       "eenheid": "euro per uur",
       "geldig_van": "2027-01-01",
@@ -122,7 +125,7 @@
         {"bestand": "gereedschap/loonstrook.html", "velden": ["regel 64", "regel 100"]},
         {"bestand": "gereedschap/loonstrook.js", "velden": ["regel 14", "regel 15"]},
         {"bestand": "jaarwissel-2027/index.html", "velden": ["regel 231", "regel 232", "regel 265", "regel 280"]},
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 237", "regel 291"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 237", "regel 293"]},
         {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan-mbo.json", "velden": ["rooms[1].docs.tabel.rows[3][2]", "rooms[1].questions[0].explain", "rooms[1].questions[0].options[1][1]", "rooms[1].questions[1].explain", "rooms[1].teacherDetail", "teacher.answers.rows[4][2]", "teacher.answers.rows[5][3]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan.json", "velden": ["check.A[1].prompt", "rooms[1].docs.tabel2027.rows[3][2]", "rooms[1].docs.tabel.rows[3][2]", "rooms[1].questions[0].options[0][1]", "rooms[1].teacherNote"]},
         {"bestand": "tools/lesfabriek/src/lesdata/en__eerste-bijbaan.json", "velden": ["check.A[1].prompt", "rooms[1].docs.tabel2027.rows[3][2]", "rooms[1].docs.tabel.rows[3][2]", "rooms[1].questions[0].options[0][1]", "rooms[1].teacherNote"]},
@@ -134,13 +137,14 @@
         {"waarde": 7.5, "van": "2026-07-01", "tot": "2026-12-31", "citaat": "18 jaar € 7,50", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"},
         {"waarde": 7.36, "van": "2026-01-01", "tot": "2026-06-30", "citaat": "18 jaar € 7,36", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"}
       ],
-      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+      "uitzondering": {"naam": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA", "url": "https://www.uwv.nl/nl/loondispensatie", "citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."}
     },
     {
       "id": "minimumloon-19",
       "thema": "loon",
       "titel": "Minimumloon per uur, 19 jaar",
-      "zin": "Je bent 19 jaar. Dan verdien je minstens € 11,47 bruto per uur.",
+      "zin": "Ben je 19? Dan verdien je vanaf 1 januari 2027 minstens € 11,47 bruto per uur.",
       "waarde": 11.47,
       "eenheid": "euro per uur",
       "geldig_van": "2027-01-01",
@@ -166,13 +170,14 @@
         {"waarde": 8.99, "van": "2026-07-01", "tot": "2026-12-31", "citaat": "19 jaar € 8,99", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"},
         {"waarde": 8.83, "van": "2026-01-01", "tot": "2026-06-30", "citaat": "19 jaar € 8,83", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"}
       ],
-      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+      "uitzondering": {"naam": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA", "url": "https://www.uwv.nl/nl/loondispensatie", "citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."}
     },
     {
       "id": "minimumloon-20",
       "thema": "loon",
       "titel": "Minimumloon per uur, 20 jaar",
-      "zin": "Je bent 20 jaar. Dan verdien je minstens € 13,38 bruto per uur.",
+      "zin": "Ben je 20? Dan verdien je vanaf 1 januari 2027 minstens € 13,38 bruto per uur.",
       "waarde": 13.38,
       "eenheid": "euro per uur",
       "geldig_van": "2027-01-01",
@@ -198,13 +203,14 @@
         {"waarde": 11.99, "van": "2026-07-01", "tot": "2026-12-31", "citaat": "20 jaar € 11,99", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"},
         {"waarde": 11.77, "van": "2026-01-01", "tot": "2026-06-30", "citaat": "20 jaar € 11,77", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"}
       ],
-      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+      "uitzondering": {"naam": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA", "url": "https://www.uwv.nl/nl/loondispensatie", "citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."}
     },
     {
       "id": "minimumloon-21",
       "thema": "loon",
       "titel": "Minimumloon per uur, 21 jaar en ouder",
-      "zin": "Je bent 21 jaar en ouder. Dan verdien je minstens € 15,29 bruto per uur.",
+      "zin": "Ben je 21 jaar of ouder? Dan verdien je vanaf 1 januari 2027 minstens € 15,29 bruto per uur.",
       "waarde": 15.29,
       "eenheid": "euro per uur",
       "geldig_van": "2027-01-01",
@@ -230,7 +236,8 @@
         {"waarde": 14.99, "van": "2026-07-01", "tot": "2026-12-31", "citaat": "21 jaar en ouder € 14,99", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"},
         {"waarde": 14.71, "van": "2026-01-01", "tot": "2026-06-30", "citaat": "21 jaar en ouder € 14,71", "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"}
       ],
-      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+      "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+      "uitzondering": {"naam": "UWV, Tegemoetkoming in loonkosten voor werknemer met Wajong of IVA", "url": "https://www.uwv.nl/nl/loondispensatie", "citaat": "De werknemer heeft een Wajong-uitkering. (...) De werknemer kan door een ziekte of handicap minstens 6 maanden minimaal 25% minder werk aan dan andere werknemers in dezelfde functie."}
     },
     {
       "id": "vakantiegeld-deel",
@@ -241,7 +248,7 @@
       "eenheid": "procent",
       "geldig_van": null,
       "geldig_tot": null,
-      "voor_wie": "Iedereen met een arbeidsovereenkomst. In een cao kan iets anders staan.",
+      "voor_wie": "Iedereen met een arbeidsovereenkomst.",
       "bron": {"naam": "Rijksoverheid, Hoe hoog is mijn vakantiegeld?", "url": "https://www.rijksoverheid.nl/themas/werk/vakantiedagen-en-vakantiegeld/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld"},
       "citaat": "U heeft recht op vakantiegeld van minimaal 8%",
       "gelezen": "2026-12-23",
@@ -254,10 +261,12 @@
         {"bestand": "gereedschap/loonstrook.js", "velden": ["regel 21"]},
         {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1101", "regel 1103", "regel 1104", "regel 1106", "regel 1107", "regel 1887"]},
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1100", "regel 1102", "regel 1103", "regel 1105", "regel 1106"]},
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 257"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 258"]},
         {"bestand": "tools/klopt-mijn-loon-werkblad.html", "velden": ["regel 52"]},
         {"bestand": "tools/lesfabriek/src/lesdata/werk-rechten.json", "velden": ["rooms[1].rules.lines[1][1]"]}
-      ]
+      ],
+      "letop": "In een cao kan staan dat je geen vakantiegeld krijgt. Dan moet je loon minstens 108% van het minimumloon zijn.",
+      "uitzondering": {"naam": "Rijksoverheid, Hoe hoog is mijn vakantiegeld?", "url": "https://www.rijksoverheid.nl/themas/werk/vakantiedagen-en-vakantiegeld/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld", "citaat": "In een cao kan staan dat er geen recht is op vakantiegeld. U moet dan wel minstens 108% van het minimumloon ontvangen."}
     },
     {
       "id": "loon-terugvragen",
@@ -276,7 +285,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["loon(?: of vakantiegeld)? kun je (?:nog )?tot {getal} jaar", "(?:unpaid|too little) (?:wages|pay){..}{getal} years", "loon{..}{getal} jaar (?:terug|later|opeisen)"]},
       "gebruikt": [
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 195", "regel 264"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 195", "regel 265"]},
         {"bestand": "tools/klopt-mijn-loon-docent.html", "velden": ["regel 53"]},
         {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan-mbo.json", "velden": ["rooms[1].teacherDetail"]},
         {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan.json", "velden": ["rooms[1].questions[3].explain"]},
@@ -310,7 +319,8 @@
         {"bestand": "tools/lesfabriek/src/lesdata/en__eerste-bijbaan.json", "velden": ["check.A[0].prompt", "check.B[0].prompt", "rooms[0].docs.contract.lines[5][1]", "rooms[0].questions[2].explain", "rooms[0].remember", "rooms[0].rules.lines[1][1]", "rooms[0].rules.lines[2][1]", "teacher.answers.rows[2][3]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__eerste-bijbaan-mbo.json", "velden": ["check.A[3].prompt", "check.B[3].prompt", "rooms[3].questions[0].situ", "rooms[3].rules.lines[0][1]", "rooms[3].teacherNote"]}
       ],
-      "letop": "De wet over nulurencontracten verandert op 1 januari 2028 (ondernemersplein.overheid.nl)."
+      "letop": "Bij seizoenswerk kan in de cao staan dat er geen termijn is. De wet over nulurencontracten verandert op 1 januari 2028 (ondernemersplein.overheid.nl).",
+      "uitzondering": {"naam": "Rijksoverheid, oproepcontracten", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/arbeidsovereenkomst-en-cao/welke-contracten-zijn-er-voor-oproepkrachten", "citaat": "Voor seizoensarbeid kan in de cao worden afgesproken dat er geen minimale oproep- en opzegtermijn geldt."}
     },
     {
       "id": "proeftijd-kort-contract",

@@ -17,7 +17,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?:die )?brief geeft je {getal} dagen", "je krijgt dan {getal} dagen om de rekening", "aanmaning met een termijn van {getal} dagen", "{getal}-dagenbrief", "{getal}-day letter", "letter gives you {getal} days"], "context": "aanmaning|14-dagenbrief|incassokosten|14-day letter|collection"},
       "gebruikt": [
-        {"bestand": "docenten/leerdoelenkaart-rekening-blijft-liggen.html", "velden": ["regel 41"]},
+        {"bestand": "docenten/leerdoelenkaart-rekening-blijft-liggen.html", "velden": ["regel 42"]},
         {"bestand": "en/lessons.html", "velden": ["regel 54", "regel 55"]},
         {"bestand": "gereedschap/begrippen.html", "velden": ["regel 55"]},
         {"bestand": "index.html", "velden": ["regel 179", "regel 450"]},
@@ -52,7 +52,9 @@
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/nu-kopen-later-betalen.json", "velden": ["rooms[2].rules.lines[1][1]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]}
-      ]
+      ],
+      "letop": "Het laagste bedrag is € 40. Dat mag altijd, ook als het meer is dan 15%. Soms komt er nog btw bij.",
+      "uitzondering": {"naam": "Rijksoverheid, Hoeveel betaal ik voor incassokosten?", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-incassokosten", "citaat": "Ook kan het incassobureau btw berekenen over de incassokosten. Dit mag alleen als de schuldeiser zelf niet btw-plichtig is."}
     },
     {
       "id": "incassokosten-minimum",
@@ -76,7 +78,9 @@
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/nu-kopen-later-betalen.json", "velden": ["rooms[2].rules.lines[1][1]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]}
-      ]
+      ],
+      "letop": "Soms komt er nog btw bij.",
+      "uitzondering": {"naam": "Rijksoverheid, Hoeveel betaal ik voor incassokosten?", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-incassokosten", "citaat": "Ook kan het incassobureau btw berekenen over de incassokosten. Dit mag alleen als de schuldeiser zelf niet btw-plichtig is."}
     },
     {
       "id": "hoogste-rente-lenen",
@@ -93,8 +97,9 @@
       "gelezen": "2026-12-23",
       "volgende_check": "2027-06-15",
       "risico": "midden",
-      "zoek": {"patronen": ["(?:wettelijke? )?maximum(?: is| van)?(?: sinds 1 januari 2026)? (?:dat )?{procent}", "sinds 1 januari 2026 is dat {procent}", "wettelijke maximum \\({procent}"]},
+      "zoek": {"patronen": ["(?:wettelijke? )?maximum(?: is| van)?(?: sinds 1 januari 2026)? (?:dat )?{procent}", "sinds 1 januari 2026 is dat {procent}", "wettelijke maximum \\({procent}", "in 2026, {procent} vanaf 1 januari 2027", "vanaf 1 januari 2027 is het {procent}"], "context": "krediet|lening|rente"},
       "gebruikt": [
+        {"bestand": "les/lenen-en-rood-staan.html", "velden": ["regel 69"]},
         {"bestand": "tools/lesfabriek/src/lesdata/lenen-en-rood-staan.json", "velden": ["rooms[0].teacherDetail", "rooms[1].teacherDetail", "teacher.faq[1].a", "teacher.faq[2].a"]}
       ],
       "eerder": [
@@ -165,25 +170,27 @@
       "risico": "midden",
       "zoek": {"patronen": ["{getal} dagen bedenktijd", "bedenktijd van {getal} dagen", "bedenktijd:? {getal} dagen", "{getal}[- ]days? (?:cooling-off|withdrawal|reflection)"]},
       "gebruikt": [
-        {"bestand": "docenten/leerdoelenkaart-kopen-onder-druk.html", "velden": ["regel 41"]},
+        {"bestand": "docenten/leerdoelenkaart-kopen-onder-druk.html", "velden": ["regel 42"]},
         {"bestand": "eerste-maand/index.html", "velden": ["regel 1099", "regel 1100"]},
         {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1100", "regel 1101"]},
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1099", "regel 1100"]},
         {"bestand": "les/kopen-onder-druk.html", "velden": ["regel 63"]},
         {"bestand": "tools/lesfabriek/src/lesdata/je-eerste-contract.json", "velden": ["check.A[1].options[0][1]", "rooms[1].clue", "rooms[1].questions[0].explain", "rooms[1].remember", "rooms[1].rules.lines[0][1]", "rooms[1].teacherDetail", "teacher.goal"]},
         {"bestand": "tools/lesfabriek/src/lesdata/kopen-onder-druk.json", "velden": ["rooms[1].remember", "rooms[1].rules.lines[1][1]", "rooms[1].teacherDetail", "teacher.goal"]}
-      ]
+      ],
+      "letop": "Niet voor alles. Iets dat speciaal voor jou is gemaakt of dat snel bederft, kun je niet zomaar terugsturen.",
+      "uitzondering": {"naam": "Burgerlijk Wetboek Boek 6, artikel 230p", "url": "https://wetten.overheid.nl/BWBR0005289/2026-12-09", "citaat": "die duidelijk voor een specifieke persoon bestemd zijn; (...) de levering van zaken die snel bederven of die een beperkte houdbaarheid hebben"}
     },
     {
       "id": "abonnement-opzeggen",
       "thema": "geldzorgen",
       "titel": "Abonnement opzeggen",
-      "zin": "Na de vaste looptijd mag je een abonnement altijd opzeggen, met hoogstens 1 maand opzegtermijn.",
+      "zin": "Na de vaste looptijd mag je een abonnement voor telefoon, internet of tv altijd opzeggen. De opzegtermijn is hoogstens 1 maand.",
       "waarde": 1,
       "eenheid": "maanden",
       "geldig_van": null,
       "geldig_tot": null,
-      "voor_wie": "Consumenten met een abonnement, zoals telefoon of sportschool.",
+      "voor_wie": "Consumenten met een abonnement voor telefoon, internet of televisie.",
       "bron": {"naam": "ACM ConsuWijzer, Wanneer kan ik mijn abonnement opzeggen?", "url": "https://consument.acm.nl/telefoon-internet-en-televisie/abonnementen/wanneer-abonnement-opzeggen"},
       "citaat": "U hebt een opzegtermijn van maximaal 1 maand.",
       "gelezen": "2026-12-23",

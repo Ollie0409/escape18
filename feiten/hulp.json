@@ -54,7 +54,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["Juridisch Loket(?: \\(| |, |: )?(?:juridischloket\\.nl, )?{tel}"]},
       "gebruikt": [
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 262"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 263"]},
         {"bestand": "tools/klopt-mijn-loon-docent.html", "velden": ["regel 53"]},
         {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["rooms[3].teacherDetail", "rooms[3].teacherNote", "teacher.faq[10].a"]},
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[3].teacherDetail", "rooms[3].teacherNote", "teacher.faq[10].a"]},
@@ -81,7 +81,9 @@
       "gebruikt": [
         {"bestand": "les/toeslag-terugbetalen.html", "velden": ["regel 69"]},
         {"bestand": "tools/lesfabriek/src/lesdata/toeslag-terugbetalen.json", "velden": ["rooms[3].rules.lines[4][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]}
-      ]
+      ],
+      "letop": "Kun je niet bellen door een gehoorbeperking of spraakbeperking? Op de officiële pagina staan andere manieren.",
+      "uitzondering": {"naam": "Belastingdienst, Belastingdienst bellen", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/belastingdienst-bellen", "citaat": "Als u niet zelf kunt bellen met de BelastingTelefoon door een gehoor- of spraakbeperking, zijn er andere contactmogelijkheden."}
     },
     {
       "id": "arbeidsinspectie",
@@ -100,7 +102,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["Arbeidsinspectie(?: \\(| |: )?{tel}"]},
       "gebruikt": [
-        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 263"]},
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 264"]},
         {"bestand": "tools/klopt-mijn-loon-docent.html", "velden": ["regel 53"]}
       ]
     }
