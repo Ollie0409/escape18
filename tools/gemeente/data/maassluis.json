@@ -1,0 +1,122 @@
+{
+ "_about": "Gemeente-editie Maassluis (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item opgehaald van de bron in het veld source; geen telefoonnummer of tijd staat erin die niet op die pagina stond. Bouwen: python3 tools/gemeente/edities.py build maassluis.",
+ "population": {
+  "value": 37125,
+  "date": "2026-01-01",
+  "source": "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=Perioden eq '2026JJ00' (CBS Regionale kerncijfers Nederland 70072NED, TotaleBevolking_1, gewijzigd 2026-10-16)",
+  "retrieved": "2026-12-08"
+ },
+ "edition": {
+  "edition": "maassluis",
+  "gemeente": "Maassluis",
+  "website": "https://www.maassluis.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-11-12",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "stroomopwaarts-schulden",
+    "for": "vanaf 18",
+    "who": "Stroomopwaarts, hulp bij schulden",
+    "what": "Budgetadvies, budgetcoaching en schuldregeling voor inwoners van Maassluis, Vlaardingen en Schiedam. Voor schuldhulp moet je 18 jaar of ouder zijn. Budgetadvies is gratis.",
+    "how": "Vul het aanvraagformulier op de website in. Binnen vier weken volgt een gesprek per telefoon. Kan je vraag niet wachten? Bel op werkdagen van 8.00 tot 16.30 uur.",
+    "phone": "010 246 55 55",
+    "url": "https://www.stroomopwaarts.nl/inwoners/schulden",
+    "source": "https://www.stroomopwaarts.nl/inwoners/schulden en https://www.stroomopwaarts.nl/contact",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "stroomopwaarts-jongeren",
+    "for": "vanaf 18",
+    "who": "Jongerenteam schuldhulp van Stroomopwaarts",
+    "what": "Gratis coaching om overzicht te krijgen over je geld, en hulp bij een schuldregeling. Voor jongeren vanaf 18 jaar die in Schiedam, Vlaardingen of Maassluis wonen.",
+    "how": "Meld je aan met het formulier op de website. Dreigt er op een bekende datum een uitzetting of afsluiting van gas, water of stroom? Bel dan 010 246 55 55 en vraag naar de jongerenconsulenten schuldhulpverlening.",
+    "phone": "010 246 55 55",
+    "url": "https://www.stroomopwaarts.nl/inwoners/schulden/jongeren-en-schulden",
+    "source": "https://www.stroomopwaarts.nl/inwoners/schulden/jongeren-en-schulden",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "vraagraak",
+    "for": "iedereen",
+    "who": "VraagRaak, het wijkteam van Maassluis",
+    "what": "Advies, informatie en praktische hulp voor inwoners van Maassluis, jong en oud. Geldzorgen en schulden zijn een van de onderwerpen.",
+    "how": "Loop binnen op het inloopspreekuur, maandag tot en met vrijdag van 9.00 tot 12.00 uur, op Haydnlaan 3. Een afspraak is niet nodig.",
+    "phone": "010 593 15 00",
+    "url": "https://www.vraagraakmaassluis.nl/",
+    "source": "https://www.vraagraakmaassluis.nl/",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "jongerenwerk",
+    "for": "iedereen",
+    "who": "Jongerenwerk van Welzijn E25 in Maassluis",
+    "what": "Jongerenwerkers met een vaste plek in InBlik, die ook met een gele Amerikaanse schoolbus naar de wijken komen.",
+    "how": "Loop binnen bij InBlik, Koningshoek 93.050. Bel je liever? Dat kan via de gemeente.",
+    "phone": "14 010",
+    "url": "https://www.maassluis.nl/jongerenwerk",
+    "source": "https://www.maassluis.nl/jongerenwerk",
+    "checked": "2026-12-08"
+   },
+   {
+    "id": "formulierenbrigade",
+    "for": "iedereen",
+    "who": "Formulierenbrigade van Stroomopwaarts",
+    "what": "Gratis hulp bij het invullen van (digitale) formulieren, bijvoorbeeld voor individuele inkomenstoeslag, bijzondere bijstand of kwijtschelding van gemeentelijke heffingen. Voor inwoners van Maassluis, Vlaardingen en Schiedam.",
+    "how": "Alleen op afspraak. Boek online of bel op werkdagen van 8.30 tot 16.00 uur.",
+    "phone": "010 246 55 55",
+    "url": "https://www.stroomopwaarts.nl/formulierenbrigade",
+    "source": "https://www.stroomopwaarts.nl/formulierenbrigade",
+    "checked": "2026-11-12"
+   },
+   {
+    "id": "juridisch-loket",
+    "for": "iedereen",
+    "who": "Het Juridisch Loket",
+    "what": "Gratis juridisch advies voor mensen met een laag inkomen en weinig spaargeld.",
+    "how": "Bel gratis, maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "phone": "0800 8020",
+    "url": "https://www.juridischloket.nl/",
+    "source": "https://www.juridischloket.nl/",
+    "checked": "2026-12-08",
+    "national": true
+   }
+  ],
+  "teacherOnly": []
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Maassluis naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Maassluis, waar je vandaan komt"
+    },
+    {
+     "old": ", \"rdamVerhuis\"]",
+     "new": "]",
+     "count": 2
+    }
+   ],
+   "dropSources": [
+    "rdamVerhuis"
+   ]
+  }
+ }
+}

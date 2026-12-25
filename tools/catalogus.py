@@ -28,7 +28,7 @@ ROOM1 = {  # title of room 1 on the pupil screen, as in the image
     'eerste-maand': 'De brief en je DigiD', 'verzekerd': 'Moet of mag?', 'zorgpremie-achterstand': 'De eerste premie',
     'eerste-bijbaan': 'Je contract', 'eerste-bijbaan-mbo': 'Leren en werken', 'belasting-terug': 'Moet of mag?',
     'toeslag-terugbetalen': 'Een toeslag is een voorschot', 'rekening-blijft-liggen': 'Later betalen',
-    'lenen-en-rood-staan': 'Rood staan', 'studiefinanciering': 'Aanvragen', 'studiefinanciering-mbo': 'Bijna 18',
+    'lenen-en-rood-staan': 'Rood staan', 'studiefinanciering': 'Aanvragen', 'studiefinanciering-mbo': 'Rond je 18e',
     'studieschuld': 'Wat staat er op je overzicht?', 'huurder-rechten': 'De borg terug', 'op-kamers': 'De advertentie',
     'werk-rechten': 'Ziek', 'maandbudget': 'Geld erin, geld eruit', 'bankzaken': 'Je nieuwe pas', 'kopen-onder-druk': 'Reclame of mening?', 'je-eerste-maand-vmbo': 'De brief en je DigiD', 'je-eerste-stem': 'Mag ik al stemmen?', 'route-18': 'De routekaart'}
 FILTERS = [('alle', 'Alle'), ('havovwo', 'havo/vwo'), ('mbo', 'mbo'), ('vmbo', 'vmbo')]

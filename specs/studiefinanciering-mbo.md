@@ -21,7 +21,7 @@ From `research/next_topics.md`, audience section: 466,800 mbo students in 2025/2
 | Id (proposal) | ESC-DUO-MBO |
 | Slug | studiefinanciering-mbo |
 | Title | Studiefinanciering in het mbo |
-| Lead | Bijna 18 in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt. |
+| Lead | Rond je 18e in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt. |
 | Pupils | mbo niveau 3 en 4 in de bol (niveau 2 met wat hulp), 16 tot ongeveer 20 jaar, in tweetallen, één scherm |
 | Escape time | 26 minuten (minuut 6 tot 32); les 45 minuten met 2 minuten reserve; 30-minutenvariant in de FAQ |
 | Rooms | 4, in date order: bijna 18 (januari 2027), je eerste geld (april 2027), gift of lening (juni 2027), stoppen of wisselen (augustus 2027) |
@@ -55,11 +55,11 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 ---
 
-## Kamer 1: Bijna 18
+## Kamer 1: Rond je 18e
 
 **Date:** dinsdag 12 januari 2027 (on screen: "januari 2027"). **Where:** thuis, met een bericht van Fenna.
 
-**Intro:** "Het is januari 2027. Je bent 17 en doet een bol-opleiding. Je vriendin Fenna doet bbl."
+**Intro:** "Het is januari 2027. In dit verhaal ben je 17 en doe je een bol-opleiding. Je vriendin Fenna doet bbl."
 
 ### Document 1 `gegevens` (type: table without header, title "Jouw gegevens")
 
@@ -98,7 +98,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 ### Vraag 1.1 `nu` (pick, docs: gegevens, regel)
 
-- **Prompt:** "Je bent nu 17. Wat kun je nu al krijgen van DUO?"
+- **Prompt:** "In dit verhaal ben je nu 17. Wat kun je nu al krijgen van DUO?"
 - **Options:** a "Een basisbeurs en het reisproduct" · b "Alleen een lening" · c "Niets: dat kan pas vanaf 18" · d "Alleen het studentenreisproduct"
 - **Correct:** d
 - **Lengths:** 33, 17, 27, 31 characters; 5, 3, 6, 3 words (the right one is never the longest); first words "Een", "Alleen", "Niets", "Alleen".
@@ -119,7 +119,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 - **Retry points to:** rule r3 "Meestal begint je studiefinanciering op de eerste dag van het kwartaal na je 18e verjaardag." and gegevens row g1 "Geboren: 20 februari 2009"
 - **Nudge:** "In welk kwartaal word je 18? Welk kwartaal komt daarna?"
 - **Hint (30 s):** "Lees bij Moeilijke woorden wat een kwartaal is."
-- **Explanation:** "Je wordt 18 in het eerste kwartaal. Het kwartaal daarna begint op 1 april 2027."
+- **Explanation:** "In dit verhaal word je 18 in het eerste kwartaal. Het kwartaal daarna begint op 1 april 2027."
 - **Rules:** sf-kwartaal
 - **Defensibility:** 18 on 20 februari 2027, in the quarter januari tot en met maart; Wsf 2000 art. 2.3 lid 1 onder b 1°: "de eerste dag van de maand volgend op het kwartaal waarin hij de leeftijd van 18 jaren heeft bereikt", so 1 april 2027. The situation rules out a late application; DUO voorwaarden: "U moet op de 1e van de maand ingeschreven staan", which the gegevens (bol, ROC Zeestad) assume. 20 februari is the birthday, 1 maart the month after it, 1 juli one quarter too late.
 
@@ -150,7 +150,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 **Date:** woensdag 7 april 2027 (on screen: "april 2027"). **Where:** thuis.
 
-**Intro:** "Op 20 februari ben je 18 geworden. Het is april 2027. Je woont bij je ouders."
+**Intro:** "In dit verhaal ben je op 20 februari 18 geworden. Het is april 2027. Je woont bij je ouders."
 
 ### Document 1 `tabel` (type: table with header, title "Studiefinanciering mbo, januari tot en met juli 2027"; real amounts, labelled real)
 
@@ -220,7 +220,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 - **Retry points to:** rule r2 "Ben je op 1 augustus 18 of ouder? En doe je bol? Dan betaal je dat schooljaar lesgeld."
 - **Nudge:** "Hoe oud was je op 1 augustus 2026?"
 - **Hint (30 s):** "Een schooljaar in het mbo begint op 1 augustus."
-- **Explanation:** "Op 1 augustus 2026 was je 17. Op 1 augustus 2027 ben je 18: dan betaal je lesgeld."
+- **Explanation:** "In dit verhaal was je op 1 augustus 2026 17. Op 1 augustus 2027 ben je 18: dan betaal je lesgeld."
 - **Rules:** lesgeld-18, lesgeld-bedrag
 - **Defensibility:** On 1 augustus 2026 the pupil was 17, so no lesgeld for 2026-2027; on 1 augustus 2027 18, still in bol (the situation says until 2029), so lesgeld from 2027-2028. "Nooit, want je doet mbo" is wrong: lesgeld is for voltijd mbo (bol).
 
@@ -476,7 +476,7 @@ Care points ("Let op"):
 
 | Kamer | Vraag | Antwoord | Waarom, in één regel |
 |---|---|---|---|
-| 1 Bijna 18 | 1.1 Nu al | Alleen het studentenreisproduct | Bol onder de 18: alleen het reisproduct. |
+| 1 Rond je 18e | 1.1 Nu al | Alleen het studentenreisproduct | Bol onder de 18: alleen het reisproduct. |
 |  | 1.2 Start | 1 april 2027 | 18 in het eerste kwartaal; het kwartaal daarna begint op 1 april. |
 |  | 1.3 Bbl | Nee: niet in de bbl | Bbl geeft geen studiefinanciering. |
 |  | **Cijfer 1** | **4** | april |
@@ -507,7 +507,7 @@ Care points ("Let op"):
 **Slotvraag:** "Wat regel jij als eerste bij DUO: je reisproduct, je studiefinanciering of je lesgeld?"
 
 **Als-dan-plan (per student, vaste keuzes):** "Als ___, dan ___. Dat doe ik binnen ___."
-- Situaties: "ik bijna 18 word" · "ik lesgeld moet betalen" · "ik twijfel over mijn opleiding" · "ik stop met mijn opleiding" · "ik wil lenen bij DUO"
+- Situaties: "ik 18 word" · "ik lesgeld moet betalen" · "ik twijfel over mijn opleiding" · "ik stop met mijn opleiding" · "ik wil lenen bij DUO"
 - Acties: "vraag ik studiefinanciering en de aanvullende beurs aan in Mijn DUO" · "kies ik in Mijn DUO hoe ik het lesgeld betaal" · "praat ik eerst met mijn loopbaanbegeleider" · "zet ik mijn studiefinanciering en reisproduct op tijd stop" · "leen ik niet meer dan ik nodig heb"
 - Termijnen: "een dag" · "een week" · "een maand"
 - Lead: "Wat ga jij echt regelen na deze les? Maak er een als-dan-plan van. Ieder maakt een eigen plan."
@@ -574,7 +574,7 @@ Dit wordt vaak gevraagd (`teacher.faq`):
 | Topic | Havo/vwo (ESC-DUO, 2073) | Mbo (ESC-DUO-MBO, 4029) | Why |
 |---|---|---|---|
 | Audience, reading | havo 5 and vwo 6, B1 | mbo 3-4 bol, 16-20, A2/B1, max 2 docs per room | research/next_topics.md; mbo model |
-| Kamer 1 | Aanvragen: DUO, reisproduct, week or weekend | Bijna 18: reisproduct before 18, studiefinanciering from the quarter after 18, bbl none | Wsf 2000 art. 2.3; no minimum age in ho |
+| Kamer 1 | Aanvragen: DUO, reisproduct, week or weekend | Rond je 18e: reisproduct before 18, studiefinanciering from the quarter after 18, bbl none | Wsf 2000 art. 2.3; no minimum age in ho |
 | Kamer 2 | Thuis of uit: basisbeurs hbo, uitwonend rule | Je eerste geld: thuiswonend mbo basisbeurs, aanvullende beurs, lesgeld from 1 augustus at 18 | Most mbo students live at home; lesgeld instead of collegegeld |
 | Kamer 3 | Aanvullende beurs, lening | Gift of lening: mbo 3-4 prestatiebeurs, niveau 1-2 gift, 12 months aanvullende beurs | Wsf 2000 art. 4.1 to 4.10 |
 | Kamer 4 | Prestatiebeurs ho, Mila stops, ov-schuld | Stoppen of wisselen: reisproduct stop date, mbo eerstejaarsregeling, switch converts all niveau 3-4 prestatiebeurs | Mbo studiejaar 1 augustus; Wsf 2000 art. 4.10, 4.11 |
@@ -673,7 +673,7 @@ All read on **7 November 2026** with curl (HTML converted to text). "Page date" 
 - 26 nov 2026: feitencontrole Fable verwerkt (items B4, B6). Rule r3 kamer 4: "Krijg je dat schooljaar weer een beurs voor mbo niveau 3 of 4? Dan geldt dit niet." Teacher note and teacher detail kamer 4 follow (no hbo or universiteit; ov-schuld 2026 with "Het bedrag gaat elk jaar op 1 januari omhoog"); source row eerstejaars follows. Lock 4029 and all answers unchanged.
 - Revision 3 (7 Nov 2026), spec and data edited together; lock 4029 unchanged (no fix changed a right answer or a digit).
   - **Check B (all 8 items).** 1: rule r3 kamer 3 "Na die periode begint het terugbetalen. Je inkomen bepaalt hoeveel je per maand betaalt. Soms hoef je niets te betalen." 2: rule r3 kamer 4 ends "Krijg je dat schooljaar weer studiefinanciering voor mbo 3 of 4, hbo of universiteit? Dan geldt dit niet."; Kern kamer 4 names it. 3: rule r3 kamer 1 "Meestal begint je studiefinanciering op de eerste dag van het kwartaal na je 18e verjaardag. Word je 18 op 1 januari, april, juli of oktober? Dan kan het die dag al beginnen."; Kern kamer 1 too. 4: teacher detail kamer 3 adds the Wsf 2000 art. 4.3 absence exception for niveau 1 and 2 (pupil rule kept, as advised). 5: FAQ bbl "... cursusgeld aan de school als je op 1 augustus 18 jaar of ouder bent. Je betaalt geen lesgeld aan DUO." 6: table row "Gewone lening, maximaal", note "Krijg je minder aanvullende beurs? Dan kun je soms extra lenen.", leenfase € 1.253,52 in the teacher detail. 7: table row "Aanvullende beurs, eerste 12 maanden studiefinanciering | Gift | Gift" and "Aanvullende beurs, daarna | Gift | Terugbetalen"; Ruben's new message "Vanaf mijn eerste maand studiefinanciering kreeg ik aanvullende beurs."; explanation 3.3 and Kern kamer 3 reworded. 8: reisproduct value (€ 112,15 or € 115,15 on two DUO pages) dropped from the teacher detail.
-  - **Persona gate, all S rows.** P1.1 and P1.2: situations 2.1 "Je woont bij je ouders." (hint "Lees de regel boven de vraag.") and 4.2 "Kim komt van de havo en begint dit schooljaar geen andere opleiding." P1.3: room 4 gloss adds gift, prestatiebeurs and vo; 4.3 asks about "je prestatiebeurs van niveau 4". P1.4: clue 2 "hoeveel euro basisbeurs krijg je per maand? Laat de centen weg en rond niet af."; clueWrong "1" names € 110 against € 111 and the column. P5.0: 3.1 situation "Je hebt een basisbeurs, een aanvullende beurs en een lening." P4.1: room 1 gloss adds DUO, Mijn DUO and beurs. P4.2 and P4.3: Kim's messages without separable verbs, A4 and B4 "schrijft je uit op", rule r1 kamer 2 "Het inkomen van je ouders bepaalt hoeveel aanvullende beurs je krijgt.", rule r2 kamer 4 "Zet je reisproduct stop bij een ophaalautomaat. Dat kan tot en met de 10e van de maand erna." P2.2: A3 and B3 ask "Wat wordt een gift?" (answers "Alleen de basisbeurs", "Alleen het reisproduct"). P2.3: A2 a "Ja: op 3 oktober word je 18", B2 c "Nee: je wordt pas op 15 juni 18". P3.1: lead "Bijna 18 in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt."; teacher line 2 names the bbl.
+  - **Persona gate, all S rows.** P1.1 and P1.2: situations 2.1 "Je woont bij je ouders." (hint "Lees de regel boven de vraag.") and 4.2 "Kim komt van de havo en begint dit schooljaar geen andere opleiding." P1.3: room 4 gloss adds gift, prestatiebeurs and vo; 4.3 asks about "je prestatiebeurs van niveau 4". P1.4: clue 2 "hoeveel euro basisbeurs krijg je per maand? Laat de centen weg en rond niet af."; clueWrong "1" names € 110 against € 111 and the column. P5.0: 3.1 situation "Je hebt een basisbeurs, een aanvullende beurs en een lening." P4.1: room 1 gloss adds DUO, Mijn DUO and beurs. P4.2 and P4.3: Kim's messages without separable verbs, A4 and B4 "schrijft je uit op", rule r1 kamer 2 "Het inkomen van je ouders bepaalt hoeveel aanvullende beurs je krijgt.", rule r2 kamer 4 "Zet je reisproduct stop bij een ophaalautomaat. Dat kan tot en met de 10e van de maand erna." P2.2: A3 and B3 ask "Wat wordt een gift?" (answers "Alleen de basisbeurs", "Alleen het reisproduct"). P2.3: A2 a "Ja: op 3 oktober word je 18", B2 c "Nee: je wordt pas op 15 juni 18". P3.1: lead "Rond je 18e in de bol: wanneer begint je studiefinanciering, en wat krijg je? Doe je bbl? Dan lees je in kamer 1 wat voor jou geldt."; teacher line 2 names the bbl.
   - **Persona gate, cheap N rows.** P1.5 (table split, headers "Met diploma" and "Zonder diploma"), P1.6 ("maximaal"), P1.7 ("na de eerste van de maand"), P1.8 (lesgeld amount line cut), P1.10 (mama "Wij hebben niet veel geld."), P2.4 (3.3 asks the months Ruben repays; answer and digit unchanged), P2.6 (nudges 3.1 and 4.1 no longer name the answer), P3.5 (bbl in the teacher audience), P4.5 (FAQ nationality), P4.6 ("eerste" instead of "1e" in rules and explanations; the clue lead "Het 1e cijfer" is a content rule and stays), P4.7 (room 4 "Stoppen of wisselen"), P4.8 (debrief 3 names mentor and decaan), T.1 (first teacher line "Geef de les vóór 1 augustus 2027", FAQ "Waarom staat er 2027?"), T.2 (antwoordblad 4.2 reason), T.6 (FAQ 16 or 17, already 18), T.7 (care point on lenen), T.8 (FAQ 30 minutes, missed room 4), T.9 (care point names mentor and decaan); 3.2 option a "Die wordt pas een gift met een diploma" (the old text was true on niveau 2 too).
   - **Playtest, content items.** C1, C3, C4, C5, C6, C8 (rule 3 cut), C10, C11, C12 as above; C2: new option order, right answer at places 1, 2, 3, 4 in 4, 4, 5 and 5 of the 18 pick items, rooms as the report gives and checks A 1, 3, 4, 2 and B 4, 1, 2, 3; C7: Ruben's chat above the table; C9 in part: the one law source is split into per-article sources (wsf23, wsf47, wsf410, wsf411, wsf43).
   - **Rejected.** P2.1 (4.2 option "Ja: Kim stopt na 1 februari": the right option would be the only "Nee"); P2.5 (fifth debrief question: more reading at 1,791 room words); P3.2 and P3.4 (bbl loon sentence: no source read; P3.4 also uses "ze" and a causal claim); P3.3 (bbl cursusgeld as a pupil rule: added, then cut again for the word budget; it stays in the FAQ and the teacher detail); P1.9, P1.11, P2.7, P4.4, C9 (display), C13, C14, T.3, T.4 and the E rows (engine items, for the engine agent); T.5 (kwalificatie-eisen not re-read); C8 second half (a lesgeld gloss on 2.3 needs a document on that screen).

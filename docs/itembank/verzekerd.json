@@ -1,0 +1,1254 @@
+{
+ "les": "verzekerd",
+ "titel": "Verzekerd na je 18e",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "bw6162": {
+   "naam": "Burgerlijk Wetboek Boek 6, art. 6:162, 6:164 en 6:169",
+   "url": "https://wetten.overheid.nl/BWBR0005289/2026-07-16",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bw7941": {
+   "naam": "Burgerlijk Wetboek Boek 7, art. 7:941",
+   "url": "https://wetten.overheid.nl/BWBR0005290/2026-10-08",
+   "gecontroleerd": "2026-11-07"
+  },
+  "cbvFraude": {
+   "naam": "Verbond van Verzekeraars (CBV), Factsheet fraude verzekeraars 2025",
+   "url": "https://www.verzekeraars.nl/media/rvbf0ppg/factsheet_fraude_verzekeraars_2025.pdf",
+   "gecontroleerd": "2026-12-19"
+  },
+  "ro18": {
+   "naam": "Rijksoverheid, 18 jaar: regelzaken op een rij",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+   "gecontroleerd": "2026-12-19"
+  },
+  "roAanv": {
+   "naam": "Rijksoverheid, Heb ik een aanvullende zorgverzekering nodig?",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/heb-ik-een-aanvullende-zorgverzekering-nodig",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roER": {
+   "naam": "Rijksoverheid, Wanneer betaal ik een eigen risico voor mijn zorg?",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+   "gecontroleerd": "2026-12-19"
+  },
+  "roMis": {
+   "naam": "Rijksoverheid, Misverstanden zorgverzekering",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/misverstanden-zorgverzekering",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roNiet": {
+   "naam": "Rijksoverheid, Wat gebeurt er als ik niet verzekerd ben voor de zorgverzekering?",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/wat-gebeurt-er-als-ik-niet-verzekerd-ben-voor-de-zorgverzekering",
+   "gecontroleerd": "2026-12-19"
+  },
+  "roVerplicht": {
+   "naam": "Rijksoverheid, Ben ik verplicht een zorgverzekering af te sluiten?",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten",
+   "gecontroleerd": "2026-11-07"
+  },
+  "roWA": {
+   "naam": "Rijksoverheid, WA-verzekering voertuig",
+   "url": "https://www.rijksoverheid.nl/themas/verkeer-en-vervoer/voertuigen-op-de-weg/vraag-en-antwoord/auto/wa-verzekering-voertuig",
+   "gecontroleerd": "2026-11-07"
+  },
+  "stcrt34372": {
+   "naam": "Stcrt. 2026, 34372: verplicht eigen risico 2027",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-34372.html",
+   "gecontroleerd": "2026-11-07"
+  },
+  "wam": {
+   "naam": "Wet aansprakelijkheidsverzekering motorrijtuigen art. 2 tot 4 en 18 tot 19, versie van 24 juli 2025",
+   "url": "https://wetten.overheid.nl/BWBR0002415/2025-07-24",
+   "gecontroleerd": "2026-11-07"
+  },
+  "wig": {
+   "naam": "Wijzer in geldzaken, Alles over verzekeringen (achtergrond)",
+   "url": "https://www.wijzeringeldzaken.nl/verzekering/alles-over-verzekeringen/alles-over-verzekeringen.pdf",
+   "gecontroleerd": "2026-11-07"
+  },
+  "zvw2": {
+   "naam": "Zorgverzekeringswet art. 2, versie van 1 januari 2026",
+   "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01",
+   "gecontroleerd": "2026-11-07"
+  },
+  "zvw20": {
+   "naam": "Zorgverzekeringswet art. 20, versie van 1 januari 2026",
+   "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01",
+   "gecontroleerd": "2026-11-07"
+  }
+ },
+ "items": [
+  {
+   "id": "verzekerd/parallel/C1-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mehmet is 18. Er staat een motor op zijn naam. Hij rijdt er in het weekend mee. Hij heeft geen vrijstelling. Welke verzekering moet hij voor de motor hebben?",
+   "opties": [
+    [
+     "a",
+     "Een cascoverzekering voor de motor"
+    ],
+    [
+     "b",
+     "Een WA-verzekering voor de motor"
+    ],
+    [
+     "c",
+     "Een aansprakelijkheidsverzekering"
+    ],
+    [
+     "d",
+     "Geen enkele, dat kiest hij zelf"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Er staat een motor op Mehmets naam. Dan moet hij een WA-verzekering hebben. De WA betaalt schade die hij met de motor bij een ander maakt. Casco is voor je eigen voertuig, en die kies je zelf.",
+   "bronnen": [
+    "roWA",
+    "wam"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/C1-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima is 21. Er staat een auto op haar naam. Ze rijdt er elke week mee naar haar werk. Ze heeft geen vrijstelling. Welke verzekering moet ze voor de auto hebben?",
+   "opties": [
+    [
+     "a",
+     "Geen enkele: dat kiest ze zelf"
+    ],
+    [
+     "b",
+     "Een cascoverzekering voor de auto"
+    ],
+    [
+     "c",
+     "Een WA-verzekering voor de auto"
+    ],
+    [
+     "d",
+     "Een aansprakelijkheidsverzekering"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een auto op je naam betekent: een WA-verzekering is verplicht. Een aansprakelijkheidsverzekering is voor andere schade bij een ander, niet voor schade met je auto. Casco kies je zelf.",
+   "bronnen": [
+    "roWA",
+    "wam"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/C2-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sanne heeft een aansprakelijkheidsverzekering. Ze stoot haar eigen koffie om over haar eigen tablet. De tablet is kapot. Betaalt die verzekering de schade?",
+   "opties": [
+    [
+     "a",
+     "Ja, want het was echt per ongeluk"
+    ],
+    [
+     "b",
+     "Nee, want het is haar eigen tablet"
+    ],
+    [
+     "c",
+     "Ja, want zij betaalt er zelf premie voor"
+    ],
+    [
+     "d",
+     "Nee, alleen schade aan mensen telt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een aansprakelijkheidsverzekering is voor schade die je bij een ander maakt. Het is Sannes eigen tablet. Dan betaalt deze verzekering niet, ook niet als het per ongeluk ging.",
+   "bronnen": [
+    "wig",
+    "bw6162"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/C2-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Kofi heeft een aansprakelijkheidsverzekering. Hij valt met zijn skateboard. Niemand anders raakt iets. Alleen zijn eigen skateboard is kapot. Betaalt die verzekering?",
+   "opties": [
+    [
+     "a",
+     "Ja, want het was gewoon een ongeluk"
+    ],
+    [
+     "b",
+     "Ja, als hij de bon nog kan laten zien"
+    ],
+    [
+     "c",
+     "Nee, het gaat om zijn eigen skateboard"
+    ],
+    [
+     "d",
+     "Nee, want hij had beter moeten opletten"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Er is geen schade bij een ander. Alleen Kofi's eigen spul is kapot. Daarvoor is een aansprakelijkheidsverzekering niet. Een bon verandert dat niet.",
+   "bronnen": [
+    "wig",
+    "bw6162"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/C3-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lotte is 19. Het verplicht eigen risico is in 2027 € 400. Ze kiest € 200 vrijwillig extra. Hoeveel eigen risico heeft ze dan in totaal?",
+   "opties": [
+    [
+     "a",
+     "€ 400"
+    ],
+    [
+     "b",
+     "€ 200"
+    ],
+    [
+     "c",
+     "€ 900"
+    ],
+    [
+     "d",
+     "€ 600"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Het vrijwillig eigen risico komt bovenop het verplichte deel. Dus € 400 plus € 200 is € 600. € 900 is het hoogste dat kan, met € 500 extra.",
+   "bronnen": [
+    "stcrt34372",
+    "zvw20"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/C3-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Bilal is 23. Het verplicht eigen risico is in 2027 € 400. Hij kiest € 400 vrijwillig extra. Hoeveel eigen risico heeft hij dan in totaal?",
+   "opties": [
+    [
+     "a",
+     "€ 400"
+    ],
+    [
+     "b",
+     "€ 800"
+    ],
+    [
+     "c",
+     "€ 500"
+    ],
+    [
+     "d",
+     "€ 900"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je telt de twee delen op: € 400 verplicht plus € 400 vrijwillig. Dat is € 800. Het vrijwillige deel vervangt het verplichte deel niet.",
+   "bronnen": [
+    "stcrt34372",
+    "zvw20"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/C4-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "De jas van Ayoub is gestolen. In zijn melding zegt hij expres dat het een heel dure jas was. Het was een gewone jas. Wat zegt de wet?",
+   "opties": [
+    [
+     "a",
+     "Dat mag wel, want de jas is echt gestolen"
+    ],
+    [
+     "b",
+     "Dat is misleiden. Hij kan zijn geld verliezen"
+    ],
+    [
+     "c",
+     "De verzekeraar betaalt dan alleen de echte prijs"
+    ],
+    [
+     "d",
+     "Een kleine leugen mag, het gaat om weinig"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Ayoub liegt expres om meer geld te krijgen. Dat is misleiden. Dan kan hij het recht op geld voor deze schade verliezen. De verzekeraar kan ook zijn polis stoppen.",
+   "bronnen": [
+    "bw7941",
+    "cbvFraude"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/C4-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "De fiets van Dewi is gestolen. Haar polis betaalt alleen als de fiets op slot stond. Hij stond niet op slot. Toch schrijft ze expres dat hij op slot stond. Wat zegt de wet?",
+   "opties": [
+    [
+     "a",
+     "Dat is misleiden. Ze kan haar geld verliezen"
+    ],
+    [
+     "b",
+     "De verzekeraar moet de fiets toch betalen"
+    ],
+    [
+     "c",
+     "Een kleine leugen mag, de diefstal is wel echt"
+    ],
+    [
+     "d",
+     "Ze krijgt dan meer geld, want het slot telt mee"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Dewi schrijft expres iets dat niet waar is. Zo misleidt ze de verzekeraar. Dan kan ze haar recht op geld voor deze schade verliezen. Dat de diefstal echt is, maakt de leugen niet goed.",
+   "bronnen": [
+    "bw7941",
+    "cbvFraude"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/B1-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Thijs is 19 en werkt in Nederland in een magazijn. Hij heeft geen auto, motor, scooter of brommer. Voor hem geldt geen uitzondering. Welke verzekering moet hij hebben?",
+   "opties": [
+    [
+     "a",
+     "Een aansprakelijkheidsverzekering"
+    ],
+    [
+     "b",
+     "Een inboedelverzekering voor zijn kamer"
+    ],
+    [
+     "c",
+     "Een basisverzekering voor zijn zorg"
+    ],
+    [
+     "d",
+     "Een aanvullende zorgverzekering"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Wie in Nederland woont of werkt, moet een basisverzekering voor zorg hebben. Thijs heeft geen voertuig, dus een WA hoeft niet. Aansprakelijkheid, inboedel en aanvullende zorg kiest hij zelf.",
+   "bronnen": [
+    "roVerplicht",
+    "zvw2",
+    "roAanv",
+    "wig"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/B1-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira is 18, woont in Nederland en studeert. Deze zomer gaat ze naar het buitenland. Ze heeft geen voertuig. Voor haar geldt geen uitzondering. Welke verzekering moet ze hebben?",
+   "opties": [
+    [
+     "a",
+     "Een basisverzekering voor de zorg"
+    ],
+    [
+     "b",
+     "Een reisverzekering voor haar reis"
+    ],
+    [
+     "c",
+     "Een aansprakelijkheidsverzekering"
+    ],
+    [
+     "d",
+     "Geen enkele, ze kiest alles zelf"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Amira woont in Nederland, dus de basisverzekering voor zorg moet ze hebben. Een reisverzekering voelt logisch voor een reis, maar die kies je zelf.",
+   "bronnen": [
+    "roVerplicht",
+    "zvw2",
+    "wig"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/B2-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Tim stoot bij een vriend thuis per ongeluk een lamp om. De lamp is kapot. Tim is aansprakelijk. Zijn polis dekt schade aan spullen van anderen, zonder uitsluiting hiervoor. Betaalt zijn aansprakelijkheidsverzekering?",
+   "opties": [
+    [
+     "a",
+     "Nee, want het ging bij iemand thuis"
+    ],
+    [
+     "b",
+     "Nee, want hij had beter op moeten letten"
+    ],
+    [
+     "c",
+     "Ja, maar alleen als de lamp nieuw was"
+    ],
+    [
+     "d",
+     "Ja, want de lamp is van iemand anders"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Tim is aansprakelijk en de lamp is van een ander. Zijn polis sluit dit niet uit. Dan betaalt de verzekering. Dat het zijn schuld was, is juist waarom hij aansprakelijk is.",
+   "bronnen": [
+    "bw6162",
+    "wig"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/B2-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Priya trapt bij het voetballen per ongeluk een bal tegen de bril van een teamgenoot. De bril breekt. Priya is aansprakelijk. Haar polis dekt schade aan spullen van anderen, zonder uitsluiting hiervoor. Betaalt haar aansprakelijkheidsverzekering?",
+   "opties": [
+    [
+     "a",
+     "Nee, want het gebeurde bij het sporten"
+    ],
+    [
+     "b",
+     "Nee, want een bril wordt nooit betaald"
+    ],
+    [
+     "c",
+     "Ja, want de bril is van iemand anders"
+    ],
+    [
+     "d",
+     "Ja, maar alleen als de bril duur was"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "De bril is van een ander en Priya is aansprakelijk. In haar polis staat geen uitsluiting hiervoor. Dus betaalt haar aansprakelijkheidsverzekering.",
+   "bronnen": [
+    "bw6162",
+    "wig"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/B3-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Rosa is 25. Het verplicht eigen risico is in 2027 € 400. Ze kiest € 500 vrijwillig extra. Hoeveel eigen risico heeft ze dan in totaal?",
+   "opties": [
+    [
+     "a",
+     "€ 500"
+    ],
+    [
+     "b",
+     "€ 400"
+    ],
+    [
+     "c",
+     "€ 900"
+    ],
+    [
+     "d",
+     "€ 100"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "€ 400 verplicht plus € 500 vrijwillig is € 900. Meer vrijwillig eigen risico kun je niet kiezen: € 500 is het hoogste.",
+   "bronnen": [
+    "stcrt34372",
+    "zvw20"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/B3-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Wei is 19. Het verplicht eigen risico is in 2027 € 400. Hij kiest € 200 vrijwillig extra. Hoeveel eigen risico heeft hij dan in totaal?",
+   "opties": [
+    [
+     "a",
+     "€ 200"
+    ],
+    [
+     "b",
+     "€ 400"
+    ],
+    [
+     "c",
+     "€ 600"
+    ],
+    [
+     "d",
+     "€ 900"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je telt op: € 400 verplicht plus € 200 vrijwillig is € 600. Je trekt het niet van elkaar af. € 900 is het hoogste totaal, met € 500 extra.",
+   "bronnen": [
+    "stcrt34372",
+    "zvw20"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/B4-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "De tablet van Naomi is in bad gevallen. Haar polis betaalt alleen bij inbraak. Ze zegt expres dat iemand heeft ingebroken. Wat zegt de wet?",
+   "opties": [
+    [
+     "a",
+     "Een kleine leugen mag, de tablet is echt kapot"
+    ],
+    [
+     "b",
+     "De verzekeraar moet de tablet dan toch betalen"
+    ],
+    [
+     "c",
+     "Dat is misleiden. Ze kan haar geld verliezen"
+    ],
+    [
+     "d",
+     "Dat mag, als ze de bon van de tablet heeft"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Naomi verzint een inbraak, zodat de polis betaalt. Dat is misleiden. Dan kan ze haar recht op geld voor deze schade verliezen. Een bon maakt de leugen niet goed.",
+   "bronnen": [
+    "bw7941",
+    "cbvFraude"
+   ]
+  },
+  {
+   "id": "verzekerd/parallel/B4-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "De fiets van Omar is kapot door een val. Zijn polis betaalt alleen bij diefstal. Hij zegt expres dat de fiets gestolen is. Wat zegt de wet?",
+   "opties": [
+    [
+     "a",
+     "Een kleine leugen mag, de fiets is echt stuk"
+    ],
+    [
+     "b",
+     "De verzekeraar moet de fiets dan wel betalen"
+    ],
+    [
+     "c",
+     "Hij krijgt dan meer geld, want diefstal telt mee"
+    ],
+    [
+     "d",
+     "Dat is misleiden. Hij kan zijn geld verliezen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Omar liegt over wat er gebeurd is. Zo misleidt hij de verzekeraar. Dan kan hij het geld voor die schade verliezen, en ook zijn polis.",
+   "bronnen": [
+    "bw7941",
+    "cbvFraude"
+   ]
+  },
+  {
+   "id": "verzekerd/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Mehmet is 19 en woont in Nederland. Er staat een brommer op zijn naam. Welke verzekeringen moet hij hebben?",
+   "opties": [
+    [
+     "a",
+     "Basisverzekering zorg en WA voor de brommer"
+    ],
+    [
+     "b",
+     "Basisverzekering zorg en een reisverzekering"
+    ],
+    [
+     "c",
+     "Alleen een WA-verzekering voor de brommer"
+    ],
+    [
+     "d",
+     "Aansprakelijkheid en de WA voor de brommer"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Woon je in Nederland? Dan moet je een basisverzekering voor zorg hebben. Staat er een brommer op je naam? Dan ook een WA. Reis en aansprakelijkheid kies je zelf.",
+   "bronnen": [
+    "roVerplicht",
+    "roWA",
+    "wig"
+   ]
+  },
+  {
+   "id": "verzekerd/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fleur is 20. Ze gaat 's nachts naar de huisartsenpost. Later heeft ze een afspraak in het ziekenhuis. Wat gaat van haar eigen risico af?",
+   "opties": [
+    [
+     "a",
+     "Allebei, het komt uit de basisverzekering"
+    ],
+    [
+     "b",
+     "Alleen de huisartsenpost, want dat is spoed"
+    ],
+    [
+     "c",
+     "Alleen het ziekenhuis, de post telt niet"
+    ],
+    [
+     "d",
+     "Geen van beide, zij is al ouder dan 18"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Voor de huisarts en de huisartsenpost betaal je geen eigen risico. Voor zorg in het ziekenhuis meestal wel.",
+   "bronnen": [
+    "roER",
+    "roMis"
+   ]
+  },
+  {
+   "id": "verzekerd/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Jesse is 21 en heeft alleen het verplicht eigen risico van 2027. Zijn ziekenhuisrekeningen zijn samen € 550. Bij de huisarts kostte het € 30. Hoeveel betaalt zijn verzekeraar van het ziekenhuis?",
+   "opties": [
+    [
+     "a",
+     "€ 400"
+    ],
+    [
+     "b",
+     "€ 180"
+    ],
+    [
+     "c",
+     "€ 550"
+    ],
+    [
+     "d",
+     "€ 150"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Het verplicht eigen risico is in 2027 € 400. De huisarts telt niet mee. Jesse betaalt de eerste € 400 zelf. De verzekeraar betaalt de rest: € 550 min € 400 = € 150.",
+   "bronnen": [
+    "stcrt34372",
+    "roER"
+   ]
+  },
+  {
+   "id": "verzekerd/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Bilal heeft een polis zoals die van Noors ouders. Hij stoot per ongeluk de bril van zijn oom kapot. Ook laat hij zijn eigen tablet vallen. Wat betaalt de polis?",
+   "opties": [
+    [
+     "a",
+     "Allebei, want beide gingen per ongeluk"
+    ],
+    [
+     "b",
+     "Alleen de bril, want die is van een ander"
+    ],
+    [
+     "c",
+     "Alleen de tablet, want die is van hemzelf"
+    ],
+    [
+     "d",
+     "Niets, alleen schade aan mensen telt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een aansprakelijkheidsverzekering betaalt schade die je bij een ander maakt, aan mensen en aan spullen. Je eigen spullen zijn niet verzekerd.",
+   "bronnen": [
+    "bw6162",
+    "wig"
+   ]
+  },
+  {
+   "id": "verzekerd/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Uit de kamer van Ilse is een fiets gestolen. Ze vult op het schadeformulier expres een hogere prijs in. Wat kan er gebeuren?",
+   "opties": [
+    [
+     "a",
+     "Mag, verzekeraars betalen toch nooit alles"
+    ],
+    [
+     "b",
+     "Dan krijg je alleen het echte bedrag uitbetaald"
+    ],
+    [
+     "c",
+     "Mag, zolang de diefstal zelf echt gebeurd is"
+    ],
+    [
+     "d",
+     "Je kunt al het geld voor die schade verliezen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Lieg je om de verzekeraar te misleiden? Dan kun je je recht op geld voor die schade verliezen. De verzekeraar kan ook je polis stoppen.",
+   "bronnen": [
+    "bw7941",
+    "cbvFraude"
+   ]
+  },
+  {
+   "id": "verzekerd/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Amira is net 18. Ze blijkt niet verzekerd voor zorg. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Niets, zolang ze bij haar ouders woont"
+    ],
+    [
+     "b",
+     "Meteen een boete, zonder enige brief vooraf"
+    ],
+    [
+     "c",
+     "Een brief van het CAK, en later een boete"
+    ],
+    [
+     "d",
+     "Haar ouders krijgen dan een boete van het CAK"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Het CAK stuurt een brief. Dan moet je binnen 3 maanden een zorgverzekering afsluiten. Doe je dat niet, dan krijg je een boete. Het CAK is een organisatie van de overheid.",
+   "bronnen": [
+    "roNiet",
+    "ro18"
+   ]
+  },
+  {
+   "id": "verzekerd/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima is 19 en gaat op kamers. Ze denkt dat ze nu een inboedelverzekering moet afsluiten. Inboedel: de spullen in je huis. Klopt dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, op kamers is inboedel altijd verplicht"
+    ],
+    [
+     "b",
+     "Nee, inboedel kies je zelf, ook op kamers"
+    ],
+    [
+     "c",
+     "Ja, maar alleen als je spullen duur zijn"
+    ],
+    [
+     "d",
+     "Nee, je bent altijd verzekerd via je ouders"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar een inboedelverzekering is vrijwillig. Ook op kamers kies je die zelf. Het voelt verplicht, omdat je dan alles zelf regelt.",
+   "bronnen": [
+    "wig"
+   ]
+  },
+  {
+   "id": "verzekerd/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Tom is 20. Hij gaat op zaterdagnacht naar de huisartsenpost met hevige oorpijn. Gaat dat van zijn eigen risico af?",
+   "opties": [
+    [
+     "a",
+     "Ja, want het is 's nachts en dus spoed"
+    ],
+    [
+     "b",
+     "Ja, want alle zorg vanaf 18 telt mee"
+    ],
+    [
+     "c",
+     "Nee, de huisartsenpost telt nooit mee"
+    ],
+    [
+     "d",
+     "Nee, maar alleen als hij onder de 21 is"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je was zeker, maar voor de huisarts en de huisartsenpost betaal je geen eigen risico. Het lijkt op spoed in het ziekenhuis. Daarvoor betaal je meestal wel.",
+   "bronnen": [
+    "roER"
+   ]
+  },
+  {
+   "id": "verzekerd/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Lotte is 18 en woont nog thuis. Ze blijkt niet verzekerd voor zorg. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Niets, zolang ze thuis woont is dat geen probleem"
+    ],
+    [
+     "b",
+     "Ze krijgt meteen een boete, zonder brief vooraf"
+    ],
+    [
+     "c",
+     "Haar ouders krijgen een boete van de gemeente"
+    ],
+    [
+     "d",
+     "Een brief van het CAK, later mogelijk een boete"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je was zeker, maar thuis wonen helpt niet. Vanaf 18 heb je een eigen zorgverzekering nodig. Ben je niet verzekerd? Het CAK stuurt een brief. Regel je het niet binnen 3 maanden, dan krijg je een boete.",
+   "bronnen": [
+    "roNiet",
+    "ro18"
+   ]
+  },
+  {
+   "id": "verzekerd/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: De vraagzin is onduidelijk. Maak ervan: \"Betaalt hij in 2027 meer of minder dan zonder extra, en hoeveel?\""
+   ],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Jesse is 21. Het verplicht eigen risico is in 2027 € 400. Hij kiest € 200 vrijwillig extra en krijgt € 8 korting per maand. In 2027 heeft hij € 700 aan ziekenhuiskosten. Wat betaalt hij in totaal, vergeleken met zonder extra?",
+   "opties": [
+    [
+     "a",
+     "€ 96 goedkoper"
+    ],
+    [
+     "b",
+     "€ 200 duurder"
+    ],
+    [
+     "c",
+     "€ 104 duurder"
+    ],
+    [
+     "d",
+     "€ 296 duurder"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Zonder extra betaalt Jesse € 400 zelf. Met extra € 600: dat is € 200 meer. De korting is 12 × € 8 = € 96. Dus € 200 min € 96 = € 104 duurder. Je was zeker van korting, maar bij een grote rekening betaal je meer.",
+   "bronnen": [
+    "zvw20",
+    "stcrt34372"
+   ]
+  },
+  {
+   "id": "verzekerd/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Imane is in maart 18 geworden. Ze dacht dat haar zorgverzekering vanzelf goed zat. In juni blijkt dat ze niet verzekerd is.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Wat gebeurt er nu met Imane?",
+   "opties": [
+    [
+     "a",
+     "Ze krijgt een brief van het CAK en heeft dan 3 maanden tijd"
+    ],
+    [
+     "b",
+     "Ze krijgt meteen een boete, zonder brief of tijd om te regelen"
+    ],
+    [
+     "c",
+     "Er gebeurt niets, want ze woont nog thuis bij haar ouders"
+    ],
+    [
+     "d",
+     "Haar ouders krijgen een boete, want zij moesten het regelen"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Ben je niet verzekerd? Dan stuurt het CAK je eerst een brief. Je moet dan binnen 3 maanden een zorgverzekering afsluiten. Doe je dat niet, dan krijg je een boete. Zorg die je nodig hebt zonder verzekering, betaal je zelf.",
+   "bronnen": [
+    "roNiet"
+   ]
+  },
+  {
+   "id": "verzekerd/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "De inboedelverzekering van Ilse begint op 1 maart. Op 25 februari wordt er bij haar ingebroken. Op het schadeformulier vult ze expres 2 maart in.",
+   "vraag": "Wat zegt de regel over wat Ilse doet?",
+   "opties": [
+    [
+     "a",
+     "Dat mag, want de inbraak was maar een paar dagen te vroeg"
+    ],
+    [
+     "b",
+     "Dat mag niet, maar de verzekeraar moet nu toch betalen"
+    ],
+    [
+     "c",
+     "Dat is misleiden: ze kan het geld en haar polis verliezen"
+    ],
+    [
+     "d",
+     "Dat mag, zolang ze de aangifte bij de politie ook meestuurt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Lieg je om de verzekeraar te misleiden? Dan kun je je recht op geld voor die schade verliezen. Ontdekt de verzekeraar fraude, dan kan hij ook je polis stoppen en je registreren als fraudeur.",
+   "bronnen": [
+    "bw7941",
+    "cbvFraude"
+   ]
+  },
+  {
+   "id": "verzekerd/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Kevin is 19 en heeft alleen het verplicht eigen risico van € 400 in 2027. Hij ging naar de huisartsenpost: € 95. Daarna had hij een afspraak bij een specialist in het ziekenhuis: € 150.",
+   "vraag": "Hoeveel betaalt Kevin zelf aan eigen risico?",
+   "opties": [
+    [
+     "a",
+     "€ 245: alles bij elkaar opgeteld"
+    ],
+    [
+     "b",
+     "€ 150: alleen bij de specialist"
+    ],
+    [
+     "c",
+     "€ 400: zijn hele eigen risico"
+    ],
+    [
+     "d",
+     "€ 95: alleen de huisartsenpost"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Voor de huisarts en de huisartsenpost betaal je geen eigen risico. Voor zorg in het ziekenhuis meestal wel. Alleen de € 150 telt dus mee. Dat is minder dan € 400, dus betaalt Kevin die € 150 zelf.",
+   "bronnen": [
+    "roER",
+    "roMis",
+    "stcrt34372"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "z1a-tafel",
+   "foutAntwoord": "i2 moet",
+   "tekst": "Je was zeker, maar een aansprakelijkheidsverzekering kies je zelf. Hij lijkt op de WA, en die moet wel, maar alleen voor een voertuig op je naam.",
+   "bron": "wig",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z1b-yara",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar vanaf 18 heb je een eigen zorgverzekering nodig, ook als je thuis woont. Onder 18 betaal je geen premie, dus het voelt alsof dat zo blijft.",
+   "bron": "ro18",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z1c-lijstje",
+   "foutAntwoord": "l3",
+   "tekst": "Je was zeker, maar een inboedelverzekering kies je zelf, ook op kamers. Op kamers ben je wel zelf voor je spullen bezig, dus het voelt als een plicht.",
+   "bron": "wig",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z2a-kaartjes",
+   "foutAntwoord": "k3 ja",
+   "tekst": "Je was zeker, maar schade met een scooter staat in artikel 3c. Het is wel schade bij een ander, maar dan betaalt de WA van de scooter.",
+   "bron": "roWA",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z2b-daan",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar Daan is aansprakelijk, dus hij betaalt zelf. Zonder verzekering lijkt er niemand te zijn die betaalt, maar de schuld blijft bij Daan.",
+   "bron": "bw6162",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z2c-samenvatting",
+   "foutAntwoord": "p2 klopt",
+   "tekst": "Je was zeker, maar artikel 1 noemt ook schade aan mensen. Bij schade denk je snel aan spullen, maar een gebroken pols telt ook.",
+   "bron": "bw6162",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z3a-termijn",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar je telt 7 dagen na de dag waarop je de schade ontdekt. Dan kom je op vrijdag 8 oktober, niet op 7 oktober.",
+   "bron": "bw7941",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z3b-bewijs",
+   "foutAntwoord": "i5 nog",
+   "tekst": "Je was zeker, maar een te hoge prijs invullen is misleiden. Dan kun je al het geld voor die schade verliezen, en soms ook je polis.",
+   "bron": "cbvFraude",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z3c-uitkering",
+   "foutAntwoord": "650",
+   "tekst": "Je was zeker, maar Zeelicht haalt eerst het eigen risico eraf. Op het polisblad staat: € 50 per schade. Dus krijgt Noor € 600.",
+   "bron": null,
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "z4r-rijen",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar voor de huisarts en de huisartsenpost betaal je geen eigen risico. Alles komt wel uit de basisverzekering, maar niet alles telt mee.",
+   "bron": "roER",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z4a-wadlicht",
+   "foutAntwoord": "470",
+   "tekst": "Je was zeker, maar de eerste € 400 betaalt Noor zelf: haar verplicht eigen risico. Wadlicht betaalt alleen de rest, dus € 70.",
+   "bron": "stcrt34372",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "z4b-vrijwillig",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar € 240 is alleen de premiekorting. Noor betaalt ook € 70 meer eigen risico, dus samen € 170 minder.",
+   "bron": "zvw20",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Doe het nu: is je zorgverzekering geregeld als je 18 bent?",
+  "waarom": "Ben je vanaf 18 niet verzekerd voor zorg, dan stuurt het CAK een brief en volgt later een boete (roNiet).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open de pagina over 18 worden. Zoek de zin: regel je zorgverzekering binnen een maand na je verjaardag.",
+    "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+    "bron": "ro18",
+    "minuten": 1
+   },
+   {
+    "nr": 2,
+    "tekst": "Open de pagina over niet verzekerd zijn. Zoek samen: wie stuurt je een brief? En binnen hoeveel maanden moet je het regelen?",
+    "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/wat-gebeurt-er-als-ik-niet-verzekerd-ben-voor-de-zorgverzekering",
+    "bron": "roNiet",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Zet een herinnering in je telefoon: \"Zorgverzekering geregeld?\" Kies de dag van je 18e verjaardag. Je hoeft niets te laten zien.",
+    "url": "",
+    "bron": "ro18",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf op je strookje een vraag voor thuis: heb ik vanaf mijn 18e een eigen zorgverzekering, of moet ik die nog regelen?",
+    "url": "",
+    "bron": "ro18",
+    "minuten": 1
+   },
+   {
+    "nr": 5,
+    "tekst": "Schrijf eronder: kijk na of ik recht heb op zorgtoeslag. Dat is geld van de overheid voor je premie.",
+    "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/premie-zorgverzekering",
+    "bron": "roPremie",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Kijk mee bij je maatje en schrijf de datum van je 18e verjaardag op je strookje. Je logt nergens in, dus DigiD is niet nodig. Ben je al 18? Vraag het vandaag thuis na.",
+  "klaarZin": "Ik ga nakijken of mijn zorgverzekering geregeld is op ...",
+  "controle": "gesteund, taalpunt"
+ },
+ "actie": {
+  "duursteFouten": [
+   {
+    "fout": "Je bent 18 en denkt dat je zorgverzekering vanzelf geregeld is, maar je bent niet verzekerd.",
+    "gevolg": "Het CAK stuurt je een brief. Regel je het niet binnen 3 maanden, dan krijg je een boete. Zorg die je nodig hebt, betaal je zelf.",
+    "bron": "roNiet"
+   },
+   {
+    "fout": "Je liegt op een schadeformulier om meer geld te krijgen.",
+    "gevolg": "Je kunt je recht op geld voor die schade verliezen. De verzekeraar kan ook je polis stoppen en je registreren als fraudeur.",
+    "bron": "cbvFraude"
+   },
+   {
+    "fout": "Je meldt schade te laat of stuurt het bewijs niet mee.",
+    "gevolg": "De verzekeraar kan minder betalen als hij daardoor schade heeft. Soms krijg je dan niets.",
+    "bron": "bw7941"
+   }
+  ],
+  "framing": [
+   "Ben je 18? Kijk na of je eigen zorgverzekering geregeld is.",
+   "Niet verzekerd: eerst een brief van het CAK, daarna een boete.",
+   "Meld schade snel, met bewijs, en vul alles eerlijk in.",
+   "Liegen kan je het geld en je polis kosten."
+  ],
+  "strookjeZin": "Ik ga nakijken of mijn zorgverzekering geregeld is op ...",
+  "controle": "gesteund"
+ }
+}

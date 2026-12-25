@@ -1,0 +1,128 @@
+{
+ "les": "eerste-bijbaan-mbo",
+ "onthoud": "Arbeidsovereenkomst? Dan loon. En check altijd je loonstrook.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Ilse heeft een nulurencontract. Haar baas roept haar op, maar ze werkt maar 1 uur. Voor hoeveel uur krijgt ze loon?",
+   "opties": [
+    "1 uur",
+    "2 uur",
+    "3 uur",
+    "4 uur"
+   ],
+   "goed": 3,
+   "waarom": "Word je opgeroepen, dan krijg je minstens 3 uur loon. Ook als je korter werkt.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "1 uur gewerkt, 1 uur betaald: dat klinkt eerlijk. Maar de regel zorgt dat je niet voor bijna niets naar je werk gaat."
+   },
+   "bron": [
+    "roOproep",
+    "bw628a"
+   ],
+   "basis": "vervolgcheck/F4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Bo loopt stage bij een schilder en moet een werkbroek van € 45 kopen. School betaalt hem niet. Wie hoort hem te betalen?",
+   "opties": [
+    "Bo, want een stage is om te leren",
+    "De ouders van Bo",
+    "DUO, via de basisbeurs",
+    "Het bedrijf waar Bo stage loopt"
+   ],
+   "goed": 4,
+   "waarom": "Moet je iets kopen voor je stage en betaalt niemand anders het? Dan betaalt het bedrijf het. Bewaar de bon.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Bij een stage is loon niet verplicht. Daarom denk je dat je alles zelf betaalt. Maar kosten zijn iets anders dan loon."
+   },
+   "bron": [
+    "roStageMbo",
+    "arbowet"
+   ],
+   "basis": "eigen: regel leren/r3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Noah is 17 en doet bbl. Donderdag zit hij 6 uur op school. Hoeveel uur mag hij daarna nog werken?",
+   "opties": [
+    "9 uur",
+    "3 uur",
+    "6 uur",
+    "0 uur"
+   ],
+   "goed": 2,
+   "waarom": "Onder de 18 is het samen maximaal 9 uur. School telt mee. 9 min 6 is 3 uur.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "9 uur klopt als maximum, maar dat is voor school en werk samen."
+   },
+   "bron": [
+    "ro1617u",
+    "atw57"
+   ],
+   "basis": "vervolgcheck/F2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Fatima krijgt te weinig loon. Ze heeft erover gepraat met haar werkgever, maar er verandert niets. Waar meldt ze het?",
+   "opties": [
+    "Bij de Arbeidsinspectie",
+    "Bij de Belastingdienst",
+    "Bij haar mbo-school",
+    "Bij de Kamer van Koophandel"
+   ],
+   "goed": 1,
+   "waarom": "Eerst praat je met je werkgever. Helpt dat niet? Dan meld je het bij de Nederlandse Arbeidsinspectie. Dat geldt ook in de bbl.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Vertel het gerust op school. Maar school controleert het loon niet. Dat doet de Arbeidsinspectie."
+   },
+   "bron": [
+    "roOnder"
+   ],
+   "basis": "herhaalquiz/H3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Lina vindt zelf een leuke plek voor haar stage. Hoe weet ze of het bedrijf haar stage mag geven?",
+   "opties": [
+    "Ze leest de reviews op internet",
+    "Ze vraagt het aan andere stagiairs",
+    "Ze zoekt het bedrijf op stagemarkt.nl",
+    "Ze kijkt of het bedrijf groot genoeg is"
+   ],
+   "goed": 3,
+   "waarom": "Stage of leerbaan mag alleen bij een erkend leerbedrijf. Op stagemarkt.nl zie je welke bedrijven erkend zijn.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Andere stagiairs weten of het er leuk is. Of het bedrijf nu erkend is, zie je alleen op stagemarkt.nl."
+   },
+   "bron": [
+    "roStageMbo",
+    "stagemarkt"
+   ],
+   "basis": "eigen: regel leren/r4",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Check jouw minimumloon",
+  "stap": "Zoek op de pagina het bedrag per uur bij jouw leeftijd. Zet het in je telefoon: \"Minimumloon 2027: € ... per uur\". Leg er vanavond je loonstrook naast. Dit geldt ook in de bbl.",
+  "link": {
+   "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+   "tekst": "Bedragen minimumloon 2027 (Rijksoverheid)"
+  },
+  "zonder": "Zoek het bedrag samen op het bord en schrijf het op.",
+  "bron": [
+   "roWml2027"
+  ],
+  "docent": "Bruto per uur in 2027: 15 jaar € 4,59, 16 jaar € 6,12, 17 jaar € 7,65, 18 jaar € 9,56, 19 jaar € 11,47, 20 jaar € 13,38, vanaf 21 jaar € 15,29."
+ }
+}

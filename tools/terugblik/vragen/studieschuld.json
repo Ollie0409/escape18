@@ -1,0 +1,127 @@
+{
+ "les": "studieschuld",
+ "onthoud": "Lenen kost rente, ook als je nog niets terugbetaalt.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Daan studeert nog en heeft een lening bij DUO. Hij betaalt nu niets. Wat gebeurt er met de rente?",
+   "opties": [
+    "Die begint pas na zijn diploma",
+    "Die betaalt hij elke maand apart",
+    "Die komt nu al bij zijn schuld",
+    "Die is er niet voor studenten"
+   ],
+   "goed": 3,
+   "waarom": "De rente loopt al tijdens je studie. Je betaalt hem nog niet, maar je schuld groeit wel.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Terugbetalen begint pas na je studie. De rente niet: die loopt vanaf het begin."
+   },
+   "bron": [
+    "duoRenteStud",
+    "duoLenen"
+   ],
+   "basis": "herhaalquiz/H2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Sanne is klaar met haar studie. Ze verdient minder dan de drempel van DUO. Hoeveel betaalt ze per maand terug?",
+   "opties": [
+    "4 procent van haar hele loon",
+    "Een vast bedrag voor iedereen",
+    "De helft van wat een ander terugbetaalt",
+    "Niets, want ze verdient te weinig"
+   ],
+   "goed": 4,
+   "waarom": "DUO kijkt alleen naar wat je boven de drempel verdient. Zit je eronder, dan betaal je € 0.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Die 4 procent klopt, maar gaat alleen over het deel van je inkomen boven de drempel."
+   },
+   "bron": [
+    "duoMaand",
+    "wsf"
+   ],
+   "basis": "vervolgcheck/F3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Fatima krijgt € 500 voor haar verjaardag. Ze wil daarmee extra aflossen bij DUO. Mag dat?",
+   "opties": [
+    "Ja, dat mag altijd en kost geen boete",
+    "Ja, maar ze betaalt daar een boete voor",
+    "Nee, dat mag pas na de eerste 2 jaar",
+    "Nee, dat mag alleen met een vaste baan"
+   ],
+   "goed": 1,
+   "waarom": "Extra aflossen mag altijd en kost niets extra. Je schuld wordt kleiner, dus je betaalt ook minder rente.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Eerder betalen dan gepland klinkt als iets waar een boete op staat. Bij DUO is dat niet zo."
+   },
+   "bron": [
+    "duoExtra",
+    "duoExtraPers"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Milan betaalt zijn studieschuld terug. Hij pauzeert een jaar. Wat gebeurt er in dat jaar met zijn schuld?",
+   "opties": [
+    "Die blijft precies even hoog als nu",
+    "Die wordt groter door de rente",
+    "Die wordt kleiner",
+    "Die vervalt voor een deel"
+   ],
+   "goed": 2,
+   "waarom": "Pauzeren mag, in totaal 5 jaar. Maar de rente loopt door. Dus na de pauze is de schuld hoger.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Een pauze klinkt als stilstaan. Alleen het betalen staat stil, de rente niet."
+   },
+   "bron": [
+    "duoAflosvrij"
+   ],
+   "basis": "transfer/T3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Een vriend zegt: \"Studieschuld telt niet mee als je later een huis wilt kopen.\" Klopt dat?",
+   "opties": [
+    "Ja, want het is geen gewone lening",
+    "Ja, als je maar op tijd betaalt",
+    "Nee, je kunt dan vaak minder lenen",
+    "Nee, je krijgt dan nooit een hypotheek"
+   ],
+   "goed": 3,
+   "waarom": "Je studieschuld telt mee. Je kunt dan vaak minder lenen voor een huis. Leen bij DUO dus niet meer dan je nodig hebt.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Je betaalt DUO naar wat je verdient, dus het voelt anders. Maar het is een echte schuld, en de bank rekent hem mee."
+   },
+   "bron": [
+    "roHypotheek",
+    "roHypExtra"
+   ],
+   "basis": "eigen: regel later/r1",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Zet de echte site van DUO vast",
+  "stap": "Open duo.nl zelf en sla de site op als favoriet. Krijg je later een mail of sms van \"DUO\"? Dan open je die favoriet, en niet de link in het bericht.",
+  "link": {
+   "url": "https://duo.nl/particulier/fraude-melden.jsp",
+   "tekst": "Nepbericht van DUO melden (DUO)"
+  },
+  "zonder": "Schrijf op papier: \"Bericht van DUO? Zelf naar duo.nl.\"",
+  "bron": [
+   "duoFraude"
+  ]
+ }
+}

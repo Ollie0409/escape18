@@ -1,0 +1,132 @@
+{
+ "_about": "Gemeente-editie Schouwen-Duiveland (demo, niet in opdracht). Elke hulpverwijzing is op de datum bij het item gelezen op de pagina in source. Bouwen: python3 tools/gemeente/voorpagina.py build schouwen-duiveland.",
+ "population": {
+  "value": 34409,
+  "date": "2026-01-01",
+  "source": "https://opendata.cbs.nl/ODataApi/odata/70072ned/TypedDataSet?$filter=Perioden eq '2026JJ00' (CBS Regionale kerncijfers Nederland 70072NED, TotaleBevolking_1, gewijzigd 2026-10-16)",
+  "retrieved": "2026-12-23"
+ },
+ "edition": {
+  "edition": "schouwen-duiveland",
+  "gemeente": "Schouwen-Duiveland",
+  "website": "https://www.schouwen-duiveland.nl/",
+  "funded": false,
+  "demo": true,
+  "checked": "2026-12-23",
+  "validUntil": "2027-07-01",
+  "items": [
+   {
+    "id": "jongerenwerk",
+    "for": "iedereen",
+    "who": "Jongerenwerk van SMWO",
+    "what": "Jongeren van 4 tot en met 23 jaar kunnen met allerlei vragen bij de jongerenwerkers terecht.",
+    "how": "Bel SMWO en vraag naar het jongerenwerk op Schouwen-Duiveland.",
+    "hours": "Telefoon: 8.30 tot 12.30 uur en 13.00 tot 17.00 uur.",
+    "cost": "Niet bekend. Vraag het even.",
+    "url": "https://www.smwo.nl/dienstverlening/jeugd-en-jongeren",
+    "source": "https://www.smwo.nl/dienstverlening/jeugd-en-jongeren en https://www.smwo.nl/gemeenten/gemeente-schouwen-duiveland",
+    "checked": "2026-12-23",
+    "phone": "0113 277 111"
+   },
+   {
+    "id": "ido",
+    "for": "iedereen",
+    "who": "Informatiepunt Digitale Overheid in bibliotheek Zierikzee",
+    "what": "Hulp met DigiD, toeslagen en andere zaken met de overheid op internet.",
+    "how": "Loop binnen bij Hatfieldpark 1 in Zierikzee. Aanmelden hoeft niet.",
+    "hours": "Spreekuur: donderdag van 11.00 tot 12.00 uur.",
+    "cost": "Gratis, ook als je geen lid bent.",
+    "url": "https://www.bibliotheekoosterschelde.nl/leren/informatiepunt-digitale-overheid-ido.html",
+    "source": "https://www.bibliotheekoosterschelde.nl/leren/informatiepunt-digitale-overheid-ido.html en https://www.bibliotheekoosterschelde.nl/home/openingstijden/detail.217962.html/bibliotheek-zierikzee/",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "loket",
+    "for": "iedereen",
+    "who": "Loket Samenleving en Zorg van de gemeente",
+    "what": "Vragen over regelingen van de gemeente, geld en schulden.",
+    "how": "Bel het loket en vertel waar je hulp bij zoekt.",
+    "hours": "Maandag tot en met vrijdag van 8.30 tot 12.30 uur.",
+    "cost": "Niet bekend. Vraag het even.",
+    "url": "https://www.schouwen-duiveland.nl/zorg-werk-en-jeugd/steuntje-in-de-rug/schulden-voorkomen-en-oplossen",
+    "source": "https://www.schouwen-duiveland.nl/zorg-werk-en-jeugd/steuntje-in-de-rug/schulden-voorkomen-en-oplossen",
+    "checked": "2026-12-23",
+    "phone": "0111 452 280"
+   },
+   {
+    "id": "verder",
+    "for": "vanaf 18",
+    "who": "Verder (schuldhulp voor de gemeente)",
+    "what": "Advies en hulp als je moeilijk rondkomt of schulden hebt.",
+    "how": "Bel of mail voor een afspraak. Je moet in Schouwen-Duiveland ingeschreven staan.",
+    "hours": "Maandag tot en met donderdag de hele dag, vrijdag tot 12.00 uur.",
+    "cost": "Niet bekend. Vraag het even.",
+    "url": "https://www.schouwen-duiveland.nl/zorg-werk-en-jeugd/werk-uitkering-en-inkomen/minimaregelingen/schuldhulpverlening",
+    "source": "https://www.schouwen-duiveland.nl/zorg-werk-en-jeugd/werk-uitkering-en-inkomen/minimaregelingen/schuldhulpverlening",
+    "checked": "2026-12-23",
+    "phone": "088 50 04 800"
+   },
+   {
+    "id": "shv",
+    "for": "iedereen",
+    "who": "SchuldHulpMaatje: SHV Zeeland",
+    "what": "Vrijwilligers helpen om schulden te voorkomen en weer grip op je geld te krijgen.",
+    "how": "Kijk op de website. Er is ook een Postcafé (Leger des Heils en SMWO) in De Ruilwinkel aan de Calandweg in Zierikzee.",
+    "hours": "Postcafé: maandag van 9.30 tot 11.30 uur.",
+    "cost": "Gratis.",
+    "url": "https://www.shvzeeland.nl/regio-schouwen-duiveland",
+    "source": "https://www.shvzeeland.nl/regio-schouwen-duiveland en https://www.schouwen-duiveland.nl/zorg-werk-en-jeugd/steuntje-in-de-rug/schulden-voorkomen-en-oplossen",
+    "checked": "2026-12-23"
+   },
+   {
+    "id": "juridisch-loket",
+    "for": "iedereen",
+    "who": "Het Juridisch Loket",
+    "what": "Advies over regels en je rechten, bijvoorbeeld over werk, huur of een boete.",
+    "how": "Bel het landelijke nummer.",
+    "hours": "Maandag tot en met vrijdag van 9.00 tot 17.00 uur.",
+    "cost": "Gratis, voor mensen met een laag inkomen en weinig spaargeld.",
+    "url": "https://www.juridischloket.nl/contact/",
+    "source": "https://www.juridischloket.nl/contact/",
+    "checked": "2026-12-23",
+    "phone": "0800 8020",
+    "national": true
+   }
+  ],
+  "teacherOnly": []
+ },
+ "lessons": [
+  "eerste-bijbaan-mbo",
+  "op-kamers",
+  "rekening-blijft-liggen",
+  "studiefinanciering-mbo",
+  "verzekerd"
+ ],
+ "template": "g__rotterdam__eerste-bijbaan-mbo.html.tpl",
+ "local": {
+  "op-kamers": {
+   "replace": [
+    {
+     "old": "het huis van je ouders in Dorpsveen naar Zeestad.",
+     "new": "het huis van je ouders in Schouwen-Duiveland naar Zeestad."
+    },
+    {
+     "old": "Dorpsveen en Zeestad zijn verzonnen gemeenten.",
+     "new": "Zeestad is een verzonnen gemeente."
+    },
+    {
+     "old": "Bij de gemeente Dorpsveen, waar je vandaan komt",
+     "new": "Bij de gemeente Schouwen-Duiveland, waar je vandaan komt"
+    },
+    {
+     "old": ", \"rdamVerhuis\"]",
+     "new": "]",
+     "count": 2
+    }
+   ],
+   "dropSources": [
+    "rdamVerhuis"
+   ]
+  }
+ }
+}

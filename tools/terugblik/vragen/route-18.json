@@ -1,0 +1,130 @@
+{
+ "les": "route-18",
+ "onthoud": "Meer dan één route kan kloppen. Weet je datum, en zet zelf stop wat je niet meer gebruikt.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Thijs stopt in november met zijn studie. Wat stopt er dan vanzelf bij DUO?",
+   "opties": [
+    "Zijn studiefinanciering",
+    "Zijn studentenreisproduct",
+    "Niets, hij zet alles zelf stop",
+    "Allebei, want DUO ziet dat hij stopt"
+   ],
+   "goed": 3,
+   "waarom": "Je studiefinanciering zet je stop in Mijn DUO. Je reisproduct zet je stop bij een ophaalautomaat. Allebei zelf dus.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Je schrijft je uit bij je opleiding, dus het voelt geregeld. Maar reis je door met je reisproduct, dan krijg je een schuld."
+   },
+   "bron": [
+    "duoStoppen",
+    "duoReisproduct"
+   ],
+   "basis": "vervolgcheck/F4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Priya haalt haar mbo 4-diploma. Ze droomt van de universiteit, maar daar laten ze haar nu nog niet toe. Wat kan soms wel?",
+   "opties": [
+    "Eerst een propedeuse halen op het hbo",
+    "Een jaar wachten en het dan weer proberen",
+    "Een brief van haar mentor meesturen",
+    "Niets, die deur blijft altijd dicht"
+   ],
+   "goed": 1,
+   "waarom": "Met mbo 4 mag je naar het hbo. Haal je daar je propedeuse, het hele eerste jaar? Dan kun je soms overstappen, vaak met extra vakken.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Rechtstreeks kan het niet, dus dicht lijkt logisch. Maar er is soms een omweg. Vraag het vooraf na bij de universiteit."
+   },
+   "bron": [
+    "roDiplomas",
+    "skPropedeuse"
+   ],
+   "basis": "transfer/T3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Kevin krijgt na jaar 1 een negatief bsa, een bindend studieadvies. Wat betekent dat meestal?",
+   "opties": [
+    "Hij mag nergens in Nederland meer studeren",
+    "Hij doet jaar 1 verplicht opnieuw",
+    "Hij mag alleen nog naar het mbo",
+    "Hij moet stoppen met deze opleiding"
+   ],
+   "goed": 4,
+   "waarom": "Met deze opleiding mag hij niet verder. Een andere opleiding mag meestal wel.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Het klinkt als het einde. Dat is het niet: het gaat om deze opleiding, niet om studeren in het algemeen."
+   },
+   "bron": [
+    "roBsa",
+    "skBsa"
+   ],
+   "basis": "vervolgcheck/F3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Het is 10 mei 2027. Fenna wil in september een hbo-opleiding doen zonder numerus fixus. Ze heeft zich nog niet aangemeld. Wat klopt?",
+   "opties": [
+    "Het kan niet meer, ze moet een jaar wachten",
+    "Het kan soms nog, maar de opleiding mag weigeren",
+    "Het kan gewoon, ze heeft altijd recht op een plek",
+    "Het kan alleen nog als ze een boete betaalt"
+   ],
+   "goed": 2,
+   "waarom": "Na 1 mei heb je meestal geen recht meer op toelating. Bij een aantal opleidingen kun je je nog wel aanmelden.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Zo streng is het vaak niet. Bel de opleiding meteen. Maar reken nergens op, want ze mogen nee zeggen."
+   },
+   "bron": [
+    "roAanmelden",
+    "roDeadline",
+    "skAanmelden"
+   ],
+   "basis": "eigen: uitleg vraag z3c-sami",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Yara leent in haar eerste jaar elke maand geld bij DUO. In november stopt ze. Wat gebeurt er met het geleende geld?",
+   "opties": [
+    "Dat wordt een gift, want ze stopte vroeg",
+    "Dat betaalt ze later aan DUO terug",
+    "Dat vervalt zonder diploma",
+    "Dat betaalt haar opleiding aan DUO terug"
+   ],
+   "goed": 2,
+   "waarom": "Een lening betaal je altijd terug. Dat verandert niet als je stopt, en ook niet als je je diploma haalt.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Voor een beurs kan vroeg stoppen geld schelen. Voor een lening niet. Kijk dus goed wat je krijgt en wat je leent."
+   },
+   "bron": [
+    "duoGift",
+    "duoEerstejaars"
+   ],
+   "basis": "eigen: Dit neem je mee, zaak 2",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Zet jouw aanmelddatum vast",
+  "stap": "Kies één opleiding die je nu leuk vindt. Zoek samen op wat de uiterste aanmelddatum is. Zet die datum in je telefoon, met een herinnering een week eerder.",
+  "link": {
+   "url": "https://www.rijksoverheid.nl/onderwerpen/hoger-onderwijs/vraag-en-antwoord/deadline-aanmelden-opleiding-hogeschool-of-universiteit",
+   "tekst": "Uiterste aanmelddatum hbo en universiteit (Rijksoverheid)"
+  },
+  "zonder": "Schrijf je datum in je agenda of op papier. Nog geen examenjaar? Dan gelden dezelfde datums in jouw examenjaar.",
+  "bron": [
+   "roDeadline"
+  ],
+  "docent": "Numerus fixus: 15 januari. Mbo: 1 april, bij de school zelf. Andere bachelors: 1 mei. Met selectie is het soms eerder."
+ }
+}

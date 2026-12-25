@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Klasbord · Klaar voor 18, sessie 1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="gedeeld.css">
+<link rel="stylesheet" href="bord.css">
+</head>
+<body class="bord">
+<!-- Klasbord van "Klaar voor 18", sessie 1 (concept). Verstuurt niets en praat niet met de laptops. Alleen de stand van het bord staat in
+     sessionStorage, zodat herladen kan. Toetsen: spatie = verder, pijlen = fase terug of vooruit, P = pauze, M = geluid, F = volledig scherm. -->
+<header class="b-top"><p class="b-merk"><span aria-hidden="true">18</span><b>Klaar voor 18</b></p><ol class="b-lijn" id="lijn" aria-label="Verloop van de les"></ol><p class="b-klok" role="timer" aria-live="off"><b id="klok">0:00</b><small id="schema">van 45:00</small></p></header>
+<main id="stage" tabindex="-1"></main>
+<footer class="b-voet"><p id="hint"></p><div class="b-kn"><button type="button" id="vorige" aria-label="Vorige fase">◀</button><button type="button" id="volgende" aria-label="Volgende fase">▶</button><button type="button" id="plus">+ 1 min</button><button type="button" id="pauze" aria-pressed="false">Pauze</button><button type="button" id="snd" aria-pressed="true">Geluid aan</button><button type="button" id="vol">Volledig scherm</button></div></footer>
+<p class="sr" id="say" aria-live="polite"></p>
+<script src="data.js"></script>
+<script src="missies.js"></script>
+<script src="gedeeld.js"></script>
+<script src="bord.js"></script>
+</body>
+</html>

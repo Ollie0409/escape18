@@ -1,0 +1,1283 @@
+{
+ "les": "belasting-terug",
+ "titel": "Geld terug van de Belastingdienst",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "awr8": {
+   "naam": "Algemene wet inzake rijksbelastingen art. 8, versie van 1 januari 2026",
+   "url": "https://wetten.overheid.nl/BWBR0002320/2026-01-01",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdApp": {
+   "naam": "Belastingdienst, Kan ik de aangifte-app gebruiken?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/kan-ik-de-app-aangifte-gebruiken",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdDirect": {
+   "naam": "Belastingdienst jongeren, Hoe doe ik aangifte?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/direct-aangifte-doen",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdGeld": {
+   "naam": "Belastingdienst, Wanneer krijg ik mijn geld?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/ik-heb-bericht-gekregen-over-mijn-aangifte-wanneer-krijg-ik-mijn-geld",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdHoren": {
+   "naam": "Belastingdienst, Ik heb aangifte gedaan: wanneer hoor ik iets?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-hoor-ik-iets",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdInlog": {
+   "naam": "Belastingdienst, Inloggen op Mijn Belastingdienst",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/home/content/inloggen-mijn-belastingdienst",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdJaaropgaaf": {
+   "naam": "Belastingdienst jongeren, Wat staat er in een jaaropgaaf?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/wat-staat-er-in-een-jaaropgaaf",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdJaren": {
+   "naam": "Belastingdienst, Hoeveel jaar terug kan ik nog aangifte doen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdLhkBijbaan": {
+   "naam": "Belastingdienst jongeren, Loonheffingskorting met een bijbaan",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/loonheffingskorting-met-een-bijbaan",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdLhkMeer": {
+   "naam": "Belastingdienst, Loonheffingskorting met meerdere werkgevers",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/loonheffingskorting-meerdere-inkomens",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdMoet": {
+   "naam": "Belastingdienst, Hoe weet ik of ik aangifte moet doen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdRek": {
+   "naam": "Belastingdienst, Rekeningnummer doorgeven of wijzigen",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/betalenenontvangen/content/rekeningnummer-doorgeven-zo-doet-u-dat",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdVIA": {
+   "naam": "Belastingdienst, De vooraf ingevulde gegevens in mijn aangifte kloppen niet",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/vooraf-ingevulde-gegevens-kloppen-niet",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdVals": {
+   "naam": "Belastingdienst, Valse berichten, mails en telefoontjes",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/valse-whatsapp-berichten-sms-berichten-mails-apps-brieven-of-telefoontjes",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdVoorbeelden": {
+   "naam": "Belastingdienst, Voorbeelden van valse berichten",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/voorbeelden-van-valse-whatsapp-berichten-sms-berichten-mails-en-brieven",
+   "gecontroleerd": "2026-11-07"
+  },
+  "bdWanneer": {
+   "naam": "Belastingdienst, Wanneer moet mijn aangifte binnen zijn?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen",
+   "gecontroleerd": "2026-11-07"
+  },
+  "urib45": {
+   "naam": "Uitvoeringsregeling inkomstenbelasting 2001 art. 45, versie van 1 januari 2026",
+   "url": "https://wetten.overheid.nl/BWBR0012031/2026-01-01",
+   "gecontroleerd": "2026-11-07"
+  },
+  "wlb23": {
+   "naam": "Wet op de loonbelasting 1964 art. 23, versie van 1 januari 2026",
+   "url": "https://wetten.overheid.nl/BWBR0002471/2026-01-01",
+   "gecontroleerd": "2026-11-07"
+  }
+ },
+ "items": [
+  {
+   "id": "belasting-terug/parallel/C1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan kreeg over 2026 geen aangiftebrief. Hij krijgt geld terug. Hij verstuurt zijn aangifte pas in 2030. Is hij op tijd?",
+   "opties": [
+    [
+     "a",
+     "Nee, zonder brief moest het vóór 1 mei 2027"
+    ],
+    [
+     "b",
+     "Ja, dat kan tot 5 jaar na het einde van 2026"
+    ],
+    [
+     "c",
+     "Nee, na 2028 kan het alleen met een brief"
+    ],
+    [
+     "d",
+     "Ja, maar alleen als hij eerst om een brief vraagt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Geen brief en geld terug? Dan kun je tot 5 jaar na het einde van het jaar aangifte doen. De datum 1 mei geldt alleen als je een brief kreeg.",
+   "bronnen": [
+    "bdJaren",
+    "urib45"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/C1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor kreeg over 2026 geen aangiftebrief. In de app ziet ze dat ze geld terugkrijgt. Moet ze vóór 1 mei 2027 aangifte doen?",
+   "opties": [
+    [
+     "a",
+     "Ja, anders krijgt ze haar geld nooit meer"
+    ],
+    [
+     "b",
+     "Nee, het hoeft niet en mag tot 5 jaar later"
+    ],
+    [
+     "c",
+     "Ja, iedereen moet vóór 1 mei 2027 aangifte doen"
+    ],
+    [
+     "d",
+     "Nee, ze mag pas na een brief aangifte doen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Zonder brief en met geld terug mag je aangifte doen, maar het hoeft niet. Dat kan tot 5 jaar na het jaar. Vóór 1 mei geldt alleen bij een brief.",
+   "bronnen": [
+    "bdMoet",
+    "bdJaren"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/C2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lucas werkt het hele jaar bij een garage, met korting. Vanaf oktober werkt hij ook bij een sportschool. Mag hij daar van oktober tot en met december ook loonheffingskorting laten toepassen?",
+   "opties": [
+    [
+     "a",
+     "Ja, dat mag bij elke nieuwe werkgever"
+    ],
+    [
+     "b",
+     "Ja, want dan houdt de baas minder loonheffing in"
+    ],
+    [
+     "c",
+     "Nee, want hij werkte toen bij twee tegelijk"
+    ],
+    [
+     "d",
+     "Nee, want korting mag maar één keer per jaar"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Werk je tegelijk bij twee werkgevers, dan laat je de korting bij één toepassen. Eén keer per jaar is fout: na elkaar mag het bij elke werkgever.",
+   "bronnen": [
+    "bdLhkBijbaan",
+    "wlb23"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/C2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima werkt van januari tot en met april bij een café. Van mei tot en met december werkt ze bij een winkel. Mag ze bij allebei loonheffingskorting laten toepassen?",
+   "opties": [
+    [
+     "a",
+     "Nee, het mag maar bij één werkgever per jaar"
+    ],
+    [
+     "b",
+     "Nee, want ze krijgt dan te veel korting"
+    ],
+    [
+     "c",
+     "Ja, maar alleen als ze nog geen 18 is"
+    ],
+    [
+     "d",
+     "Ja, want ze werkte na elkaar, niet tegelijk"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Werk je na elkaar bij twee werkgevers, dan mag je bij elke werkgever korting laten toepassen. Alleen tegelijk is te veel korting.",
+   "bronnen": [
+    "bdLhkBijbaan",
+    "wlb23"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Op de jaaropgaaf van Sanne staat € 1.180 ingehouden loonheffing. In haar vooraf ingevulde aangifte staat € 1.810. Haar werkgever zegt: de jaaropgaaf klopt. Wat doet Sanne?",
+   "opties": [
+    [
+     "a",
+     "Niets: de Belastingdienst past het zelf aan"
+    ],
+    [
+     "b",
+     "Ze past het zelf aan op Mijn Belastingdienst"
+    ],
+    [
+     "c",
+     "Ze past het in de app aan, dat gaat het snelst"
+    ],
+    [
+     "d",
+     "Ze vraagt haar werkgever het aan te passen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Klopt een bedrag niet, dan pas je het zelf aan. Dat kan alleen op Mijn Belastingdienst. In de app kun je vooraf ingevulde gegevens niet aanpassen.",
+   "bronnen": [
+    "bdVIA",
+    "bdApp"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/C3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Tim had twee bijbanen. In zijn vooraf ingevulde aangifte staat er maar één. Van de andere werkgever heeft hij wel de jaaropgaaf. Wat doet Tim?",
+   "opties": [
+    [
+     "a",
+     "Hij vult de werkgever zelf aan op Mijn Belastingdienst"
+    ],
+    [
+     "b",
+     "Hij laat het open, de Belastingdienst vult het later aan"
+    ],
+    [
+     "c",
+     "Hij vult de werkgever aan in de app van de Belastingdienst"
+    ],
+    [
+     "d",
+     "Hij mailt zijn jaaropgaaf naar de Belastingdienst"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Mist er iets, dan vul je het zelf aan op Mijn Belastingdienst. Wachten helpt niet, en in de app kan het niet.",
+   "bronnen": [
+    "bdVIA",
+    "bdApp"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/C4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Lin krijgt een WhatsApp: 'Uw teruggaaf vervalt vandaag. Stuur uw rekeningnummer.' Wat doet Lin?",
+   "opties": [
+    [
+     "a",
+     "Ze stuurt haar nummer snel, anders is haar geld weg"
+    ],
+    [
+     "b",
+     "Ze appt terug om te vragen of het bericht echt is"
+    ],
+    [
+     "c",
+     "Ze belt het nummer dat in het bericht staat"
+    ],
+    [
+     "d",
+     "Ze typt zelf belastingdienst.nl in en logt in"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "De Belastingdienst vraagt nooit via WhatsApp om je gegevens. Gebruik niets uit het bericht. Typ zelf belastingdienst.nl in.",
+   "bronnen": [
+    "bdVals",
+    "bdInlog"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/C4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Omar krijgt een mail met zijn naam erin: 'Bekijk uw aanslag via deze link.' Wat doet Omar?",
+   "opties": [
+    [
+     "a",
+     "Hij logt zelf in op Mijn Belastingdienst"
+    ],
+    [
+     "b",
+     "Hij klikt op de link en logt in met DigiD"
+    ],
+    [
+     "c",
+     "Hij mailt terug en vraagt of het klopt"
+    ],
+    [
+     "d",
+     "Hij klikt alleen als het adres echt lijkt"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Twijfel je, klik dan niet en log zelf in op Mijn Belastingdienst. Zijn naam zegt niets: oplichters weten die soms ook.",
+   "bronnen": [
+    "bdVals",
+    "bdVoorbeelden"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor kreeg een aangiftebrief over 2026. Haar aangifte moest vóór 1 mei 2027 binnen zijn. Ze vroeg geen uitstel. Ze krijgt geld terug. Ze verstuurt in september. Is ze op tijd?",
+   "opties": [
+    [
+     "a",
+     "Ja, want bij geld terug heb je 5 jaar"
+    ],
+    [
+     "b",
+     "Nee, de brief zei vóór 1 mei 2027"
+    ],
+    [
+     "c",
+     "Ja, want 1 mei is maar een advies"
+    ],
+    [
+     "d",
+     "Nee, want na 1 mei sluit de aangifte"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Kreeg je een aangiftebrief, dan moet je aangifte doen vóór de datum in de brief. Die 5 jaar geldt alleen als je geen brief kreeg en geld terugkrijgt.",
+   "bronnen": [
+    "awr8",
+    "bdMoet",
+    "bdWanneer"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ilias kreeg in februari een aangiftebrief over 2026. Erin staat: vóór 1 mei 2027 binnen. Hij vroeg geen uitstel. Hij krijgt geld terug en verstuurt op 15 juni. Is hij op tijd?",
+   "opties": [
+    [
+     "a",
+     "Ja, want hij krijgt geld terug"
+    ],
+    [
+     "b",
+     "Ja, want juni valt nog in hetzelfde jaar"
+    ],
+    [
+     "c",
+     "Nee, de datum in de brief was 1 mei"
+    ],
+    [
+     "d",
+     "Nee, in juni kun je geen aangifte doen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Met een aangiftebrief moet je aangifte doen, ook als je geld terugkrijgt. Het moet vóór de datum in de brief.",
+   "bronnen": [
+    "awr8",
+    "bdMoet",
+    "bdWanneer"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima werkt van januari tot en met april bij een tuincentrum. Van mei tot en met december werkt ze bij een restaurant. Mag ze bij allebei, na elkaar, korting laten toepassen?",
+   "opties": [
+    [
+     "a",
+     "Nee, korting mag maar bij één werkgever"
+    ],
+    [
+     "b",
+     "Ja, maar alleen bij het laatste werk van dat jaar"
+    ],
+    [
+     "c",
+     "Nee, de korting kan maar één keer per jaar aan"
+    ],
+    [
+     "d",
+     "Ja, want ze werkte na elkaar, niet tegelijk"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Werk je na elkaar bij twee werkgevers, dan mag je bij elke werkgever korting laten toepassen. Alleen als je tegelijk werkt, mag het bij één.",
+   "bronnen": [
+    "bdLhkBijbaan",
+    "wlb23"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Sem werkt van februari tot en met augustus bij een fietsenmaker. Van augustus tot en met december werkt hij bij een bioscoop. Mag hij in augustus bij allebei korting laten toepassen?",
+   "opties": [
+    [
+     "a",
+     "Ja, want het is maar één maand samen"
+    ],
+    [
+     "b",
+     "Nee, want in augustus werkt hij tegelijk"
+    ],
+    [
+     "c",
+     "Ja, want het zijn twee verschillende banen"
+    ],
+    [
+     "d",
+     "Nee, want twee werkgevers per jaar mag niet"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Werk je tegelijk bij twee werkgevers, dan krijg je korting bij één van hen. Ook één maand samen telt. Twee werkgevers na elkaar mag wel.",
+   "bronnen": [
+    "bdLhkBijbaan",
+    "wlb23"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "In de app ziet Lotte bij haar loon € 1.980. Op haar jaaropgaaf staat € 1.890. Wat doet ze?",
+   "opties": [
+    [
+     "a",
+     "Ze tikt het bedrag aan in de app en past het aan"
+    ],
+    [
+     "b",
+     "Ze laat het: vooraf ingevuld is altijd goed"
+    ],
+    [
+     "c",
+     "Ze past het zelf aan op Mijn Belastingdienst"
+    ],
+    [
+     "d",
+     "Ze vraagt de werkgever om het in de app te doen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Klopt een bedrag niet, dan pas je het zelf aan. In de app kan dat niet, alleen in je aangifte op Mijn Belastingdienst.",
+   "bronnen": [
+    "bdVIA",
+    "bdApp"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "In de vooraf ingevulde aangifte van Mehmet mist Pizzeria Lavastein (verzonnen). Hij heeft die jaaropgaaf wel. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Hij wacht tot de werkgever het doorgeeft"
+    ],
+    [
+     "b",
+     "Hij vult hem zelf aan op Mijn Belastingdienst"
+    ],
+    [
+     "c",
+     "Hij verstuurt zo: de Belastingdienst ziet het later"
+    ],
+    [
+     "d",
+     "Hij mailt zijn jaaropgaaf naar de Belastingdienst"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Mist er iets, dan vul je het zelf aan op Mijn Belastingdienst. Wachten op je werkgever of de Belastingdienst helpt niet.",
+   "bronnen": [
+    "bdVIA",
+    "bdDirect"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Je krijgt een sms: 'Uw geld terug wacht op u. Log vandaag in via deze link.' Wat doe je?",
+   "opties": [
+    [
+     "a",
+     "Je klikt op de link en logt snel in met DigiD"
+    ],
+    [
+     "b",
+     "Je belt het nummer dat onder in de sms staat"
+    ],
+    [
+     "c",
+     "Je typt zelf belastingdienst.nl in en logt in"
+    ],
+    [
+     "d",
+     "Je opent de link en checkt of de site echt lijkt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Inloggen doe je altijd zelf, niet via een link in een sms. Twijfel je? Klik niet. Typ dus zelf belastingdienst.nl in.",
+   "bronnen": [
+    "bdVals",
+    "bdVoorbeelden",
+    "bdInlog"
+   ]
+  },
+  {
+   "id": "belasting-terug/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Je krijgt een WhatsApp van 'Belastingdienst'. Je naam staat erin. Er staat: 'Stuur ons uw rekeningnummer voor uw teruggaaf.' Wat doe je?",
+   "opties": [
+    [
+     "a",
+     "Je stuurt het nummer, want je naam klopt ook"
+    ],
+    [
+     "b",
+     "Je logt zelf in op Mijn Belastingdienst"
+    ],
+    [
+     "c",
+     "Je vraagt in de WhatsApp of het echt wel is"
+    ],
+    [
+     "d",
+     "Je stuurt alleen de laatste cijfers"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "De Belastingdienst vraagt nooit per WhatsApp om persoonlijke gegevens. Je naam zegt niets: oplichters weten die soms ook. Op Mijn Belastingdienst weet je zeker dat berichten echt zijn.",
+   "bronnen": [
+    "bdVals",
+    "bdVoorbeelden",
+    "bdInlog"
+   ]
+  },
+  {
+   "id": "belasting-terug/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan kreeg een aangiftebrief over 2026. Hij krijgt geld terug. Wat geldt voor hem?",
+   "opties": [
+    [
+     "a",
+     "Hij mag aangifte doen, maar het hoeft niet"
+    ],
+    [
+     "b",
+     "Hij moet aangifte doen, vóór de datum in de brief"
+    ],
+    [
+     "c",
+     "Hij heeft 5 jaar de tijd voor zijn aangifte"
+    ],
+    [
+     "d",
+     "Hij hoeft niets te doen, het geld komt vanzelf"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Met een aangiftebrief moet je aangifte doen, ook als je geld terugkrijgt. Je was zeker van 'het mag'? Dat geldt alleen zonder brief.",
+   "bronnen": [
+    "awr8",
+    "bdMoet"
+   ]
+  },
+  {
+   "id": "belasting-terug/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor kreeg geen brief. Ze ziet dat ze geld terugkrijgt. Tot wanneer kan ze aangifte doen over 2026?",
+   "opties": [
+    [
+     "a",
+     "Tot 1 mei 2027, net als met een brief"
+    ],
+    [
+     "b",
+     "Alleen tot het einde van het jaar 2027"
+    ],
+    [
+     "c",
+     "Tot 5 jaar na het einde van het jaar 2026"
+    ],
+    [
+     "d",
+     "Pas nadat ze zelf om een brief vroeg"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Zonder brief en met geld terug mag je aangifte doen. Dat kan tot 5 jaar na het einde van het jaar.",
+   "bronnen": [
+    "urib45",
+    "bdJaren"
+   ]
+  },
+  {
+   "id": "belasting-terug/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Mehmet werkt het hele jaar bij een garage. Vanaf oktober werkt hij ook bij een kiosk. Wat doet hij met de loonheffingskorting?",
+   "opties": [
+    [
+     "a",
+     "Hij laat de korting bij allebei toepassen"
+    ],
+    [
+     "b",
+     "Hij laat de korting bij één van de twee toepassen"
+    ],
+    [
+     "c",
+     "Hij mag de korting nergens meer laten toepassen"
+    ],
+    [
+     "d",
+     "Hij laat de korting pas toepassen in januari"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Werk je tegelijk bij twee werkgevers? Dan korting bij één. Na elkaar werken mag wel bij elke werkgever.",
+   "bronnen": [
+    "bdLhkBijbaan",
+    "wlb23"
+   ]
+  },
+  {
+   "id": "belasting-terug/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lotte ziet een fout bedrag in haar vooraf ingevulde aangifte. Vooraf ingevuld betekent: al voor je ingevuld. Waar verbetert ze het?",
+   "opties": [
+    [
+     "a",
+     "In de app van de Belastingdienst, met één tik"
+    ],
+    [
+     "b",
+     "Nergens, de Belastingdienst ziet de fout vanzelf"
+    ],
+    [
+     "c",
+     "Bij haar werkgever, die past de aangifte aan"
+    ],
+    [
+     "d",
+     "Zelf in haar aangifte op Mijn Belastingdienst"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je past het zelf aan. In de app kan dat niet, op Mijn Belastingdienst wel.",
+   "bronnen": [
+    "bdVIA",
+    "bdApp"
+   ]
+  },
+  {
+   "id": "belasting-terug/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sem krijgt een sms: 'Uw teruggaaf vervalt vandaag. Log in via deze link.' Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Hij klikt snel, want anders vervalt zijn geld"
+    ],
+    [
+     "b",
+     "Hij stuurt een sms terug en vraagt of het klopt"
+    ],
+    [
+     "c",
+     "Hij typt zelf belastingdienst.nl in en logt in"
+    ],
+    [
+     "d",
+     "Hij klikt en kijkt of de site echt lijkt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "De Belastingdienst vraagt nooit via een link in een sms om in te loggen. Haast is een signaal van oplichters.",
+   "bronnen": [
+    "bdVals",
+    "bdVoorbeelden"
+   ]
+  },
+  {
+   "id": "belasting-terug/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Fatima heeft een nieuwe betaalrekening. Haar oude rekening bestaat niet meer. Wat doet ze voor haar teruggaaf?",
+   "opties": [
+    [
+     "a",
+     "Ze geeft het nieuwe nummer meteen door"
+    ],
+    [
+     "b",
+     "Ze wacht tot het geld niet binnenkomt"
+    ],
+    [
+     "c",
+     "Ze vult het nummer in bij haar bezit"
+    ],
+    [
+     "d",
+     "Ze laat het staan, de bank regelt het"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je geld komt op het nummer bij 'Mijn gegevens'. Klopt het niet? Geef het juiste nummer meteen door.",
+   "bronnen": [
+    "bdRek",
+    "bdGeld"
+   ]
+  },
+  {
+   "id": "belasting-terug/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan kreeg in februari een aangiftebrief over 2026. In de app ziet hij dat hij € 40 terugkrijgt. Wat geldt voor Daan?",
+   "opties": [
+    [
+     "a",
+     "Hij moet aangifte doen, vóór de datum in zijn brief"
+    ],
+    [
+     "b",
+     "Hij hoeft niets te doen, want hij krijgt geld terug"
+    ],
+    [
+     "c",
+     "Hij mag aangifte doen, tot 5 jaar na het einde van 2026"
+    ],
+    [
+     "d",
+     "Hij moet aangifte doen, maar pas als hij bijbetaalt"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je was misschien zeker: geld terug, dus het hoeft niet. Maar met een aangiftebrief moet je aangifte doen, ook als je geld terugkrijgt. Dat moet vóór de datum in de brief.",
+   "bronnen": [
+    "awr8",
+    "bdMoet",
+    "bdWanneer"
+   ]
+  },
+  {
+   "id": "belasting-terug/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fatima werkt heel 2026 bij een bakkerij. Vanaf oktober werkt ze ook bij een café. Waar mag haar loonheffingskorting aan staan van oktober tot en met december?",
+   "opties": [
+    [
+     "a",
+     "Bij allebei, want het zijn twee aparte banen"
+    ],
+    [
+     "b",
+     "Nergens, want met twee banen vervalt de korting dan"
+    ],
+    [
+     "c",
+     "Bij één van de twee werkgevers, niet bij allebei"
+    ],
+    [
+     "d",
+     "Bij allebei, want ze heeft maar een klein loon"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Twee banen voelt als twee keer korting. Maar werk je tegelijk bij twee werkgevers, dan laat je de korting bij één van hen toepassen. Na elkaar mag het wel bij elke werkgever.",
+   "bronnen": [
+    "bdLhkBijbaan",
+    "wlb23"
+   ]
+  },
+  {
+   "id": "belasting-terug/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ruben ziet in zijn vooraf ingevulde aangifte een ander bedrag dan op zijn jaaropgaaf. Zijn jaaropgaaf klopt. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Hij tikt op het bedrag in de app en past het aan"
+    ],
+    [
+     "b",
+     "Hij past het bedrag zelf aan op Mijn Belastingdienst"
+    ],
+    [
+     "c",
+     "Hij vraagt zijn werkgever de aangifte aan te passen"
+    ],
+    [
+     "d",
+     "Hij laat het staan: de Belastingdienst weet het beter"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je denkt misschien: ingevuld door de Belastingdienst, dus goed. Toch moet je alles controleren. Een fout pas je zelf aan op Mijn Belastingdienst. In de app kan dat niet.",
+   "bronnen": [
+    "bdVIA",
+    "bdApp"
+   ]
+  },
+  {
+   "id": "belasting-terug/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Lotte zet haar nieuwe betaalrekening in haar aangifte, bij de lijst met bankrekeningen. Bij 'Mijn gegevens' staat nog haar oude nummer. Waar komt haar teruggaaf op?",
+   "opties": [
+    [
+     "a",
+     "Op het nieuwe nummer uit haar aangifte van 2026"
+    ],
+    [
+     "b",
+     "Op de rekening van een ouder die haar helpt"
+    ],
+    [
+     "c",
+     "Op beide rekeningen, elk de helft van het geld"
+    ],
+    [
+     "d",
+     "Op het oude nummer bij 'Mijn gegevens' van Lotte"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Het lijkt logisch dat het nummer in je aangifte telt. Maar je geld komt op het nummer bij 'Mijn gegevens'. Klopt dat niet? Geef het juiste nummer meteen door.",
+   "bronnen": [
+    "bdGeld",
+    "bdRek"
+   ]
+  },
+  {
+   "id": "belasting-terug/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Ilias krijgt een WhatsApp met zijn naam: 'Uw teruggaaf van € 212 staat klaar. Klik hier om het te ontvangen.' Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Klikken, want het bericht noemt zijn eigen naam"
+    ],
+    [
+     "b",
+     "Terug appen en vragen of het bericht echt is"
+    ],
+    [
+     "c",
+     "Niet klikken, zelf inloggen op Mijn Belastingdienst"
+    ],
+    [
+     "d",
+     "Klikken, want het bedrag past bij zijn eigen bijbaan"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je naam in een bericht voelt echt. Maar oplichters weten soms je naam. De Belastingdienst stuurt nooit een link om je gegevens door te geven. Log zelf in op Mijn Belastingdienst.",
+   "bronnen": [
+    "bdVals",
+    "bdVoorbeelden"
+   ]
+  },
+  {
+   "id": "belasting-terug/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Mehmet werkte in 2026 een paar weken bij Kwekerij Rietland (verzonnen). Er is geen loonheffing ingehouden. In februari 2027 krijgt hij een aangiftebrief: een bericht dat hij aangifte moet doen.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Moet Mehmet aangifte doen over 2026?",
+   "opties": [
+    [
+     "a",
+     "Nee, want er is geen loonheffing ingehouden"
+    ],
+    [
+     "b",
+     "Nee, want hij hoeft niets bij te betalen"
+    ],
+    [
+     "c",
+     "Ja, want de Belastingdienst vroeg erom"
+    ],
+    [
+     "d",
+     "Ja, maar pas als hij weer gaat werken"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Regel 1 van kamer 1: kreeg je een aangiftebrief, dan moet je aangifte doen. Dat geldt ook als je weinig verdiende of niets hoeft bij te betalen. Hij moet de aangifte versturen vóór de datum in de brief.",
+   "bronnen": [
+    "awr8",
+    "bdMoet"
+   ]
+  },
+  {
+   "id": "belasting-terug/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Fenna krijgt geld terug van de Belastingdienst. Ze heeft geen eigen betaalrekening. Bij 'Mijn gegevens' wil ze de rekening van haar moeder invullen.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Kan dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, want haar moeder vindt het helemaal goed"
+    ],
+    [
+     "b",
+     "Nee, ze moet wachten tot ze een brief krijgt"
+    ],
+    [
+     "c",
+     "Ja, als haar moeder het geld daarna aan haar geeft"
+    ],
+    [
+     "d",
+     "Nee, de rekening moet op haar eigen naam staan"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Regel 4 van kamer 3: je geld komt op het nummer bij 'Mijn gegevens'. Dat moet een betaalrekening op je eigen naam zijn. Een rekening van je moeder telt dus niet, ook niet als zij het goed vindt.",
+   "bronnen": [
+    "bdRek"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "jesse",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar met een aangiftebrief moet je aangifte doen, ook als je geld terugkrijgt. Logisch dat je dacht dat het dan niet hoeft: zonder brief is dat ook zo.",
+   "bron": "bdMoet",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "datum",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar met een brief geldt de datum in de brief, en bij Jesse is dat vóór 1 mei 2027. De datum 1 april komt pas later in de les terug, bij wanneer je bericht krijgt.",
+   "bron": "bdWanneer",
+   "controle": "gesteund, taalpunt"
+  },
+  {
+   "bijVraag": "yara",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar 1 mei geldt alleen bij een aangiftebrief. Yara kreeg geen brief en krijgt geld terug, dus ze mag aangifte doen tot 5 jaar na het einde van 2026.",
+   "bron": "bdJaren",
+   "controle": "gesteund, taalpunt"
+  },
+  {
+   "bijVraag": "totaal",
+   "foutAntwoord": "7000",
+   "tekst": "Je was zeker, maar je telde het fiscaal loon op: dat is het loon zelf. De ingehouden loonheffing staat op een andere regel: € 0 plus € 765 is € 765.",
+   "bron": "bdJaaropgaaf",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "waarom",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar de zomerbaan is niet de reden. Regel 2 zegt: met loonheffingskorting houdt je werkgever minder in, en bij Golfkoel stond die korting uit.",
+   "bron": "bdLhkBijbaan",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "dubbel",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar Jesse werkte pas vanaf 1 september ook bij Kwelderhof. Alleen vanaf dan kreeg hij bij twee werkgevers tegelijk korting.",
+   "bron": "bdLhkMeer",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "fout",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar het fiscaal loon klopt. De ingehouden loonheffing is fout: € 675 in plaats van € 765. Dezelfde cijfers in een andere volgorde zijn makkelijk te missen.",
+   "bron": "bdVIA",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "waar",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar in de app kun je vooraf ingevulde gegevens niet aanpassen. Dat doe je zelf, in je aangifte op Mijn Belastingdienst.",
+   "bron": "bdApp",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "iban",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar het geld gaat naar het nummer bij 'Mijn gegevens'. Wachten lijkt rustig, maar geef het juiste nummer meteen door.",
+   "bron": "bdRek",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "echt",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar oplichters weten soms je naam. Let op de knop om in te loggen: zo'n knop stuurt de Belastingdienst niet per mail.",
+   "bron": "bdVoorbeelden",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "zelf",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar terugmailen gaat naar de afzender van de nepmail. Typ zelf belastingdienst.nl in en log in op Mijn Belastingdienst: daar zijn berichten zeker echt.",
+   "bron": "bdVals",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "bericht",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar 1 april is de voorwaarde in regel 4, niet de datum van het bericht. Yara deed vóór 1 april aangifte, dus ze krijgt vóór 1 juli bericht.",
+   "bron": "bdHoren",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Mis de datum in je brief niet",
+  "waarom": "Kreeg je een aangiftebrief? Dan moet je aangifte doen vóór de datum in de brief, ook als je geld terugkrijgt (bdWanneer).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open samen deze pagina. Zoek de zin: wanneer moet je aangifte doen? Lees hem hardop aan elkaar voor.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen",
+    "bron": "bdMoet",
+    "minuten": 2
+   },
+   {
+    "nr": 2,
+    "tekst": "Zet in je telefoon een herinnering op 1 maart: 'Kreeg ik een aangiftebrief? Kijk naar de datum.'",
+    "url": "",
+    "bron": "opIB",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Schrijf op je briefje: brief gekregen? Dan aangifte vóór de datum in de brief. Ook bij geld terug.",
+    "url": "",
+    "bron": "awr8",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf eronder: mail of sms over geld terug? Niet klikken. Typ zelf belastingdienst.nl in.",
+    "url": "",
+    "bron": "bdVals",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Schrijf 1 maart in je agenda of op het briefje. Geen DigiD of nog geen 18? De regels gelden ook voor jou. Je hoeft nu niet in te loggen.",
+  "klaarZin": "Ik ga kijken of ik een aangiftebrief kreeg op ...",
+  "controle": "gesteund"
+ },
+ "actie": {
+  "duursteFouten": [
+   {
+    "fout": "Je kreeg een aangiftebrief, maar je doet geen aangifte omdat je geld terugkrijgt.",
+    "gevolg": "Ben je te laat? Dan krijg je een herinnering, daarna een aanmaning en soms een boete.",
+    "bron": "bdWanneer"
+   },
+   {
+    "fout": "Je checkt het rekeningnummer bij 'Mijn gegevens' niet. Er staat nog een oud nummer.",
+    "gevolg": "Komt je geld op een verkeerd nummer? Dan kan de Belastingdienst dat niet terugdraaien.",
+    "bron": "bdGeld"
+   },
+   {
+    "fout": "Je klikt in een mail over je teruggaaf op een knop om in te loggen.",
+    "gevolg": "Een nepmail komt van oplichters. Ze willen je gegevens of je geld.",
+    "bron": "bdVals"
+   }
+  ],
+  "framing": [
+   "Aangiftebrief? Dan moet je aangifte doen, ook als je geld terugkrijgt.",
+   "Geen brief en geld terug? Dan mag het, tot 5 jaar later.",
+   "Check je rekeningnummer bij 'Mijn gegevens' op Mijn Belastingdienst.",
+   "Mail met een knop? Klik niet. Typ zelf belastingdienst.nl in."
+  ],
+  "strookjeZin": "Ik ga kijken of ik een aangiftebrief kreeg op ...",
+  "controle": "gesteund"
+ }
+}

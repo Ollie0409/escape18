@@ -1,0 +1,69 @@
+{
+ "slug": "studiefinanciering-vmbo-mbo",
+ "theme": "Studiefinanciering",
+ "niveau": "vmbo en mbo",
+ "title": "Geld van DUO op het mbo",
+ "lead": "Bol, bbl, reisproduct en lenen.",
+ "statements": [
+  {
+   "text": "Doe je bbl, dan krijg je een basisbeurs van DUO.",
+   "klopt": false,
+   "why": "Bij bbl krijg je geen studiefinanciering.",
+   "talk": "Wat is het verschil tussen bol en bbl?",
+   "label": "DUO, voorwaarden",
+   "bron_url": "https://duo.nl/particulier/studiefinanciering/voorwaarden.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "De aanvullende beurs hangt af van wat je met je bijbaan verdient.",
+   "klopt": false,
+   "why": "DUO kijkt voor deze beurs naar het inkomen van je ouders.",
+   "talk": "Waarom zou de overheid naar het inkomen van ouders kijken?",
+   "label": "DUO, aanvullende beurs",
+   "bron_url": "https://duo.nl/particulier/studiefinanciering/aanvullende-beurs.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Doe je bol en ben je 17? Dan kun je al een studentenreisproduct krijgen.",
+   "klopt": true,
+   "why": "Voor het reisproduct hoef je bij bol geen 18 te zijn.",
+   "talk": "Waarvoor zou een student van 17 het reisproduct gebruiken?",
+   "label": "DUO, voorwaarden",
+   "bron_url": "https://duo.nl/particulier/studiefinanciering/voorwaarden.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Krijg je bij bol een basisbeurs en woon je uit huis? Dan is die in 2027 meer dan € 300 per maand.",
+   "klopt": true,
+   "why": "Uitwonend is het € 361,44. De beurs begint meestal in het kwartaal na je 18e verjaardag.",
+   "talk": "Welke extra kosten heeft een student die uit huis woont?",
+   "label": "DUO, bedragen",
+   "bron_url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Heb je geleend voor je mbo, dan los je vanaf de maand na je diploma af.",
+   "klopt": false,
+   "why": "Je krijgt eerst een aanloopfase van 2 jaar. In die tijd hoef je nog niets te betalen.",
+   "talk": "Waarom is die pauze handig voor iemand die net begint met werken?",
+   "label": "DUO, terugbetalen",
+   "bron_url": "https://duo.nl/particulier/studieschuld-terugbetalen/zo-werkt-terugbetalen.jsp",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Heb je een schuld bij DUO, dan mag je altijd meer terugbetalen dan je moet.",
+   "klopt": true,
+   "why": "Je betaalt geen boete als je extra terugbetaalt.",
+   "talk": "Waarom zou iemand wel of juist niet extra willen betalen?",
+   "label": "DUO, terugbetalen",
+   "bron_url": "https://duo.nl/particulier/studieschuld-terugbetalen/zo-werkt-terugbetalen.jsp",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "action": "Kijk deze week op duo.nl bij de voorwaarden welke regels voor bol en bbl gelden.",
+ "help": [
+  "Je mentor of decaan op school helpt je met vragen over DUO.",
+  "DUO zelf: kijk op duo.nl of in Mijn DUO."
+ ],
+ "goals": ""
+}

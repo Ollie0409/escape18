@@ -1,0 +1,35 @@
+// Hulp voor de tests van "Klaar voor 18", sessie 1: een browser zonder netwerk naar buiten, en een speler die elke stap van een missie kan spelen.
+export const { chromium } = await import(process.env.PW || '/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
+import http from 'node:http'; import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
+// Eigen server op een vrije poort: geen botsing met andere tests op deze machine.
+const ROOT = fileURLToPath(new URL('../../../', import.meta.url)), TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', woff2: 'font/woff2' };
+const srv = http.createServer((q, r) => { const f = ROOT + decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\.\./g, ''); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(b); }); });
+await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); srv.unref();
+export const BASE = `http://127.0.0.1:${srv.address().port}/klaar-voor-18/sessie-1/`;
+export async function open(o = {}) {
+  const browser = o.browser || await chromium.launch({ channel: 'chrome' });
+  const ctx = await browser.newContext(Object.assign({ viewport: { width: 1280, height: 720 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', acceptDownloads: true }, o.ctx || {}));
+  const buiten = [], fouten = []; await ctx.route('**/*', r => { const u = r.request().url(); if (u.startsWith(new URL(BASE).origin) || u.startsWith('data:') || u.startsWith('blob:')) return r.continue(); buiten.push(u); return r.abort(); });
+  const page = await ctx.newPage(); page.on('pageerror', e => fouten.push(e.message)); page.on('console', m => { if (m.type() === 'error') fouten.push(m.text()); });
+  return { browser, ctx, page, buiten, fouten };
+}
+export const S = p => p.evaluate(() => JSON.parse(JSON.stringify(window.KVLES.S())));
+const click = (p, sel) => p.locator(sel).first().click({ timeout: 5000 });
+// Speel de stap die nu in beeld is. fout: eerst een fout antwoord. wacht(naam): voor het tijdmodel. Eindigt op de volgende stap of het uitkomstscherm.
+export async function stap(p, o = {}) {
+  const s = await p.evaluate(() => { const S = window.KVLES.S(), M = window.KV18.MISSIES[S.r - 1]; return { r: S.r, i: S.i, s: S.i === 'turbo' ? M.turbo : M.stappen[S.i] }; }), w = o.wacht || (async () => {}), d = s.s, fout = !!o.fout;
+  const lees = async (sel, x) => w('lees', await p.evaluate(q => { const e = document.querySelector(q); return e ? e.innerText : ''; }, sel), x || d.id), denk = () => w('denk'), leeft = async () => { const z = await S(p); return z.scr === 'mis' && z.i === s.i; };
+  if (d.vorm === 'tikzin') { await lees('#kaart'); for (const q of d.vragen) { if (fout && q === d.vragen[0]) { await denk(); if (!await leeft()) return d.id; await click(p, `[data-act="zin"][data-v="${d.zinnen.find(z => z[0] !== q.goed)[0]}"]`); await lees('#fb'); } await denk(); if (!await leeft()) return d.id; await click(p, `[data-act="zin"][data-v="${q.goed}"]`); await lees('.rechts'); } }
+  if (d.vorm === 'lijn') { await lees('#kaart'); if (fout) { for (const [i, r] of d.rows.entries()) { await denk(); if (!await leeft()) return d.id; await click(p, `#vlc-${r[0]}`); await click(p, `#vls-${d.buckets[(i + 1) % 5][0]}`); } await denk(); if (!await leeft()) return d.id; await click(p, '#lijnok'); if (o.shot) await o.shot('fout'); await lees('#fb'); }
+    const put = (await S(p)).st[d.id].line.put; for (const r of d.rows) { if (put[r[0]] === d.correct[r[0]]) continue; await denk(); if (!await leeft()) return d.id; await click(p, `#vlc-${r[0]}`); await click(p, `#vls-${d.correct[r[0]]}`); } if (o.shot) await o.shot('klaar'); await denk(); if (!await leeft()) return d.id; await click(p, '#lijnok'); await lees('#fb'); }
+  if (d.vorm === 'terugdenk') { await lees('#kaart'); await denk(); if (!await leeft()) return d.id; await click(p, `[data-act="td"][data-v="${fout ? d.opties.find(x => x[0] !== d.goed)[0] : d.goed}"]`); await w('sec', 6); if (!await leeft()) return d.id; await click(p, '[data-act="gezegd"]'); await lees('#fb'); }
+  if (d.vorm === 'budget') { await lees('#kaart'); for (const c of d.kaarten) { await denk(); if (!await leeft()) return d.id; await click(p, `[data-act="bud-pick"][data-v="${c[0]}"]`); if (fout && c[0] === 'er') { await p.locator('.bvak.uit').click({ position: { x: 20, y: 14 } }); if (o.shot) await o.shot('fout'); await lees('#fb'); await click(p, `[data-act="bud-pick"][data-v="${c[0]}"]`); } await p.locator(`.bvak.${c[3]}`).click({ position: { x: 20, y: 14 } }); if (o.shot && c[0] === 'toeslag') await o.shot('half'); } await lees('#fb'); }
+  if (d.vorm === 'wijzer' || d.vorm === 'bedrag') { const k = d.vorm === 'wijzer' ? 'wz' : 'bd'; await lees('#kaart'); if (fout) { await denk(); if (!await leeft()) return d.id; await click(p, `#${k}ok`); if (o.shot) await o.shot('fout'); await lees('#fb'); } const n = Math.abs(d.answer - d.start) / d.step; await denk(); if (!await leeft()) return d.id; await p.locator(`#${k}range`).fill(String(d.answer)); await w('sec', Math.min(8, n * .4)); if (!await leeft()) return d.id; if (o.shot) await o.shot('gezet'); await click(p, `#${k}ok`);
+    if (d.vorm === 'wijzer') { await lees('#kaart'); await denk(); if (!await leeft()) return d.id; await click(p, `[data-act="wz-door"][data-v="${d.door.goed}"]`); await lees('.fb:last-of-type'); } else await lees('#fb'); }
+  if (d.vorm === 'veeg') { await lees('h1'); for (const [i, c] of d.kaarten.entries()) { await lees('#vk'); await denk(); if (!await leeft()) return d.id; const g = fout && i === 2 ? (c[2] === 'ja' ? 'nee' : 'ja') : c[2]; if (o.shot && i === 1) await o.shot('kaart'); await click(p, `[data-act="veeg"][data-v="${g}"]`); if (g !== c[2]) { if (o.shot) await o.shot('fout'); await lees('#fb'); } await p.waitForTimeout(o.snel ? 0 : 30); } }
+  if (d.vorm === 'nep') { await lees('#kaart'); if (fout) { await denk(); if (!await leeft()) return d.id; await click(p, '[data-act="nep"][data-v="n1"]'); } for (const x of d.delen.filter(x => x[2])) { await denk(); if (!await leeft()) return d.id; await click(p, `[data-act="nep"][data-v="${x[0]}"]`); } await lees('#fb'); }
+  if (d.vorm === 'keus') { await lees('#kaart'); await denk(); await w('sec', 5); await click(p, `[data-act="keus"][data-v="${(o.keus || {})[d.nr] || 'a'}"]`); return d.id; }
+  if (d.vorm === 'chat') { for (const [i, b] of d.berichten.slice(0, o.extra === false ? 2 : 4).entries()) { await lees('#kaart'); await denk(); if (!await leeft()) return d.id; await click(p, `[data-act="chat"][data-v="${fout && !i ? b.opties.find(x => x[0] !== b.goed)[0] : b.goed}"]`); if (o.shot) await o.shot('antw' + i); await lees('#fb'); if (!await leeft()) return d.id; await click(p, '#door'); } return d.id; }
+  if (o.shot) await o.shot('af'); if (await leeft()) await click(p, '#door'); return d.id;
+}
+export { click };

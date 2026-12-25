@@ -209,7 +209,7 @@ SCREEN = {  # kolom "wat het scherm laat zien", per rij van het lesplan (zoals i
     'Uitleg': 'Na Start de les: klascode (5 tekens), de korte link en een QR-code. Knop Projectiemodus: het bord groot, met klascode, link, QR en klok. Leerlingen zien: Klascode, dan Start.',
     'Startcheck': 'Leerlingenschermen: Startcheck, "Wat weet je al?" {N} vragen{C}, nog geen goed of fout.',
     'Escape': 'Klastimer: kies {m} min, dan Start de timer. Projectiemodus toont per kamer een richttijd. Leerlingenschermen tonen geen klok.',
-    'Stop': 'Tik op Stop de escape. Het bord toont: Tik op We stoppen, onderaan je scherm. Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar de eindcheck. Maak daarna de eindcheck en je plan.',
+    'Stop': 'Tik op Stop de escape. Het bord toont: Hebben jullie alle cijfers? Typ de code eerst in het slot. Tik daarna op We stoppen, onderaan je scherm. Niet alle cijfers? Tik dan meteen op We stoppen. Tik op Naar de eindcheck. Maak daarna de eindcheck en je plan.',
     'Eindcheck': 'Leerlingenschermen: Eindcheck, "Wat weet je nu?" Daarna het eindscherm met voor en na.',
     'Nabespreken': 'Bij Ja en minstens 3 tweetallen: Klasresultaten met "Begin bij kamer ..." Bij Nee: handopsteken. Gespreksvragen: Nabespreken per kamer.',
     'Afsluiten': 'Slotvraag onder Afsluiten. Leerlingenschermen: Mijn plan (als-dan-plan), niet verstuurd en niet bewaard.',
@@ -310,16 +310,16 @@ def sec_checklist(L):
     h += it(f'Reserve op papier (aanrader bij de eerste keer): Kamers op papier (leerlingen) (blad 11), {P} A4 per tweetal. Voor 15 tweetallen is dat {15*P} A4, dubbelzijdig de helft. Te veel? Print één set en kopieer alleen als de test van de link mislukt. Tweetallen schrijven op een eigen blaadje. Antwoorden (docent) (blad 05) één keer voor uzelf.')
     h += it(f'<b>Dit moet:</b> zet vooraf alleen de korte link zonder klascode in Magister, Teams of Classroom: {L.url}/. Let op: in "ollie0409" staat een nul. Tik pas in het lokaal op Start de les.')
     if _has('klasstrook.pdf'):
-        h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 2 per A4: 15 A4 voor 30 leerlingen), de klasstrook (blad 07c) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
+        h += it('<b>Dit moet:</b> print de klasstrook (blad 07c) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven. Exit tickets (blad 09, 2 per A4: 15 A4 voor 30 leerlingen) als u ze in de laatste minuut wilt gebruiken.')
     else:
-        h += it('<b>Dit moet:</b> print de exit tickets (blad 09, 8 A4 voor 30 leerlingen) en de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven.')
+        h += it('<b>Dit moet:</b> print de evaluatie (blad 06), ook als u Ja kiest. Informatiebrief (blad 08) als de school die wil meegeven. Exit tickets (blad 09, 8 A4 voor 30 leerlingen) als u ze in de laatste minuut wilt gebruiken.')
     slip = (L.d.get('slip') or {}).get('title')  # 6 Dec 2026 (leerlingtest Route 18): the lesson needs the slips, so Dit moet
     if slip:
         h += it(f'<b>Dit moet:</b> print de papiertjes "{e(slip)}" (blad 10), één per leerling.')
     h += '<h2>Vlak voor de les<small>5 minuten</small></h2>'
     h += it(f'Open {L.url}/#docent op het digibord. Laat de tweetallen hun apparaat aanzetten en de link openen vóór de bel.')
     h += it('Kies Ja of Nee bij "Antwoorden van deze klas zonder namen delen met Escape 18?" Twijfelt u? Kies Nee. De les werkt dan volledig.')
-    h += it(f'Kies de klastimer {L.esc_min} min' + (f' (korte versie: {L.short_min} min)' if L.short_min else '') + '. Lesuur van 50 minuten of langer? Kies 30 min. Tik op Start de les.')
+    h += it(f'Kies de klastimer {L.esc_min} min' + (f' (korte versie: {L.short_min} min)' if L.short_min else '') + '. ' + ('Lesuur van 50 minuten of langer? Kies 30 min. ' if 30 in ((L.d.get('teacher') or {}).get('timers') or [20, 30, 40]) else '') + 'Tik op Start de les.')  # 24 Dec 2026: Route 18 and Verzekerd v1.2 have the 24-minute button only
     h += it('Tik op Projectiemodus. Het bord toont klascode, korte link, QR-code en klok. Met Esc gaat u terug.')
     h += it('Antwoordblad bij de hand, niet op het bord. Reserve op papier in de kast.')
     h += '<h2>Tijdens de les<small>het hele plan staat op blad 01</small></h2><table>'
@@ -331,7 +331,9 @@ def sec_checklist(L):
             h += f'<tr class="stoprow"><td style="width:19px">{cb}</td><td class="m">{p["at"]}</td><td>Tik op Stop de escape{t30}. Iedereen stopt. Lees de code niet voor: laat iedereen op We stoppen tikken en dan op {skip}.</td></tr>'
             continue
         key = {**ALIAS, **OPT.get('alias', {})}.get(p['title'], p['title'])
-        if key == 'Reserve': continue
+        if key == 'Reserve':  # Didactiek 15 (audit 7 Dec 2026): the last minute is where the exit tickets go
+            h += f'<tr><td style="width:19px">{cb}</td><td class="m">{p["from"]} tot {p["to"]}</td><td>Exit tickets geprint? Laat iedereen er nu één invullen, zonder naam. Loopt de les uit? Sla ze over.</td></tr>'
+            continue
         txt = SHORT.get(key, sents(p['text'])[0]).format(n=n, c=' en een controlevraag' if L.nctl else '')
         if key == 'Klassikale start' and 'klasvideo' in p['text']: txt = 'schermen dicht, de klasvideo (of de tekst van de spelleiderskaart). Nog geen datum of regel.'  # Route 18 v1.2, 19 Dec 2026
         elif key == 'Klassikale start' and 'Lees de tekst op de spelleiderskaart voor' in p['text']: txt = 'schermen dicht, de tekst van de spelleiderskaart voorlezen (nog geen video voor deze versie). Nog geen regel of bedrag.'  # Verzekerd v1.2, review 19 Dec 2026
@@ -415,7 +417,7 @@ def sec_gids(L):
     h += '<h2>3. Problemen oplossen<small>ook onder Probleem? op het scherm</small></h2>'
     h += '<h3>Wifi valt weg</h3><ul><li>Wie de les al open heeft, speelt gewoon door. Ververs de pagina dan niet.</li><li>Antwoorden die nog niet verstuurd zijn, blijven in de browser en gaan alsnog zodra er weer verbinding is, zolang de pagina open blijft. Blokkeert het schoolnetwerk het versturen? Dan komen ze niet aan: tel met handopsteken en gebruik de exit tickets.</li><li>Valt een laptop uit? Open de les op hetzelfde apparaat in dezelfde browser. Het startscherm biedt "Verder waar je was" aan (tot een uur). Ziet een nieuwe klas dat van een vorige klas? Kies Opnieuw beginnen.</li><li>Krijgt niemand de les open? Gebruik Kamers op papier (leerlingen).</li></ul>'
     h += '<h3>Chromebook</h3><ul><li>De les werkt in de browser. Er is niets te installeren en er is geen account nodig.</li><li>Een QR-code scannen lukt niet met een Chromebook. Laat de korte link typen, of zet hem vooraf in Magister, Teams of Classroom.</li><li>Ik heb de les getest in Chromium op een scherm van 1366 bij 768 (zoals veel Chromebooks). Op een echte Chromebook van een school heb ik hem nog niet getest.</li></ul>'
-    h += '<h3>Schoolfilter of netwerk</h3><ul><li>De les staat op ollie0409.github.io. Opent de link niet op school, maar thuis wel? Dan blokkeert het filter die site. Vraag de ICT-afdeling ollie0409.github.io toe te laten, of gebruik papier.</li><li>Bij Ja gaan de antwoorden naar script.google.com. Sommige schoolnetwerken blokkeren het versturen. De les werkt dan precies hetzelfde. Voor de leerlingen gaat er niets mis, maar de antwoorden komen niet aan en u ziet na de stop geen klasresultaten. Daarom horen de exit tickets bij elke les. Vraag dan na de stop met handopsteken welke kamer het lastigst was. Gebruik de vragen bij Nabespreken per kamer.</li><li>Test daarom minstens een week vooraf op een Chromebook met een leerling-account, via het schoolnetwerk. Een echt schoolnetwerk is nog niet getest.</li></ul>'
+    h += '<h3>Schoolfilter of netwerk</h3><ul><li>De les staat op ollie0409.github.io. Opent de link niet op school, maar thuis wel? Dan blokkeert het filter die site. Vraag de ICT-afdeling ollie0409.github.io toe te laten, of gebruik papier.</li><li>Bij Ja gaan de antwoorden naar script.google.com. Sommige schoolnetwerken blokkeren het versturen. De les werkt dan precies hetzelfde. Voor de leerlingen gaat er niets mis, maar de antwoorden komen niet aan en u ziet na de stop geen klasresultaten. Daarom zijn er de exit tickets. Vraag dan na de stop met handopsteken welke kamer het lastigst was. Gebruik de vragen bij Nabespreken per kamer.</li><li>Test daarom minstens een week vooraf op een Chromebook met een leerling-account, via het schoolnetwerk. Een echt schoolnetwerk is nog niet getest.</li></ul>'
     h += '<h3>Leerlingen komen niet in de les</h3><ul><li>Laat ze de korte link precies overtypen. Of laat ze de QR-code scannen.</li><li>Klopt de klascode niet? Laat het vak leeg en tik op Start. De les werkt ook zonder klascode. Hun antwoorden tellen dan niet mee in de klasresultaten.</li><li>Werkt de link op één laptop niet? Laat dat tweetal meedoen met een ander tweetal: met z\'n vieren op één scherm.</li></ul>'
     h += '<h3>Een tweetal zit vast</h3><ul><li>Wijs op de knop Hint bij de vraag.</li><li>Fout? Het tweetal krijgt een tip, ziet waar het staat en mag het nog een keer proberen. Is het dan weer fout, dan laat de les het goede antwoord zien, met uitleg.</li><li>Zet de antwoorden niet op het bord. Ze staan op je geprinte antwoordblad.</li></ul>'
     h += '<h3>Het slot gaat niet open</h3><ul><li>Het slot zegt dat het nog niet opengaat. Kijk of de cijfers in de volgorde van de kamers staan.</li><li>Na drie foute codes laat het slot per kamer het cijfer zien.</li></ul>'
@@ -623,7 +625,8 @@ def main():
             if not d.get('prologue'): return htm
             # Factcheck 18 Dec 2026 (E1 to E7): v1.2 has no room key and no lock but a cabinet; per case only the seconds go out (event room: room, sec),
             # at the cabinet whether it opened and after how many seconds (event lock). The answer of a sort or spot puzzle is a list of short codes.
-            for a_, b_ in [('Gaat het slot niet open? Kijk of de cijfers in de volgorde van de kamers staan.', 'Gaat de kast niet open? Leg de briefjes in de volgorde van de jaarplanner op de kast, niet in de volgorde van de zaken.'),
+            for a_, b_ in [('Hebben jullie alle cijfers? Typ ze in. Anders: tik op Naar de eindcheck. Maak daarna de eindcheck en je plan.', 'Tik dan op Naar de eindcheck. Maak de eindcheck en daarna je plan.'),  # the stop screen of v1.2 has no code field (pilotafwijking 17)
+                           ('Gaat het slot niet open? Kijk of de cijfers in de volgorde van de kamers staan. Is het een archiefkast (Route 18 en Verzekerd)? Volg dan de jaarplanner op de kast, niet de volgorde van de zaken.', 'Gaat de kast niet open? Leg de briefjes in de volgorde van de jaarplanner op de kast, niet in de volgorde van de zaken.'),
                            ('Het slot zegt dat het nog niet opengaat. Kijk of de cijfers in de volgorde van de kamers staan.', 'De kast gaat niet open. Kijk of de briefjes in de volgorde van de jaarplanner op de kast liggen, niet in de volgorde van de zaken.'),
                            ('Na drie foute codes laat het slot per kamer het cijfer zien.', 'Na drie foute codes laat de kast de code zien.'),
                            ('<h3>Het slot gaat niet open</h3>', '<h3>De archiefkast gaat niet open</h3>'),

@@ -37,7 +37,7 @@ export const test = base.extend({
     // is recorded the same way. The reading time before a shown answer (E18-GATE, 8 s) is shortened for the suite, and so are the two waits of
     // Route 18 v1.1 (18 Dec 2026): the read time after a wrong answer (10 s) and the moment before "Naar de eindcheck" at the open lock (2.5 s).
     await context.addInitScript(() => {
-      window.E18_GATE_MS = 120; window.E18_READ_MS = 120; window.E18_OPEN_MS = 60;
+      window.E18_GATE_MS = 120; window.E18_READ_MS = 120; window.E18_OPEN_MS = 60; window.E18_REST_MS = 0; // no rest after a new screen: the suite taps faster than a pupil
       const of = window.fetch && window.fetch.bind(window);
       if (of) window.fetch = function (url, init) {
         if (init && init.e18Pagehide && /^https:\/\/script\.google(usercontent)?\.com\//.test(String(url))) {

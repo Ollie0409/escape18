@@ -21,10 +21,11 @@ with sync_playwright() as p:
     page.evaluate('document.fonts.ready')
     # tagged=True: structure tree for screen readers; outline=True: bookmarks from the headings.
     # The footer line carries the licence and attribution, so a printed or forwarded PDF shows it (CC BY-NC-SA 4.0 needs this).
+    # A template that cuts the page into cards prints that line on every card itself and asks for no footer (meta e18-zonder-voettekst).
     footer = ('<div style="width:100%;font-size:7px;font-family:Arial,sans-serif;color:#555;text-align:center;padding:0 17mm">'
               'Escape 18, Olivier Runge, ollie0409.github.io/escape18. Licentie CC BY-NC-SA 4.0.</div>')
     page.pdf(path=out, prefer_css_page_size=True, print_background=True, tagged=True, outline=True,
-             display_header_footer=True, header_template='<span></span>', footer_template=footer)
+             display_header_footer=not page.query_selector('meta[name="e18-zonder-voettekst"]'), header_template='<span></span>', footer_template=footer)
     b.close()
 srv.shutdown()
 print('pdf', out)

@@ -1,0 +1,125 @@
+{
+ "les": "maandbudget",
+ "onthoud": "Eerst de vaste lasten, dan sparen, dan de rest. En houd je buffer apart.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Bilal betaalt elke maand € 20 voor de sportschool. Hij gaat er bijna nooit heen. Is dat een vaste last?",
+   "opties": [
+    "Nee, want hij gaat er bijna nooit heen",
+    "Ja, het bedrag komt elke maand terug",
+    "Nee, sport is een dagelijkse uitgave",
+    "Ja, maar alleen als hij vaker gaat"
+   ],
+   "goed": 2,
+   "waarom": "Een vaste last komt elke maand terug en is ongeveer even hoog. Of je het gebruikt, maakt niet uit.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Het voelt niet als iets vasts, want hij gebruikt het bijna niet. Maar het geld gaat toch elke maand van zijn rekening."
+   },
+   "bron": [
+    "wigStappen"
+   ],
+   "basis": "vervolgcheck/F1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Chantal heeft € 300 in haar buffer. In de zomer wil ze een weekend weg voor € 120. Waarvan betaalt ze dat het best?",
+   "opties": [
+    "Uit de buffer, het is haar geld",
+    "Uit de buffer, en die later weer vullen",
+    "Van geleend geld, dan blijft de buffer heel",
+    "Van geld dat ze er apart voor spaart"
+   ],
+   "goed": 4,
+   "waarom": "Een buffer is voor onverwachte kosten die echt nodig zijn. Een weekend weg weet je van tevoren. Dat is een spaardoel.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Aanvullen is goed als er iets kapotgaat. Maar gaat na het weekend haar telefoon stuk, dan is er te weinig geld over."
+   },
+   "bron": [
+    "nibudBuffer",
+    "wigPotjes"
+   ],
+   "basis": "vervolgcheck/F2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Dewi krijgt één keer per maand loon. Hoe vaak raadt het Nibud aan om je saldo en uitgaven te checken?",
+   "opties": [
+    "Elke week",
+    "Elke dag",
+    "Elke maand",
+    "Bij twijfel"
+   ],
+   "goed": 1,
+   "waarom": "Elke week. Dan zie je op tijd als iets niet klopt.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Logisch, want haar loon komt ook één keer per maand. Maar dan ontdek je een foute afschrijving soms pas weken later."
+   },
+   "bron": [
+    "nibudVuist"
+   ],
+   "basis": "vervolgcheck/F3",
+   "gelezen": null
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Mehmet spaart wat er aan het eind van de maand over is. Dat is steeds niets. Wat helpt hem het meest?",
+   "opties": [
+    "Aan het eind van de maand beter opletten",
+    "Wachten met sparen tot hij meer verdient",
+    "Sparen op de dag dat zijn loon binnenkomt",
+    "Alleen sparen in maanden met weinig kosten"
+   ],
+   "goed": 3,
+   "waarom": "Zet geld apart op de dag dat het binnenkomt. Dat kan automatisch. Aan het eind van de maand is het vaak al op.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Opletten helpt een beetje. Maar geld dat op je rekening staat, geef je makkelijk uit. Weg is weg."
+   },
+   "bron": [
+    "nibudStap",
+    "wigStappen"
+   ],
+   "basis": "transfer/T2",
+   "gelezen": null
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Luuk krijgt € 350 per maand. Het advies is minstens 10 procent sparen, maar dat lukt hem niet. Wat klopt?",
+   "opties": [
+    "Dan heeft sparen voor hem nog geen zin",
+    "Hij moet toch 10 procent sparen, dat is verplicht",
+    "Een kleiner bedrag sparen helpt ook",
+    "Hij kan beter lenen en later sparen"
+   ],
+   "goed": 3,
+   "waarom": "De 10 procent van het Nibud is een richtlijn, geen verplichting. Minder sparen is ook een begin.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Een klein bedrag voelt zinloos. Maar elke maand iets apart zetten wordt vanzelf een buffer."
+   },
+   "bron": [
+    "nibudSparen"
+   ],
+   "basis": "vervolgcheck/F6",
+   "gelezen": null
+  }
+ ],
+ "doen": {
+  "titel": "Spaar op de dag dat je geld krijgt",
+  "stap": "Wanneer komt jouw loon of zakgeld binnen? Zet op die dag een herinnering in je telefoon: \"Eerst sparen: € ...\". Laat hem elke maand terugkomen.",
+  "link": {
+   "url": "https://www.nibud.nl/tools/stappenplan-maandelijks-sparen/",
+   "tekst": "Stappenplan maandelijks sparen (Nibud)"
+  },
+  "zonder": "Schrijf de dag en het bedrag op papier. Zet het vanavond in je telefoon of hang het op.",
+  "bron": [
+   "nibudStap"
+  ]
+ }
+}

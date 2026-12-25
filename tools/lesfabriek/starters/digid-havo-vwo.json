@@ -1,0 +1,69 @@
+{
+ "slug": "digid-havo-vwo",
+ "theme": "DigiD en nepberichten",
+ "niveau": "havo en vwo",
+ "title": "DigiD en nepberichten",
+ "lead": "Wat mag, wat klopt en wat is oplichting?",
+ "statements": [
+  {
+   "text": "Een betaalverzoek van 1 cent kan bedoeld zijn om je bankgegevens te stelen.",
+   "klopt": true,
+   "why": "De link leidt naar een nepsite. Wat je invult, krijgt de oplichter.",
+   "talk": "Waarom voelt een verzoek van 1 cent ongevaarlijk?",
+   "label": "Fraudehelpdesk, verzoek van 1 cent",
+   "bron_url": "https://www.fraudehelpdesk.nl/fraude/ik-krijg-een-betaalverzoek-voor-1-cent/",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Een medewerker van DigiD mag om je wachtwoord vragen om een probleem op te lossen.",
+   "klopt": false,
+   "why": "Medewerkers van DigiD vragen nooit om je inloggegevens.",
+   "talk": "Wat zeg je als iemand aan de telefoon toch om je code vraagt?",
+   "label": "DigiD, vals bericht",
+   "bron_url": "https://www.digid.nl/veiligheid/herken-een-vals-bericht",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Je mag DigiD aanvragen voor een klasgenoot als die jou daarom vraagt.",
+   "klopt": false,
+   "why": "DigiD is persoonlijk. Je vraagt hem alleen voor jezelf aan.",
+   "talk": "Hoe help je iemand die online vastloopt, zonder diens wachtwoord?",
+   "label": "DigiD, aanvragen",
+   "bron_url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Met DigiD Machtigen kun je iemand online helpen met je eigen DigiD.",
+   "klopt": true,
+   "why": "De ander machtigt jou. Zijn of haar wachtwoord heb je dan niet nodig.",
+   "talk": "Wanneer is zo'n machtiging handig?",
+   "label": "DigiD, aanvragen",
+   "bron_url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "DigiD stuurt af en toe een QR-code om je account te controleren.",
+   "klopt": false,
+   "why": "DigiD stuurt nooit een bericht met een QR-code of link.",
+   "talk": "Waarom is een QR-code lastig te controleren met je ogen?",
+   "label": "DigiD, vals bericht",
+   "bron_url": "https://www.digid.nl/veiligheid/herken-een-vals-bericht",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Een bericht dat dreigt je account direct te stoppen, kan vals zijn.",
+   "klopt": true,
+   "why": "Angst en haast zijn bekende tekens van een vals bericht.",
+   "talk": "Welke zin in een bericht zou jou achterdochtig maken?",
+   "label": "DigiD, vals bericht",
+   "bron_url": "https://www.digid.nl/veiligheid/herken-een-vals-bericht",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "action": "Lees deze week op digid.nl hoe je een vals bericht herkent en noem één teken aan een klasgenoot.",
+ "help": [
+  "Twijfel je over een bericht? De Fraudehelpdesk: 088 786 73 72.",
+  "Geld kwijt door oplichting? Bel je bank en de politie: 0900-8844."
+ ],
+ "goals": ""
+}

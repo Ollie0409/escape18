@@ -1,0 +1,52 @@
+{
+  "_uitleg": [
+    "Regels voor tools/hernoem.py. Voor elke treffer van het merk wint de EERSTE regel die past; geen regel past: groep a (wordt hernoemd).",
+    "Een plek verplaatsen: zet een nieuwe regel BOVENAAN met groep a, b of c en een pad (glob) en/of regex die alleen die plek raakt.",
+    "Velden: naam, groep (a/b/c), reden, pad (glob of lijst globs, vanaf de repo-root), regex (zoekt in een venster van 80 tekens ervoor en 100 erna, ",
+    "met de treffer vervangen door het teken «MERK»), treffer_regex (zoekt in de treffer zelf), soort (lijst van contexten, zie hernoem.py Context),",
+    "ingebouwd: \"commentaar\" (code- en html-commentaar), niet_commentaar: true (regel geldt niet in commentaar).",
+    "uitgesloten: bestanden die helemaal niet worden gescand (de tool zelf, dit rapport, de test).",
+    "Het merk zelf (merk): 'Escape' + spatie, &nbsp;, &#160;, newline of %20 + '18'. Schrijfwijzen zonder spatie (escape18, E18_, e18-) zijn code of URL en worden nooit gematcht."
+  ],
+  "merk": "Escape(?:\\s|&nbsp;|&#160;|&#xa0;|\\u00a0|%20)+18",
+  "uitgesloten": [
+    "tools/hernoem.py",
+    "tools/hernoem-regels.json",
+    "tools/hernoem-inventaris.md",
+    "tests/test_hernoem.py",
+    "tests/e2e/specs/hernoem.spec.mjs",
+    "**/package-lock.json",
+    "**/node_modules/**"
+  ],
+  "regels": [
+    {"naam": "onderzoek", "groep": "b", "pad": ["onderzoek/**", "**/onderzoek/**"],
+     "reden": "onderzoeks- en preregistratiedocumenten blijven zoals ze zijn (vastgelegd voor de naamswijziging)"},
+    {"naam": "preregistratie", "groep": "b", "pad": ["**/*prereg*", "**/*preregistr*"],
+     "reden": "preregistratie blijft zoals vastgelegd"},
+    {"naam": "licentietekst", "groep": "b", "pad": "LICENSE",
+     "reden": "licentietekst en naamsvermelding van de rechthebbende blijven; licentievoorwaarden zijn onder deze naam verleend"},
+    {"naam": "historische-verwijzing", "groep": "b",
+     "regex": "(?:Copied from|taken from|extracted from|afkomstig uit|overgenomen uit) «MERK» d\\d+|«MERK» d\\d+ src/|voorheen[^<\\n]{0,30}«MERK»|eerder bekend als[^<\\n]{0,30}«MERK»",
+     "reden": "historische notitie over de oorsprong van code (bouwomgeving d32) of een eerdere naam"},
+    {"naam": "commentaar", "groep": "b", "ingebouwd": "commentaar",
+     "reden": "code- en html-commentaar en docstrings: niet zichtbaar voor leerlingen of docenten (mag later mee, zet dan een regel met groep a erboven)"},
+    {"naam": "licentie-naamsvermelding", "groep": "b",
+     "regex": "«MERK»[^<\\n]{0,90}(?:CC BY|Licentie|licentie|Licence|licence|Creative Commons)|(?:CC BY|Creative Commons)[^<\\n]{0,60}«MERK»",
+     "reden": "naamsvermelding bij de CC BY-NC-SA-licentie in dezelfde zin; reeds verspreid materiaal draagt deze naam"},
+    {"naam": "url-codering", "groep": "c", "treffer_regex": "%20",
+     "reden": "merk in een URL-parameter (mailto-onderwerp): voor de ontvanger zichtbaar, maar het zit in een URL. De tool kan het gecodeerd vervangen als je dit naar groep a verplaatst"},
+    {"naam": "ondertitels", "groep": "c", "pad": "**/*.vtt",
+     "reden": "ondertitelbestand hoort bij een video waarin de merknaam wordt gesproken en getoond; video en ondertitel moeten samen opnieuw"},
+    {"naam": "logo-bestand", "groep": "c", "pad": ["assets/img/logo.svg", "platform/icons/icon.svg"],
+     "reden": "alleen het aria-label of de titel; de letters zelf zijn SVG-paden en moeten door een nieuw logo worden vervangen"},
+    {"naam": "weekoverzicht-mailonderwerp", "groep": "c", "niet_commentaar": true,
+     "regex": "«MERK» weekoverzicht",
+     "reden": "onderwerp van de wekelijkse digest-mail en de verwijderprocedure (31 augustus 2027) die op dat onderwerp wijst: reeds verstuurde mails houden het oude onderwerp, dus de procedure moet beide namen noemen. Eerst met Olivier afstemmen"},
+    {"naam": "juridische-tekst", "groep": "c", "niet_commentaar": true,
+     "pad": ["privacy.html", "en/privacy.html", "voorwaarden.html", "en/voorwaarden.html", "ict-en-privacy.html", "platform/docs/privacy.html", "tools/ict-en-privacy.html"],
+     "reden": "privacyverklaring, voorwaarden en privacy-informatie voor scholen noemen het merk als verwerkingsverantwoordelijke of aanbieder; afspraken en verwerkersinformatie die al bij scholen liggen gebruiken de oude naam. Beslis samen met Olivier of hier een datum en 'voorheen Escape 18' bij moet"},
+    {"naam": "andere-organisatie-in-de-buurt", "groep": "c", "niet_commentaar": true,
+     "regex": "Expeditie(?:\\s|&nbsp;)18[^<\\n]{0,80}«MERK»|«MERK»[^<\\n]{0,80}Expeditie(?:\\s|&nbsp;)18",
+     "reden": "de zin noemt ook Expeditie 18 (product van een andere organisatie); controleer of de vergelijking nog klopt"}
+  ]
+}

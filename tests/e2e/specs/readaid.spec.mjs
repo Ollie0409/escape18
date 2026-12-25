@@ -45,7 +45,8 @@ test('a voice that is not on the device is never used: no Lees voor button, larg
 const ALL_NL = ['belasting-terug', 'eerste-bijbaan', 'eerste-bijbaan-mbo', 'huurder-rechten', 'je-eerste-contract', 'je-eerste-stem',
   'lenen-en-rood-staan', 'nu-kopen-later-betalen', 'op-kamers', 'rekening-blijft-liggen', 'studiefinanciering', 'studiefinanciering-mbo',
   'studieschuld', 'toeslag-terugbetalen', 'werk-rechten', 'werkproef-1', 'zorgpremie-achterstand',
-  'g/rotterdam/eerste-bijbaan-mbo', 'g/rotterdam/op-kamers', 'g/rotterdam/rekening-blijft-liggen', 'g/rotterdam/studiefinanciering-mbo', 'g/rotterdam/verzekerd'];
+  'g/rotterdam/eerste-bijbaan-mbo', 'g/rotterdam/op-kamers', 'g/rotterdam/rekening-blijft-liggen', 'g/rotterdam/studiefinanciering-mbo', 'g/rotterdam/verzekerd',
+  'g/voorne-aan-zee/eerste-bijbaan-mbo', 'g/voorne-aan-zee/op-kamers', 'g/voorne-aan-zee/rekening-blijft-liggen', 'g/voorne-aan-zee/studiefinanciering-mbo', 'g/voorne-aan-zee/verzekerd'];
 for (const slug of ALL_NL) {
   test(`${slug}: Leeshulp button is there and turns read mode on`, async ({ page }) => {
     await page.goto(SITE() + slug + '/');

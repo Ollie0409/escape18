@@ -44,6 +44,38 @@ def norm_page(p):
     return p.replace('__', '/')
 
 
+# Age-neutral audience line (11 Dec 2026): the hub text names who the lessons are for, per lesson level (lessons.json leerjaren).
+# Pages not listed (route-18, verzekerd: pilot lessons in #124) keep the template text until #124 is merged.
+_VO, _MBO, _MIX = ('Leerlingen uit de bovenbouw', 'Pupils in the upper years of secondary school'), \
+    ('Studenten in het mbo', 'Students in vocational education (mbo)'), \
+    ('Leerlingen en studenten van ongeveer 15 tot 20 jaar', 'Pupils and students aged about 15 to 20')
+AUDIENCE = {}
+for _p in ('belasting-terug', 'eerste-bijbaan', 'op-kamers', 'studiefinanciering', 'en/belasting-terug', 'en/verzekerd', 'en/eerste-bijbaan',
+           'en/op-kamers', 'en/studiefinanciering', 'g/rotterdam/verzekerd', 'g/rotterdam/op-kamers'):
+    AUDIENCE[_p] = _VO
+for _p in ('studiefinanciering-mbo', 'g/rotterdam/studiefinanciering-mbo', 'veilig-op-stage'):
+    AUDIENCE[_p] = _MBO
+for _p in ('eerste-bijbaan-mbo', 'g/rotterdam/eerste-bijbaan-mbo', 'rekening-blijft-liggen', 'en/rekening-blijft-liggen', 'g/rotterdam/rekening-blijft-liggen',
+           'je-eerste-stem', 'zorgpremie-achterstand', 'lenen-en-rood-staan', 'huurder-rechten', 'toeslag-terugbetalen', 'studieschuld',
+           'werk-rechten', 'maandbudget', 'bankzaken', 'kopen-onder-druk', 'je-eerste-contract', 'nu-kopen-later-betalen', 'samenwonen',
+           'mag-ik-werken', 'je-eerste-papieren', 'werkproef-1'):
+    AUDIENCE[_p] = _MIX
+# Trein na de pilot: de gemeten lessen en hun reserveadressen houden hun oude doelgroepregel (andere paginabytes zouden de buildcode wijzigen).
+for _p in ('route-18', 'route-18-cycli', 'verzekerd', 'route-18-v11', 'verzekerd-v11'):
+    AUDIENCE.pop(_p, None)
+_OLD_NL = ('Leerlingen uit de bovenbouw oefenen', 'Leerlingen van 16 tot 18 jaar oefenen')
+_OLD_EN = ('Pupils in the upper years of secondary school practise', 'Pupils aged 16 to 18 practise')
+
+
+def audience(html_text, page):
+    a = AUDIENCE.get(page)
+    if not a:
+        return html_text
+    for o in _OLD_NL: html_text = html_text.replace(o, a[0] + ' oefenen')
+    for o in _OLD_EN: html_text = html_text.replace(o, a[1] + ' practise')
+    return html_text
+
+
 def manifest():
     return json.load(open(f'{SRC}/pages.json', encoding='utf-8'))
 
@@ -64,7 +96,8 @@ def version_for(lesson, entry=None, engine_sha=None):
     return f"{lesson['slug']}-{time.strftime('%Y%m%d')}-{sha[:7]}" + (f'-e{engine_sha[:6]}' if engine_sha else ''), True
 
 
-def render(template, lesson, version):
+def render(template, lesson, version, page=None):
+    template = audience(template, page)
     for k, n in PH_COUNT.items():
         c = template.count(PH[k])
         assert c == n, f'template has {c}x {PH[k]}, expected {n}'
@@ -87,6 +120,15 @@ def reserve_page(template, version):
     a = '<title>@@E18_TITLE@@ · Escape 18</title>'
     assert t.count(a) == 1, 'reserve: the engine has no plain title line'
     return t.replace(a, f'<title>@@E18_TITLE@@ · reserve versie {version} · Escape 18</title>')
+def with_edition(template, gid):
+    ed = json.load(open(f'{SRC}/gemeenten/{gid}.json', encoding='utf-8'))['edition']
+    lines = template.split('\n')
+    hit = [i for i, l in enumerate(lines) if l.startswith('window.E18_EDITION=')]
+    meta = [i for i, l in enumerate(lines) if l.startswith('<meta name="e18-edition" content="')]
+    assert len(hit) == 1 and len(meta) == 1, 'edition template needs one E18_EDITION line and one e18-edition meta'
+    lines[hit[0]] = 'window.E18_EDITION=' + serialize(ed) + ';'
+    lines[meta[0]] = f'<meta name="e18-edition" content="{gid}">'
+    return '\n'.join(lines)
 
 
 def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
@@ -95,7 +137,9 @@ def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
     entry = man[page]
     lesson = json.load(open(f'{SRC}/lesdata/{page_key(page)}.json', encoding='utf-8'))
     template = open(f"{SRC}/engine/{entry['engine']}", encoding='utf-8', newline='').read()
-    esha = hashlib.sha1(template.encode('utf-8')).hexdigest()
+    if entry.get('edition'):  # gemeente-editie from src/gemeenten/<id>.json (gemeente.py): its help card replaces the one in the template
+        template = with_edition(template, entry['edition'])
+    esha = hashlib.sha1(audience(template, page).encode('utf-8')).hexdigest()  # equals the engine file when no audience text applies
     if entry.get('reserve'):
         template = reserve_page(template, entry['reserve'])
     version, changed = version_for(lesson, entry, esha)
@@ -105,10 +149,18 @@ def build_page(page, out_dir=DEFAULT_OUT, man=None, site_root=None):
         man['_dirty'] = True
     out = f'{out_dir}/{page}/index.html'
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    html_out = render(template, lesson, version)
+    html_out = render(template, lesson, version, page)
     if '/' not in page and os.path.exists(f'{site_root or out_dir}/les/{page}.html') and '<link rel="canonical"' not in html_out:  # audit 4 Dec block 2: canonical to the les page
         i = html_out.index('\n', html_out.index('<meta name="description"')) + 1
         html_out = html_out[:i] + f'<link rel="canonical" href="https://ollie0409.github.io/escape18/les/{page}.html">\n' + html_out[i:]
+    # Techniek 4 and 8 (audit 7 Dec 2026): an English lesson page en/<slug>/ has no English landing page, so it is its own canonical, with absolute
+    # hreflang nl, en and x-default back to the Dutch landing page les/<slug>.html (which lists this page as its en partner since PR #98).
+    parts = page.split('/')
+    if len(parts) == 2 and parts[0] == 'en' and os.path.exists(f'{site_root or out_dir}/les/{parts[1]}.html') and '<link rel="canonical"' not in html_out:
+        B, slug = 'https://ollie0409.github.io/escape18/', parts[1]
+        i = html_out.index('\n', html_out.index('<meta name="description"')) + 1
+        html_out = html_out[:i] + (f'<link rel="canonical" href="{B}en/{slug}/">\n<link rel="alternate" hreflang="nl" href="{B}les/{slug}.html">\n'
+                                   f'<link rel="alternate" hreflang="en" href="{B}en/{slug}/">\n<link rel="alternate" hreflang="x-default" href="{B}les/{slug}.html">\n') + html_out[i:]
     open(out, 'w', encoding='utf-8', newline='').write(html_out)
     return out
 

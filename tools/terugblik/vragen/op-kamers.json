@@ -1,0 +1,129 @@
+{
+ "les": "op-kamers",
+ "onthoud": "Eerst kijken, dan betalen. En geef je nieuwe adres op tijd door.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Bilal gaat uit zijn kamer. Er is geen schade en alles is betaald. Wanneer moet hij zijn borg uiterlijk terug hebben?",
+   "opties": [
+    "Binnen 30 dagen",
+    "Binnen 14 dagen",
+    "Binnen 3 maanden",
+    "Als er een nieuwe huurder is"
+   ],
+   "goed": 2,
+   "waarom": "Gaat er niets van je borg af? Dan krijg je hem binnen 14 dagen na het einde van de huur terug.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "30 dagen bestaat ook. Die termijn geldt alleen als de verhuurder kosten van je borg afhaalt."
+   },
+   "bron": [
+    "roBorg",
+    "vhnBorg",
+    "wgv261b"
+   ],
+   "basis": "vervolgcheck/F2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Joy betaalde € 500 voor een kamer die niet bestaat. De \"verhuurder\" schrijft: \"Maak nog € 100 over, dan stort ik alles terug.\" Wat doet ze?",
+   "opties": [
+    "De € 100 betalen, dan is het opgelost",
+    "Wachten tot de verhuurder vanzelf betaalt",
+    "Een slechte review onder de advertentie zetten",
+    "Niets meer betalen, bank bellen, aangifte doen"
+   ],
+   "goed": 4,
+   "waarom": "Opgelicht? Betaal nooit nog meer. Meld het meteen bij je bank en doe aangifte bij de politie.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Je wilt je geld terug, dus € 100 lijkt het proberen waard. Maar dit is precies hoe oplichters een tweede keer geld krijgen."
+   },
+   "bron": [
+    "fhdSlachtoffer",
+    "politieOplichting"
+   ],
+   "basis": "eigen: uitleg vraag melden",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Ezra verhuist van Rivierdam naar Heuvelstad. Bij wie geeft hij zijn verhuizing door?",
+   "opties": [
+    "Bij de gemeente Rivierdam",
+    "Bij de gemeente Heuvelstad",
+    "Bij allebei de gemeenten",
+    "Bij zijn nieuwe verhuurder"
+   ],
+   "goed": 2,
+   "waarom": "Je geeft het door aan de gemeente waar je gaat wonen. Online kan dat met DigiD.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Dubbel melden voelt veilig. Maar de regel noemt één plek: de gemeente waar je gaat wonen."
+   },
+   "bron": [
+    "roVerhuis",
+    "rdamVerhuis"
+   ],
+   "basis": "herhaalquiz/H4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Ruben woont echt op kamers. Bij de gemeente staat hij nog op het adres van zijn ouders. Welke basisbeurs krijgt hij van DUO?",
+   "opties": [
+    "Uitwonend, want hij woont op kamers",
+    "Uitwonend, als hij zijn huurcontract opstuurt",
+    "Thuiswonend, want daar staat hij ingeschreven",
+    "Geen basisbeurs, want zijn adres klopt niet"
+   ],
+   "goed": 3,
+   "waarom": "DUO kijkt naar je adres bij de gemeente. Ruben geeft eerst zijn verhuizing door. Daarna zet hij in Mijn DUO dat hij uitwonend is.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Hij woont daar echt, dus het voelt eerlijk. Maar zolang zijn inschrijving niet klopt, loopt hij elke maand geld mis."
+   },
+   "bron": [
+    "duoUitwonend",
+    "wsf15"
+   ],
+   "basis": "vervolgcheck/F4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Nadia gaat uit haar kamer. De verhuurder houdt € 80 van haar borg in voor een kapotte deur. Wat moet hij doen?",
+   "opties": [
+    "Schriftelijk uitleggen waarvoor het is",
+    "De hele borg houden tot de deur klaar is",
+    "Niets uitleggen, want het is zijn deur",
+    "Eerst toestemming vragen aan de gemeente"
+   ],
+   "goed": 1,
+   "waarom": "Kosten voor schade mogen eraf, maar de verhuurder legt schriftelijk uit welke. De rest krijgt Nadia binnen 30 dagen.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Het is zijn kamer, maar het is haar geld. Zonder uitleg kun je niet zien of het bedrag klopt. Vraag er dus om."
+   },
+   "bron": [
+    "roBorg",
+    "wgv261b"
+   ],
+   "basis": "herhaalquiz/H3",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Maak je eigen kamerregel",
+  "stap": "Zet deze notitie in je telefoon: \"Kamer niet gezien? Dan betaal ik niets.\" Open de pagina en kies samen één signaal van een nepkamer. Zet dat erbij.",
+  "link": {
+   "url": "https://www.fraudehelpdesk.nl/campagnes/een-dak-boven-je-hoofd-of-van-je-centen-beroofd/",
+   "tekst": "Kamers en nepverhuurders (Fraudehelpdesk)"
+  },
+  "zonder": "Schrijf de regel op papier en maak er thuis een foto van.",
+  "bron": [
+   "fhdHuur"
+  ]
+ }
+}

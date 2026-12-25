@@ -1,0 +1,128 @@
+{
+ "les": "verzekerd",
+ "onthoud": "Weet wat moet, lees wat je polis niet betaalt en meld schade snel en eerlijk.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Tom is 20. Hij gaat 's nachts met hevige oorpijn naar de huisartsenpost. Gaat dat van zijn eigen risico af?",
+   "opties": [
+    "Ja, want het is spoed in de nacht",
+    "Ja, want alle zorg vanaf 18 telt mee",
+    "Nee, de huisartsenpost telt niet mee",
+    "Nee, eigen risico begint pas bij 21 jaar"
+   ],
+   "goed": 3,
+   "waarom": "Voor de huisarts en de huisartsenpost betaal je geen eigen risico. Voor zorg in het ziekenhuis meestal wel.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Het lijkt op de spoedeisende hulp, maar die hoort bij het ziekenhuis. Daar betaal je meestal wel eigen risico."
+   },
+   "bron": [
+    "roER",
+    "roMis"
+   ],
+   "basis": "vervolgcheck/F2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Sem rijdt met zijn scooter tegen een geparkeerde auto. Zijn scooter is ook kapot. Hij heeft alleen een WA-verzekering. Wat betaalt die?",
+   "opties": [
+    "Alleen de schade aan de geparkeerde auto",
+    "De schade aan de auto en aan zijn scooter",
+    "Alleen de schade aan zijn scooter",
+    "Niets, want het was zijn schuld"
+   ],
+   "goed": 1,
+   "waarom": "Een WA-verzekering betaalt schade die jij met je scooter bij een ander maakt. Voor je eigen scooter heb je ook casco nodig.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Je betaalt voor een scooterverzekering, dus je denkt dat je scooter verzekerd is. Maar WA gaat alleen over de ander."
+   },
+   "bron": [
+    "roWA",
+    "wam",
+    "wig"
+   ],
+   "basis": "eigen: regels z2-polis/r3 en r4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Imane werd in maart 18. In juni blijkt dat ze geen zorgverzekering heeft. Wat gebeurt er dan het eerst?",
+   "opties": [
+    "Ze krijgt meteen een boete",
+    "Haar ouders krijgen een boete",
+    "Er gebeurt niets, ze woont nog thuis",
+    "Ze krijgt een brief van het CAK"
+   ],
+   "goed": 4,
+   "waarom": "Het CAK stuurt een brief. Regelt ze het niet binnen 3 maanden, dan volgt een boete. En zorg die ze nodig heeft, betaalt ze zelf.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "De boete bestaat echt, maar komt niet als eerste. Na de brief heeft ze 3 maanden om het te regelen."
+   },
+   "bron": [
+    "roNiet",
+    "ro18"
+   ],
+   "basis": "transfer/T1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Op vakantie wordt je tas gestolen. In je reispolis staat: \"Meld schade binnen 7 dagen.\" Jij belt pas na 10 dagen. Wat klopt?",
+   "opties": [
+    "Je krijgt zeker niets meer",
+    "De verzekeraar mag soms minder betalen",
+    "Er verandert niets, want gestolen is gestolen",
+    "Je krijgt een boete van de overheid"
+   ],
+   "goed": 2,
+   "waarom": "Meld schade zo snel als je kunt. Ben je te laat en heeft de verzekeraar daar last van? Dan kan hij minder betalen, en soms niets.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Zo streng is het niet altijd. Bel dus toch, ook als je te laat bent. Maar reken er niet op dat je alles krijgt."
+   },
+   "bron": [
+    "bw7941"
+   ],
+   "basis": "eigen: regel z3-melden/r3",
+   "gelezen": null
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Fleur is bijna nooit ziek. Ze kiest voor 2027 een hoger eigen risico, want dan krijgt ze korting. Wat is het nadeel?",
+   "opties": [
+    "Ze moet nu ook de huisarts zelf betalen",
+    "Ze betaalt elke maand juist meer premie",
+    "Ze betaalt meer bij zorg in het ziekenhuis",
+    "Ze mag niet meer naar de spoedeisende hulp"
+   ],
+   "goed": 3,
+   "waarom": "Een hoger eigen risico geeft premiekorting. Maar krijg je een grote rekening van het ziekenhuis, dan betaal je zelf meer.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "De huisarts telt nooit mee voor je eigen risico. Ook niet als je een hoger bedrag kiest."
+   },
+   "bron": [
+    "roER",
+    "zvw20"
+   ],
+   "basis": "eigen: regels z4-risico/r3 en r5",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Weet bij wie je verzekerd bent",
+  "stap": "Zet een herinnering in je telefoon. Nog geen 18? Op je 18e verjaardag: \"Zorgverzekering geregeld?\" Al 18? Vanavond: \"Bij wie ben ik verzekerd en wat is mijn eigen risico?\"",
+  "link": {
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+   "tekst": "18 jaar: regelzaken op een rij (Rijksoverheid)"
+  },
+  "zonder": "Schrijf de vraag op papier en stel hem vanavond thuis aan iemand die je vertrouwt.",
+  "bron": [
+   "ro18"
+  ]
+ }
+}

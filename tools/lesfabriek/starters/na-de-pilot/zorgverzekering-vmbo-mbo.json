@@ -1,0 +1,69 @@
+{
+ "slug": "zorgverzekering-vmbo-mbo",
+ "theme": "Zorgverzekering",
+ "niveau": "vmbo en mbo",
+ "title": "Zorgverzekering: wat betaal je?",
+ "lead": "Premie, eigen risico en zorgtoeslag.",
+ "statements": [
+  {
+   "text": "Kies je zelf voor meer eigen risico, dan krijg je korting op je premie.",
+   "klopt": true,
+   "why": "Extra eigen risico geeft korting. Bij zorgkosten betaal je wel meer zelf.",
+   "talk": "Wanneer kan die korting tegenvallen voor iemand?",
+   "label": "Rijksoverheid, eigen risico",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Werk je, dan moet je ook een aanvullende zorgverzekering hebben.",
+   "klopt": false,
+   "why": "Aanvullend is een keuze. Je bepaalt zelf of je hem neemt.",
+   "talk": "Voor welke zorg zou iemand extra verzekerd willen zijn?",
+   "label": "Rijksoverheid, aanvullende verzekering",
+   "bron_url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/heb-ik-een-aanvullende-zorgverzekering-nodig",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Je eigen risico begint opnieuw op de eerste dag van elk schooljaar.",
+   "klopt": false,
+   "why": "Het eigen risico geldt per kalenderjaar: van januari tot en met december.",
+   "talk": "Waarom is het handig om te weten wanneer het jaar begint?",
+   "label": "Zorgverzekeringswet art. 19",
+   "bron_url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01/",
+   "gelezen": "2026-11-19"
+  },
+  {
+   "text": "Je zorgverzekeraar mag om je BSN vragen.",
+   "klopt": true,
+   "why": "Zorgverzekeraars en huisartsen moeten je BSN gebruiken.",
+   "talk": "Wie mag je BSN nog meer vragen, denk je?",
+   "label": "Rijksoverheid, BSN",
+   "bron_url": "https://www.rijksoverheid.nl/onderwerpen/persoonsgegevens/burgerservicenummer-bsn",
+   "gelezen": "2026-12-04"
+  },
+  {
+   "text": "Je bent 18, verdient € 30.000 per jaar en woont zonder toeslagpartner. Dan kun je zorgtoeslag krijgen.",
+   "klopt": true,
+   "why": "In 2027 ligt de grens op € 43.017 per jaar. Er zijn meer voorwaarden.",
+   "talk": "Waar zou je kunnen controleren of iemand zorgtoeslag kan krijgen?",
+   "label": "Belastingdienst, inkomen zorgtoeslag",
+   "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "In 2027 is het verplicht eigen risico € 385 per jaar.",
+   "klopt": false,
+   "why": "Dat was het bedrag van 2026. In 2027 is het € 400.",
+   "talk": "Waarom moet je bedragen elk jaar opnieuw opzoeken?",
+   "label": "Rijksoverheid, eigen risico",
+   "bron_url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "action": "Zoek deze week op rijksoverheid.nl wat eigen risico betekent en leg het uit aan een klasgenoot.",
+ "help": [
+  "Geldzorgen door zorgpremie? Geldfit helpt gratis, ook anoniem: 0800-8115.",
+  "Je gemeente helpt gratis bij schulden."
+ ],
+ "goals": ""
+}

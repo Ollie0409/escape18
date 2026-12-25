@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Sjabloon: 4 gelijke A6-kaartjes per A4, voor en achter. Bouwen vanuit de hoofdmap: python3 tools/html2pdf.py tools/echte-stap-bellen.html docenten/echte-stap/kaart-bellen.pdf
+     Bronnen: docs/echte-stap-bronnen.md -->
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="e18-zonder-voettekst" content="ja"><title>Het echte belletje | Escape 18</title><style>@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
+@font-face{font-family:Archivo;font-weight:100 900;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font:11.2pt/1.32 'Atkinson Hyperlegible',Arial,sans-serif;color:#000;background:#fff}
+h1,h2,p,ol{margin:0;padding:0}
+.vel{width:210mm;height:296.8mm;display:grid;grid-template:148.4mm 148.4mm/105mm 105mm;overflow:hidden;break-after:page;position:relative}
+.vel:last-child{break-after:auto}
+.vel::before,.vel::after{content:"";position:absolute;border:0 dashed #888}
+.vel::before{left:105mm;top:0;bottom:0;border-left-width:.3mm}.vel::after{top:148.4mm;left:0;right:0;border-top-width:.3mm}
+.k{padding:7mm 7mm 5.5mm;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.top{display:flex;align-items:center;gap:3mm;font-size:8.5pt}
+.badge{background:#f2b43c;border:.5mm solid #000;border-radius:1.5mm;padding:0 1.6mm;font:800 10.5pt/1.5 Archivo,Arial,sans-serif}
+.top span:last-child{margin-left:auto}
+h1{font:850 21pt/1.02 Archivo,Arial,sans-serif;letter-spacing:-.01em;margin-top:3mm}
+.doe{margin-top:3mm;border:.7mm solid #000;border-radius:2.5mm;background:#fdeac0;padding:2.2mm 3mm;font-weight:700;font-size:13pt;line-height:1.22;display:flex;gap:3mm;align-items:center}
+.doe svg{width:11mm;height:11mm;flex:none}
+ol{list-style:none;counter-reset:s;margin-top:3.5mm;display:flex;flex-direction:column;gap:2.6mm}
+ol li{counter-increment:s;position:relative;padding-left:9.5mm;min-height:6.5mm}
+ol li::before{content:counter(s);position:absolute;left:0;top:-.3mm;width:6.5mm;height:6.5mm;border-radius:50%;background:#000;color:#fff;font:800 10.5pt/6.5mm Archivo,Arial,sans-serif;text-align:center}
+li small,.sm{font-size:9.6pt;line-height:1.28;display:block}
+.moment{counter-increment:none!important;padding:0!important;min-height:0!important;font:800 10.5pt Archivo,Arial,sans-serif;border-bottom:.5mm solid #000}
+.moment::before{display:none}
+h2{font:800 11.5pt/1.2 Archivo,Arial,sans-serif;border-bottom:.5mm solid #000;padding-bottom:.6mm;margin:0 0 1.4mm}
+.voor ol{font-size:12.2pt;gap:3.2mm}.voor ol li small,.voor .sm{font-size:10.4pt}.voor .zin{font-size:11pt}
+.voor.dicht ol{font-size:11.4pt;gap:2.2mm}.voor.dicht li small{font-size:9.8pt}
+table+.sm{margin-top:1mm}
+.blok{margin-top:2.8mm}.klaar{margin-block-start:auto}.blok:last-of-type{margin-bottom:2mm}.blok:first-of-type{margin-top:3mm}
+.blok p+p{margin-top:1.2mm}
+.klaar{margin-top:auto;position:relative;border:.8mm solid #000;border-radius:2.5mm;padding:2.5mm 3mm}
+.vink{display:flex;gap:3mm;align-items:center;font-weight:700;font-size:13pt}
+.vink i{width:8mm;height:8mm;border:.7mm solid #000;border-radius:1mm;flex:none}
+.datum{display:flex;gap:2mm;align-items:flex-end;margin-top:3mm;font-weight:700;white-space:nowrap}
+.datum b{flex:1;border-bottom:.4mm solid #000;height:6mm}
+.lic{font-size:6.6pt;margin-top:1.6mm;line-height:1.2}
+.url{font-weight:700;overflow-wrap:anywhere}
+.schrijf{display:flex;gap:2mm;align-items:flex-end;height:7.6mm;font-size:10pt}.schrijf b{flex:1;border-bottom:.3mm solid #000}
+.qr{width:25mm;height:25mm;flex:none}
+.rij{display:flex;gap:2.5mm;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:9.6pt}td{border:.3mm solid #000;padding:.4mm 1.5mm;text-align:center}
+.zin{background:#eee;padding:1.5mm 2.5mm;border-left:1.2mm solid #000;font-weight:700}
+</style></head><body>
+<template id="voor"><section class="k voor"><div class="top"><span class="badge">18</span><b>Echte stap 3</b><span>Bellen</span></div><h1>Het echte belletje</h1><div class="doe"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.500" width="10" height="19" rx="2"/><path d="M8 18.500h2"/><path d="M17 8c1.500 1 1.500 4 0 5M19.500 5.500c3 2.500 3 7.500 0 10"/></svg><p>Bel 1 keer echt.</p></div>
+<ol><li>Kies wie je belt.<small>Voor een stage, een baan, de mbo-school of iets wat je uitstelt.</small></li>
+<li>Schrijf achterop 2 vragen.</li>
+<li>Zeg wie je bent.<p class="zin">"Goedemorgen, met ........ Ik zit op ........ Ik heb 2 vragen."</p></li>
+<li>Stel je vragen. Schrijf het antwoord op.</li>
+<li>Herhaal wat jullie afspreken. Zeg dank u en tot ziens.</li></ol>
+<p class="sm" style="margin-top:auto">Niemand neemt op? Probeer later. Nog niet aanvinken.<br>Geef nooit je BSN of wachtwoord aan de telefoon.</p></section></template>
+<template id="achter"><section class="k"><div class="top"><span class="badge">18</span><b>Echte stap 3</b><span>Bellen</span></div><div class="blok" style="margin-top:2mm"><h2>Schrijf op</h2><div class="schrijf">Vraag 1:<b></b></div><div class="schrijf">Antwoord:<b></b></div><div class="schrijf">Vraag 2:<b></b></div><div class="schrijf">Antwoord:<b></b></div><div class="schrijf">Wat nu?<b></b></div></div>
+<div class="blok"><h2>Waar</h2><p class="sm">Op een rustige plek. Met je eigen telefoon of die van school.</p></div>
+<div class="blok"><h2>Zeggen ze nee?</h2><p class="sm">"Jammer. Weet u wie mij wel kan helpen?" Een nee is niet jouw fout.</p></div>
+<div class="blok"><h2>Hulp</h2><p class="sm">Nee om je naam, kleur, geloof, leeftijd, handicap of wie je bent? Dat is discriminatie. <b>Dat mag niet.</b> Vertel het je mentor. Of bel gratis <b>0800-0880</b> (discriminatie.nl).</p></div>
+<div class="klaar"><div class="vink"><i></i>Ik heb gebeld.</div><div class="datum">Mijn datum:<b></b></div><p class="sm">Gedaan op. Nog niet? Schrijf wanneer je het doet.</p></div><p class="lic">Escape 18, Olivier Runge. CC BY-NC-SA 4.0. Geen juridisch advies.</p></section></template>
+<script>for(const id of ['voor','achter']){const v=document.createElement('div');v.className='vel';for(let i=0;i<4;i++)v.append(document.getElementById(id).content.cloneNode(true));document.body.append(v);}</script>
+</body></html>

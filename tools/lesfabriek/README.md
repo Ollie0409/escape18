@@ -34,6 +34,7 @@ spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
 | `checkoverlap.py` | No lesson on the test (Route 18 v1.2, pilotafwijking 4; Verzekerd v1.2, concept-afwijking 8): per check question, no pupil text in the lesson takes over 5 or more words of the question or its options, plus a fixed list of phrases per lesson (`BLOCKS`, by `slug`). Comments under keys that start with `_` do not count. Step 5 of `make.py check`, for route-18 and verzekerd. |
 | `lespagina.py` | The blocks "Wat leerlingen doen, zaak voor zaak" and "Wat u nodig hebt" of `les/<slug>.html` from the lesson data of a lesson with zaken (`lespagina.py route-18 verzekerd [--check]`). `lespagina_route18.py` is the old name for route-18 and calls it. |
 | `tijdbot.py` | Time model for Route 18: calibrated on the real v1.0 times (`--data` the events csv, kept outside the repository), then a simulation of v1.2 per case, with the bonus offer and the rank. A model, not a measurement. |
+| `studentstart_tpl.py`, `studentstart_mentor.py` | Hidden lesson studentstart: its own template `src/engine/studentstart.html.tpl` (a copy of nu-kopen-later-betalen with only the interface strings for teams and a mentor changed; rerun after a change to that template) and the mentor kit PDFs. |
 | `../csp.py` | CSP check; `--write` sets the hashes of a page (or adds a default policy to a page without one). |
 
 Requirements: Python 3.10+, `pypdf`, `reportlab`, Python `playwright` with Chromium (only for `pdf`). The stamp uses Liberation Sans when
@@ -57,6 +58,8 @@ installed, otherwise Helvetica.
   `verzekerd-v11/`: `src/lesdata/verzekerd-v11.json` on `belasting-terug.html.tpl`, with `"reserve": "1.1"` in `src/pages.json` (build_all.py adds a
   robots noindex line and the version in the title; the version is computed from the engine file as it is, so it equals v1.1 on main). Do not edit
   that lesson data. A fix to `belasting-terug.html.tpl` changes its version, like that of the four other lessons on that engine.
+- A fix to `route-18.html.tpl` during the pilot: show with `python3 tools/lesfabriek/vergelijk_meting.py` that the checks, events, codes and network
+  calls equal those on main, and put the output in the pull request (pilotafwijking 17).
 - Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
   catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
 - Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.

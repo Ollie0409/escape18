@@ -104,7 +104,7 @@ test('one contact address everywhere (olivierrunge@gmail.com), no unfilled {CONT
   // phishing room) and the Rotterdam Jongerenloket on the municipal pages. The old project address is checked in its own test below.
   // Added 6 Dec 2026: the local help in the demo gemeente-editie of the 18-check (18-check.html?g=voorne-aan-zee): the gemeente and Stichting PUSH.
   // Added 19 Dec 2026: the fake sender of the fake DUO mail in the Route 18 eindbaas (a hyphen before @gmail.com: no Gmail address can have one).
-  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^duo-studiefinanciering@gmail\.com$|^escape18nl@outlook\.com$/;
+  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|sociaalgebiedsteam\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^duo-studiefinanciering@gmail\.com$|^escape18nl@outlook\.com$/;
   const scan = (name, s) => {
     for (const m of s.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) { const a = m[0].toLowerCase().replace(/^u003c/, ''); if (!ok.has(a) && !allowExample.test(a) && !/\.(png|jpg|svg|webp)$/.test(a)) other.set(a, (other.get(a) || []).concat(name)); }
     if (/\{CONTACT\}/.test(s)) placeholders.push(name);
@@ -378,7 +378,7 @@ test('waarde3: toegankelijkheid, ICT en privacy and pers are linked, in the site
   expect(shells.length).toBeGreaterThan(30);
   const missing = [];
   for (const f of shells) {
-    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const pre = '../'.repeat(rel(f).split(path.sep).length - 1);
     const foot = (fs.readFileSync(f, 'utf8').match(/<footer class="foot">[\s\S]*?<\/footer>/) || [''])[0];
     for (const p of ['toegankelijkheid.html']) if (!foot.includes(`href="${pre}${p}"`)) missing.push(rel(f) + ' -> ' + p);
   }
@@ -503,7 +503,7 @@ test('audit-site: footer licence and disclaimer are correct on every Dutch page;
     if (!foot.includes('U mag de lessen gebruiken, delen en aanpassen, met naamsvermelding en onder dezelfde licentie.')) bad.push(rel(f) + ': licence line');
     if (!foot.includes('De personen, bedrijven en documenten in de lessen zijn verzonnen. Echte instanties zoals DUO en de Belastingdienst worden genoemd om de regels uit te leggen; zij werken niet mee aan Escape 18.')) bad.push(rel(f) + ': disclaimer');
     if (/Alle mensen, merken en documenten|niet commercieel|geen geld mee verdienen|niet om er geld mee te verdienen/.test(t)) bad.push(rel(f) + ': old wording');
-    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const pre = '../'.repeat(rel(f).split(path.sep).length - 1);
     const footer = (t.match(/<footer class="foot">[\s\S]*?<\/footer>/) || [''])[0];
     if (!footer.includes(`<li><a href="${pre}privacy.html">Privacy</a></li><li><a href="${pre}voorwaarden.html">Voorwaarden</a></li>`)) bad.push(rel(f) + ': Voorwaarden link next to Privacy');
   }
@@ -542,9 +542,10 @@ test('audit-site: voorwaarden.html and ict-test.html are in the sitemap, linked,
 });
 
 test('audit-site: hreflang is absolute, has x-default and is reciprocal', async () => {
-  // les/<slug>.html (7 Dec 2026) is checked in audit-seo.spec.mjs: its en partner en/<slug>/ comes from the lesson factory and has no return tags yet
+  // les/<slug>.html (7 Dec 2026) is checked in audit-seo.spec.mjs. Since Techniek 4 and 8 (audit 7 Dec 2026) its en partner en/<slug>/ (6 pages,
+  // from build_all.py) has the return tags too, so those 6 are checked here, both ways: 14 + 6 = 20.
   const pages = HTML.filter(f => !rel(f).startsWith('les/') && /<link rel="alternate" hreflang=/.test(fs.readFileSync(f, 'utf8')));
-  expect(pages.length).toBe(14);
+  expect(pages.length).toBe(20);
   const alt = f => Object.fromEntries([...fs.readFileSync(f, 'utf8').matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]));
   const toFile = u => path.join(REPO, u.slice(LIVE.length) + (u.endsWith('/') || u === LIVE ? 'index.html' : ''));
   for (const f of pages) {
@@ -597,7 +598,7 @@ test('jongerenwerk: sitemap, footer link on every Dutch page, same status bar, h
   const bad = [];
   for (const f of NL_SHELLS()) {
     const t = fs.readFileSync(f, 'utf8');
-    const pre = rel(f).includes(path.sep) ? '../' : '';
+    const pre = '../'.repeat(rel(f).split(path.sep).length - 1);
     const nav = (t.match(/<nav aria-label="Voor wie">[\s\S]*?<\/nav>/) || [''])[0];
     if (!nav.includes(`<li><a href="${pre}ouders.html">Ouders</a></li><li><a href="${pre}jongerenwerk.html">Jongerenwerk en bibliotheek</a></li>`)) bad.push(rel(f) + ': jongerenwerk footer link');
   }
@@ -684,3 +685,18 @@ test('ouders-thuis.pdf and the leerdoelenkaarten are tagged, A4 and carry the li
   }
   expect(problems).toEqual([]);
 });
+for (const [slug, dir, ids] of [['zorgpremie-achterstand', 'zorgpremie-achterstand', ['C2', 'C4', 'C1', 'C3', 'XA-2']]]) {
+  test('terugblik-' + slug + ' matches the lesson check (prompts, options, answer key)', () => {
+    const tpl = fs.readFileSync(REPO + '/tools/terugblik-' + slug + '.html', 'utf8').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    const les = fs.readFileSync(REPO + '/' + dir + '/index.html', 'utf8');
+    const key = [...tpl.matchAll(/<tr><td>(\d)<\/td><td><b>(\w)<\/b><\/td>/g)].map((k) => k[2]);
+    expect(key.length, 'answer key rows').toBe(ids.length);
+    ids.forEach((id, n) => {
+      const m = les.match(new RegExp('\\{"id":"' + id + '","prompt":"(.*?)","options":(\\[\\[.*?\\]\\]),"correct":"(\\w)"'));
+      expect(m, 'question ' + id + ' in ' + dir).toBeTruthy();
+      expect(tpl, 'prompt ' + id).toContain(JSON.parse('"' + m[1] + '"'));
+      for (const [, t] of JSON.parse(m[2])) expect(tpl, 'option of ' + id).toContain(t);
+      expect(key[n], 'answer key for question ' + (n + 1) + ' (' + id + ')').toBe(m[3]);
+    });
+  });
+}

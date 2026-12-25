@@ -1,0 +1,128 @@
+{
+ "les": "lenen-en-rood-staan",
+ "onthoud": "Rood staan is lenen. Vergelijk de totale kosten, niet het bedrag per maand.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Bo staat € 100 rood. De bank vond dat vooraf goed. Is dat lenen?",
+   "opties": [
+    "Nee, want het is de eigen rekening van Bo",
+    "Nee, want de bank gaf toestemming",
+    "Ja, en Bo betaalt er rente over",
+    "Ja, maar het kost niets"
+   ],
+   "goed": 3,
+   "waarom": "Rood staan is geld lenen van de bank. Over het bedrag dat je rood staat, betaal je rente.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Toestemming betekent alleen dat je rood mag staan. Het blijft geld van de bank."
+   },
+   "bron": [
+    "bkrRood",
+    "roRisico"
+   ],
+   "basis": "eigen: regels rood/r1, r2 en r4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Ilse leent € 600. Ze betaalt 12 keer € 54 terug. Hoeveel kost die lening haar?",
+   "opties": [
+    "€ 648",
+    "€ 48",
+    "€ 54",
+    "€ 600"
+   ],
+   "goed": 2,
+   "waarom": "12 keer € 54 is € 648. Daar haal je de geleende € 600 af. De kosten zijn dus € 48.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "€ 648 is alles wat ze terugbetaalt. Maar € 600 daarvan had ze eerst gekregen. De rest is de prijs van lenen."
+   },
+   "bron": [
+    "roRisico",
+    "euKrediet"
+   ],
+   "basis": "vervolgcheck/F1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Yusuf wil € 2.000 lenen. Hij mag maar € 900 lenen. Waarom?",
+   "opties": [
+    "De aanbieder moet checken of hij het kan betalen",
+    "De aanbieder leent niet graag geld uit aan jongeren",
+    "Hij moet eerst een jaar bij dat bedrijf sparen",
+    "Hij heeft nog nooit eerder een lening gehad"
+   ],
+   "goed": 1,
+   "waarom": "Dat staat in de wet. De aanbieder kijkt naar je inkomen, je vaste lasten en BKR.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Het voelt misschien als een straf voor je leeftijd. Maar de check geldt voor iedereen en beschermt je."
+   },
+   "bron": [
+    "wft434",
+    "bkrFaq"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Noor kan haar termijn niet betalen. Een app biedt een snelle lening aan om het gat te vullen. Wat is het probleem?",
+   "opties": [
+    "Er is geen probleem, zo is het klaar",
+    "Een app mag nooit een lening aanbieden",
+    "Ze is daar nog te jong voor",
+    "Ze betaalt dan nog een keer rente"
+   ],
+   "goed": 4,
+   "waarom": "Een nieuwe lening om een oude te betalen kost weer rente. Vraag liever een betalingsregeling: betalen in delen.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Vandaag is het opgelost. Maar volgende maand heeft ze twee leningen in plaats van één."
+   },
+   "bron": [
+    "roHoeKom",
+    "roRisico"
+   ],
+   "basis": "transfer/T1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Lotte lost haar lening af in mei 2029. Ze betaalde altijd op tijd. Tot wanneer is die lening meestal te zien bij BKR?",
+   "opties": [
+    "Tot mei 2029",
+    "Tot mei 2030",
+    "Tot mei 2034",
+    "Tot mei 2039"
+   ],
+   "goed": 3,
+   "waarom": "Na het aflossen blijft een lening meestal nog 5 jaar zichtbaar. Ook als alles goed ging.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Afbetaald is klaar, zou je denken. Maar wil ze in 2031 een huis kopen, dan kan de bank de lening nog zien."
+   },
+   "bron": [
+    "bkrFaq",
+    "bkrRood"
+   ],
+   "basis": "vervolgcheck/F2",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Check of je rood kunt staan",
+  "stap": "Zet voor vanavond in je telefoon: \"In mijn bank-app zoeken: rood staan\". Staat het aan? Kies dan zelf of je dat wilt.",
+  "link": {
+   "url": "https://www.mijnkredietregistratie.nl/nl/mijn-situatie/rood-staan",
+   "tekst": "Rood staan (BKR)"
+  },
+  "zonder": "Schrijf het op papier en check het thuis. Je hoeft in de les geen bank-app te openen.",
+  "bron": [
+   "bkrRood"
+  ]
+ }
+}

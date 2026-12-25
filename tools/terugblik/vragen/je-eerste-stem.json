@@ -1,0 +1,131 @@
+{
+ "les": "je-eerste-stem",
+ "onthoud": "Stempas en ID mee, één vakje rood. En jij kiest zelf.",
+ "vragen": [
+  {
+   "soort": "nieuw",
+   "vraag": "Het is dinsdag 16 maart 2027, 11.00 uur. Kevin is zijn stempas kwijt. Om 14.00 uur moet hij werken. Morgen wil hij stemmen. Wat doet hij?",
+   "opties": [
+    "Na zijn werk naar de balie van de gemeente",
+    "Vóór 12.00 uur naar de balie van de gemeente",
+    "Vandaag een formulier naar de gemeente sturen",
+    "Morgen gewoon stemmen met zijn rijbewijs"
+   ],
+   "goed": 2,
+   "waarom": "Aan de balie kan het tot dinsdag 12.00 uur. Het formulier moest al op vrijdag 12 maart binnen zijn.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Je hebt allebei nodig: je stempas en je ID. Met alleen een rijbewijs mag je niet stemmen."
+   },
+   "bron": [
+    "kwJ",
+    "roKwijt",
+    "ksKal"
+   ],
+   "basis": "transfer/T1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Mila kleurt per ongeluk het verkeerde vakje rood op het gewone stembiljet. Wat kan ze doen?",
+   "opties": [
+    "Het goede vakje er ook bij kleuren",
+    "Het foute vakje doorkrassen met pen",
+    "Eén keer om een nieuw biljet vragen",
+    "Niets, een ingevuld biljet is definitief"
+   ],
+   "goed": 3,
+   "waarom": "Bij het gewone stembiljet mag je één keer om een nieuw biljet vragen.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Zo voelt het in het hokje misschien. Maar vergissen mag. Vraag het gewoon aan iemand van het stembureau."
+   },
+   "bron": [
+    "kwJ",
+    "roHoe"
+   ],
+   "basis": "vervolgcheck/F4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Emre is 20 en geen Nederlander. Hij heeft een geldige verblijfsvergunning en staat hier ingeschreven. Waarvoor mag hij stemmen?",
+   "opties": [
+    "Voor het waterschap",
+    "Voor de Provinciale Staten",
+    "Voor allebei",
+    "Voor geen van beide"
+   ],
+   "goed": 1,
+   "waarom": "Voor het waterschap mag je ook stemmen met een geldige verblijfsvergunning. Voor de Provinciale Staten moet je Nederlander zijn.",
+   "zeker": {
+    "bij": 4,
+    "tekst": "Geen Nederlander, dus geen stem: zo klinkt het logisch. Bij het waterschap ligt dat anders."
+   },
+   "bron": [
+    "roWie",
+    "kwB"
+   ],
+   "basis": "herhaalquiz/H6",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Een jongen op school zegt: \"Jij gaat toch niet stemmen? Geef mij je stempas, dan stem ik voor je.\" Mag hij dat vragen?",
+   "opties": [
+    "Ja, als jij het goed vindt",
+    "Ja, als hij ook zijn ID meeneemt",
+    "Nee, alleen familie mag dat vragen",
+    "Nee, daarom vragen is verboden"
+   ],
+   "goed": 4,
+   "waarom": "Alleen jij mag iemand vragen om voor jou te stemmen. Andersom heet het ronselen, en dat is verboden.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Het voelt als een gunst. Maar het gaat om wie begint: jij vraagt een ander, nooit andersom."
+   },
+   "bron": [
+    "roMacht",
+    "ksVolmacht",
+    "kwZ"
+   ],
+   "basis": "eigen: regel volmacht/r3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Fatima kan op 17 maart niet zelf stemmen. Haar tante wil het doen, maar woont in een andere gemeente. Kan Fatima haar machtigen op de achterkant van haar stempas?",
+   "opties": [
+    "Ja, familie mag altijd voor je stemmen",
+    "Nee, het moet iemand uit haar gemeente zijn",
+    "Ja, als haar tante een kopie van haar ID heeft",
+    "Nee, je mag nooit iemand anders laten stemmen"
+   ],
+   "goed": 2,
+   "waarom": "Via je stempas machtig je een kiezer uit je eigen gemeente. Voor iemand uit een andere gemeente vraag je een schriftelijke volmacht aan.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Een kopie van je ID is ook nodig, dat klopt. Maar eerst moet je iemand uit je eigen gemeente kiezen."
+   },
+   "bron": [
+    "kwL",
+    "roMacht",
+    "ksVolmacht"
+   ],
+   "basis": "herhaalquiz/H4",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Check je ID",
+  "stap": "Zet een herinnering voor vanavond: \"Geldig tot op mijn ID?\" Voor 17 maart 2027 is 18 maart 2022 of later goed. Is 17 maart al voorbij? Check het dan voor de volgende keer.",
+  "link": {
+   "url": "https://www.kiesraad.nl/verkiezingen/provinciale-staten/stemmen/identificatie",
+   "tekst": "Met welk ID mag je stemmen? (Kiesraad)"
+  },
+  "zonder": "Schrijf op papier: \"Geldig tot?\" en kijk vanavond thuis. Laat je ID in de les aan niemand zien.",
+  "bron": [
+   "ksId"
+  ]
+ }
+}

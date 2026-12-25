@@ -1,0 +1,101 @@
+{
+ "_about": "Landelijke punten van de voorpagina. Zelfde feiten als 18-check.html; de bronnen zijn op de datum bij de bron opnieuw gelezen. Geen bedragen.",
+ "steps": [
+  {
+   "title": "Vraag je DigiD aan",
+   "when": "Nu. Ook vóór je 18e.",
+   "text": "Met DigiD regel je online zaken met de overheid, bijvoorbeeld bij DUO. Vraag hem aan op digid.nl of in de DigiD app.",
+   "sources": [
+    {
+     "name": "Rijksoverheid: 18 jaar, check wat je moet regelen",
+     "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "title": "Regel je zorgverzekering",
+   "when": "Vóór je 18e, of uiterlijk een maand erna.",
+   "text": "Vanaf 18 moet je een eigen zorgverzekering hebben. Een ouder of verzorger mag die ook voor je afsluiten. Premie betaal je vanaf de maand nadat je 18 bent geworden.",
+   "sources": [
+    {
+     "name": "Rijksoverheid: 18 jaar, check wat je moet regelen",
+     "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+     "checked": "2026-12-23"
+    },
+    {
+     "name": "Rijksoverheid: is een zorgverzekering verplicht?",
+     "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten",
+     "checked": "2026-12-23"
+    },
+    {
+     "name": "Belastingdienst: ik ben 18 geworden, heb ik recht op toeslagen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-ben-18-geworden-heb-ik-recht-op-toeslagen",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "title": "Vraag zorgtoeslag aan",
+   "when": "Vanaf je 18e, als je verzekerd bent.",
+   "text": "Meestal heb je recht op zorgtoeslag: geld om een deel van je zorgverzekering te betalen. Ook als je ouders de premie betalen.",
+   "sources": [
+    {
+     "name": "Belastingdienst: ik ben 18 geworden, heb ik recht op toeslagen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-jongeren/content/ik-ben-18-geworden-heb-ik-recht-op-toeslagen",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "title": "Vraag geld van DUO aan",
+   "when": "School of mbo (bol): vóór 31 juli. Hbo of uni: als je begint.",
+   "text": [
+    "School of mbo (bol), voltijd: je kunt geld krijgen vanaf het kwartaal na je 18e verjaardag.",
+    "Vraag het aan in Mijn DUO, vóór 31 juli. Word je 18 tussen 1 april en 2 juli? Dan kan het geld van juli nog tot 1 november.",
+    "Hbo of universiteit: het geld gaat in als je gaat studeren, meestal in september. Je vraagt het ook aan in Mijn DUO."
+   ],
+   "sources": [
+    {
+     "name": "DUO: je doet voortgezet onderwijs",
+     "url": "https://duo.nl/18-jaar-worden/je-doet-voortgezet-onderwijs.jsp",
+     "checked": "2026-12-23"
+    },
+    {
+     "name": "DUO: je doet mbo",
+     "url": "https://www.duo.nl/18-jaar-worden/je-doet-mbo.jsp",
+     "checked": "2026-12-23"
+    },
+    {
+     "name": "DUO: je doet hbo of universiteit",
+     "url": "https://duo.nl/18-jaar-worden/je-doet-hbo-of-universiteit.jsp",
+     "checked": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "title": "Betaal je rekeningen op tijd",
+   "when": "Elke maand, vanaf je 18e.",
+   "text": "Vanaf 18 ben je zelf verantwoordelijk voor je geldzaken. Lukt betalen niet? Wacht niet en vraag hulp. Hieronder staat waar.",
+   "sources": [
+    {
+     "name": "Rijksoverheid: 18 jaar, check wat je moet regelen",
+     "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+     "checked": "2026-12-23"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "label": "Korte les: Je eerste papieren",
+   "note": "Over je BSN, je DigiD en je bankrekening. Van Escape 18.",
+   "url": "../../je-eerste-papieren/"
+  },
+  {
+   "label": "Rijksoverheid: 18 jaar, check wat je moet regelen",
+   "note": "Officiële pagina van de Rijksoverheid.",
+   "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij"
+  }
+ ]
+}

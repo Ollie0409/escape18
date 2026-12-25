@@ -1,5 +1,7 @@
 # Je eerste baan (mbo) (ESC-BIJBAAN-MBO): content spec
 
+**Revision (8 Dec 2026, audit Didactiek 8).** The digit tasks of room 3 and room 4 repeated the answers of 3.2 and 4.2. Room 3 is now a new case on the same rule (16 en 17 jaar: maximaal 9 uur per dienst, schooltijd telt mee; sources atw57, ro1617u): Noor, 16, 5 uur school, 9 min 5 = digit 4. Room 4 applies rule r2 per oproep (BW 7:628a; sources bw628a, roOproep): twee oproepen van 1 en 2 uur geven 3 + 3 = 6 uur loon, digit 6. Code **5446** (was 5423). The code lines below are the old version.
+
 Bedragen geldig voor: 1 januari 2027 tot de indexering van 1 juli 2027 (de les speelt van augustus 2026 tot april 2027; alleen kamer 2 heeft bedragen, en die gaan over januari 2027); gecontroleerd op 7 november 2026; validUntil: 30 juni 2027
 
 Status: **Revision Q** (19-20 Nov 2026, quality review, changelog at the end), on top of **Revision 3** (7 Nov 2026), after ChatGPT check B round 2 (`qa/checkB/eerste-bijbaan-mbo_round2.md`: 1 ERROR, 1 RISK). Revision 2 (7 Nov 2026) followed ChatGPT check B round 1 (`qa/checkB/eerste-bijbaan-mbo_round1.md`: FAIL, 3 ERROR, 7 RISK) and the pupil playtest (`qa/gate_bijbaan_mbo_G4.md`, content items), with the room text cut from about 1,780 to 1,349 data words. Revision 1 (7 Nov 2026) followed fact check A (`content_new/factcheck_A_eerste-bijbaan-mbo.md`: PASS, 0 ERROR, 7 RISK) and the five-persona gate (`qa/gate_bijbaan_mbo_personas.md`: READY WITH FIXES). Every review item is answered in the changelog at the end. Written first on 7 Nov 2026 as the mbo niveau 3-4 variant of `content_new/eerste-bijbaan.md` (havo/vwo, code 3521, including its 2027 update), after reading that spec in full, `kamers-engine/README.md` (v3), `kamers-engine/lessons/eerste-bijbaan.js` and the audience section of `research/next_topics.md`. Every rule below was read on its official page or in the official law text on **7 November 2026** (source table at the end). Nothing is from memory. wetten.overheid.nl was unreachable (proxy 502); law texts were read as the official BWB XML from repository.officiele-overheidspublicaties.nl (version named per row). Same engine, same quality bar: one defensible answer per question, hints that do not give the answer, no option-length or option-start give-aways, every rule sourced, fictional employers checked against the KvK Handelsregister. Data file: `kamers-engine/lessons/eerste-bijbaan-mbo.js` (product `escape18-eerste-bijbaan-mbo`, variant `mbo`); `tests/spec-compare.js` compares the two.
@@ -66,7 +68,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 **Date:** maandag 31 augustus tot maandag 7 september 2026 (on screen: "september 2026"). **Where:** Zorgcentrum Zeestad en Installatiebedrijf Zeestad.
 
-**Intro:** "Je bent 17 en begint met de bbl bij Zorgcentrum Zeestad. Je vriendin Amira doet bol en loopt stage."
+**Intro:** "In dit verhaal ben je 17 en begin je met de bbl bij Zorgcentrum Zeestad. Je vriendin Amira doet bol en loopt stage."
 
 ### Document 1 `pok` (type: letter, kind "Praktijkovereenkomst", lines p1 to p4 and p6)
 
@@ -154,7 +156,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 **Date:** maandag 1 februari 2027 (on screen: "februari 2027"). **Where:** thuis, met je loonoverzicht van Zorgcentrum Zeestad.
 
-**Intro:** "Op 12 december 2026 ben je 18 geworden. Het is 1 februari 2027. Je kijkt naar je loon van januari."
+**Intro:** "In dit verhaal ben je op 12 december 2026 18 geworden. Het is 1 februari 2027. Je kijkt naar je loon van januari."
 
 ### Document 1 `strook` (type: table without header, title "Loonoverzicht januari 2027")
 
@@ -205,7 +207,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 - **Retry points to:** tabel row "18 jaar: € 9,56"
 - **Nudge:** "Hoe oud ben je in januari 2027?"
 - **Hint (30 s):** "Zoek je leeftijd in de tabel."
-- **Explanation:** "Je bent 18: minstens € 9,56. Een lager bbl-loon bestaat niet meer."
+- **Explanation:** "In dit verhaal ben je 18: minstens € 9,56. Een lager bbl-loon bestaat niet meer."
 - **Rules:** wml-2027, bbl-2027, wml-leeftijd
 
 ### Vraag 2.2 `tekort` (number, euro, docs: strook, tabel, regel)
@@ -246,7 +248,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 **Date:** donderdag 11 maart 2027, rooster voor week 11 (15 tot en met 21 maart) (on screen: "maart 2027"). **Where:** Zorgcentrum Zeestad.
 
-**Intro:** "Je bent 18. Je collega Jesse is 17 en doet ook bbl. Jesse vraagt: klopt mijn rooster?"
+**Intro:** "In dit verhaal ben je 18. Je collega Jesse is 17 en doet ook bbl. Jesse vraagt: klopt mijn rooster?"
 
 ### Document 1 `rooster` (type: table with header, title "Rooster van Jesse"; also the options of 3.1, keepOrder)
 
@@ -332,7 +334,7 @@ De student kan (mbo says "student"; pupil text uses "je"):
 
 **Date:** donderdag 1 april tot zaterdag 10 april 2027 (on screen: "april 2027"). **Where:** Snackbar Zeestad.
 
-**Intro:** "Je bent 18. Naast je bbl werk je vanaf 1 april bij Snackbar Zeestad. Je hebt daar een nulurencontract."
+**Intro:** "In dit verhaal ben je 18. Naast je bbl werk je vanaf 1 april bij Snackbar Zeestad. Je hebt daar een nulurencontract."
 
 ### Document 1 `app` (type: chat, title "Berichten van Kevin")
 

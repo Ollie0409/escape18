@@ -30,6 +30,30 @@
       "bestand": "tools/lesfabriek/src/lesdata/*belasting-terug.json",
       "tekst": "",
       "reden": "De les gaat over de aangifte van 2026. Dan telt de korting van 2026."
+    },
+    {
+      "feit": "huurtoeslag-leeftijd",
+      "bestand": "g/*/18-check/index.html",
+      "tekst": "voor volwassenen Minters",
+      "reden": "Lokale hulp in een gemeente-editie (welke organisatie voor welke leeftijd), geen huurtoeslag."
+    },
+    {
+      "feit": "borg-hoogte",
+      "bestand": "starters/huren*.html",
+      "tekst": "mag de borg 3 maanden",
+      "reden": "Stelling die bewust niet klopt; het antwoord op de volgende dia zegt wat wel geldt."
+    },
+    {
+      "feit": "verhuizing-doorgeven",
+      "bestand": "klaar-voor-18/sessie-1/plan.js",
+      "tekst": "nadat je DigiD aanvroeg",
+      "reden": "De termijn van de DigiD-activeringscode, niet van een verhuizing."
+    },
+    {
+      "feit": "eigen-risico",
+      "bestand": "tools/lesfabriek/src/lesdata/g__*__verzekerd.json",
+      "tekst": "€ 50 per schade",
+      "reden": "Verzonnen eigen risico van een laptopverzekering (gemeente-editie van de les Verzekerd), geen zorgverzekering."
     }
   ]
 }

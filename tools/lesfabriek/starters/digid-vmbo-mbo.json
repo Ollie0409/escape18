@@ -1,0 +1,69 @@
+{
+ "slug": "digid-vmbo-mbo",
+ "theme": "DigiD en nepberichten",
+ "niveau": "vmbo en mbo",
+ "title": "DigiD: van jou alleen",
+ "lead": "Je DigiD en berichten van oplichters.",
+ "statements": [
+  {
+   "text": "Ben je 16, dan mag je moeder met jouw DigiD inloggen als jij dat wilt.",
+   "klopt": false,
+   "why": "Vanaf 14 jaar is DigiD strikt persoonlijk. Machtigen kan wel.",
+   "talk": "Hoe kun je iemand helpen zonder je DigiD te delen?",
+   "label": "DigiD, aanvragen",
+   "bron_url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Ben je 14 of ouder, dan vraag je zelf je DigiD aan.",
+   "klopt": true,
+   "why": "Vanaf 14 jaar vraag en gebruik je je eigen DigiD.",
+   "talk": "Waarvoor heb je op het mbo DigiD nodig?",
+   "label": "DigiD, aanvragen",
+   "bron_url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Vraagt een vriend vanaf een nieuw nummer om geld? Dan is het slim om eerst het oude nummer te bellen.",
+   "klopt": true,
+   "why": "Oplichters doen zich voor als bekende. Bel het nummer uit je contacten.",
+   "talk": "Waarom werkt haast zo goed voor een oplichter?",
+   "label": "Fraudehelpdesk, appje van een bekende",
+   "bron_url": "https://www.fraudehelpdesk.nl/fraude/ik-krijg-een-whatsapp-bericht-van-een-bekende/",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "DigiD stuurt soms een sms met een link, zodat je snel kunt inloggen.",
+   "klopt": false,
+   "why": "DigiD stuurt nooit een link of QR-code in een bericht.",
+   "talk": "Hoe kom je veilig op een website waar je wilt inloggen?",
+   "label": "DigiD, vals bericht",
+   "bron_url": "https://www.digid.nl/veiligheid/herken-een-vals-bericht",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "DigiD stuurt je een bericht als er iets in je account verandert.",
+   "klopt": true,
+   "why": "Zo merk je het als iemand anders iets verandert.",
+   "talk": "Wat doe je als zo'n bericht komt en jij deed niets?",
+   "label": "DigiD, vals bericht",
+   "bron_url": "https://www.digid.nl/veiligheid/herken-een-vals-bericht",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "text": "Staat je eigen naam in een bericht, dan weet je dat het echt is.",
+   "klopt": false,
+   "why": "Oplichters kennen soms echte namen en bedragen.",
+   "talk": "Waaraan kun je een nepbericht wél herkennen?",
+   "label": "Belastingdienst, valse berichten",
+   "bron_url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/valse-whatsapp-berichten-sms-berichten-mails-apps-brieven-of-telefoontjes",
+   "gelezen": "2026-11-19"
+  }
+ ],
+ "action": "Sla het nummer van de Fraudehelpdesk op in je telefoon: 088 786 73 72.",
+ "help": [
+  "Twijfel je over een bericht? De Fraudehelpdesk: 088 786 73 72.",
+  "Geld kwijt door oplichting? Bel je bank en de politie: 0900-8844."
+ ],
+ "goals": ""
+}

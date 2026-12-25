@@ -1,0 +1,1229 @@
+{
+ "les": "studiefinanciering",
+ "titel": "Studiefinanciering",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "duoAanvragen": {
+   "naam": "DUO, aanvragen studiefinanciering",
+   "url": "https://duo.nl/particulier/studiefinanciering/aanvragen.jsp",
+   "gecontroleerd": "2026-11-06"
+  },
+  "duoAanvullend": {
+   "naam": "DUO, aanvullende beurs",
+   "url": "https://duo.nl/particulier/studiefinanciering/aanvullende-beurs.jsp",
+   "gecontroleerd": "2026-11-06"
+  },
+  "duoBedragen": {
+   "naam": "DUO, bedragen studiefinanciering",
+   "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+   "gecontroleerd": "2026-11-06"
+  },
+  "duoEerstejaars": {
+   "naam": "DUO, stoppen in uw 1e jaar",
+   "url": "https://duo.nl/particulier/opleiding-stoppen-of-wijzigen/stoppen-in-je-eerste-jaar.jsp",
+   "gecontroleerd": "2026-12-23"
+  },
+  "duoGift": {
+   "naam": "DUO, gift of terugbetalen",
+   "url": "https://duo.nl/particulier/studiefinanciering/gift-of-terugbetalen.jsp",
+   "gecontroleerd": "2026-12-23"
+  },
+  "duoHoelang": {
+   "naam": "DUO, hoelang recht op het studentenreisproduct",
+   "url": "https://duo.nl/particulier/ov-en-reizen/hoelang-recht.jsp",
+   "gecontroleerd": "2026-11-06"
+  },
+  "duoOv": {
+   "naam": "DUO, ov",
+   "url": "https://duo.nl/particulier/studiefinanciering/ov.jsp",
+   "gecontroleerd": "2026-11-06"
+  },
+  "duoOvschuld": {
+   "naam": "DUO, wat is een ov-schuld",
+   "url": "https://duo.nl/particulier/ov-schuld-terugbetalen/index.jsp",
+   "gecontroleerd": "2026-11-06"
+  },
+  "duoReisAanvragen": {
+   "naam": "DUO, aanvragen studentenreisproduct",
+   "url": "https://duo.nl/particulier/ov-en-reizen/aanvragen.jsp",
+   "gecontroleerd": "2026-11-06"
+  },
+  "duoStop": {
+   "naam": "DUO, studentenreisproduct stopzetten",
+   "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
+   "gecontroleerd": "2026-12-23"
+  },
+  "duoUitwonend": {
+   "naam": "DUO, uitwonend",
+   "url": "https://duo.nl/particulier/studiefinanciering/uitwonend.jsp",
+   "gecontroleerd": "2026-11-06"
+  },
+  "roHo": {
+   "naam": "Rijksoverheid, studiefinanciering hbo en universiteit",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/studiefinanciering/studiefinanciering-hbo-universiteit",
+   "gecontroleerd": "2026-11-06"
+  },
+  "roReis": {
+   "naam": "Rijksoverheid, recht op een reisproduct voor studenten",
+   "url": "https://www.rijksoverheid.nl/themas/onderwijs/studiefinanciering/vraag-en-antwoord/studiefinanciering/recht-reisproduct-studenten",
+   "gecontroleerd": "2026-11-06"
+  },
+  "wsf15": {
+   "naam": "Wet studiefinanciering 2000, art. 1.5 lid 1",
+   "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0011453&hoofdstuk=1&artikel=1.5",
+   "gecontroleerd": "2026-11-06"
+  }
+ },
+ "items": [
+  {
+   "id": "studiefinanciering/parallel/C1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yara gaat na de zomer naar de universiteit. Ze wil studiefinanciering. Waar regelt ze dat?",
+   "opties": [
+    [
+     "a",
+     "Op de site van de universiteit"
+    ],
+    [
+     "b",
+     "In Studielink, bij haar aanmelding"
+    ],
+    [
+     "c",
+     "Bij DUO, via Mijn DUO met DigiD"
+    ],
+    [
+     "d",
+     "Bij de gemeente, met haar paspoort"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Studiefinanciering vraag je zelf aan bij DUO. Je logt in op Mijn DUO met DigiD. In Studielink meld je je aan voor je opleiding.",
+   "bronnen": [
+    "duoAanvragen"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/C1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan meldt zich aan voor een hbo-opleiding Techniek. Hij wil ook studiefinanciering. Waar vraagt hij die aan?",
+   "opties": [
+    [
+     "a",
+     "Bij de hogeschool, op de site"
+    ],
+    [
+     "b",
+     "Bij DUO, in Mijn DUO met DigiD"
+    ],
+    [
+     "c",
+     "In Studielink, met zijn aanmelding"
+    ],
+    [
+     "d",
+     "Bij de gemeente, met een formulier"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "De hogeschool regelt geen studiefinanciering. Dat doe je zelf bij DUO, in Mijn DUO. Je logt in met DigiD.",
+   "bronnen": [
+    "duoAanvragen"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/C2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf slaapt vijf nachten per week op zijn kamer. Bij de gemeente staat hij nog op het adres van zijn ouders. Is hij voor DUO meestal uitwonend?",
+   "opties": [
+    [
+     "a",
+     "Ja, want hij slaapt meer dan de helft van de week op kamers"
+    ],
+    [
+     "b",
+     "Nee, want hij staat nog bij zijn ouders ingeschreven"
+    ],
+    [
+     "c",
+     "Ja, want hij betaalt zelf elke maand de huur van de kamer"
+    ],
+    [
+     "d",
+     "Nee, want hij moet eerst een jaar op kamers wonen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je bent meestal uitwonend als je bij de gemeente op een ander adres staat en daar ook woont. Veel nachten op je kamer slapen is niet genoeg. DUO krijgt je adres van de gemeente.",
+   "bronnen": [
+    "duoUitwonend",
+    "wsf15"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/C2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima woont op kamers in Zeestad. Ze staat daar ook ingeschreven bij de gemeente. Haar ouders betalen een deel van de huur. Is ze voor DUO meestal uitwonend?",
+   "opties": [
+    [
+     "a",
+     "Nee, want haar ouders betalen een deel van de huur"
+    ],
+    [
+     "b",
+     "Ja, maar alleen als ze een huurcontract op haar naam heeft"
+    ],
+    [
+     "c",
+     "Nee, want ze moet daar eerst een heel jaar wonen"
+    ],
+    [
+     "d",
+     "Ja, want ze staat daar ingeschreven en woont er echt"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "DUO kijkt of je op een ander adres dan je ouders staat ingeschreven en daar echt woont. Wie de huur betaalt, staat niet in die regel.",
+   "bronnen": [
+    "duoUitwonend",
+    "wsf15"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Dewi leent elke maand geld bij DUO. Ze haalt haar diploma ruim binnen 10 jaar. Wat geldt dan voor haar lening?",
+   "opties": [
+    [
+     "a",
+     "Ze betaalt het allemaal terug, met rente"
+    ],
+    [
+     "b",
+     "Het wordt een gift, omdat ze op tijd slaagt"
+    ],
+    [
+     "c",
+     "Ze betaalt het terug, maar zonder rente"
+    ],
+    [
+     "d",
+     "Ze betaalt alleen de helft van de lening terug"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Een lening betaal je altijd terug, met rente. Een beurs en het studentenreisproduct kunnen een gift worden met een diploma binnen 10 jaar. Een lening nooit.",
+   "bronnen": [
+    "duoGift",
+    "roHo",
+    "roReis"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/C3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Omar krijgt geen aanvullende beurs. Daarom leent hij het verschil extra bij DUO. Hij haalt zijn diploma op tijd. Wat geldt voor dat extra geleende geld?",
+   "opties": [
+    [
+     "a",
+     "Het wordt een gift, net als een beurs"
+    ],
+    [
+     "b",
+     "Hij betaalt het terug, zonder rente"
+    ],
+    [
+     "c",
+     "Hij betaalt het terug, met rente erbij"
+    ],
+    [
+     "d",
+     "Alleen de eerste 5 maanden worden een gift"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Extra lenen is ook een lening. Die betaal je altijd terug, met rente. Alleen de eerste 5 maanden aanvullende beurs zijn altijd een gift, niet een lening.",
+   "bronnen": [
+    "duoGift",
+    "duoBedragen"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/C4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Jasper doet een hbo-studie van 4 jaar. Hij krijgt basisbeurs en haalt zijn diploma na 6 jaar. Wordt zijn basisbeurs een gift?",
+   "opties": [
+    [
+     "a",
+     "Nee, want hij deed er 2 jaar langer over"
+    ],
+    [
+     "b",
+     "Ja, want hij haalde zijn diploma binnen 10 jaar"
+    ],
+    [
+     "c",
+     "Nee, want hij moest het binnen 5 jaar halen"
+    ],
+    [
+     "d",
+     "Ja, maar alleen de basisbeurs van de eerste 4 jaar"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "De basisbeurs wordt een gift als je binnen 10 jaar je diploma haalt. Hoe lang de studie officieel duurt, telt daarvoor niet.",
+   "bronnen": [
+    "duoGift",
+    "roHo"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/C4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ayla doet een hbo-studie van 4 jaar. Ze haalt haar diploma na 12 jaar. Ze had geen bijzondere reden, zoals een ziekte. Wordt haar basisbeurs een gift?",
+   "opties": [
+    [
+     "a",
+     "Ja, want ze heeft uiteindelijk toch haar diploma"
+    ],
+    [
+     "b",
+     "Ja, want ze heeft geen lening afgesloten"
+    ],
+    [
+     "c",
+     "Nee, want ze haalde het niet binnen 10 jaar"
+    ],
+    [
+     "d",
+     "Ja, maar alleen de basisbeurs van de eerste 5 jaar"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een diploma telt alleen binnen 10 jaar. Ayla deed er 12 jaar over, dus ze betaalt haar basisbeurs terug, met rente. Een diploma alleen is niet genoeg.",
+   "bronnen": [
+    "duoGift",
+    "duoHoelang"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf gaat na de zomer naar het hbo. Hij wil gratis of met korting met de bus reizen. Waar vraagt hij het studentenreisproduct aan?",
+   "opties": [
+    [
+     "a",
+     "Bij de hogeschool, bij zijn inschrijving"
+    ],
+    [
+     "b",
+     "Bij DUO, door in te loggen in Mijn DUO"
+    ],
+    [
+     "c",
+     "In Studielink, bij zijn aanmelding"
+    ],
+    [
+     "d",
+     "Bij een ophaalautomaat op het station"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Het studentenreisproduct vraag je aan bij DUO. Bij een ophaalautomaat zet je het pas later op je kaart. Aanvragen doe je daar niet.",
+   "bronnen": [
+    "duoOv",
+    "duoReisAanvragen"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima gaat naar de universiteit. Ze wil in het weekend goedkoop met de trein naar huis. Waar vraagt ze het studentenreisproduct aan?",
+   "opties": [
+    [
+     "a",
+     "Bij de gemeente, bij haar inschrijving"
+    ],
+    [
+     "b",
+     "Bij de universiteit, bij haar aanmelding"
+    ],
+    [
+     "c",
+     "In Studielink, als ze zich aanmeldt"
+    ],
+    [
+     "d",
+     "Bij DUO, in Mijn DUO, met haar DigiD"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je vraagt het reisproduct aan bij DUO, in Mijn DUO. Je logt in met DigiD. In Studielink meld je je aan voor je opleiding.",
+   "bronnen": [
+    "duoAanvragen",
+    "duoOv"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan huurt een kamer en betaalt zelf elke maand huur. Hij slaapt vijf nachten per week op zijn kamer. Bij de gemeente staat hij op het adres van zijn vader. Is hij voor DUO meestal uitwonend?",
+   "opties": [
+    [
+     "a",
+     "Nee, want hij staat ingeschreven bij zijn vader"
+    ],
+    [
+     "b",
+     "Ja, want hij betaalt elke maand zelf huur"
+    ],
+    [
+     "c",
+     "Ja, want hij slaapt vijf nachten op zijn kamer"
+    ],
+    [
+     "d",
+     "Nee, want hij moet zijn ouders om toestemming vragen"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Meestal ben je uitwonend als je bij de gemeente op een ander adres staat en daar woont. DUO krijgt je adres van de gemeente. Huur betalen of daar slapen is dus niet genoeg.",
+   "bronnen": [
+    "duoUitwonend",
+    "wsf15"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Eerste zin uitleg telt 21 woorden. Splits: 'Meestal ben je uitwonend als je bij de gemeente op een ander adres staat. En je woont daar echt.'"
+   ],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Priya woont op een kamer in een andere stad. Ze staat bij de gemeente ingeschreven op dat adres. Is ze voor DUO meestal uitwonend?",
+   "opties": [
+    [
+     "a",
+     "Nee, want haar ouders betalen nog mee aan de huur"
+    ],
+    [
+     "b",
+     "Ja, want ze staat er ingeschreven en woont er echt"
+    ],
+    [
+     "c",
+     "Nee, eerst moet ze haar huurcontract naar DUO sturen"
+    ],
+    [
+     "d",
+     "Ja, maar pas als ze daar een vol jaar heeft gewoond"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je bent meestal uitwonend als je bij de gemeente op een ander adres staat dan je ouders en daar echt woont. DUO kijkt naar je adres bij de gemeente, niet naar een huurcontract.",
+   "bronnen": [
+    "duoUitwonend",
+    "wsf15"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Kevin heeft een gewone lening bij DUO. Na 5 jaar haalt hij zijn diploma. Wat geldt dan voor die lening?",
+   "opties": [
+    [
+     "a",
+     "Het wordt een gift, door zijn diploma"
+    ],
+    [
+     "b",
+     "Hij betaalt het terug, maar zonder rente"
+    ],
+    [
+     "c",
+     "Hij betaalt alleen de helft terug"
+    ],
+    [
+     "d",
+     "Hij betaalt het terug, met rente erbij"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een lening betaal je altijd terug, met rente. Ook met een diploma. Een beurs kan een gift worden, een lening nooit.",
+   "bronnen": [
+    "duoGift",
+    "roHo"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Anouk krijgt een aanvullende beurs en leent ook geld bij DUO. Ze haalt haar diploma binnen 10 jaar. Wat moet ze terugbetalen?",
+   "opties": [
+    [
+     "a",
+     "Alleen de lening, met rente"
+    ],
+    [
+     "b",
+     "Niets, door haar diploma"
+    ],
+    [
+     "c",
+     "De lening, maar zonder rente"
+    ],
+    [
+     "d",
+     "Beide, met rente erbij"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Met een diploma binnen 10 jaar wordt de aanvullende beurs een gift. De lening betaal je altijd terug, met rente. Een diploma maakt een lening dus niet gratis.",
+   "bronnen": [
+    "duoGift",
+    "roHo"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ilse doet een hbo-studie van 4 jaar. Ze haalt haar diploma na 9 jaar. Wordt haar basisbeurs een gift?",
+   "opties": [
+    [
+     "a",
+     "Nee, want ze deed er meer dan 5 jaar over"
+    ],
+    [
+     "b",
+     "Ja, want ze haalde haar diploma binnen 10 jaar"
+    ],
+    [
+     "c",
+     "Nee, want ze deed er ruim twee keer zo lang over"
+    ],
+    [
+     "d",
+     "Ja, maar alleen als ze geen lening had"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Haal je je diploma binnen 10 jaar, dan wordt je basisbeurs een gift. Hoe lang je studie normaal duurt, maakt daarvoor niet uit.",
+   "bronnen": [
+    "duoGift",
+    "roHo"
+   ]
+  },
+  {
+   "id": "studiefinanciering/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mehmet doet een studie van 4 jaar. Hij haalt zijn diploma na 12 jaar. Hij had geen bijzondere reden, zoals ziekte. Wordt zijn basisbeurs een gift?",
+   "opties": [
+    [
+     "a",
+     "Ja, want hij heeft wel een diploma"
+    ],
+    [
+     "b",
+     "Ja, maar alleen de helft van zijn basisbeurs"
+    ],
+    [
+     "c",
+     "Nee, want het duurde langer dan 10 jaar"
+    ],
+    [
+     "d",
+     "Ja, want hij heeft uiteindelijk een diploma"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een diploma telt alleen binnen 10 jaar. Mehmet deed er 12 jaar over, dus hij betaalt zijn basisbeurs terug. Een diploma alleen is niet genoeg.",
+   "bronnen": [
+    "duoGift",
+    "roHo"
+   ]
+  },
+  {
+   "id": "studiefinanciering/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daan begint in september aan de universiteit. Hij wil goedkoop met de bus reizen. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Hij vraagt in Mijn DUO het studentenreisproduct aan"
+    ],
+    [
+     "b",
+     "Hij krijgt het vanzelf via zijn aanmelding in Studielink"
+    ],
+    [
+     "c",
+     "Hij vraagt bij de universiteit een ov-korting aan"
+    ],
+    [
+     "d",
+     "Hij koopt een gewone ov-kaart met veel saldo"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Het studentenreisproduct vraag je aan bij DUO, in Mijn DUO. In Studielink meld je je aan voor je opleiding. De school regelt het niet.",
+   "bronnen": [
+    "duoAanvragen",
+    "duoReisAanvragen"
+   ]
+  },
+  {
+   "id": "studiefinanciering/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Priya huurt een kamer in Zeestad. Ze slaapt daar vijf nachten per week. Bij de gemeente staat ze nog op het adres van haar ouders. Wat is ze meestal voor DUO?",
+   "opties": [
+    [
+     "a",
+     "Uitwonend, want ze slaapt meestal op haar eigen kamer"
+    ],
+    [
+     "b",
+     "Uitwonend, want ze heeft een huurcontract"
+    ],
+    [
+     "c",
+     "Thuiswonend, want haar adres bij de gemeente telt"
+    ],
+    [
+     "d",
+     "Thuiswonend, tot ze een jaar op kamers woont"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Uitwonend ben je meestal als je bij de gemeente op een ander adres staat dan je ouders. En je woont daar ook echt. DUO krijgt je adres van de gemeente.",
+   "bronnen": [
+    "duoUitwonend",
+    "wsf15"
+   ]
+  },
+  {
+   "id": "studiefinanciering/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Bilal leent elke maand geld bij DUO. Hij haalt zijn diploma op tijd. Wat gebeurt er met zijn lening?",
+   "opties": [
+    [
+     "a",
+     "Dan wordt zijn hele lening ook een gift"
+    ],
+    [
+     "b",
+     "Dan betaalt hij alleen de rente terug"
+    ],
+    [
+     "c",
+     "Dan betaalt hij maar de helft terug"
+    ],
+    [
+     "d",
+     "Dan betaalt hij alles terug, met rente"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een lening en collegegeldkrediet betaal je altijd terug, met rente. Ook met een diploma. Een beurs en het studentenreisproduct kunnen wel een gift worden.",
+   "bronnen": [
+    "duoGift",
+    "roHo",
+    "roReis"
+   ]
+  },
+  {
+   "id": "studiefinanciering/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Fatima doet een hbo-studie van 4 jaar. Ze haalt haar diploma na 12 jaar, zonder bijzondere reden zoals ziekte. Wat geldt voor haar basisbeurs?",
+   "opties": [
+    [
+     "a",
+     "Een gift, want ze heeft toch een diploma"
+    ],
+    [
+     "b",
+     "Terugbetalen, want 12 jaar is te laat"
+    ],
+    [
+     "c",
+     "Een gift, want het was haar eerste studie"
+    ],
+    [
+     "d",
+     "Terugbetalen, maar dan zonder rente"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "De basisbeurs wordt een gift als je binnen 10 jaar je diploma haalt. Fatima deed er 12 jaar over. Dan betaalt ze terug, met rente.",
+   "bronnen": [
+    "duoGift",
+    "roHo",
+    "duoHoelang"
+   ]
+  },
+  {
+   "id": "studiefinanciering/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Rubens ouders verdienen goed. Hij twijfelt over de aanvullende beurs: extra geld van DUO. Wat is het beste advies?",
+   "opties": [
+    [
+     "a",
+     "Toch aanvragen, DUO raadt dat altijd aan"
+    ],
+    [
+     "b",
+     "Niet aanvragen, hij krijgt toch niets"
+    ],
+    [
+     "c",
+     "Alleen aanvragen met goede eindexamencijfers"
+    ],
+    [
+     "d",
+     "Pas aanvragen als zijn bijbaan te weinig oplevert"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "De aanvullende beurs hangt vooral af van het inkomen van je ouders. Ook het aantal broers en zussen telt mee. DUO raadt aan om hem altijd aan te vragen.",
+   "bronnen": [
+    "duoAanvullend",
+    "roHo"
+   ]
+  },
+  {
+   "id": "studiefinanciering/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "vraag": "Yara stopt op 15 maart met haar studie. Tot wanneer mag ze reizen met haar studentenreisproduct?",
+   "opties": [
+    [
+     "a",
+     "Tot het einde van dit studiejaar in de zomer"
+    ],
+    [
+     "b",
+     "Zolang haar ov-kaart bij het poortje werkt"
+    ],
+    [
+     "c",
+     "Tot 1 april, later reizen geeft een ov-schuld"
+    ],
+    [
+     "d",
+     "Tot ze haar hele beurs aan DUO terugbetaald heeft"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Vanaf de 1e van de maand na het stoppen mag je niet meer reizen. Zet je reisproduct uiterlijk de 10e stop bij een ophaalautomaat. Reis je toch? Dan krijg je een ov-schuld: geld dat je DUO moet betalen.",
+   "bronnen": [
+    "duoStop",
+    "duoOvschuld"
+   ]
+  },
+  {
+   "id": "studiefinanciering/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Fatma werkt veel uren in een winkel. Ze verdient zelf best goed. Waar hangt haar aanvullende beurs vooral van af?",
+   "opties": [
+    [
+     "a",
+     "Van haar eigen loon uit haar bijbaan"
+    ],
+    [
+     "b",
+     "Van wat haar ouders samen verdienen"
+    ],
+    [
+     "c",
+     "Van haar cijfers op het eindexamen"
+    ],
+    [
+     "d",
+     "Van de huur van haar nieuwe kamer"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was misschien zeker dat je eigen loon telt. Maar de aanvullende beurs hangt vooral af van het inkomen van je ouders. Ook het aantal broers en zussen telt mee.",
+   "bronnen": [
+    "duoAanvullend",
+    "roHo"
+   ]
+  },
+  {
+   "id": "studiefinanciering/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Daan kreeg 8 maanden aanvullende beurs voor het hbo. Hij haalt daarna geen diploma. Welk deel wordt toch een gift?",
+   "opties": [
+    [
+     "a",
+     "Niets, alles moet hij terugbetalen"
+    ],
+    [
+     "b",
+     "Alles, want een beurs is altijd gratis"
+    ],
+    [
+     "c",
+     "De eerste 5 maanden aanvullende beurs"
+    ],
+    [
+     "d",
+     "Alleen de laatste 3 maanden van de beurs"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een gift is geld dat je niet terugbetaalt. De eerste 5 maanden aanvullende beurs zijn altijd een gift. De rest wordt pas een gift met een diploma binnen 10 jaar.",
+   "bronnen": [
+    "duoGift",
+    "roHo"
+   ]
+  },
+  {
+   "id": "studiefinanciering/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "route-18 C3",
+    "waarom": "zelfde geval: studiefinanciering stopt voor 1 februari"
+   },
+   "vraag": "Ilse begon in september aan haar eerste studie op het hbo. Haar studiefinanciering stopt per 1 december. Wat geldt voor haar beurs van dit jaar?",
+   "opties": [
+    [
+     "a",
+     "Alles terugbetalen, want ze heeft geen diploma"
+    ],
+    [
+     "b",
+     "De helft terugbetalen, want ze stopte halverwege"
+    ],
+    [
+     "c",
+     "Alles terugbetalen, maar dan zonder rente"
+    ],
+    [
+     "d",
+     "Meestal niet terugbetalen, onder voorwaarden"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je was misschien zeker: geen diploma, dus terugbetalen. Maar stopt je studiefinanciering in je 1e jaar voor 1 februari? Dan betaal je de beurs en het reisproduct van dat jaar meestal niet terug. Er gelden voorwaarden.",
+   "bronnen": [
+    "duoEerstejaars"
+   ]
+  },
+  {
+   "id": "studiefinanciering/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Bas schrijft zich op 15 maart uit voor zijn studie. Mag hij in april nog reizen met zijn studentenreisproduct?",
+   "opties": [
+    [
+     "a",
+     "Ja, tot het einde van het studiejaar"
+    ],
+    [
+     "b",
+     "Nee, hij zet het uiterlijk 10 april stop"
+    ],
+    [
+     "c",
+     "Ja, zolang zijn ov-kaart nog gewoon werkt"
+    ],
+    [
+     "d",
+     "Ja, als hij in april nog lessen bezoekt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was misschien zeker dat het mag zolang je kaart werkt. Maar vanaf de 1e van de maand na het uitschrijven reis je er niet meer mee. Uiterlijk de 10e zet je het stop. Reis je toch? Dan krijg je een ov-schuld: geld dat je DUO moet betalen.",
+   "bronnen": [
+    "duoStop",
+    "duoOvschuld"
+   ]
+  },
+  {
+   "id": "studiefinanciering/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Daan doet een hbo-studie van 4 jaar. Hij krijgt een basisbeurs en leent ook elke maand bij DUO. Hij haalt zijn diploma na 6 jaar.",
+   "vraag": "Wat moet Daan later terugbetalen?",
+   "opties": [
+    [
+     "a",
+     "Niets, want zijn diploma kwam binnen de 10 jaar"
+    ],
+    [
+     "b",
+     "Zijn lening, met rente, maar niet zijn basisbeurs"
+    ],
+    [
+     "c",
+     "Zijn basisbeurs, want hij deed langer dan 4 jaar"
+    ],
+    [
+     "d",
+     "Alleen de helft van zijn lening, zonder rente"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Haal je je diploma binnen 10 jaar? Dan wordt je basisbeurs een gift. Een lening betaal je altijd terug, met rente. Ook met een diploma.",
+   "bronnen": [
+    "duoGift",
+    "roHo"
+   ]
+  },
+  {
+   "id": "studiefinanciering/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Yara stopt op 15 maart met haar hbo-studie. Ze zet haar studiefinanciering stop in Mijn DUO. Haar reisproduct wil ze houden tot de zomer.",
+   "vraag": "Wat geldt voor haar studentenreisproduct?",
+   "opties": [
+    [
+     "a",
+     "Ze mag reizen tot het einde van het studiejaar"
+    ],
+    [
+     "b",
+     "Ze mag ermee reizen zolang haar kaart werkt"
+    ],
+    [
+     "c",
+     "Vanaf 1 april mag ze er niet meer mee reizen"
+    ],
+    [
+     "d",
+     "Ze mag nog drie maanden reizen na haar stop"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je reisproduct hoort bij je studiefinanciering. Stop je? Vanaf de 1e van de volgende maand mag je er niet meer mee reizen. Zet het uiterlijk op de 10e stop. Reis je toch? Dan krijg je een ov-schuld: geld dat je DUO moet betalen.",
+   "bronnen": [
+    "duoStop",
+    "duoOvschuld"
+   ]
+  },
+  {
+   "id": "studiefinanciering/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Bilal gaat bij zijn tante wonen, in de stad van zijn opleiding. Hij schrijft zich bij de gemeente in op haar adres. Hij woont en slaapt daar echt.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Is Bilal voor DUO meestal uitwonend?",
+   "opties": [
+    [
+     "a",
+     "Ja, want hij staat op een ander adres en woont daar"
+    ],
+    [
+     "b",
+     "Nee, want hij woont bij familie en niet op een kamer"
+    ],
+    [
+     "c",
+     "Nee, want hij heeft geen eigen huurcontract getekend"
+    ],
+    [
+     "d",
+     "Ja, maar pas na een jaar op dat nieuwe adres"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Uitwonend ben je meestal als je bij de gemeente op een ander adres staat dan je ouders. En je woont daar ook echt. Een kamer of huurcontract is niet de regel. Zet je woonsituatie wel zelf in Mijn DUO.",
+   "bronnen": [
+    "duoUitwonend",
+    "wsf15"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "waar",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar studiefinanciering vraag je aan bij DUO, in Mijn DUO met DigiD. Logisch dat je aan Studielink dacht, want daar meld je je aan voor je opleiding.",
+   "bron": "duoAanvragen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "reizen",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar bij DUO vraag je het studentenreisproduct aan. Een ov-kaart ken je al, maar het reisproduct zet je er pas later op.",
+   "bron": "duoReisAanvragen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "soorten",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar je kiest een weekabonnement of een weekendabonnement. Een maandabonnement klinkt logisch, want je beurs krijg je ook per maand.",
+   "bron": "duoOv",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "uitbedrag",
+   "foutAntwoord": "134,45",
+   "tekst": "Je was zeker, maar uitwonend krijg je in 2027 € 335,10 per maand. Het andere bedrag in de tabel hoort bij thuiswonend: je woont dan bij je ouders.",
+   "bron": "duoBedragen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "verschil",
+   "foutAntwoord": "469,55",
+   "tekst": "Je was zeker, maar 'meer dan' vraagt om een minsom: € 335,10 min € 134,45 is € 200,65. Twee bedragen optellen voelt snel goed, maar dan reken je het totaal uit.",
+   "bron": "duoBedragen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "wanneer",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar DUO kijkt naar je adres bij de gemeente, en of je daar echt woont. Een huurcontract lijkt genoeg, maar DUO krijgt je adres van de gemeente.",
+   "bron": "duoUitwonend",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "ouders",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar de aanvullende beurs hangt vooral af van het inkomen van je ouders. Ook het aantal broers en zussen telt mee. Je eigen bijbaan voelt belangrijk, maar het gaat vooral om je ouders.",
+   "bron": "duoAanvullend",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "hoogstens",
+   "foutAntwoord": "335,10",
+   "tekst": "Je was zeker, maar de aanvullende beurs is vanaf september 2027 hoogstens € 507,10 per maand. Het bedrag van de basisbeurs zit nog vers in je hoofd, dat snap ik.",
+   "bron": "duoBedragen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "lening",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar de basisbeurs wordt een gift als je op tijd je diploma haalt. Een lening betaal je altijd terug, met rente. Het woord 'beurs' laat het ook niet als een lening klinken.",
+   "bron": "duoGift",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "gift",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een lening en collegegeldkrediet betaal je altijd terug, met rente. Alleen de beurzen en het reisproduct worden een gift met een diploma binnen 10 jaar.",
+   "bron": "duoGift",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "mila",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar je reisproduct hoort bij je studiefinanciering. Stopt die, dan mag je vanaf de 1e van de volgende maand niet meer reizen. Anders krijg je een ov-schuld. Het studiejaar loopt nog, dus het voelt alsof je nog mag.",
+   "bron": "duoStop",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "termijn",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een diploma telt alleen als je het binnen 10 jaar haalt. Sem deed er 11 jaar over, dus hij betaalt terug. Een diploma voelt als genoeg, maar de tijd telt ook.",
+   "bron": "duoGift",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Doe het nu: zet DUO in je agenda",
+  "waarom": "Zo vraag je niet te laat aan. Je reisproduct krijg je niet achteraf, over de maanden die al voorbij zijn (duoAanvragen).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open samen de pagina van DUO over aanvragen. Zoek hoeveel weken voor je start DUO aanraadt. Log niet in.",
+    "url": "https://duo.nl/particulier/studiefinanciering/aanvragen.jsp",
+    "bron": "duoAanvragen",
+    "minuten": 2
+   },
+   {
+    "nr": 2,
+    "tekst": "Tel vanaf de startdatum van je opleiding 8 weken terug. Zet op die dag een herinnering in je telefoon: DUO aanvragen.",
+    "url": "",
+    "bron": "duoAanvragen",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Open de pagina over stopzetten. Lees wanneer je je reisproduct moet stopzetten als je stopt. Zo voorkom je een ov-schuld.",
+    "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
+    "bron": "duoStop",
+    "minuten": 2
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf op je briefje: vanavond thuis kijken of ik al een DigiD heb.",
+    "url": "",
+    "bron": "duoAanvragen",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Kijk mee op het scherm van je buur en schrijf de datum op je briefje. Nog geen DigiD? Schrijf op je briefje dat je thuis een DigiD gaat regelen, samen met iemand die je vertrouwt.",
+  "klaarZin": "Ik ga mijn studiefinanciering en reisproduct aanvragen in Mijn DUO op ...",
+  "controle": "hersteld en daarna gesteund"
+ }
+}

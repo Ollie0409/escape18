@@ -1,0 +1,1922 @@
+{
+ "nl": {
+  "lang": "nl",
+  "place": "Nederland",
+  "title": "Wat wil deze brief?",
+  "file": "nederland",
+  "lead": "De post van Sam. Vijf vragen. Eén hand.",
+  "fingers": [
+   "Van wie?",
+   "Wat doen?",
+   "Wanneer?",
+   "Echt?",
+   "Hulp?"
+  ],
+  "fingersLong": [
+   "Van wie is de brief?",
+   "Wat moet ik doen? Soms niets.",
+   "Op welke dag? Of vóór welke dag?",
+   "Is er iets vreemds? Haast, een code, je pincode? Zoek zelf het nummer op.",
+   "Wie kan mij helpen?"
+  ],
+  "ui": {
+   "pick": "Kies een brief",
+   "read": "Lees de brief",
+   "readTip": "Neem 1 minuut. Snap je een woord niet? Lees verder.",
+   "ask": "Begin met de vragen",
+   "show": "Toon het antwoord",
+   "next": "Volgende vraag",
+   "say": "Zeg het in één zin tegen je buur: wat doet Sam, en wanneer?",
+   "sayT": "In één zin",
+   "showSay": "Toon een voorbeeld",
+   "other": "Kies een andere brief",
+   "back": "Terug",
+   "full": "Volledig scherm",
+   "of": "van",
+   "q": "Vraag",
+   "letter": "Brief",
+   "good": "Goed",
+   "end": "Thuis",
+   "code": "Scan en betaal",
+   "easy": "Korte brieven",
+   "hard": "Moeilijke brieven: je hoeft niet alles te begrijpen",
+   "readTipHard": "Je hoeft niet elk woord te kennen. Zoek alleen de vijf antwoorden.",
+   "need": "Je had maar {a} van de {b} woorden nodig.",
+   "post": "Post van",
+   "where": "Waar staat het? Steek zoveel vingers op als het nummer. Lees dan de woorden voor.",
+   "fist": "Vuist: het staat er niet.",
+   "part": "Stuk",
+   "or_": "of",
+   "none": "Vuist: het staat er niet",
+   "short": "Vuist"
+  },
+  "home": "Wil je thuis oefenen? Stel de vijf vragen bij een brief of een mail. Het hoeft niet. Neem de brief niet mee naar school.",
+  "help": [
+   {
+    "text": "Hulp bij zaken met de overheid: Informatiepunt Digitale Overheid, in veel bibliotheken. Gratis.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/digitale-post/content/hulp-bij-digitalisering"
+   },
+   {
+    "text": "Denk je dat een bericht nep is? Bel de Fraudehelpdesk: 088 786 73 72.",
+    "url": "https://www.fraudehelpdesk.nl/"
+   }
+  ],
+  "sheet": {
+   "teacher": "Blad voor de docent",
+   "for": "Voor wie: ISK, NT2, vmbo, praktijkonderwijs en mbo niveau 1 en 2. Taal: ongeveer A2.",
+   "plan": [
+    "Kies één brief (10 minuten) of vier brieven (45 minuten). Begin met de korte brieven.",
+    "Leerlingen lezen eerst stil. Lees daarna de brief voor.",
+    "Stel de vraag: waar staat het? Iedereen steekt tegelijk zoveel vingers op als het nummer van het stuk. Een vuist betekent: het staat er niet. Laat daarna iemand de woorden voorlezen: een nummer kun je gokken.",
+    "Toon het antwoord. Op het bord kleurt de plek geel. Zijn er twee antwoorden? Laat ze het uitleggen.",
+    "Leerlingen zeggen in één zin wat Sam doet. Zelf zeggen is het belangrijkste deel."
+   ],
+   "privacy": "Vraag leerlingen niet om een eigen brief. Alle namen en afzenders zijn verzonnen: zeg dat vooraf. Niet iedereen heeft een bankrekening; het gaat om Sam.",
+   "key": "Antwoorden",
+   "pupil": "Schrijf het antwoord op. Onderstreep waar het staat.",
+   "words": "Woorden",
+   "mine": "In mijn taal",
+   "card": "Vijf vragen voor elke brief",
+   "sentence": "In één zin: wat doet Sam, en wanneer?",
+   "warn": "Brief 4 is nep, maar ziet er netjes uit en komt van dezelfde bank als brief 3. Dat is expres. Aan de buitenkant zie je het niet. Wel aan wat de brief vraagt.",
+   "hard": "Brief 5 tot en met 8 staan in echte brieventaal (B1 tot B2). Dat is de bedoeling: leerlingen leren dat ze niet alles hoeven te begrijpen. Deel het blad uit, want de letters op het bord zijn kleiner. Brief 5 is aan de ouders gericht: veel jongeren lezen brieven voor thuis. Brief 8 is nep. Vraag niet wie zelf zo'n brief kreeg. Deel brief 8 nooit los uit. Wie zich zorgen maakt, kan na de les bij u terecht.",
+   "made": "Verzonnen brief voor de les.",
+   "fit": "Sluit aan bij het lezen van zakelijke teksten op weg naar 1F en 2F: aanwijzingen begrijpen en weten wat je moet doen."
+  },
+  "note": "Concept, nog niet in een klas getest. Gemaakt met behulp van kunstmatige intelligentie (Claude van Anthropic). Van Escape 18. Licentie CC BY-NC-SA 4.0.",
+  "letters": [
+   {
+    "id": "tandarts",
+    "name": "De afspraak",
+    "from": "Tandartspraktijk De Linde",
+    "addr": "Dorpsstraat 12, Lindedorp",
+    "date": "1 maart 2027",
+    "to": "Sam de Wit",
+    "subject": "Uw afspraak",
+    "body": [
+     [
+      "hallo",
+      "Beste Sam de Wit,"
+     ],
+     [
+      "wat",
+      "U hebt een afspraak bij de tandarts."
+     ],
+     [
+      "dag",
+      "Dinsdag 9 maart 2027 om 10.20 uur."
+     ],
+     [
+      "niet",
+      "Kunt u niet komen? Bel dan uiterlijk maandag 8 maart om 10 uur. Belt u later? Dan betaalt u € 35."
+     ],
+     [
+      "mee",
+      "Kom 10 minuten eerder. Neem deze brief mee."
+     ],
+     [
+      "groet",
+      "Met vriendelijke groet, Tandartspraktijk De Linde"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "De naam staat boven en onder de brief.",
+      "ans": "De tandarts"
+     },
+     {
+      "m": [
+       "wat",
+       "mee"
+      ],
+      "w": "Sam heeft een afspraak, dus Sam gaat. Sam hoeft nu niets te betalen.",
+      "p": "Wat moet Sam doen?",
+      "ans": "Naar de tandarts gaan, met de brief"
+     },
+     {
+      "m": [
+       "dag"
+      ],
+      "w": "1 maart is de dag van de brief. 8 maart is de laatste dag om af te bellen.",
+      "p": "Wanneer is de afspraak?",
+      "ans": "Dinsdag 9 maart, 10.20 uur"
+     },
+     {
+      "m": [],
+      "w": "De naam van Sam staat erin. Er is geen code. Twijfel je? Zoek zelf het nummer en bel.",
+      "ans": "Er is niets vreemds",
+      "p": "Is er iets vreemds? Welk stuk?"
+     },
+     {
+      "m": [
+       "niet"
+      ],
+      "w": "Belt Sam later? Dan kost het € 35.",
+      "p": "Sam kan die dag niet. Waar staat wat Sam dan moet doen?",
+      "ans": "Bellen, uiterlijk maandag 8 maart om 10 uur"
+     }
+    ],
+    "say": "Sam gaat op dinsdag 9 maart om 10.20 uur naar de tandarts.",
+    "words": [
+     [
+      "de afspraak",
+      "een dag en een uur waarop iemand op je wacht"
+     ],
+     [
+      "uiterlijk maandag om 10 uur",
+      "om 10 uur mag het nog, later niet"
+     ],
+     [
+      "afbellen",
+      "bellen om te zeggen dat je niet komt"
+     ]
+    ]
+   },
+   {
+    "id": "sportpas",
+    "name": "Het papier dat mist",
+    "from": "Gemeente Lindedorp, Sport en Jeugd",
+    "addr": "Raadhuisplein 1, Lindedorp",
+    "date": "2 maart 2027",
+    "to": "Sam de Wit",
+    "subject": "Uw aanvraag voor een sportpas",
+    "body": [
+     [
+      "hallo",
+      "Beste Sam de Wit,"
+     ],
+     [
+      "wat",
+      "U hebt een sportpas aangevraagd. Wij missen nog één papier: een bewijs van inschrijving van uw school."
+     ],
+     [
+      "dag",
+      "Stuur ons het bewijs vóór 19 maart 2027."
+     ],
+     [
+      "hoe",
+      "Dat kan met de post. U kunt het ook afgeven op het gemeentehuis."
+     ],
+     [
+      "gevolg",
+      "Is het papier te laat? Dan stoppen wij met uw aanvraag. U moet dan opnieuw beginnen."
+     ],
+     [
+      "groet",
+      "Met vriendelijke groet, Gemeente Lindedorp"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "De brief gaat over sport en school. Maar de gemeente stuurt hem.",
+      "ans": "De gemeente"
+     },
+     {
+      "m": [
+       "wat",
+       "dag"
+      ],
+      "w": "De gemeente mist nog één papier. Dat stuurt Sam op.",
+      "p": "Wat moet Sam doen?",
+      "ans": "Een bewijs van school sturen"
+     },
+     {
+      "m": [
+       "dag"
+      ],
+      "w": "Let op het woord vóór. Vóór 19 maart betekent: 19 maart is al te laat.",
+      "p": "Wat is de laatste dag voor het bewijs?",
+      "ans": "18 maart is de laatste dag"
+     },
+     {
+      "m": [],
+      "w": "Sam heeft de sportpas zelf aangevraagd. De brief vraagt geen geld en geen code.",
+      "ans": "Er is niets vreemds",
+      "p": "Is er iets vreemds? Welk stuk?"
+     },
+     {
+      "m": [
+       "hoe"
+      ],
+      "w": "Heeft Sam het bewijs nog niet? De school kan het maken.",
+      "p": "Sam heeft geen postzegel. Waar staat hoe het ook kan?",
+      "ans": "Het papier afgeven op het gemeentehuis"
+     }
+    ],
+    "say": "Sam stuurt vóór 19 maart een bewijs van school naar de gemeente.",
+    "words": [
+     [
+      "de aanvraag",
+      "je vraagt officieel om iets"
+     ],
+     [
+      "het bewijs",
+      "een papier waarop staat dat iets waar is"
+     ],
+     [
+      "missen",
+      "iets is er nog niet"
+     ]
+    ]
+   },
+   {
+    "id": "overzicht",
+    "name": "Het overzicht",
+    "from": "Lindebank",
+    "addr": "Markt 4, Lindedorp",
+    "date": "3 maart 2027",
+    "to": "Sam de Wit",
+    "subject": "Uw spaarrekening in 2026",
+    "body": [
+     [
+      "hallo",
+      "Beste Sam de Wit,"
+     ],
+     [
+      "wat",
+      "Dit is een overzicht. Het is alleen informatie."
+     ],
+     [
+      "bedrag",
+      "Op 31 december 2026 stond er € 212,40 op uw spaarrekening. In 2026 kreeg u € 3,10 rente."
+     ],
+     [
+      "doen",
+      "U hoeft niets te doen. Bewaar dit overzicht."
+     ],
+     [
+      "fout",
+      "Klopt er iets niet? Laat het ons weten."
+     ],
+     [
+      "groet",
+      "Met vriendelijke groet, Lindebank"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Lindebank is een bank. Dat zie je ook aan het woord spaarrekening.",
+      "ans": "De bank"
+     },
+     {
+      "m": [
+       "doen"
+      ],
+      "w": "Er staan bedragen in de brief. Toch hoeft Sam niets te betalen.",
+      "p": "Wat moet Sam doen?",
+      "ans": "De brief bewaren"
+     },
+     {
+      "m": [],
+      "w": "Er staan wel datums in de brief. Maar op die dagen hoeft Sam niets te doen.",
+      "p": "Vóór welke dag moet Sam iets doen?",
+      "ans": "Er is geen laatste dag"
+     },
+     {
+      "m": [],
+      "w": "De bank vraagt niets: geen geld, geen code en geen pincode.",
+      "ans": "Er is niets vreemds",
+      "p": "Is er iets vreemds? Welk stuk?"
+     },
+     {
+      "m": [
+       "fout"
+      ],
+      "w": "Zoek het nummer zelf op. Gebruik geen nummer uit een sms.",
+      "p": "Sam snapt het bedrag niet. Waar staat wat Sam kan doen?",
+      "ans": "De bank bellen"
+     }
+    ],
+    "say": "Sam hoeft niets te doen. Sam bewaart de brief.",
+    "words": [
+     [
+      "het overzicht",
+      "een lijst van wat er was"
+     ],
+     [
+      "de rente",
+      "geld dat je van de bank krijgt voor sparen"
+     ],
+     [
+      "bewaren",
+      "niet weggooien"
+     ]
+    ]
+   },
+   {
+    "id": "bankpas",
+    "name": "De bankpas",
+    "fake": true,
+    "from": "Lindebank",
+    "addr": "Markt 4, Lindedorp",
+    "date": "5 maart 2027",
+    "to": "Sam de Wit",
+    "subject": "Uw bankpas",
+    "body": [
+     [
+      "hallo",
+      "Beste Sam de Wit,"
+     ],
+     [
+      "wat",
+      "Uw bankpas stopt binnenkort. Wij moeten uw gegevens controleren."
+     ],
+     [
+      "gevolg",
+      "Doet u niets? Dan kunt u niet meer betalen met uw pas."
+     ],
+     [
+      "code",
+      "Scan de code. Vul uw pasnummer en uw pincode in."
+     ],
+     [
+      "dag",
+      "Doe dit binnen 3 dagen."
+     ],
+     [
+      "groet",
+      "Met vriendelijke groet, Lindebank"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Iedereen kan een naam op een brief zetten. Dat weet je dus nog niet.",
+      "ans": "Lindebank. Maar is dat zeker?",
+      "p": "Welke naam staat er?"
+     },
+     {
+      "p": "Wat wil de brief van Sam?",
+      "m": [
+       "code"
+      ],
+      "w": "Met de pincode kan iemand anders bij het geld van Sam.",
+      "ans": "De pincode van Sam"
+     },
+     {
+      "p": "Hoeveel tijd krijgt Sam van de brief?",
+      "m": [
+       "dag"
+      ],
+      "w": "Haast en dreigen zijn vaak een teken van nep. Ook als de brief er netjes uitziet.",
+      "ans": "3 dagen. Sam controleert eerst."
+     },
+     {
+      "m": [
+       "code",
+       "dag",
+       "gevolg"
+      ],
+      "w": "Een bank vraagt nooit om je pincode. Niet in een brief, niet in een mail en niet aan de telefoon.",
+      "ans": "Er is iets vreemds",
+      "p": "Is er iets vreemds? Welk stuk?"
+     },
+     {
+      "p": "Staat er een nummer dat Sam kan vertrouwen?",
+      "m": [],
+      "w": "Gebruik nooit een nummer of een code uit de brief. Heeft Sam al iets ingevuld? Bel dan meteen de bank.",
+      "ans": "Nee. Sam zoekt zelf het nummer van de bank."
+     }
+    ],
+    "say": "Sam geeft de pincode niet. Sam belt zelf de bank.",
+    "words": [
+     [
+      "de pincode",
+      "het geheime getal van je bankpas"
+     ],
+     [
+      "invullen",
+      "iets op een formulier schrijven"
+     ],
+     [
+      "controleren",
+      "kijken of iets klopt"
+     ]
+    ]
+   },
+   {
+    "id": "gesprek",
+    "level": 2,
+    "name": "Het gesprek op school",
+    "from": "Lindecollege",
+    "addr": "Schoolstraat 20, Lindedorp",
+    "date": "8 maart 2027",
+    "to": "Aan de ouders of verzorgers van Sam de Wit",
+    "subject": "Aanwezigheid van Sam vanaf januari 2027",
+    "body": [
+     [
+      "hallo",
+      "Geachte ouders of verzorgers,"
+     ],
+     [
+      "x1",
+      "Uit onze administratie blijkt dat Sam de afgelopen maanden negen lesuren afwezig was, zonder dat wij daarvan een melding ontvingen. Wij willen graag samen met u en Sam bespreken hoe wij dit in de toekomst kunnen voorkomen."
+     ],
+     [
+      [
+       "wat",
+       "Daarom nodigen wij u uit voor een gesprek."
+      ],
+      [
+       "dag",
+       "Dit vindt plaats op donderdag 18 maart 2027 om 15.45 uur in lokaal 104."
+      ]
+     ],
+     [
+      "x2",
+      "Mocht de afwezigheid inmiddels verklaard zijn, dan kunt u dit tijdens het gesprek toelichten."
+     ],
+     [
+      "bevestig",
+      "Wij verzoeken u uiterlijk maandag 15 maart telefonisch of per e-mail aan mevrouw Vermeer, de mentor van Sam, te bevestigen dat u aanwezig zult zijn."
+     ],
+     [
+      "niet",
+      "Bent u op dat moment verhinderd? Neem dan contact op met mevrouw Vermeer om een ander tijdstip af te spreken."
+     ],
+     [
+      "groet",
+      "Hoogachtend, J. Bakker, Lindecollege"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Lindecollege is een school. Dat zie je ook aan woorden zoals lesuren en mentor.",
+      "ans": "De school van Sam"
+     },
+     {
+      "p": "Wat moeten de ouders van Sam doen?",
+      "m": [
+       "wat",
+       "bevestig"
+      ],
+      "w": "Er zijn twee dingen: eerst bevestigen, daarna naar het gesprek gaan.",
+      "ans": "Laten weten dat ze komen, en dan komen"
+     },
+     {
+      "p": "Wanneer is het gesprek?",
+      "m": [
+       "dag"
+      ],
+      "w": "15 maart is de laatste dag om te bevestigen.",
+      "ans": "Donderdag 18 maart, 15.45 uur"
+     },
+     {
+      "m": [],
+      "w": "De brief noemt de mentor van Sam. Er is geen code en de school vraagt geen geld.",
+      "ans": "Er is niets vreemds",
+      "p": "Is er iets vreemds? Welk stuk?"
+     },
+     {
+      "p": "De ouders van Sam moeten dan werken. Waar staat wat ze kunnen doen?",
+      "m": [
+       "niet"
+      ],
+      "w": "Verhinderd zijn betekent: je kunt niet komen. Dan maak je een nieuwe afspraak.",
+      "ans": "Mevrouw Vermeer vragen om een andere tijd"
+     }
+    ],
+    "say": "Sam geeft de brief aan de ouders. Zij bevestigen uiterlijk 15 maart en komen op 18 maart, met Sam.",
+    "words": [
+     [
+      "verhinderd zijn",
+      "niet kunnen komen"
+     ],
+     [
+      "bevestigen",
+      "zeggen: ja, het klopt, ik kom"
+     ],
+     [
+      "wij verzoeken u",
+      "wij vragen u"
+     ]
+    ]
+   },
+   {
+    "id": "bibliotheek",
+    "level": 2,
+    "name": "De gratis pas stopt",
+    "from": "Bibliotheek Lindedorp",
+    "addr": "Parkweg 3, Lindedorp",
+    "date": "9 maart 2027",
+    "to": "Sam de Wit",
+    "subject": "Beëindiging van uw gratis jeugdlidmaatschap",
+    "body": [
+     [
+      "hallo",
+      "Geachte Sam de Wit,"
+     ],
+     [
+      "einde",
+      "U maakt op dit moment gebruik van een gratis jeugdlidmaatschap. Omdat u dit jaar 18 wordt, eindigt dit lidmaatschap op 30 april 2027."
+     ],
+     [
+      [
+       "x1",
+       "De bijdrage voor volwassenen bedraagt € 24 per jaar. U ontvangt hiervoor in mei een afzonderlijke factuur."
+      ],
+      [
+       "geld",
+       "U hoeft nu dus nog niets te betalen."
+      ]
+     ],
+     [
+      [
+       "wat",
+       "Indien u na 30 april lid wilt blijven, dient u het bijgevoegde formulier volledig ingevuld en ondertekend in te leveren."
+      ],
+      [
+       "dag",
+       "Wij ontvangen het formulier graag uiterlijk 16 april 2027 aan de balie."
+      ]
+     ],
+     [
+      "hulp",
+      "Hebt u hulp nodig bij het invullen? Onze medewerkers helpen u graag."
+     ],
+     [
+      [
+       "niets",
+       "Ontvangen wij geen formulier, dan wordt uw lidmaatschap automatisch beëindigd."
+      ],
+      [
+       "x2",
+       "Wij verzoeken u in dat geval geleende materialen tijdig terug te brengen."
+      ]
+     ],
+     [
+      "groet",
+      "Met vriendelijke groet, Bibliotheek Lindedorp"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "De naam staat boven en onder de brief.",
+      "ans": "De bibliotheek"
+     },
+     {
+      "p": "Sam wil lid blijven. Wat moet Sam nu doen?",
+      "m": [
+       "wat"
+      ],
+      "w": "Betalen komt later. Doet Sam niets, dan stopt het lidmaatschap.",
+      "ans": "Het formulier invullen en inleveren"
+     },
+     {
+      "p": "Wat is de laatste dag voor het formulier?",
+      "m": [
+       "dag"
+      ],
+      "w": "Op 30 april stopt de gratis pas. Het formulier moet er eerder zijn.",
+      "ans": "16 april"
+     },
+     {
+      "m": [],
+      "w": "Sam is lid van deze bibliotheek. De brief vraagt nu geen geld en geen code.",
+      "ans": "Er is niets vreemds",
+      "p": "Is er iets vreemds? Welk stuk?"
+     },
+     {
+      "p": "Sam snapt het formulier niet. Wie biedt hulp aan?",
+      "m": [
+       "hulp"
+      ],
+      "w": "De bibliotheek biedt de hulp aan. Dat staat in de brief.",
+      "ans": "De medewerkers van de bibliotheek"
+     }
+    ],
+    "say": "Sam levert uiterlijk 16 april het formulier in bij de bibliotheek.",
+    "words": [
+     [
+      "indien",
+      "als"
+     ],
+     [
+      "u dient",
+      "u moet"
+     ],
+     [
+      "beëindigen",
+      "stoppen"
+     ]
+    ]
+   },
+   {
+    "id": "herinnering",
+    "level": 2,
+    "name": "De herinnering",
+    "from": "Tandartspraktijk De Linde",
+    "addr": "Dorpsstraat 12, Lindedorp",
+    "date": "12 april 2027",
+    "to": "Sam de Wit",
+    "subject": "Betalingsherinnering factuur 2027-0318",
+    "body": [
+     [
+      "hallo",
+      "Geachte Sam de Wit,"
+     ],
+     [
+      [
+       "x1",
+       "Tot op heden hebben wij uw betaling niet ontvangen."
+      ],
+      [
+       "wat",
+       "Wij verzoeken u het openstaande bedrag van € 35 uiterlijk 26 april 2027 over te maken."
+      ],
+      [
+       "x2",
+       "Het rekeningnummer vindt u op de eerder toegezonden factuur."
+      ]
+     ],
+     [
+      "waarom",
+      "Op 9 maart 2027 had u een afspraak in onze praktijk. U bent niet verschenen en wij hebben geen tijdige afzegging ontvangen. Hiervoor brachten wij u € 35 in rekening."
+     ],
+     [
+      "hulp",
+      "Kunt u het bedrag niet in één keer voldoen? Neem dan vóór 26 april contact met ons op, zodat wij samen een oplossing kunnen zoeken."
+     ],
+     [
+      "betaald",
+      "Hebt u inmiddels betaald? Dan kunt u deze herinnering als niet verzonden beschouwen."
+     ],
+     [
+      "x3",
+      "Wij vertrouwen erop u hiermee voldoende te hebben geïnformeerd."
+     ],
+     [
+      "groet",
+      "Met vriendelijke groet, Tandartspraktijk De Linde"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "De naam staat boven en onder de brief.",
+      "ans": "De tandarts"
+     },
+     {
+      "p": "Sam heeft nog niet betaald. Wat moet Sam doen?",
+      "m": [
+       "wat"
+      ],
+      "w": "Sam ging niet naar de afspraak en belde niet af. Daarom kost het € 35.",
+      "ans": "€ 35 betalen"
+     },
+     {
+      "p": "Wat is de laatste dag om te betalen?",
+      "m": [
+       "wat"
+      ],
+      "w": "Uiterlijk 26 april betekent: 26 april mag nog.",
+      "ans": "26 april"
+     },
+     {
+      "m": [],
+      "w": "De brief vraagt geen code en stuurt geen betaallink. Klopt de reden niet? Zeg dat dan vóór 26 april, liefst per mail.",
+      "ans": "Er is niets vreemds",
+      "p": "Is er iets vreemds? Welk stuk?"
+     },
+     {
+      "p": "Sam heeft nu geen € 35. Waar staat wat Sam kan doen?",
+      "m": [
+       "hulp"
+      ],
+      "w": "De tandarts wil samen een oplossing zoeken. Wachten kan extra geld kosten.",
+      "ans": "Vóór 26 april contact opnemen"
+     }
+    ],
+    "say": "Sam betaalt uiterlijk 26 april € 35. Lukt dat niet, dan belt Sam op tijd.",
+    "words": [
+     [
+      "het openstaande bedrag",
+      "het geld dat je nog moet betalen"
+     ],
+     [
+      "voldoen",
+      "betalen"
+     ],
+     [
+      "als niet verzonden beschouwen",
+      "al betaald? Dan hoef je niets te doen"
+     ]
+    ]
+   },
+   {
+    "id": "bijbaan",
+    "level": 2,
+    "fake": true,
+    "name": "De bijbaan",
+    "from": "Linde Finance Partners",
+    "addr": "",
+    "date": "13 april 2027",
+    "to": "Sam de Wit",
+    "subject": "Flexibele bijbaan: € 200 per week",
+    "body": [
+     [
+      "hallo",
+      "Beste Sam de Wit,"
+     ],
+     [
+      "x1",
+      "Wij hebben uw profiel op sociale media gezien en nodigen u uit om deel te nemen aan ons partnerprogramma voor jongeren."
+     ],
+     [
+      [
+       "dag",
+       "Wegens grote belangstelling verzoeken wij u vandaag nog te reageren."
+      ],
+      [
+       "geheim",
+       "Wij vragen u deze samenwerking vertrouwelijk te behandelen."
+      ]
+     ],
+     [
+      [
+       "x2",
+       "Uw werkzaamheden zijn eenvoudig."
+      ],
+      [
+       "wat",
+       "Onze klanten maken bedragen over naar uw bankrekening. U stuurt deze door naar een rekening die wij u noemen."
+      ],
+      [
+       "x3",
+       "Van elk bedrag mag u 10 procent houden."
+      ]
+     ],
+     [
+      "foto",
+      "Om te kunnen starten, ontvangen wij graag een foto van uw bankpas."
+     ],
+     [
+      "groet",
+      "Met vriendelijke groet, Linde Finance Partners"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Er staat geen adres en geen naam van een persoon. Dat weet je dus nog niet.",
+      "ans": "Linde Finance Partners. Maar is dat een echt bedrijf?",
+      "p": "Welke naam staat er?"
+     },
+     {
+      "p": "Wat moet Sam voor dit bedrijf doen?",
+      "m": [
+       "wat"
+      ],
+      "w": "Dat is geen gewone baan. Het geld kan gestolen zijn.",
+      "ans": "Geld van anderen doorsturen"
+     },
+     {
+      "p": "Hoeveel tijd krijgt Sam van de brief?",
+      "m": [
+       "dag"
+      ],
+      "w": "Haast is vaak een teken van nep. Neem eerst de tijd.",
+      "ans": "Vandaag nog. Sam antwoordt niet."
+     },
+     {
+      "m": [
+       "wat",
+       "foto",
+       "geheim"
+      ],
+      "w": "Geld doorsturen, een foto van je pas en geheim houden. Doe je mee? Dan kun je zelf straf krijgen.",
+      "ans": "Er is iets vreemds",
+      "p": "Is er iets vreemds? Welk stuk?"
+     },
+     {
+      "p": "Sam stuurde al een foto van de bankpas. Staat er wie kan helpen?",
+      "m": [],
+      "w": "Zoek zelf het nummer van de bank. Vertel het iemand die je vertrouwt. Hulp vragen mag altijd.",
+      "ans": "Nee. Sam belt meteen de bank."
+     }
+    ],
+    "say": "Sam antwoordt niet en laat de brief aan iemand zien.",
+    "words": [
+     [
+      "deelnemen",
+      "meedoen"
+     ],
+     [
+      "vertrouwelijk",
+      "geheim: vertel het niet"
+     ],
+     [
+      "uw werkzaamheden",
+      "uw werk"
+     ]
+    ]
+   }
+  ],
+  "maker": {
+   "title": "Maak je eigen brieflesje",
+   "lead": "Plak een brief. Wijs de vijf antwoorden aan. Klaar voor het bord en de printer.",
+   "warn": "Gebruik geen brief van een leerling of een ouder. Haal namen, adressen, geboortedatum, BSN, rekeningnummer en kenmerk weg. Deze pagina verstuurt niets.",
+   "s1": "1. Plak of typ de brief",
+   "s2": "2. Selecteer een stuk van de brief en klik op de vraag",
+   "s2tip": "Selecteer met de muis of met Shift en de pijltjes. Staat het antwoord niet in de brief? Laat de vraag leeg: dan is het een vuist.",
+   "s3": "3. Gebruiken",
+   "ph": "Beste Sam,\n\nU hebt een afspraak op dinsdag 9 maart om 10.20 uur.\n...",
+   "lock": "Klaar met typen",
+   "edit": "Tekst aanpassen",
+   "none": "niet in de brief",
+   "clear": "Wis",
+   "board": "Toon op het bord",
+   "print": "Print het leerlingblad",
+   "sel": "Selecteer eerst een stuk van de brief.",
+   "long": "De brief is lang. Op het bord worden de letters klein: deel het blad uit.",
+   "close": "Sluiten",
+   "example": "Vul een voorbeeld in",
+   "s3tip": "De stukken krijgen vanzelf een nummer: elke regel is een stuk. Bewaar je brief als bestand, dan kun je hem later weer openen.",
+   "save": "Bewaar als bestand",
+   "open": "Open bestand",
+   "bad": "Dit bestand is geen bewaarde brief.",
+   "over": "Je eigen tekst verdwijnt. Klik nog een keer om door te gaan."
+  }
+ },
+ "vl": {
+  "base": "nl",
+  "_": "Dezelfde brieven. Alleen deze woorden en de hulp zijn anders: dat is de hele landlaag.",
+  "set": {
+   "place": "Vlaanderen",
+   "file": "vlaanderen",
+   "help": [
+    {
+     "text": "Vraag over de Vlaamse overheid? Bel gratis 1700. Digitale hulp vind je in een digibank in je buurt.",
+     "url": "https://digibanken.vlaanderen.be/"
+    },
+    {
+     "text": "Denk je dat een bericht nep is? Kijk op safeonweb.be wat je kunt doen.",
+     "url": "https://safeonweb.be/nl"
+    }
+   ]
+  },
+  "replace": [
+   [
+    "Raadhuisplein 1",
+    "Gemeenteplein 1"
+   ],
+   [
+    "Markt 4,",
+    "Kerkstraat 4,"
+   ],
+   [
+    "Sam de Wit",
+    "Sam Peeters"
+   ],
+   [
+    "ISK, NT2, vmbo, praktijkonderwijs en mbo niveau 1 en 2",
+    "OKAN, PAV en Nederlands in de arbeidsmarktfinaliteit, buso en NT2"
+   ],
+   [
+    "Blad voor de docent",
+    "Blad voor de leerkracht"
+   ],
+   [
+    "Snap je",
+    "Begrijp je"
+   ],
+   [
+    "snapt het",
+    "begrijpt het"
+   ],
+   [
+    "bankpas",
+    "bankkaart"
+   ],
+   [
+    "pasnummer",
+    "kaartnummer"
+   ],
+   [
+    "uw pas.",
+    "uw kaart."
+   ],
+   [
+    "Met vriendelijke groet,",
+    "Met vriendelijke groeten,"
+   ],
+   [
+    "de mentor van Sam",
+    "de klastitularis van Sam"
+   ],
+   [
+    "Lindecollege",
+    "Atheneum Lindedorp"
+   ],
+   [
+    "lesuren en mentor",
+    "lesuren en klastitularis"
+   ],
+   [
+    "foto van je pas",
+    "foto van je kaart"
+   ],
+   [
+    "Flexibele bijbaan",
+    "Flexibele studentenjob"
+   ],
+   [
+    "De bijbaan",
+    "De studentenjob"
+   ],
+   [
+    "geen gewone baan",
+    "geen gewone job"
+   ],
+   [
+    "BSN",
+    "rijksregisternummer"
+   ],
+   [
+    "zonder dat wij daarvan een melding ontvingen",
+    "zonder dat die afwezigheid gewettigd werd"
+   ],
+   [
+    "inmiddels",
+    "intussen"
+   ],
+   [
+    "Sluit aan bij het lezen van zakelijke teksten op weg naar 1F en 2F: aanwijzingen begrijpen en weten wat je moet doen.",
+    "Sluit aan bij de ontwikkelingsdoelen Nederlands voor nieuwkomers: brieven met mededelingen en formele correspondentie."
+   ]
+  ]
+ },
+ "de": {
+  "lang": "de",
+  "place": "Deutschland",
+  "title": "Was will dieser Brief?",
+  "file": "deutschland",
+  "lead": "Die Post von Sam. Fünf Fragen. Eine Hand.",
+  "fingers": [
+   "Von wem?",
+   "Was tun?",
+   "Wann?",
+   "Echt?",
+   "Hilfe?"
+  ],
+  "fingersLong": [
+   "Von wem ist der Brief?",
+   "Was muss ich tun? Manchmal nichts.",
+   "An welchem Tag? Oder bis zu welchem Tag?",
+   "Ist etwas komisch? Eile, ein Code, deine PIN? Such selbst die Nummer.",
+   "Wer kann mir helfen?"
+  ],
+  "ui": {
+   "pick": "Wähle einen Brief",
+   "read": "Lies den Brief",
+   "readTip": "Nimm dir 1 Minute. Ein Wort ist schwer? Lies weiter.",
+   "ask": "Mit den Fragen beginnen",
+   "show": "Antwort zeigen",
+   "next": "Nächste Frage",
+   "say": "Sag es in einem Satz: Was tut Sam, und wann?",
+   "sayT": "In einem Satz",
+   "showSay": "Beispiel zeigen",
+   "other": "Anderen Brief wählen",
+   "back": "Zurück",
+   "full": "Vollbild",
+   "of": "von",
+   "q": "Frage",
+   "letter": "Brief",
+   "good": "Richtig",
+   "end": "Zu Hause",
+   "code": "Scannen und zahlen",
+   "easy": "Kurze Briefe",
+   "hard": "Schwere Briefe: Du musst nicht alles verstehen",
+   "readTipHard": "Du musst nicht jedes Wort kennen. Such nur die fünf Antworten.",
+   "need": "Du hast nur {a} von {b} Wörtern gebraucht.",
+   "post": "Post vom",
+   "where": "Wo steht das? Zeigt so viele Finger wie die Nummer. Lest dann die Wörter vor.",
+   "fist": "Faust: Es steht nicht da.",
+   "part": "Teil",
+   "or_": "oder",
+   "none": "Faust: Es steht nicht da",
+   "short": "Faust"
+  },
+  "home": "Willst du zu Hause üben? Stell die fünf Fragen zu einem Brief oder einer Mail. Du musst nicht. Bring den Brief nicht mit in die Schule.",
+  "help": [
+   {
+    "text": "Bist du 12 bis 27 und neu in Deutschland oder aus einer Einwandererfamilie? Der Jugendmigrationsdienst (JMD) hilft kostenlos.",
+    "url": "https://www.jugendmigrationsdienste.de/"
+   },
+   {
+    "text": "Ist eine Mail vielleicht nicht echt? Frag die Verbraucherzentrale: verbraucherzentrale.nrw.",
+    "url": "https://www.verbraucherzentrale.nrw/"
+   }
+  ],
+  "sheet": {
+   "teacher": "Blatt für die Lehrkraft",
+   "for": "Für wen: Internationale Förderklassen, Ausbildungsvorbereitung und Deutsch in Klassen mit schwachen Lesern. Sprache: ungefähr A2.",
+   "plan": [
+    "Wählen Sie einen Brief (10 Minuten) oder vier Briefe (45 Minuten). Beginnen Sie mit den kurzen Briefen.",
+    "Die Klasse liest zuerst still. Danach lesen Sie den Brief vor.",
+    "Fragen Sie: Wo steht es? Alle zeigen gleichzeitig so viele Finger wie die Nummer des Teils. Eine Faust heißt: Es steht nicht da. Danach liest jemand die Wörter vor: Eine Nummer kann man raten.",
+    "Zeigen Sie die Antwort. An der Tafel wird die Stelle gelb. Gibt es zwei Antworten? Lassen Sie die Klasse erklären.",
+    "Alle sagen in einem Satz, was Sam tut. Selbst sprechen ist der wichtigste Teil."
+   ],
+   "privacy": "Bitten Sie niemanden um einen eigenen Brief. Alle Namen und Absender sind erfunden: Sagen Sie das vorher. Nicht alle haben ein Konto; es geht um Sam.",
+   "key": "Antworten",
+   "pupil": "Schreib die Antwort auf. Unterstreiche, wo sie steht.",
+   "words": "Wörter",
+   "mine": "In meiner Sprache",
+   "card": "Fünf Fragen für jeden Brief",
+   "sentence": "In einem Satz: Was tut Sam, und wann?",
+   "warn": "Brief 4 ist falsch, sieht aber gut aus und kommt von derselben Bank wie Brief 3. Das ist Absicht. Von außen sieht man es nicht. Aber man sieht es an dem, was der Brief will.",
+   "hard": "Brief 5 bis 8 sind in echter Briefsprache geschrieben (B1 bis B2). Das ist gewollt: Die Klasse lernt, dass man nicht alles verstehen muss. Teilen Sie das Blatt aus, denn die Schrift an der Tafel ist kleiner. Brief 5 geht an die Eltern: Viele Jugendliche lesen Briefe für ihre Familie. Brief 8 ist falsch. Fragen Sie nicht, wer selbst so einen Brief bekam. Teilen Sie Brief 8 nie einzeln aus. Wer sich Sorgen macht, kann nach der Stunde zu Ihnen kommen.",
+   "made": "Erfundener Brief für den Unterricht.",
+   "fit": "Diese Stunde übt, einen amtlichen Brief zu verstehen und den nächsten Schritt zu bestimmen."
+  },
+  "note": "Entwurf, noch nicht in einer Klasse getestet. Mit Hilfe von künstlicher Intelligenz erstellt (Claude von Anthropic). Von Escape 18. Lizenz CC BY-NC-SA 4.0.",
+  "letters": [
+   {
+    "id": "zahnarzt",
+    "name": "Der Termin",
+    "from": "Zahnarztpraxis Lindenhof",
+    "addr": "Dorfstraße 12, Lindendorf",
+    "date": "1. März 2027",
+    "to": "Sam Weber",
+    "subject": "Ihr Termin",
+    "body": [
+     [
+      "hallo",
+      "Guten Tag Sam Weber,"
+     ],
+     [
+      "wat",
+      "Sie haben einen Termin beim Zahnarzt."
+     ],
+     [
+      "dag",
+      "Dienstag, 9. März 2027, um 10:20 Uhr."
+     ],
+     [
+      "niet",
+      "Sie können nicht kommen? Dann rufen Sie spätestens am Montag, 8. März, bis 10 Uhr an. Rufen Sie später an? Dann zahlen Sie 35 €."
+     ],
+     [
+      "mee",
+      "Bitte kommen Sie 10 Minuten früher. Bringen Sie diesen Brief mit."
+     ],
+     [
+      "groet",
+      "Mit freundlichen Grüßen, Zahnarztpraxis Lindenhof"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Der Name steht oben und unten im Brief.",
+      "ans": "Vom Zahnarzt"
+     },
+     {
+      "m": [
+       "wat",
+       "mee"
+      ],
+      "w": "Sam hat einen Termin, also geht Sam hin. Sam muss jetzt nichts zahlen.",
+      "p": "Was muss Sam tun?",
+      "ans": "Zum Zahnarzt gehen, mit dem Brief"
+     },
+     {
+      "m": [
+       "dag"
+      ],
+      "w": "Am 1. März wurde der Brief geschrieben. Der 8. März ist der letzte Tag zum Absagen.",
+      "p": "Wann ist der Termin?",
+      "ans": "Dienstag, 9. März, 10:20 Uhr"
+     },
+     {
+      "m": [],
+      "w": "Sams Name steht darin. Es gibt keinen Code. Unsicher? Such selbst die Nummer und ruf an.",
+      "ans": "Hier ist nichts komisch",
+      "p": "Ist etwas komisch? Welcher Teil?"
+     },
+     {
+      "m": [
+       "niet"
+      ],
+      "w": "Ruft Sam später an? Dann kostet es 35 €.",
+      "p": "Sam kann nicht. Wo steht, was Sam dann tun muss?",
+      "ans": "Anrufen, spätestens am Montag, 8. März, bis 10 Uhr"
+     }
+    ],
+    "say": "Sam geht am Dienstag, 9. März, um 10:20 Uhr zum Zahnarzt.",
+    "words": [
+     [
+      "der Termin",
+      "ein Tag und eine Uhrzeit: Jemand wartet auf dich"
+     ],
+     [
+      "spätestens am Montag bis 10 Uhr",
+      "um 10 Uhr geht es noch, später nicht"
+     ],
+     [
+      "absagen",
+      "sagen, dass du nicht kommst"
+     ]
+    ]
+   },
+   {
+    "id": "sportpass",
+    "name": "Das Papier, das fehlt",
+    "from": "Stadt Lindendorf, Sportamt",
+    "addr": "Rathausplatz 1, Lindendorf",
+    "date": "2. März 2027",
+    "to": "Sam Weber",
+    "subject": "Ihr Antrag auf einen Sportpass",
+    "body": [
+     [
+      "hallo",
+      "Guten Tag Sam Weber,"
+     ],
+     [
+      "wat",
+      "Sie haben einen Sportpass beantragt. Uns fehlt noch ein Papier: eine Schulbescheinigung."
+     ],
+     [
+      "dag",
+      "Schicken Sie uns die Bescheinigung vor dem 19. März 2027."
+     ],
+     [
+      "hoe",
+      "Das geht mit der Post. Sie können das Papier auch im Rathaus abgeben."
+     ],
+     [
+      "gevolg",
+      "Kommt das Papier zu spät? Dann gilt Ihr Antrag nicht mehr. Sie müssen dann neu beginnen."
+     ],
+     [
+      "groet",
+      "Mit freundlichen Grüßen, Stadt Lindendorf"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Im Brief geht es um Sport und Schule. Aber die Stadt schickt ihn.",
+      "ans": "Von der Stadt"
+     },
+     {
+      "m": [
+       "wat",
+       "dag"
+      ],
+      "w": "Der Stadt fehlt noch ein Papier. Das schickt Sam.",
+      "p": "Was muss Sam tun?",
+      "ans": "Eine Schulbescheinigung schicken"
+     },
+     {
+      "m": [
+       "dag"
+      ],
+      "w": "Achte auf das Wort vor. Vor dem 19. März heißt: Am 19. März ist es schon zu spät.",
+      "p": "Was ist der letzte Tag für die Bescheinigung?",
+      "ans": "Der 18. März ist der letzte Tag"
+     },
+     {
+      "m": [],
+      "w": "Sam hat den Sportpass selbst beantragt. Der Brief will kein Geld und keinen Code.",
+      "ans": "Hier ist nichts komisch",
+      "p": "Ist etwas komisch? Welcher Teil?"
+     },
+     {
+      "m": [
+       "hoe"
+      ],
+      "w": "Hat Sam die Bescheinigung noch nicht? Die Schule kann sie schreiben.",
+      "p": "Sam hat keine Briefmarke. Wo steht, wie es auch geht?",
+      "ans": "Das Papier im Rathaus abgeben"
+     }
+    ],
+    "say": "Sam schickt vor dem 19. März eine Schulbescheinigung an die Stadt.",
+    "words": [
+     [
+      "der Antrag",
+      "du bittest offiziell um etwas"
+     ],
+     [
+      "die Bescheinigung",
+      "ein Papier, auf dem steht: Das stimmt"
+     ],
+     [
+      "fehlen",
+      "etwas ist noch nicht da"
+     ]
+    ]
+   },
+   {
+    "id": "uebersicht",
+    "name": "Die Übersicht",
+    "from": "Lindenbank",
+    "addr": "Marktstraße 4, Lindendorf",
+    "date": "3. März 2027",
+    "to": "Sam Weber",
+    "subject": "Ihr Sparkonto im Jahr 2026",
+    "body": [
+     [
+      "hallo",
+      "Guten Tag Sam Weber,"
+     ],
+     [
+      "wat",
+      "das ist eine Übersicht. Es ist nur eine Information."
+     ],
+     [
+      "bedrag",
+      "Am 31. Dezember 2026 waren 212,40 € auf Ihrem Sparkonto. Im Jahr 2026 haben Sie 3,10 € Zinsen bekommen."
+     ],
+     [
+      "doen",
+      "Sie müssen nichts tun. Heben Sie die Übersicht auf."
+     ],
+     [
+      "fout",
+      "Stimmt etwas nicht? Dann melden Sie sich bei uns."
+     ],
+     [
+      "groet",
+      "Mit freundlichen Grüßen, Lindenbank"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Lindenbank ist eine Bank. Das zeigt auch das Wort Sparkonto.",
+      "ans": "Von der Bank"
+     },
+     {
+      "m": [
+       "doen"
+      ],
+      "w": "Im Brief stehen Beträge. Trotzdem muss Sam nichts zahlen.",
+      "p": "Was muss Sam tun?",
+      "ans": "Den Brief aufheben"
+     },
+     {
+      "m": [],
+      "w": "Im Brief stehen der 3. März und der 31. Dezember. Aber an diesen Tagen muss Sam nichts tun.",
+      "p": "Bis zu welchem Tag muss Sam etwas tun?",
+      "ans": "Es gibt keinen letzten Tag"
+     },
+     {
+      "m": [],
+      "w": "Die Bank will nichts: kein Geld, keinen Code und keine PIN.",
+      "ans": "Hier ist nichts komisch",
+      "p": "Ist etwas komisch? Welcher Teil?"
+     },
+     {
+      "m": [
+       "fout"
+      ],
+      "w": "Such die Nummer selbst. Benutze keine Nummer aus einer SMS.",
+      "p": "Sam versteht den Betrag nicht. Wo steht, was Sam tun kann?",
+      "ans": "Die Bank anrufen"
+     }
+    ],
+    "say": "Sam muss nichts tun. Sam hebt den Brief auf.",
+    "words": [
+     [
+      "die Übersicht",
+      "eine Liste: Das war im letzten Jahr"
+     ],
+     [
+      "die Zinsen",
+      "Geld, das du von der Bank für das Sparen bekommst"
+     ],
+     [
+      "aufheben",
+      "nicht wegwerfen"
+     ]
+    ]
+   },
+   {
+    "id": "bankkarte",
+    "name": "Die Bankkarte",
+    "fake": true,
+    "from": "Lindenbank",
+    "addr": "Marktstraße 4, Lindendorf",
+    "date": "5. März 2027",
+    "to": "Sam Weber",
+    "subject": "Ihre Bankkarte",
+    "body": [
+     [
+      "hallo",
+      "Guten Tag Sam Weber,"
+     ],
+     [
+      "wat",
+      "Ihre Bankkarte läuft bald ab. Wir müssen Ihre Daten prüfen."
+     ],
+     [
+      "gevolg",
+      "Sie tun nichts? Dann können Sie nicht mehr mit der Karte bezahlen."
+     ],
+     [
+      "code",
+      "Scannen Sie den Code. Geben Sie Ihre Kartennummer und Ihre PIN ein."
+     ],
+     [
+      "dag",
+      "Machen Sie das in den nächsten 3 Tagen."
+     ],
+     [
+      "groet",
+      "Mit freundlichen Grüßen, Lindenbank"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Jeder kann einen Namen auf einen Brief schreiben. Das weißt du also noch nicht.",
+      "ans": "Lindenbank. Aber ist das sicher?",
+      "p": "Welcher Name steht da?"
+     },
+     {
+      "p": "Was will der Brief von Sam?",
+      "m": [
+       "code"
+      ],
+      "w": "Mit der PIN kann eine andere Person an das Geld von Sam kommen.",
+      "ans": "Die PIN von Sam"
+     },
+     {
+      "p": "Wie viel Zeit gibt der Brief Sam?",
+      "m": [
+       "dag"
+      ],
+      "w": "Eile und Drohungen sind oft ein Zeichen für Betrug. Auch wenn der Brief gut aussieht.",
+      "ans": "3 Tage. Sam prüft zuerst."
+     },
+     {
+      "m": [
+       "code",
+       "dag",
+       "gevolg"
+      ],
+      "w": "Eine Bank fragt nie nach deiner PIN. Nicht im Brief, nicht in einer Mail und nicht am Telefon.",
+      "ans": "Hier ist etwas komisch",
+      "p": "Ist etwas komisch? Welcher Teil?"
+     },
+     {
+      "p": "Steht da eine Nummer, der Sam vertrauen kann?",
+      "m": [],
+      "w": "Benutze nie eine Nummer oder einen Code aus dem Brief. Hat Sam schon etwas eingegeben? Dann sofort die Bank anrufen.",
+      "ans": "Nein. Sam sucht selbst die Nummer der Bank."
+     }
+    ],
+    "say": "Sam gibt die PIN nicht weiter. Sam ruft selbst die Bank an.",
+    "words": [
+     [
+      "die PIN",
+      "die geheime Nummer deiner Bankkarte"
+     ],
+     [
+      "eingeben",
+      "etwas in ein Formular schreiben"
+     ],
+     [
+      "prüfen",
+      "schauen, ob etwas stimmt"
+     ]
+    ]
+   },
+   {
+    "id": "gespraech",
+    "level": 2,
+    "name": "Das Gespräch in der Schule",
+    "from": "Berufskolleg Lindendorf",
+    "addr": "Schulstraße 20, Lindendorf",
+    "date": "8. März 2027",
+    "to": "An die Eltern oder Erziehungsberechtigten von Sam Weber",
+    "subject": "Fehlzeiten seit Januar 2027",
+    "body": [
+     [
+      "hallo",
+      "Sehr geehrte Eltern und Erziehungsberechtigte,"
+     ],
+     [
+      "x1",
+      "aus unseren Unterlagen geht hervor, dass Sam in den vergangenen Monaten neun Unterrichtsstunden gefehlt hat, ohne dass uns eine Entschuldigung vorliegt. Wir möchten gemeinsam mit Ihnen und Sam besprechen, wie sich dies künftig vermeiden lässt."
+     ],
+     [
+      [
+       "wat",
+       "Aus diesem Grund laden wir Sie zu einem Gespräch ein."
+      ],
+      [
+       "dag",
+       "Es findet am Donnerstag, 18. März 2027, um 15:45 Uhr in Raum 104 statt."
+      ]
+     ],
+     [
+      "x2",
+      "Falls die Fehlzeiten inzwischen entschuldigt wurden, können Sie dies im Gespräch erläutern."
+     ],
+     [
+      "bevestig",
+      "Wir bitten Sie, Ihre Teilnahme bis spätestens Montag, 15. März, telefonisch oder per E-Mail bei Frau Vogt, der Klassenlehrerin von Sam, zu bestätigen."
+     ],
+     [
+      "niet",
+      "Sollten Sie an diesem Termin verhindert sein, vereinbaren Sie bitte mit Frau Vogt einen anderen Zeitpunkt."
+     ],
+     [
+      "groet",
+      "Mit freundlichen Grüßen, J. Becker, Berufskolleg Lindendorf"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Ein Berufskolleg ist eine Schule. Das zeigen auch Wörter wie Unterrichtsstunden und Klassenlehrerin.",
+      "ans": "Von der Schule"
+     },
+     {
+      "p": "Was müssen die Eltern von Sam tun?",
+      "m": [
+       "wat",
+       "bevestig"
+      ],
+      "w": "Es sind zwei Dinge: zuerst bestätigen, dann zum Gespräch gehen.",
+      "ans": "Sagen, dass sie kommen, und dann kommen"
+     },
+     {
+      "p": "Wann ist das Gespräch?",
+      "m": [
+       "dag"
+      ],
+      "w": "Der 15. März ist der letzte Tag zum Bestätigen.",
+      "ans": "Donnerstag, 18. März, 15:45 Uhr"
+     },
+     {
+      "m": [],
+      "w": "Im Brief steht die Klassenlehrerin von Sam. Es gibt keinen Code und die Schule will kein Geld.",
+      "ans": "Hier ist nichts komisch",
+      "p": "Ist etwas komisch? Welcher Teil?"
+     },
+     {
+      "p": "Die Eltern von Sam müssen dann arbeiten. Wo steht, was sie tun können?",
+      "m": [
+       "niet"
+      ],
+      "w": "Verhindert sein heißt: Man kann nicht kommen. Dann macht man einen neuen Termin.",
+      "ans": "Frau Vogt um einen anderen Termin bitten"
+     }
+    ],
+    "say": "Sam gibt den Eltern den Brief. Sie bestätigen bis zum 15. März und kommen am 18. März, mit Sam.",
+    "words": [
+     [
+      "verhindert sein",
+      "nicht kommen können"
+     ],
+     [
+      "bestätigen",
+      "sagen: Ja, das stimmt, ich komme"
+     ],
+     [
+      "bis spätestens Montag",
+      "Montag geht noch, Dienstag ist zu spät"
+     ]
+    ]
+   },
+   {
+    "id": "bibliothek",
+    "level": 2,
+    "name": "Die kostenlose Karte endet",
+    "from": "Stadtbibliothek Lindendorf",
+    "addr": "Parkweg 3, Lindendorf",
+    "date": "9. März 2027",
+    "to": "Sam Weber",
+    "subject": "Ende Ihrer kostenlosen Jugendkarte",
+    "body": [
+     [
+      "hallo",
+      "Guten Tag Sam Weber,"
+     ],
+     [
+      "einde",
+      "Sie nutzen derzeit eine kostenlose Jugendkarte unserer Bibliothek. Da Sie in diesem Jahr 18 werden, endet die Gültigkeit der Karte am 30. April 2027."
+     ],
+     [
+      [
+       "x1",
+       "Der Beitrag für Erwachsene beträgt 24 € pro Jahr. Sie erhalten dafür im Mai eine gesonderte Rechnung."
+      ],
+      [
+       "geld",
+       "Derzeit müssen Sie also noch nichts bezahlen."
+      ]
+     ],
+     [
+      [
+       "wat",
+       "Möchten Sie nach dem 30. April Mitglied bleiben, reichen Sie bitte das beiliegende Formular vollständig ausgefüllt und unterschrieben ein."
+      ],
+      [
+       "dag",
+       "Das Formular muss uns spätestens am 16. April 2027 vorliegen."
+      ]
+     ],
+     [
+      "hulp",
+      "Benötigen Sie Hilfe beim Ausfüllen? Unser Team unterstützt Sie gern."
+     ],
+     [
+      [
+       "niets",
+       "Geht bei uns kein Formular ein, endet Ihre Mitgliedschaft automatisch."
+      ],
+      [
+       "x2",
+       "In diesem Fall bitten wir Sie, entliehene Medien rechtzeitig zurückzugeben."
+      ]
+     ],
+     [
+      "groet",
+      "Mit freundlichen Grüßen, Stadtbibliothek Lindendorf"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Der Name steht oben und unten im Brief.",
+      "ans": "Von der Bibliothek"
+     },
+     {
+      "p": "Sam möchte Mitglied bleiben. Was muss Sam jetzt tun?",
+      "m": [
+       "wat"
+      ],
+      "w": "Bezahlen kommt später. Tut Sam nichts, dann endet die Mitgliedschaft.",
+      "ans": "Das Formular ausfüllen und abgeben"
+     },
+     {
+      "p": "Was ist der letzte Tag für das Formular?",
+      "m": [
+       "dag"
+      ],
+      "w": "Am 30. April endet die kostenlose Karte. Das Formular muss früher da sein.",
+      "ans": "16. April"
+     },
+     {
+      "m": [],
+      "w": "Sam ist Mitglied in dieser Bibliothek. Der Brief will jetzt kein Geld und keinen Code.",
+      "ans": "Hier ist nichts komisch",
+      "p": "Ist etwas komisch? Welcher Teil?"
+     },
+     {
+      "p": "Sam versteht das Formular nicht. Wer bietet Hilfe an?",
+      "m": [
+       "hulp"
+      ],
+      "w": "Die Bibliothek bietet die Hilfe an. Das steht im Brief.",
+      "ans": "Das Team der Bibliothek"
+     }
+    ],
+    "say": "Sam gibt bis zum 16. April das Formular in der Bibliothek ab.",
+    "words": [
+     [
+      "derzeit",
+      "jetzt, im Moment"
+     ],
+     [
+      "einreichen",
+      "abgeben oder schicken"
+     ],
+     [
+      "beiliegend",
+      "es liegt mit im Briefumschlag"
+     ]
+    ]
+   },
+   {
+    "id": "erinnerung",
+    "level": 2,
+    "name": "Die Erinnerung",
+    "from": "Zahnarztpraxis Lindenhof",
+    "addr": "Dorfstraße 12, Lindendorf",
+    "date": "12. April 2027",
+    "to": "Sam Weber",
+    "subject": "Zahlungserinnerung zur Rechnung 2027-0318",
+    "body": [
+     [
+      "hallo",
+      "Guten Tag Sam Weber,"
+     ],
+     [
+      [
+       "x1",
+       "bis heute konnten wir keinen Zahlungseingang feststellen."
+      ],
+      [
+       "wat",
+       "Wir bitten Sie, den offenen Betrag von 35 € bis spätestens 26. April 2027 zu überweisen."
+      ],
+      [
+       "x2",
+       "Die Kontonummer finden Sie auf der bereits zugesandten Rechnung."
+      ]
+     ],
+     [
+      "waarom",
+      "Am 9. März 2027 hatten Sie einen Termin in unserer Praxis. Sie sind nicht erschienen, und uns lag keine rechtzeitige Absage vor. Hierfür haben wir Ihnen 35 € in Rechnung gestellt."
+     ],
+     [
+      "hulp",
+      "Können Sie den Betrag nicht auf einmal zahlen? Dann melden Sie sich vor dem 26. April bei uns, damit wir gemeinsam eine Lösung finden."
+     ],
+     [
+      "betaald",
+      "Sollten Sie inzwischen gezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos."
+     ],
+     [
+      "groet",
+      "Mit freundlichen Grüßen, Zahnarztpraxis Lindenhof"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Der Name steht oben und unten im Brief.",
+      "ans": "Vom Zahnarzt"
+     },
+     {
+      "p": "Sam hat noch nicht gezahlt. Was muss Sam tun?",
+      "m": [
+       "wat"
+      ],
+      "w": "Sam war nicht beim Termin und hat nicht abgesagt. Deshalb kostet es 35 €.",
+      "ans": "35 € zahlen"
+     },
+     {
+      "p": "Was ist der letzte Tag zum Zahlen?",
+      "m": [
+       "wat"
+      ],
+      "w": "Bis spätestens 26. April heißt: Der 26. April geht noch.",
+      "ans": "26. April"
+     },
+     {
+      "m": [],
+      "w": "Der Brief will keinen Code und schickt keinen Zahlungslink. Stimmt der Grund nicht? Dann sag das vor dem 26. April, am besten per Mail.",
+      "ans": "Hier ist nichts komisch",
+      "p": "Ist etwas komisch? Welcher Teil?"
+     },
+     {
+      "p": "Sam hat jetzt keine 35 €. Wo steht, was Sam tun kann?",
+      "m": [
+       "hulp"
+      ],
+      "w": "Die Praxis möchte gemeinsam eine Lösung finden. Warten kann extra Geld kosten.",
+      "ans": "Sich vor dem 26. April melden"
+     }
+    ],
+    "say": "Sam zahlt bis zum 26. April 35 €. Geht das nicht, ruft Sam rechtzeitig an.",
+    "words": [
+     [
+      "der offene Betrag",
+      "das Geld, das du noch zahlen musst"
+     ],
+     [
+      "überweisen",
+      "Geld von deinem Konto schicken"
+     ],
+     [
+      "gegenstandslos",
+      "schon bezahlt? Dann musst du nichts tun"
+     ]
+    ]
+   },
+   {
+    "id": "nebenjob",
+    "level": 2,
+    "fake": true,
+    "name": "Der Nebenjob",
+    "from": "Linden Finance Partner",
+    "addr": "",
+    "date": "13. April 2027",
+    "to": "Sam Weber",
+    "subject": "Flexibler Nebenjob: 200 € pro Woche",
+    "body": [
+     [
+      "hallo",
+      "Guten Tag Sam Weber,"
+     ],
+     [
+      "x1",
+      "wir haben Ihr Profil in den sozialen Medien gesehen und laden Sie ein, an unserem Partnerprogramm für junge Leute teilzunehmen."
+     ],
+     [
+      [
+       "dag",
+       "Wegen der großen Nachfrage bitten wir Sie, noch heute zu antworten."
+      ],
+      [
+       "geheim",
+       "Bitte behandeln Sie diese Zusammenarbeit vertraulich."
+      ]
+     ],
+     [
+      [
+       "x2",
+       "Ihre Tätigkeit ist einfach."
+      ],
+      [
+       "wat",
+       "Unsere Kunden überweisen Beträge auf Ihr Bankkonto. Sie leiten diese an ein Konto weiter, das wir Ihnen nennen."
+      ],
+      [
+       "x3",
+       "Von jedem Betrag dürfen Sie 10 Prozent behalten."
+      ]
+     ],
+     [
+      "foto",
+      "Für den Start benötigen wir ein Foto Ihrer Bankkarte."
+     ],
+     [
+      "groet",
+      "Mit freundlichen Grüßen, Linden Finance Partner"
+     ]
+    ],
+    "q": [
+     {
+      "m": [
+       "from",
+       "groet"
+      ],
+      "w": "Da steht keine Adresse und kein Name von einer Person. Das weißt du also noch nicht.",
+      "ans": "Linden Finance Partner. Aber ist das eine echte Firma?",
+      "p": "Welcher Name steht da?"
+     },
+     {
+      "p": "Was soll Sam für diese Firma tun?",
+      "m": [
+       "wat"
+      ],
+      "w": "Das ist kein normaler Job. Das Geld kann gestohlen sein.",
+      "ans": "Geld von anderen weiterleiten"
+     },
+     {
+      "p": "Wie viel Zeit gibt der Brief Sam?",
+      "m": [
+       "dag"
+      ],
+      "w": "Eile ist oft ein Zeichen für Betrug. Nimm dir erst Zeit.",
+      "ans": "Nur heute. Sam antwortet nicht."
+     },
+     {
+      "m": [
+       "wat",
+       "foto",
+       "geheim"
+      ],
+      "w": "Geld weiterleiten, ein Foto der Karte und alles geheim. Machst du mit? Dann kannst du selbst bestraft werden.",
+      "ans": "Hier ist etwas komisch",
+      "p": "Ist etwas komisch? Welcher Teil?"
+     },
+     {
+      "p": "Sam hat schon ein Foto der Bankkarte geschickt. Steht da, wer helfen kann?",
+      "m": [],
+      "w": "Such selbst die Nummer der Bank. Erzähl es jemandem, dem du vertraust. Hilfe holen darfst du immer.",
+      "ans": "Nein. Sam ruft sofort die Bank an."
+     }
+    ],
+    "say": "Sam antwortet nicht und zeigt den Brief jemandem.",
+    "words": [
+     [
+      "teilnehmen",
+      "mitmachen"
+     ],
+     [
+      "vertraulich",
+      "geheim: Erzähl es niemandem"
+     ],
+     [
+      "die Tätigkeit",
+      "die Arbeit"
+     ]
+    ]
+   }
+  ],
+  "maker": {
+   "title": "Mach deine eigene Brief-Übung",
+   "lead": "Brief einfügen. Die fünf Antworten markieren. Fertig für die Tafel und den Drucker.",
+   "warn": "Benutzen Sie keinen Brief von Lernenden oder Eltern. Entfernen Sie Namen, Adressen, Geburtsdatum, Steuer-ID, Kontonummer und Aktenzeichen. Diese Seite schickt nichts.",
+   "s1": "1. Brief einfügen oder schreiben",
+   "s2": "2. Markieren Sie einen Teil des Briefes und klicken Sie auf die Frage",
+   "s2tip": "Markieren Sie mit der Maus oder mit Umschalt und den Pfeiltasten. Steht die Antwort nicht im Brief? Lassen Sie die Frage leer: Dann ist es eine Faust.",
+   "s3": "3. Benutzen",
+   "ph": "Guten Tag Sam,\n\nSie haben einen Termin am Dienstag, 9. März, um 10:20 Uhr.\n...",
+   "lock": "Fertig mit Schreiben",
+   "edit": "Text ändern",
+   "none": "nicht im Brief",
+   "clear": "Löschen",
+   "board": "An der Tafel zeigen",
+   "print": "Blatt drucken",
+   "sel": "Markieren Sie zuerst einen Teil des Briefes.",
+   "long": "Der Brief ist lang. An der Tafel wird die Schrift klein: Teilen Sie das Blatt aus.",
+   "close": "Schließen",
+   "example": "Beispiel einfügen",
+   "s3tip": "Die Teile bekommen automatisch eine Nummer: Jede Zeile ist ein Teil. Speichern Sie den Brief als Datei, dann können Sie ihn später wieder öffnen.",
+   "save": "Als Datei speichern",
+   "open": "Datei öffnen",
+   "bad": "Diese Datei ist kein gespeicherter Brief.",
+   "over": "Ihr eigener Text verschwindet. Klicken Sie noch einmal, um fortzufahren."
+  }
+ }
+}

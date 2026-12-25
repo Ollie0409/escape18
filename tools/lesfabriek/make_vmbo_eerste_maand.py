@@ -16,11 +16,11 @@ R = [
   '<meta name="description" content="Proefversie voor vmbo 3 en 4: de brief van je zorgverzekeraar, je loonstrook, een nepbericht over je abonnement en op tijd aanmelden bij het mbo. Gratis escape-les in tweetallen.">'),
  ("const PRODUCT = 'escape18-eerste-maand';", "const PRODUCT = 'escape18-je-eerste-maand-vmbo';"),
  ('<link rel="canonical" href="https://ollie0409.github.io/escape18/les/eerste-maand.html">', '<link rel="canonical" href="https://ollie0409.github.io/escape18/les/je-eerste-maand-vmbo.html">'),  # audit 4 Dec block 2
- ('Een gratis les van 45 minuten, of een korte les van 30, voor havo en vwo, van 16 tot 18 jaar.',
+ ('Een gratis les van 45 minuten, of een korte les van 30, voor havo en vwo.',
   'Een gratis les van 45 minuten, of een korte les van 30, voor vmbo 3 en 4. Dit is een proefversie met kortere en eenvoudigere teksten.'),
  # room 1: brief (B1)
  ('["s2","Vanaf nu ben je zelf verzekeringnemer bij Wadlicht."]', '["s2","Vanaf nu staat je verzekering bij Wadlicht op jouw naam."]'),
- ('intro:"Je bent op 14 december 18 geworden. Een dag later krijg je deze brief van je zorgverzekeraar Wadlicht."',
+ ('intro:"Stel je voor: je bent op 14 december 18 geworden. Een dag later krijg je deze brief van je zorgverzekeraar Wadlicht."',
   'intro:"Stel je voor: je bent op 14 december 18 geworden. De dag erna krijg je een brief van Wadlicht. Dat is je zorgverzekeraar."'),  # audit blok 3 (doelgroepen #15)
  ('plain:"Verzekeringnemer: de verzekering staat op jouw naam. Premie: wat de verzekering per maand kost. Uiterlijk: op zijn laatst."',
   'plain:"Premie: wat de verzekering per maand kost. Uiterlijk: op zijn laatst."'),
