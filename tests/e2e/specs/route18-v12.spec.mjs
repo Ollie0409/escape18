@@ -628,7 +628,8 @@ test.describe('axe on the v1.2 screens', () => {
       const b = await context.newPage();
       await b.emulateMedia({ colorScheme: scheme });
       await b.goto(SITE() + 'route-18/');
-      const cb = async name => expect(await axe(b), name).toEqual([]);
+      // the star and the ticks fade in (r18pop): measure the contrast of the end state, at most 1.5 s later (an endless animation never settles)
+      const cb = async name => { await Promise.race([settled(b), b.waitForTimeout(1500)]); expect(await axe(b), name).toEqual([]); };
       let Q = await toPuzzle(b, L, 'z1a-inbox'); await answerQ(b, Q, false); await cb('sort, right');
       await b.locator('[data-act="next-q"]').click(); await answerQ(b, await qOf(b, L), false); await b.locator('[data-act="next-q"]').click();
       await expect(b.locator('#bonus')).toBeVisible(); await cb('note with the bonus offer');
@@ -708,7 +709,7 @@ test('slow Chromebook (CPU 4x slower): from a tap to the new screen under 100 ms
   const js = n => n.slice(n.indexOf('<script>window.E18_BUILD'), n.lastIndexOf('</script>')), css = n => part(n, '<style>', '</style>');
   const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
   test.info().annotations.push({ type: 'extra gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` });
-  expect(extraJs).toBeLessThan(28 * 1024); // 25 kB until 19 Dec 2026, 26.5 kB until 24 Dec 2026; pilotafwijking 17 adds about 2 kB gzip (texts and the question for a next class), the tap-to-render limit above is unchanged
+  expect(extraJs).toBeLessThan(28.5 * 1024); // 25 kB until 19 Dec 2026, 26.5 kB until 24 Dec 2026, 28 kB until 25 Dec 2026; pilotafwijking 17 adds about 2 kB gzip (texts and the question for a next class), 21 about 0.8 kB (the question on a screen that stayed open), the tap-to-render limit above is unchanged
   expect(extraCss).toBeLessThan(8 * 1024);
 });
 
