@@ -479,7 +479,7 @@
    },
    "remember": "Kun je de kamer niet bekijken? Betaal dan niets. Na je verhuizing heb je 5 dagen voor de gemeente.",
    "teacherNote": "Zeg erbij: Sam, Mark en Kamerplein zijn verzonnen. Veel eerstejaars zoeken een kamer via groepsapps; daar gelden dezelfde signalen. Gespreksvraag: hoe check je een verhuurder die je niet kent?",
-   "teacherDetail": "Fraudehelpdesk (Een dak boven je hoofd of van je centen beroofd?): signalen zijn een lage huur voor de ruimte en de plek, alleen online contact met de verhuurder, en betalen naar een buitenlandse rekening. Kun je de woning niet vooraf bekijken, ga dan niet met de verhuurder in zee. Rijksoverheid (Hoe kan ik mijn verhuizing doorgeven aan de gemeente?): uiterlijk 5 dagen na de verhuizing, eerder kan tot 4 weken ervoor. DUO (Uitwonend): uitwonend als je bij de gemeente op een ander adres staat dan je ouders en daar ook woont; je woonsituatie wijzig je zelf in Mijn DUO, het adres komt vanzelf van de gemeente; DUO kijkt naar de situatie op de 1e van de maand. Studenten die uit het buitenland komen, doen een eerste inschrijving met andere stappen (afspraak, BSN). Die laat deze Nederlandse versie weg.",
+   "teacherDetail": "Fraudehelpdesk (Een dak boven je hoofd of van je centen beroofd?): signalen zijn een lage huur voor de ruimte en de plek, alleen online contact met de verhuurder, en betalen naar een buitenlandse rekening. Kun je de woning niet vooraf bekijken, ga dan niet met de verhuurder in zee. Rijksoverheid (Hoe kan ik mijn verhuizing doorgeven aan de gemeente?): uiterlijk 5 dagen na de verhuizing, eerder kan tot 4 weken ervoor. DUO (Uitwonend): uitwonend als je bij de gemeente op een ander adres staat dan je ouders en daar ook woont; je woonsituatie wijzig je zelf in Mijn DUO, het adres komt vanzelf van de gemeente; DUO kijkt naar de situatie op de 1e van de maand. Studenten die uit het buitenland komen, doen een eerste inschrijving met andere stappen (afspraak, BSN). Die laat deze Nederlandse versie weg; de Engelse versie behandelt ze wel.",
    "discuss": [
     "Waarom vraagt een oplichter vaak om vandaag nog te betalen?"
    ]
@@ -1231,7 +1231,7 @@
    "Sommige studenten hebben weinig geld, schulden of geen steun van thuis. Vraag niet naar eigen ervaringen of naar geld. Praat alleen over Sam en Lina.",
    "Vertelt iemand toch iets over geldzorgen of problemen thuis? Zeg: dank dat je het zegt. Wijs na de les op de studieadviseur of de studentendecaan.",
    "Geef geen advies over een verzekeraar, een bank of een studiekeuze. Verwijs naar DUO, de Belastingdienst en de studieadviseur.",
-   "Studenten uit het buitenland hebben andere stappen, zoals een eerste inschrijving en een BSN. Deze Nederlandse versie behandelt die niet."
+   "Studenten uit het buitenland hebben andere stappen, zoals een eerste inschrijving en een BSN. Deze Nederlandse versie behandelt die niet; de Engelse versie (Your first month as a student) wel."
   ],
   "faq": [
    {
@@ -1240,7 +1240,7 @@
    },
    {
     "q": "Ik kom uit het buitenland. Gelden deze stappen ook voor mij?",
-    "a": "Niet allemaal. Voor een eerste inschrijving in Nederland, een BSN en je zorgverzekering gelden andere stappen. Kijk op de internationale pagina's van je hogeschool of universiteit. Een Engelse versie van deze les is er nog niet."
+    "a": "Niet allemaal. Voor een eerste inschrijving in Nederland, een BSN en je zorgverzekering gelden andere stappen. Kijk op de internationale pagina's van je hogeschool of universiteit. Er is een Engelse versie voor internationale studenten: Your first month as a student. Die heeft een eigen slotcode."
    },
    {
     "q": "Wat gebeurt er als je niet verzekerd bent terwijl het moet?",
