@@ -449,3 +449,11 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - **Gelijk:** start- en eindcheck (byte voor byte), alle andere lesdata behalve het wijzigingslogboek, events, toegestane velden, `tools/e18_analyse.py`, `backend/Code.gs`, slotcodes en startcodes. Bewijs: `python3 tools/lesfabriek/vergelijk_meting.py --oud 3266a342` en `python3 tools/structuur-proef/vergelijk_meting.py --oud 3266a342`.
 - **Niet getest:** op een echte iPad of Mac.
 - **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.
+
+## 23. Route 18 v1.2 en Route 18 "Gok, kijk, doe": twee bronnen en een zin in de docenttekst (25 december 2026, ingaand bij de merge)
+
+- **Wanneer:** 25 december 2026, vóór de eerste januariles. Branch `claude/januari-pakket-2`, na nummer 22. Mergen vóór 2 januari.
+- **Versies in de logs:** `route-18-v1.2-20261225-976b7e3` (nummer 22) wordt `route-18-v1.2-20261225-ed211f6`; `route-18-vcycli-1.0-20261225-ea1450e` wordt `route-18-vcycli-1.0-20261225-4e21210`. Verzekerd blijft `verzekerd-v1.2-20261225-043edb5`.
+- **Wat:** de bron `skFeb` wees naar een algemene pagina en wijst nu naar Studiekeuze123, "Stoppen met je studie". De bron `skMboHbo` (nergens gebruikt) wijst nu naar "Welke leerroutes zijn er in het onderwijs?". In de docenttekst van zaak 3 is de zin "Voor instroom in februari is er geen landelijke datum." weg: daar is geen bron meer voor. De reserve `route-18-v11` blijft byte voor byte gelijk.
+- **Gelijk:** alle vragen, antwoorden, start- en eindcheck (byte voor byte), events, velden, slotcodes en startcodes.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.

@@ -18,7 +18,7 @@ const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 const LF = path.join(REPO, 'tools', 'lesfabriek');
-const ROUTE18_SHA = { 'route-18/index.html': 'e9a003bda9558f289566829fdb07c3bf609b375b93450eb4186862f6920ea1cc', 'tools/lesfabriek/src/engine/route-18.html.tpl': 'b7b73398fdfd5e7602b7c28c50272a66bd709919d13f7b292f791f100be9d4b8', 'tools/lesfabriek/src/lesdata/route-18.json': 'fa54de4eaa1f45ec388dba65466c0c9ce175fc17e00d4ed83e0824cddf3d8fd5' };
+const ROUTE18_SHA = { 'route-18/index.html': 'fbc61a081e8ffe6ff0929e6da9b80bd294695b2530d5b097bd0897860842d553', 'tools/lesfabriek/src/engine/route-18.html.tpl': 'b7b73398fdfd5e7602b7c28c50272a66bd709919d13f7b292f791f100be9d4b8', 'tools/lesfabriek/src/lesdata/route-18.json': '3a9407c74b15033da124a7ea21ce1133a251b42027aa9ef15e0b56a865dc8230' };
 const PAGE = () => fs.readFileSync(path.join(REPO, 'verzekerd', 'index.html'), 'utf8');
 const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'verzekerd.json'), 'utf8'));
 const V11 = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'verzekerd-v11.json'), 'utf8'));
@@ -87,7 +87,7 @@ test('v1.2 keeps the start and end check byte for byte, lock code 2348, the slug
 });
 
 test('Route 18 keeps every byte: the zaken engine, its pages and its data are those of main; Verzekerd reuses the engine without a copy', async ({ page }) => {
-  // afwijkingen 17, 21 and 22 (24 and 25 Dec 2026) changed the shared engine on purpose: these three are pinned by their own sha256
+  // afwijkingen 17, 21, 22 and 23 (24 and 25 Dec 2026) changed the shared engine on purpose: these three are pinned by their own sha256
   for (const [f, h] of Object.entries(ROUTE18_SHA)) expect(sha256(fs.readFileSync(path.join(REPO, f), 'utf8')), f).toBe(h);
   for (const f of ['route-18-v11/index.html', 'tools/lesfabriek/src/engine/route-18-v11.html.tpl', 'tools/e18_analyse.py']) {
     const m = git(MAIN, f); if (!m) { test.info().annotations.push({ type: 'note', description: 'no git history: ' + f }); continue; }
