@@ -1,0 +1,128 @@
+{
+ "les": "rekening-blijft-liggen",
+ "onthoud": "Open de brief, zoek de laatste dag en vraag op tijd een regeling.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Lotte krijgt een mail: \"Herinnering: je rekening staat nog open.\" Mogen er nu al incassokosten bij?",
+   "opties": [
+    "Ja, want te laat is te laat",
+    "Ja, maar niet meer dan € 40",
+    "Nee, dat mag alleen een deurwaarder",
+    "Nee, eerst komt er nog een brief"
+   ],
+   "goed": 4,
+   "waarom": "Incassokosten mogen pas na een brief die je nog 14 dagen geeft en die de kosten noemt. Hoe die brief heet, maakt niet uit.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Die € 40 ken je uit de les: het is het minimum aan incassokosten. Maar ook die mogen er pas bij na zo'n brief."
+   },
+   "bron": [
+    "bw696",
+    "roIncasso"
+   ],
+   "basis": "herhaalquiz/H1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Op Daans 14-dagenbrief staat vrijdag 9 april. De post bezorgt hem op maandag 12 april. Wanneer is dag 1?",
+   "opties": [
+    "Vrijdag 9 april, de datum op de brief",
+    "Dinsdag 13 april, de dag na de post",
+    "Maandag 12 april, de dag van de post",
+    "Zaterdag 10 april, de dag erna"
+   ],
+   "goed": 2,
+   "waarom": "Je telt vanaf de dag nadat je de brief kreeg. Dag 1 is dus dinsdag 13 april.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "De datum op de brief valt het meest op. Maar jij kunt pas iets doen als je de brief hebt."
+   },
+   "bron": [
+    "bw696",
+    "hr2016"
+   ],
+   "basis": "transfer/T2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Fatima lost de lening voor haar telefoon helemaal af. Wanneer zijn haar gegevens weg bij BKR?",
+   "opties": [
+    "Meteen",
+    "Na 1 jaar",
+    "Na 5 jaar",
+    "Nooit"
+   ],
+   "goed": 3,
+   "waarom": "Na het aflossen blijven je gegevens nog 5 jaar staan.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Betaald is klaar, zou je denken. Maar ook een lening die netjes is afbetaald, blijft nog even zichtbaar."
+   },
+   "bron": [
+    "bkrFaq"
+   ],
+   "basis": "herhaalquiz/H5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Dewi wil een laptop op afbetaling. Bij BKR staat een oude achterstand van haar. Wie beslist of ze de lening krijgt?",
+   "opties": [
+    "Het bedrijf dat de lening geeft",
+    "BKR, want daar staat de achterstand",
+    "Niemand, met een achterstand mag het nooit",
+    "De gemeente waar ze woont"
+   ],
+   "goed": 1,
+   "waarom": "BKR bewaart gegevens, maar beslist niet. Het bedrijf kijkt naar die gegevens en beslist zelf.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Je hoort vaak: \"BKR keurde me af.\" Maar zo werkt het niet. BKR laat alleen zien welke leningen je hebt."
+   },
+   "bron": [
+    "bkrFaq",
+    "bkrAfbet"
+   ],
+   "basis": "vervolgcheck/F3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Youssef heeft drie brieven laten liggen. Hij kan niet alles in één keer betalen. Wat is de beste stap?",
+   "opties": [
+    "Een nieuwe lening nemen en alles betalen",
+    "Wachten tot er iemand voor de deur staat",
+    "Een bedrijf betalen dat zijn schulden regelt",
+    "De brieven openen en een regeling vragen"
+   ],
+   "goed": 4,
+   "waarom": "Vraag meteen een betalingsregeling: dan betaal je in delen. De gemeente en Geldfit (0800-8115) helpen gratis.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Hulp zoeken is goed, maar betaal er niet voor. Bij je gemeente en Geldfit kost het niets."
+   },
+   "bron": [
+    "roHoeKom",
+    "roGdw"
+   ],
+   "basis": "eigen: regels hulp/r3 en r4",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Zet gratis hulp in je telefoon",
+  "stap": "Sla dit nummer op: Geldfit, 0800-8115. Het is gratis en het kan anoniem. Ook handig als een vriend erom vraagt.",
+  "link": {
+   "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/schulden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af",
+   "tekst": "Hoe kom ik van mijn schulden af? (Rijksoverheid)"
+  },
+  "zonder": "Schrijf het nummer op papier en bewaar het in je portemonnee.",
+  "bron": [
+   "roHoeKom",
+   "roGeldstress"
+  ]
+ }
+}

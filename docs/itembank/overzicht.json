@@ -1,0 +1,217 @@
+{
+ "eerste-maand": {
+  "actie": 1,
+  "doeHetNu": 1,
+  "kandidaat": 9,
+  "nakijken": 2,
+  "niet voor pilot": 16,
+  "totaal": 27,
+  "zekerMaar": 6
+ },
+ "verzekerd": {
+  "actie": 1,
+  "doeHetNu": 1,
+  "kandidaat": 10,
+  "niet voor pilot": 19,
+  "totaal": 34,
+  "weg: controlevraag, geen lesstof": 4,
+  "weg: twijfel": 1,
+  "zekerMaar": 12
+ },
+ "eerste-bijbaan": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 12,
+  "niet voor pilot": 18,
+  "totaal": 35,
+  "weg: controlevraag, geen lesstof": 4,
+  "weg: twijfel": 1,
+  "zekerMaar": 14
+ },
+ "op-kamers": {
+  "actie": 1,
+  "doeHetNu": 1,
+  "kandidaat": 6,
+  "nakijken": 2,
+  "niet voor pilot": 21,
+  "totaal": 34,
+  "weg: twijfel": 5,
+  "zekerMaar": 12
+ },
+ "studiefinanciering": {
+  "doeHetNu": 1,
+  "kandidaat": 7,
+  "niet voor pilot": 22,
+  "totaal": 34,
+  "weg: twijfel": 5,
+  "zekerMaar": 12
+ },
+ "route-18": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 9,
+  "niet voor pilot": 21,
+  "totaal": 34,
+  "weg: niet gesteund": 4,
+  "zekerMaar": 12
+ },
+ "belasting-terug": {
+  "actie": 1,
+  "doeHetNu": 1,
+  "kandidaat": 4,
+  "nakijken": 3,
+  "niet voor pilot": 22,
+  "totaal": 34,
+  "weg: niet gesteund": 2,
+  "weg: twijfel": 3,
+  "zekerMaar": 12
+ },
+ "eerste-bijbaan-mbo": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 8,
+  "nakijken": 1,
+  "niet voor pilot": 21,
+  "totaal": 34,
+  "weg: twijfel": 4,
+  "zekerMaar": 12
+ },
+ "rekening-blijft-liggen": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 5,
+  "nakijken": 1,
+  "niet voor pilot": 24,
+  "totaal": 34,
+  "weg: controlevraag, geen lesstof": 2,
+  "weg: twijfel": 2,
+  "zekerMaar": 12
+ },
+ "studiefinanciering-mbo": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 4,
+  "niet voor pilot": 24,
+  "totaal": 34,
+  "weg: controlevraag, geen lesstof": 2,
+  "weg: twijfel": 4,
+  "zekerMaar": 12
+ },
+ "je-eerste-stem": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 4,
+  "nakijken": 2,
+  "niet voor pilot": 21,
+  "totaal": 34,
+  "weg: niet gesteund": 3,
+  "weg: twijfel": 4,
+  "zekerMaar": 12
+ },
+ "zorgpremie-achterstand": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 10,
+  "niet voor pilot": 20,
+  "totaal": 34,
+  "weg: controlevraag, geen lesstof": 3,
+  "weg: twijfel": 1,
+  "zekerMaar": 12
+ },
+ "lenen-en-rood-staan": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 6,
+  "nakijken": 3,
+  "niet voor pilot": 20,
+  "totaal": 34,
+  "weg: niet gesteund": 2,
+  "weg: twijfel": 3,
+  "zekerMaar": 12
+ },
+ "huurder-rechten": {
+  "actie": 1,
+  "doeHetNu": 1,
+  "kandidaat": 9,
+  "niet voor pilot": 22,
+  "totaal": 35,
+  "weg: twijfel": 4,
+  "zekerMaar": 12
+ },
+ "toeslag-terugbetalen": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 10,
+  "nakijken": 1,
+  "niet voor pilot": 19,
+  "totaal": 35,
+  "weg: niet gesteund": 1,
+  "weg: twijfel": 4,
+  "zekerMaar": 13,
+  "zekerMaar weg: twijfel": 3
+ },
+ "studieschuld": {
+  "actie": 1,
+  "doeHetNu": 1,
+  "kandidaat": 2,
+  "nakijken": 6,
+  "niet voor pilot": 23,
+  "totaal": 35,
+  "weg: niet gesteund": 2,
+  "weg: twijfel": 2,
+  "zekerMaar": 12
+ },
+ "werk-rechten": {
+  "actie weg: twijfel": 1,
+  "doeHetNu": 1,
+  "kandidaat": 9,
+  "nakijken": 2,
+  "niet voor pilot": 20,
+  "totaal": 35,
+  "weg: twijfel": 4,
+  "zekerMaar": 12
+ },
+ "maandbudget": {
+  "actie": 1,
+  "doeHetNu": 1,
+  "kandidaat": 14,
+  "niet voor pilot": 17,
+  "totaal": 35,
+  "weg: controlevraag, geen lesstof": 1,
+  "weg: niet gesteund": 2,
+  "weg: twijfel": 1,
+  "zekerMaar": 12
+ },
+ "bankzaken": {
+  "actie": 1,
+  "doeHetNu weg: twijfel": 1,
+  "kandidaat": 4,
+  "nakijken": 4,
+  "niet voor pilot": 21,
+  "totaal": 35,
+  "weg: controlevraag, geen lesstof": 4,
+  "weg: twijfel": 2,
+  "zekerMaar": 12
+ },
+ "kopen-onder-druk": {
+  "actie": 1,
+  "doeHetNu": 1,
+  "kandidaat": 8,
+  "nakijken": 3,
+  "niet voor pilot": 20,
+  "totaal": 35,
+  "weg: niet gesteund": 2,
+  "weg: twijfel": 2,
+  "zekerMaar": 11,
+  "zekerMaar weg: twijfel": 1
+ },
+ "je-eerste-maand-vmbo": {
+  "actie": 1,
+  "doeHetNu": 1,
+  "kandidaat": 7,
+  "niet voor pilot": 14,
+  "totaal": 22,
+  "weg: twijfel": 1,
+  "zekerMaar": 4
+ }
+}

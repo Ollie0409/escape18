@@ -1,0 +1,1201 @@
+{
+ "les": "bankzaken",
+ "titel": "Je eigen bankrekening",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "bvContactloos": {
+   "naam": "Betaalvereniging Nederland, Contactloos betalen",
+   "url": "https://www.betaalvereniging.nl/over-ons/voorlichtingsactiviteiten/contactloos-betalen/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "fhd1cent": {
+   "naam": "Fraudehelpdesk, Ik krijg een betaalverzoek voor 1 cent",
+   "url": "https://www.fraudehelpdesk.nl/fraude/ik-krijg-een-betaalverzoek-voor-1-cent/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "fhdBank": {
+   "naam": "Fraudehelpdesk, Ik ben gebeld door mijn bank",
+   "url": "https://www.fraudehelpdesk.nl/fraude/ik-ben-gebeld-door-mijn-bank/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "haltJong": {
+   "naam": "Halt, Informatieblad internetcriminaliteit voor jongeren",
+   "url": "https://www.halt.nl/storage/uploads/a18413ca-9f02-441c-a00c-6968e123c46b/Informatieblad-internetcriminaliteit-voor-jongeren.pdf",
+   "gecontroleerd": "2026-12-04"
+  },
+  "jlBankfraude": {
+   "naam": "Juridisch Loket, Bankfraude (Extern Verwijzingsregister tot 8 jaar, basisbankrekening)",
+   "url": "https://www.juridischloket.nl/politie-en-justitie/justitie/bankfraude/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nvbGeldezel": {
+   "naam": "NVB, NVB: 7 op 10 jongeren onbekend met grote pakkans geldezels (2024)",
+   "url": "https://www.nvb.nl/nieuws-en-verhalen/nvb-7-op-10-jongeren-onbekend-met-grote-pakkans-geldezels/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "omGeldezel": {
+   "naam": "Openbaar Ministerie, Themazitting met geldezels: Beste mensen, trap er niet in! (28 januari 2022)",
+   "url": "https://www.om.nl/actueel/nieuws/2022/01/28/themazitting-met-geldezels-beste-mensen-trap-er-niet-in",
+   "gecontroleerd": "2026-12-04"
+  },
+  "pinContactloos": {
+   "naam": "PIN.NL (Betaalvereniging Nederland), Hoe werkt contactloos betalen met een betaalpas?",
+   "url": "https://www.pin.nl/consument/contactloos-betalen-met-betaalpas-of-mobiele-telefoon/hoe-werkt-contactloos-betalen-met-een-betaalpas/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "polBetaalverzoek": {
+   "naam": "Politie, Wat is overige betaalverzoekfraude?",
+   "url": "https://www.politie.nl/informatie/wat-is-overige-betaalverzoekfraude.html",
+   "gecontroleerd": "2026-12-04"
+  },
+  "polMules": {
+   "naam": "Politie, Aanhoudingen in 26 landen bij actie tegen money mules (5 december 2023)",
+   "url": "https://www.politie.nl/nieuws/2023/december/5/00-aanhoudingen-in-26-landen-bij-internationale-actie-tegen-money-mules.html",
+   "gecontroleerd": "2026-12-04"
+  },
+  "uvr": {
+   "naam": "Betaalvereniging Nederland, Uniforme veiligheidsregels particulieren (2025)",
+   "url": "https://www.betaalvereniging.nl/wp-content/uploads/2025/09/Uniforme-veiligheidsregels-particulieren.pdf",
+   "gecontroleerd": "2026-12-04"
+  },
+  "vbPhishing": {
+   "naam": "Veilig Bankieren, Phishing: alles wat u moet weten",
+   "url": "https://www.veiligbankieren.nl/fraude/phishing/",
+   "gecontroleerd": "2026-12-04"
+  }
+ },
+ "items": [
+  {
+   "id": "bankzaken/parallel/A1-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Mila wordt gebeld. De beller zegt dat hij van haar bank is. Hij wil haar pincode om haar pas te controleren. Wat doet Mila?",
+   "opties": [
+    [
+     "a",
+     "Ze geeft de pincode, want hij weet haar adres"
+    ],
+    [
+     "b",
+     "Ze hangt op en belt zelf het nummer op haar pas"
+    ],
+    [
+     "c",
+     "Ze noemt alleen de laatste twee cijfers van de code"
+    ],
+    [
+     "d",
+     "Ze vraagt eerst zijn naam en geeft dan de pincode"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een bank vraagt nooit om je pincode. Ook niet om een deel ervan. Hang op en bel zelf je bank, via het nummer op je pas of op de website van de bank.",
+   "bronnen": [
+    "uvr",
+    "fhdBank"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/A1-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Jayden krijgt een appje van 'zijn bank'. Er staat: stuur je inlogcode, dan lossen we een storing op. Wat doet Jayden?",
+   "opties": [
+    [
+     "a",
+     "Hij stuurt de code, want er is een storing"
+    ],
+    [
+     "b",
+     "Hij stuurt alleen de inlogcode, niet zijn pincode"
+    ],
+    [
+     "c",
+     "Hij stuurt niets en opent zelf zijn bank-app"
+    ],
+    [
+     "d",
+     "Hij belt het nummer dat in het appje staat"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een bank vraagt nooit om je inlogcode. Bel ook geen nummer uit het bericht. Open zelf je bank-app, of bel het nummer op je pas.",
+   "bronnen": [
+    "uvr",
+    "vbPhishing",
+    "fhdBank"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/A2-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Sem betaalt bij de bakker contactloos € 38. Wat gebeurt er meestal?",
+   "opties": [
+    [
+     "a",
+     "Hij moet zijn pincode intikken"
+    ],
+    [
+     "b",
+     "Hij betaalt meestal zonder pincode"
+    ],
+    [
+     "c",
+     "Het kan alleen met zijn telefoon"
+    ],
+    [
+     "d",
+     "Hij moet eerst een handtekening zetten"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Tot en met € 50 kun je contactloos betalen zonder pincode. € 38 is minder dan € 50. Dus hoeft Sem geen pincode in te tikken.",
+   "bronnen": [
+    "pinContactloos"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/A2-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Yara koopt een cadeau van € 44. Ze houdt haar pas tegen de automaat. Wat gebeurt er meestal?",
+   "opties": [
+    [
+     "a",
+     "Ze betaalt meestal zonder pincode"
+    ],
+    [
+     "b",
+     "Ze moet haar pincode intikken"
+    ],
+    [
+     "c",
+     "Het lukt alleen met haar telefoon"
+    ],
+    [
+     "d",
+     "Ze moet het bonnetje laten tekenen"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Tot en met € 50 per keer is meestal geen pincode nodig. € 44 is minder dan € 50.",
+   "bronnen": [
+    "pinContactloos"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/A3-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Luuk krijgt een mail van 'zijn bank'. Er staat: uw rekening is in gevaar. Klik op de link en zet uw geld op een veilige rekening. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Klikken is goed, de mail heeft het logo van de bank"
+    ],
+    [
+     "b",
+     "Klikken, maar alleen kleine bedragen overmaken"
+    ],
+    [
+     "c",
+     "Eerst een vriend laten klikken om het te testen"
+    ],
+    [
+     "d",
+     "Niet klikken: een veilige rekening bestaat niet"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een bank vraagt nooit om geld naar een veilige rekening te zetten. Zo'n rekening bestaat niet. Log ook nooit in via een link in een mail. Open zelf je bank-app.",
+   "bronnen": [
+    "fhdBank",
+    "vbPhishing"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/A3-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Hana krijgt een sms: 'Uw pas verloopt vandaag. Log in via deze link om hem te verlengen.' Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Inloggen via de link, anders werkt haar pas niet"
+    ],
+    [
+     "b",
+     "Niet klikken en zelf in haar eigen bank-app kijken"
+    ],
+    [
+     "c",
+     "Klikken, maar alleen haar rekeningnummer invullen"
+    ],
+    [
+     "d",
+     "Het sms'je doorsturen naar haar vader om in te loggen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Log nooit in via een link in een sms, mail of app. De link kan naar een nepsite gaan die lijkt op je bank. Open zelf je bank-app.",
+   "bronnen": [
+    "vbPhishing",
+    "polBetaalverzoek"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/A4-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Een onbekende op social media biedt Kofi € 250. Kofi moet daarvoor zijn pas en pincode een weekend uitlenen. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Kofi kan geldezel worden, en dat is strafbaar"
+    ],
+    [
+     "b",
+     "Dat mag, als Kofi zelf geen geld opneemt"
+    ],
+    [
+     "c",
+     "Dat mag, als Kofi zijn pas maandag terugkrijgt"
+    ],
+    [
+     "d",
+     "Dat mag alleen met een brief van zijn bank"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Wie zijn pas of pincode aan een ander geeft, kan geldezel worden. Een geldezel is strafbaar. Dat geldt ook als je zelf geen geld opneemt.",
+   "bronnen": [
+    "haltJong",
+    "polMules"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/A4-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Een neef van Isa vraagt of hij geld via haar rekening mag doorsturen. Isa mag € 50 houden. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Dat mag wel, want hij is familie van Isa"
+    ],
+    [
+     "b",
+     "Dat mag, als Isa het geld snel doorstuurt"
+    ],
+    [
+     "c",
+     "Isa kan geldezel worden en dat is strafbaar"
+    ],
+    [
+     "d",
+     "Dat mag alleen als Isa al 18 jaar of ouder is"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Wie zijn rekening aan een ander geeft, kan geldezel worden. Ook als het familie is. Een geldezel is strafbaar en moet het geld vaak terugbetalen.",
+   "bronnen": [
+    "haltJong",
+    "omGeldezel"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/B1-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Een man belt Tess. Hij zegt dat hij van de afdeling fraude van haar bank is. Hij wil haar inlogcode om haar geld te beschermen. Wat doet Tess?",
+   "opties": [
+    [
+     "a",
+     "Ze geeft de code, hij wil haar geld beschermen"
+    ],
+    [
+     "b",
+     "Ze geeft de code als hij haar rekeningnummer weet"
+    ],
+    [
+     "c",
+     "Ze stuurt de code liever per mail dan per telefoon"
+    ],
+    [
+     "d",
+     "Ze hangt op en belt zelf het nummer van haar bank"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een bank vraagt nooit om je inlogcode. Ook niet als de beller zegt dat hij van de afdeling fraude is. Hang op en bel zelf je bank, via het nummer op je pas of op de website.",
+   "bronnen": [
+    "uvr",
+    "fhdBank"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/B1-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ruben wordt gebeld. Het nummer van zijn bank staat in beeld. De beller vraagt de code uit zijn bank-app. Wat doet Ruben?",
+   "opties": [
+    [
+     "a",
+     "Hij hangt op en belt zelf naar zijn bank"
+    ],
+    [
+     "b",
+     "Hij geeft de code, want het nummer klopt"
+    ],
+    [
+     "c",
+     "Hij geeft de code, maar niet zijn pincode"
+    ],
+    [
+     "d",
+     "Hij stuurt de code liever even per sms"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Een bank vraagt nooit om je codes. Oplichters kunnen het nummer van je bank in beeld laten zien. Dat heet spoofing. Hang op en bel zelf je bank.",
+   "bronnen": [
+    "fhdBank",
+    "uvr"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/B2-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noah koopt schoenen van € 79. Hij houdt zijn pas tegen de automaat. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Hij moet zijn pincode intikken"
+    ],
+    [
+     "b",
+     "Hij betaalt zonder pincode"
+    ],
+    [
+     "c",
+     "Het gaat pas mis boven € 100"
+    ],
+    [
+     "d",
+     "Hij moet eerst een handtekening zetten"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Boven € 50 tik je je pincode in. € 79 is meer dan € 50. Dus vraagt de automaat om Noahs pincode.",
+   "bronnen": [
+    "pinContactloos"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/B2-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lina betaalt bij de kapper € 52,50. Ze betaalt contactloos met haar pas. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Ze betaalt gewoon zonder pincode"
+    ],
+    [
+     "b",
+     "Pincode is pas nodig boven € 100"
+    ],
+    [
+     "c",
+     "Ze moet haar pincode wel intikken"
+    ],
+    [
+     "d",
+     "Ze moet eerst een handtekening zetten"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Boven € 50 tik je je pincode in. € 52,50 is net meer dan € 50. De € 100 gaat over een paar betalingen achter elkaar, niet over één betaling.",
+   "bronnen": [
+    "pinContactloos"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/B3-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Dewi wordt gebeld. Op haar scherm staat het nummer van haar bank. De beller zegt: 'Uw geld is in gevaar. Zet het op een veilige rekening.' Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Doen, want het nummer van haar bank staat in beeld"
+    ],
+    [
+     "b",
+     "Eerst een klein bedrag overmaken om te testen"
+    ],
+    [
+     "c",
+     "Ophangen, want een veilige rekening bestaat niet"
+    ],
+    [
+     "d",
+     "Doen, want de beller weet haar naam en adres"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een bank vraagt nooit om geld naar een veilige rekening over te maken. Zo'n rekening bestaat niet. Oplichters kunnen het nummer van je bank in beeld laten zien. Hang op en bel zelf je bank.",
+   "bronnen": [
+    "fhdBank"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/B3-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Thijs krijgt een appje van 'de fraudeafdeling van zijn bank'. Er staat: bel ons terug op dit nummer en zet uw spaargeld op een veilige rekening. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Terugbellen, want het gaat om fraude"
+    ],
+    [
+     "b",
+     "Niet bellen: een bank vraagt dit nooit"
+    ],
+    [
+     "c",
+     "Terugbellen en alleen de helft overmaken"
+    ],
+    [
+     "d",
+     "Doen, want het appje heeft het logo"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een bank vraagt nooit om geld naar een veilige rekening te zetten. Bel ook geen nummer uit een bericht. Bel zelf je bank, via het nummer op je pas of op de website.",
+   "bronnen": [
+    "fhdBank"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/B4-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Een jongen van de sportclub vraagt Ilias iets. 'Mag ik jouw rekening even gebruiken? Er komt geld op, dat stuur je meteen door. Jij krijgt € 75.' Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Dat mag, als Ilias het geld meteen doorstuurt"
+    ],
+    [
+     "b",
+     "Dat mag, want Ilias kent de jongen van de club"
+    ],
+    [
+     "c",
+     "Dat mag, als Ilias zijn pincode niet geeft"
+    ],
+    [
+     "d",
+     "Ilias kan geldezel worden en dat is strafbaar"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Wie een ander zijn rekening laat gebruiken, kan geldezel worden. Een geldezel is strafbaar. Het maakt niet uit of je de ander kent.",
+   "bronnen": [
+    "haltJong",
+    "polMules"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Een klasgenoot wil de inlogcode van je bank-app. Hij wil via jouw rekening geld doorsturen. Je krijgt € 75. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Dat mag, als je zelf nooit iets opneemt"
+    ],
+    [
+     "b",
+     "Dat mag, als je de code daarna verandert"
+    ],
+    [
+     "c",
+     "Je kunt geldezel worden en dat is strafbaar"
+    ],
+    [
+     "d",
+     "Dat mag vanaf 18 jaar, als je ouders het weten"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Wie zijn rekening of inlog aan een ander geeft, kan geldezel worden. Een geldezel is strafbaar. Ook als je zelf niets opneemt, loopt het geld via jouw rekening.",
+   "bronnen": [
+    "haltJong",
+    "polMules"
+   ]
+  },
+  {
+   "id": "bankzaken/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Een onbekende zet € 400 op de rekening van Mila. Zij moet het doorsturen en mag € 50 houden. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Je kunt geldezel worden en dat is strafbaar"
+    ],
+    [
+     "b",
+     "Dat mag, want het geld is niet van jou"
+    ],
+    [
+     "c",
+     "Alleen strafbaar als je het geld zelf houdt"
+    ],
+    [
+     "d",
+     "Dat mag, als je alles binnen een dag doorstuurt"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Wie zijn rekening laat gebruiken om geld door te sturen, kan geldezel worden. Dat is strafbaar, ook als je snel alles doorstuurt. Een geldezel moet het geld vaak terugbetalen.",
+   "bronnen": [
+    "haltJong",
+    "omGeldezel",
+    "nvbGeldezel"
+   ]
+  },
+  {
+   "id": "bankzaken/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Sem krijgt een sms van \"zijn bank\". Hij moet inloggen via een link. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Hij logt in, want de sms noemt zijn naam"
+    ],
+    [
+     "b",
+     "Hij klikt, maar vult alleen zijn naam in"
+    ],
+    [
+     "c",
+     "Hij klikt niet en opent zelf zijn bank-app"
+    ],
+    [
+     "d",
+     "Hij logt in en verandert daarna zijn code"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Log nooit in via een link in een sms, mail of app. Open zelf je bank-app.",
+   "bronnen": [
+    "fhd1cent",
+    "vbPhishing"
+   ]
+  },
+  {
+   "id": "bankzaken/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Fatima betaalt contactloos € 50 precies. Moet ze haar pincode intikken?",
+   "opties": [
+    [
+     "a",
+     "Ja, vanaf € 50 moet het altijd"
+    ],
+    [
+     "b",
+     "Nee, tot en met € 50 hoeft het niet"
+    ],
+    [
+     "c",
+     "Ja, maar alleen bij een grote winkel"
+    ],
+    [
+     "d",
+     "Nee, pas boven de € 100 per keer"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Contactloos zonder pincode kan tot en met € 50 per keer. Daarboven tik je je pincode in.",
+   "bronnen": [
+    "pinContactloos"
+   ]
+  },
+  {
+   "id": "bankzaken/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Docentzin \"Je was zeker dat klein niet telt?\" is krom. Maak: \"Dacht je dat een klein bedrag niet telt?\""
+   ],
+   "vraag": "Liam ziet een afschrijving van € 4,50 die hij niet kent. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Niets, het is maar een klein bedrag"
+    ],
+    [
+     "b",
+     "Een paar weken wachten of het terugkomt"
+    ],
+    [
+     "c",
+     "Hij zet het op social media als waarschuwing"
+    ],
+    [
+     "d",
+     "Hij meldt het meteen bij zijn eigen bank"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Check je rekening. Klopt er iets niet? Meld het meteen bij je bank.",
+   "bronnen": [
+    "uvr"
+   ]
+  },
+  {
+   "id": "bankzaken/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Iemand belt Noa. Het nummer van haar bank staat in beeld. Ze moet geld naar een \"veilige rekening\" zetten. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Doen, want het nummer van de bank klopt"
+    ],
+    [
+     "b",
+     "Ophangen: zo'n rekening bestaat niet"
+    ],
+    [
+     "c",
+     "Eerst een klein bedrag overmaken als test"
+    ],
+    [
+     "d",
+     "Doen, maar alleen als de beller haast heeft"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een bank vraagt nooit om geld naar een veilige rekening over te maken. Zo'n rekening bestaat niet.",
+   "bronnen": [
+    "fhdBank"
+   ]
+  },
+  {
+   "id": "bankzaken/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Een neef vraagt Youssef: mag ik je rekening gebruiken om geld door te sturen? Je krijgt € 150. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Het mag, want het is familie"
+    ],
+    [
+     "b",
+     "Het mag als je het geld niet opneemt"
+    ],
+    [
+     "c",
+     "Je kunt geldezel worden en dat is strafbaar"
+    ],
+    [
+     "d",
+     "Het mag als het maar één keer gebeurt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Wie zijn rekening, pas of pincode aan een ander geeft, kan geldezel worden. Een geldezel is strafbaar.",
+   "bronnen": [
+    "haltJong"
+   ]
+  },
+  {
+   "id": "bankzaken/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "vraag": "Wat kan een bank doen met een geldezel?",
+   "opties": [
+    [
+     "a",
+     "Alleen een brief sturen met een waarschuwing"
+    ],
+    [
+     "b",
+     "Niets, want de bank was zelf niet bestolen"
+    ],
+    [
+     "c",
+     "De rekening opzeggen en hem tot 8 jaar registreren"
+    ],
+    [
+     "d",
+     "Een boete geven en daarna alles vergeten"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "De bank kan je rekening opzeggen. Je kunt tot 8 jaar in een fraudelijst van de banken staan. Dan kan een bank je weigeren voor een lening of hypotheek.",
+   "bronnen": [
+    "jlBankfraude"
+   ]
+  },
+  {
+   "id": "bankzaken/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Mila koopt schoenen van € 57. Ze houdt haar pas tegen de automaat. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Ze moet haar pincode wel intikken"
+    ],
+    [
+     "b",
+     "Ze betaalt gewoon zonder pincode"
+    ],
+    [
+     "c",
+     "Ze zet eerst een handtekening neer"
+    ],
+    [
+     "d",
+     "Ze kan alleen met haar telefoon"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je was zeker, maar zonder pincode kan alleen tot en met € 50 per keer. € 57 is meer, dus Mila tikt haar pincode in.",
+   "bronnen": [
+    "pinContactloos"
+   ]
+  },
+  {
+   "id": "bankzaken/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Tim is zijn pas kwijt. Een vinder betaalt steeds kleine bedragen onder € 50. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Een vinder kan onbeperkt betalen zonder pincode"
+    ],
+    [
+     "b",
+     "Rond € 100 samen vraagt de automaat de pincode"
+    ],
+    [
+     "c",
+     "Na drie betalingen blokkeert de pas vanzelf"
+    ],
+    [
+     "d",
+     "Een winkel vraagt altijd de pincode bij vinders"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar na een paar betalingen zonder pincode, samen ongeveer € 100, vraagt de automaat toch de pincode. Laat je pas wel meteen blokkeren.",
+   "bronnen": [
+    "pinContactloos",
+    "bvContactloos"
+   ]
+  },
+  {
+   "id": "bankzaken/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "gebruiktInTerugblik": true,
+   "vraag": "Sem verkoopt zijn spelcomputer. Een onbekende koper stuurt een link. Sem moet 1 cent betalen \"ter controle\". Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Prima, 1 cent kan hem echt niets kosten"
+    ],
+    [
+     "b",
+     "Prima, als hij daarna niet meer inlogt"
+    ],
+    [
+     "c",
+     "Nep: via de link geef je je inlog weg"
+    ],
+    [
+     "d",
+     "Nep, maar alleen bij een koper zonder naam"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je was zeker, maar het gaat niet om de cent. De link gaat naar een nepsite. Wie daar inlogt, geeft zijn gegevens aan de oplichter.",
+   "bronnen": [
+    "fhd1cent",
+    "polBetaalverzoek"
+   ]
+  },
+  {
+   "id": "bankzaken/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Joris heeft zijn pas uitgeleend. Nu staat hij in de fraudelijst van de banken. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Hij kan nooit meer een rekening openen"
+    ],
+    [
+     "b",
+     "Na een jaar wordt hij vanzelf geschrapt"
+    ],
+    [
+     "c",
+     "Basisbankrekening kan hij wel aanvragen"
+    ],
+    [
+     "d",
+     "Een lening of hypotheek krijgt hij gewoon"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je was zeker, maar hij kan tot 8 jaar in de lijst staan. Een bank kan hem weigeren voor een lening of hypotheek. Een basisbankrekening kan hij wel aanvragen.",
+   "bronnen": [
+    "jlBankfraude"
+   ]
+  },
+  {
+   "id": "bankzaken/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "zelfde geval: geld doorsturen voor een kennis"
+   },
+   "situatie": "Een kennis van Yara (18) zegt dat zijn eigen rekening geblokkeerd is. Hij wil € 400 op Yara's rekening laten zetten. Yara stuurt het geld door en mag € 50 houden.",
+   "vraag": "Mag Yara dit doen?",
+   "opties": [
+    [
+     "a",
+     "Ja, want ze doet het zelf in haar eigen app"
+    ],
+    [
+     "b",
+     "Ja, als ze het geld binnen een uur terugstuurt"
+    ],
+    [
+     "c",
+     "Nee, ze kan geldezel worden: dat is strafbaar"
+    ],
+    [
+     "d",
+     "Nee, alleen als ze er geld voor krijgt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Nee. Een geldezel is iemand die zijn rekening laat gebruiken door criminelen. Ook als je alles zelf doorstuurt, ben je geldezel. Dat is strafbaar. Je moet het geld vaak terugbetalen en je kunt een strafblad krijgen.",
+   "bronnen": [
+    "haltJong",
+    "nvbGeldezel"
+   ]
+  },
+  {
+   "id": "bankzaken/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Het is zaterdagavond. Ivana (18) mist haar pas na een feestje. Ze denkt dat hij misschien bij een vriendin ligt.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Wat doet Ivana het beste?",
+   "opties": [
+    [
+     "a",
+     "Wachten: een vinder kan zonder pincode niets"
+    ],
+    [
+     "b",
+     "Pas zondag blokkeren, dan weet ze het zeker"
+    ],
+    [
+     "c",
+     "Alleen een nieuwe pincode kiezen in de app"
+    ],
+    [
+     "d",
+     "Meteen blokkeren in de app of door te bellen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Pas kwijt? Laat hem meteen blokkeren. Blokkeren betekent: je pas laten stopzetten. Een vinder kan namelijk contactloos betalen zonder pincode, tot en met € 50 per keer.",
+   "bronnen": [
+    "uvr",
+    "pinContactloos"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "uitlenen",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar je pas is alleen voor jou, ook als een vriend het geld teruggeeft. Het voelt aardig om te helpen, maar ook vrienden mogen je pas niet gebruiken.",
+   "bron": "uvr",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "bellen",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een bank vraagt nooit om je pincode. Oplichters zeggen dat ze van je bank zijn, daarom klinkt het echt. Hang op en bel zelf je bank.",
+   "bron": "fhdBank",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "vreemd",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar ook een klein bedrag meld je meteen bij je bank. Een klein bedrag lijkt onschuldig, maar hoe sneller je meldt, hoe beter.",
+   "bron": "uvr",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "boven50",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar boven € 50 tik je je pincode in. De € 100 is de grens voor een paar betalingen achter elkaar, niet voor één betaling.",
+   "bron": "pinContactloos",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "nietzelf",
+   "foutAntwoord": "€ 114,20",
+   "tekst": "Je was zeker, maar de betaling van 17:45 deed Ayla zelf, vóór ze haar pas kwijt was. Tel alleen na 18:30: dat is samen € 100.",
+   "bron": "pinContactloos",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "blokkeren",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar bij een kwijte pas is de regel: meteen blokkeren. Laat je pas meteen blokkeren, in de app of door je bank te bellen.",
+   "bron": "uvr",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "signalen",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar een bod van € 80 is op zich geen signaal. Let op een klein bedrag ter controle, een rare link en haast.",
+   "bron": "fhd1cent",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "link",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar het gaat niet om de 1 cent. Via de link log je in op een nepsite en geef je je gegevens aan een oplichter. Open zelf je bank-app.",
+   "bron": "fhd1cent",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "veilig",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar een bank vraagt nooit om geld naar een veilige rekening te zetten. Een oplichter kan het nummer van je bank in beeld laten zien, daarom lijkt het echt.",
+   "bron": "fhdBank",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "watmis",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar ook voor 1 dag word je geldezel. Kort klinkt veilig, maar via je rekening wordt crimineel geld witgewassen, en dat is strafbaar.",
+   "bron": "haltJong",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "terug",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar de oplichters zijn weg. Het geld liep via Daans rekening, dus moet hij het vaak zelf terugbetalen.",
+   "bron": "haltJong",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "jaren",
+   "foutAntwoord": "1",
+   "tekst": "Je was zeker, maar het gaat niet om 1 dag uitlenen. Een geldezel kan tot 8 jaar in de fraudelijst van de banken staan.",
+   "bron": "jlBankfraude",
+   "controle": "gesteund"
+  }
+ ],
+ "actie": {
+  "duursteFouten": [
+   {
+    "fout": "Je pas, pincode of rekening uitlenen voor snel geld.",
+    "gevolg": "Je wordt geldezel en dat is strafbaar. Je moet het geld vaak terugbetalen en kunt een strafblad krijgen.",
+    "bron": "haltJong"
+   },
+   {
+    "fout": "Als geldezel in de fraudelijst van de banken komen.",
+    "gevolg": "Je kunt tot 8 jaar in die lijst staan. Een bank kan je dan weigeren voor een rekening, lening of hypotheek.",
+    "bron": "jlBankfraude"
+   },
+   {
+    "fout": "Je geld overmaken naar een \"veilige rekening\" als \"je bank\" belt.",
+    "gevolg": "Dat is oplichting. Een bank vraagt dit nooit en zo'n rekening bestaat niet.",
+    "bron": "fhdBank"
+   }
+  ],
+  "framing": [
+   "Je pas is van jou alleen. Ook niet voor 1 dag uitlenen.",
+   "Je bank vraagt nooit om je pincode of inlogcode.",
+   "Een veilige rekening bestaat niet. Hang op en bel zelf je bank.",
+   "Pas kwijt? Laat hem meteen blokkeren."
+  ],
+  "strookjeZin": "Ik ga nee zeggen als iemand mijn pas wil lenen, en ik vertel het op ... aan iemand die ik vertrouw.",
+  "controle": "gesteund, taalpunt"
+ }
+}

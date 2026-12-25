@@ -1,0 +1,1288 @@
+{
+ "les": "toeslag-terugbetalen",
+ "titel": "Je eerste belastingjaar: toeslag en aangifte",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "bdInkomenKlopt": {
+   "naam": "Belastingdienst, Controleer of uw inkomen nog klopt",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/inkomen/content/check-of-het-inkomen-nog-klopt",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdInkomenWijzigt": {
+   "naam": "Belastingdienst, Mijn inkomen verandert - moet ik dat doorgeven?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/mijn-inkomen-verandert-moet-ik-dat-doorgeven",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdMijnToeslagen": {
+   "naam": "Belastingdienst, Inloggen op Mijn toeslagen",
+   "url": "https://www.belastingdienst.nl/portal_toeslagen/link_49.html",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdNaWijziging": {
+   "naam": "Belastingdienst, Wat gebeurt er met mijn toeslag als ik een wijziging doorgeef?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/wat-gebeurt-er-na-mijn-wijziging",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdNabetaling": {
+   "naam": "Belastingdienst, Volgens mijn definitieve berekening krijg ik nog geld - wanneer krijg ik dat?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/volgens_mijn_definitieve_berekening_krijg_ik_nog_geld",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdPhishing": {
+   "naam": "Belastingdienst, Pas op voor phishing (toeslagen)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/bank-toeslagen/content/phishing",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdRegeling": {
+   "naam": "Belastingdienst, Kan ik een betalingsregeling krijgen? (toeslagen)",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/kan-ik-een-betalingsregeling-krijgen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdTel": {
+   "naam": "Belastingdienst, Telefoonnummers Belastingdienst",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/belastingdienst-bellen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdVals": {
+   "naam": "Belastingdienst, Valse berichten, mails en telefoontjes",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/valse-whatsapp-berichten-sms-berichten-mails-apps-brieven-of-telefoontjes",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdVoorbeelden": {
+   "naam": "Belastingdienst, Voorbeelden van valse berichten",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/voorbeelden-van-valse-whatsapp-berichten-sms-berichten-mails-en-brieven",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdVoorkom": {
+   "naam": "Belastingdienst, 3 gouden tips: hoe voorkom ik dat ik mijn toeslag moet terugbetalen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/hoe-voorkom-ik-dat-ik-moet-terugbetalen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdVoorschot": {
+   "naam": "Belastingdienst, Ik krijg een voorschotbeschikking van toeslagen - wat is dat?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/voorschotbeschikking-toeslagen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdWaaromTerug": {
+   "naam": "Belastingdienst, Waarom moet ik toeslag terugbetalen?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/waarom-moet-ik-toeslag-terugbetalen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bdWijzigen": {
+   "naam": "Belastingdienst, Wijzigingen doorgeven voor uw toeslag",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/wijzigingen_doorgeven/wijzigingen_doorgeven",
+   "gecontroleerd": "2026-12-23"
+  },
+  "bdZtTerug": {
+   "naam": "Belastingdienst, In mijn definitieve berekening staat dat ik zorgtoeslag moet terugbetalen: waarom?",
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/waarom-zorgtoeslag-terugbetalen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "digidVals": {
+   "naam": "DigiD, Herken een vals bericht",
+   "url": "https://www.digid.nl/veiligheid/herken-een-vals-bericht",
+   "gecontroleerd": "2026-11-19"
+  }
+ },
+ "items": [
+  {
+   "id": "toeslag-terugbetalen/parallel/A1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira (19) krijgt elke maand € 85 zorgtoeslag. Wat is dat geld?",
+   "opties": [
+    [
+     "a",
+     "Een vast bedrag dat altijd zo blijft"
+    ],
+    [
+     "b",
+     "Een gift die ze voor altijd mag houden"
+    ],
+    [
+     "c",
+     "Een voorschot dat nog kan veranderen"
+    ],
+    [
+     "d",
+     "Loon van de overheid voor haar werk"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Zorgtoeslag krijg je vooraf, elke maand. Dat heet een voorschot. Na het jaar komt de definitieve berekening. Dan weet Amira wat ze echt krijgt.",
+   "bronnen": [
+    "bdVoorschot"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/A1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Jesse ziet bij zijn toeslag het woord 'voorschot' staan. Wat betekent dat?",
+   "opties": [
+    [
+     "a",
+     "Dit bedrag staat voor altijd vast"
+    ],
+    [
+     "b",
+     "Later wordt uitgerekend of het klopt"
+    ],
+    [
+     "c",
+     "Hij hoeft hier nooit iets mee te doen"
+    ],
+    [
+     "d",
+     "Zijn werkgever betaalt dit bedrag"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een voorschot is geld dat je vooraf krijgt. Na het jaar komt de definitieve berekening. Dan wordt uitgerekend of het bedrag klopt.",
+   "bronnen": [
+    "bdVoorschot"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/A2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Yara (20) gaat vanaf augustus meer uren werken. Ze verdient meer dan ze schatte. Wat doet ze?",
+   "opties": [
+    [
+     "a",
+     "Wachten op de definitieve berekening"
+    ],
+    [
+     "b",
+     "Haar baas vragen het door te geven"
+    ],
+    [
+     "c",
+     "Het pas melden bij haar volgende aangifte"
+    ],
+    [
+     "d",
+     "Een nieuwe schatting in Mijn toeslagen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Verandert je inkomen? Geef dan zelf je nieuwe schatting voor het hele jaar door. Dat doe je in Mijn toeslagen met DigiD. Wacht niet: dan past je voorschot zich snel aan.",
+   "bronnen": [
+    "bdInkomenWijzigt",
+    "bdWijzigen",
+    "bdMijnToeslagen"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/A2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mohammed (22) werkte fulltime. In juni stopt zijn baan. Zijn inkomen dit jaar wordt lager. Wat is slim?",
+   "opties": [
+    [
+     "a",
+     "Zijn zorgverzekeraar bellen en het melden"
+    ],
+    [
+     "b",
+     "Zijn schatting aanpassen in Mijn toeslagen"
+    ],
+    [
+     "c",
+     "Niets doen, minder verdienen maakt niet uit"
+    ],
+    [
+     "d",
+     "Wachten tot het hele jaar voorbij is"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Ook als je inkomen daalt, geef je je nieuwe schatting door. Dat doe je zelf in Mijn toeslagen. Dan past je voorschot zich aan.",
+   "bronnen": [
+    "bdInkomenWijzigt",
+    "bdWijzigen",
+    "bdNaWijziging"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/A3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Lotte kreeg € 1.200 voorschot. Na het jaar blijkt: ze had recht op € 850. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Ze betaalt € 850 terug"
+    ],
+    [
+     "b",
+     "Ze betaalt € 350 terug"
+    ],
+    [
+     "c",
+     "Ze krijgt € 350 erbij"
+    ],
+    [
+     "d",
+     "Ze betaalt € 1.200 terug"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je betaalt het verschil terug: voorschot min recht. € 1.200 min € 850 is € 350. De € 850 mocht Lotte houden.",
+   "bronnen": [
+    "bdZtTerug",
+    "bdWaaromTerug"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/A3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Omar kreeg € 600 voorschot. Zijn recht was € 480. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Hij krijgt nog € 120 erbij"
+    ],
+    [
+     "b",
+     "Hij betaalt € 480 terug"
+    ],
+    [
+     "c",
+     "Hij betaalt alle € 600 terug"
+    ],
+    [
+     "d",
+     "Hij moet € 120 terugbetalen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Omar kreeg meer dan zijn recht. Hij betaalt dus het verschil terug: € 600 min € 480 is € 120.",
+   "bronnen": [
+    "bdZtTerug",
+    "bdWaaromTerug"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/A4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Kevin krijgt een appje: \"Uw toeslag stopt vandaag. Betaal nu via deze link.\" Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Niet klikken en zelf de BelastingTelefoon bellen"
+    ],
+    [
+     "b",
+     "Snel betalen via de link, dan stopt er niets"
+    ],
+    [
+     "c",
+     "Het nummer bellen dat onderaan het appje staat"
+    ],
+    [
+     "d",
+     "Op de link klikken en meteen inloggen met je DigiD"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Haast, dreigen en een betaallink zijn signalen van een nepbericht. Klik niet. Bel zelf de BelastingTelefoon (0800-0543) of log zelf in.",
+   "bronnen": [
+    "bdVals",
+    "bdPhishing",
+    "digidVals",
+    "bdTel"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/A4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Sanne krijgt een mail met haar echte naam en het juiste bedrag. \"Betaal binnen een uur via de knop.\" Wat doet ze?",
+   "opties": [
+    [
+     "a",
+     "Betalen, want haar naam en bedrag kloppen"
+    ],
+    [
+     "b",
+     "Niet op de knop drukken en zelf inloggen"
+    ],
+    [
+     "c",
+     "Op de knop drukken, maar niet betalen"
+    ],
+    [
+     "d",
+     "Antwoorden op de mail en uitstel vragen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Oplichters kennen soms echte namen en bedragen. Dat bewijst dus niets. Haast en een betaalknop zijn signalen. Twijfel je? Klik niet en log zelf in.",
+   "bronnen": [
+    "bdVals",
+    "bdPhishing",
+    "digidVals",
+    "bdVoorbeelden"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Je neef Daan krijgt elke maand € 95 zorgtoeslag op zijn rekening. Wat is dat?",
+   "opties": [
+    [
+     "a",
+     "Een bonus van zijn zorgverzekeraar"
+    ],
+    [
+     "b",
+     "Geld dat hij nooit hoeft na te kijken"
+    ],
+    [
+     "c",
+     "Een vast bedrag dat de gemeente geeft"
+    ],
+    [
+     "d",
+     "Een voorschot dat nog kan veranderen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Zorgtoeslag krijg je vooraf, als voorschot. Na het jaar komt de definitieve berekening. Het bedrag kan dan nog veranderen.",
+   "bronnen": [
+    "bdVoorschot"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Priya rekent uit: 12 keer € 80 is € 960 zorgtoeslag dit jaar. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Het kan na het jaar nog anders uitvallen"
+    ],
+    [
+     "b",
+     "Ze krijgt zeker precies € 960 dit jaar"
+    ],
+    [
+     "c",
+     "Ze moet die € 960 altijd terugbetalen"
+    ],
+    [
+     "d",
+     "Het bedrag hangt af van haar schoolcijfers"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "De € 960 is een voorschot. Na het jaar telt haar echte inkomen. Dan kan ze iets terugbetalen of juist geld bijkrijgen.",
+   "bronnen": [
+    "bdVoorschot",
+    "bdZtTerug",
+    "bdNabetaling"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Sem werkte fulltime. Vanaf oktober werkt hij parttime en verdient hij minder. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Zijn werkgever vragen om het door te geven"
+    ],
+    [
+     "b",
+     "Niets, minder verdienen hoef je niet te melden"
+    ],
+    [
+     "c",
+     "Nieuwe schatting doorgeven in Mijn toeslagen"
+    ],
+    [
+     "d",
+     "Het telefonisch melden bij zijn zorgverzekeraar"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Verandert je inkomen, omhoog of omlaag? Geef dan zelf je nieuwe schatting door in Mijn toeslagen. Je werkgever doet dat niet voor je.",
+   "bronnen": [
+    "bdInkomenWijzigt",
+    "bdWijzigen",
+    "bdMijnToeslagen"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Optie c: 'Geen' past niet bij de vraag. Maak: 'Niets, alleen meer verdienen telt'."
+   ],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Nadia schatte € 28.000. Haar baan stopt eerder. Ze komt nu uit op € 24.000. Wat geeft ze door?",
+   "opties": [
+    [
+     "a",
+     "€ 4.000, alleen het verschil"
+    ],
+    [
+     "b",
+     "€ 28.000, de oude schatting"
+    ],
+    [
+     "c",
+     "Geen, alleen meer verdienen telt"
+    ],
+    [
+     "d",
+     "€ 24.000 voor het hele jaar"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je geeft je nieuwe schatting voor het hele jaar door, niet alleen het verschil. Voor Nadia is dat € 24.000.",
+   "bronnen": [
+    "bdInkomenWijzigt",
+    "bdWijzigen"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ilse kreeg € 840 voorschot. Haar recht was € 560. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Ze krijgt nog € 280 erbij"
+    ],
+    [
+     "b",
+     "Ze betaalt de € 560 terug"
+    ],
+    [
+     "c",
+     "Ze moet € 280 terugbetalen"
+    ],
+    [
+     "d",
+     "Ze betaalt alle € 840 terug"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Ilse kreeg meer dan haar recht. Ze betaalt het verschil terug: € 840 min € 560 is € 280.",
+   "bronnen": [
+    "bdZtTerug",
+    "bdWaaromTerug"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Ricardo kreeg € 500 voorschot. Na het jaar had hij recht op € 650. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Hij betaalt € 150 terug"
+    ],
+    [
+     "b",
+     "Hij krijgt nog € 150 erbij"
+    ],
+    [
+     "c",
+     "Hij betaalt alle € 500 terug"
+    ],
+    [
+     "d",
+     "Er verandert verder niets"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Had je recht op meer dan je voorschot? Dan krijg je het verschil nog. € 650 min € 500 is € 150 erbij.",
+   "bronnen": [
+    "bdNabetaling"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Lina krijgt een bericht: \"Laatste kans! Betaal nu via de link, anders komen er extra kosten.\" Wat doet ze?",
+   "opties": [
+    [
+     "a",
+     "Snel betalen, dan komen er geen kosten"
+    ],
+    [
+     "b",
+     "Terugappen en vragen of het bericht echt is"
+    ],
+    [
+     "c",
+     "Niet klikken en de BelastingTelefoon bellen"
+    ],
+    [
+     "d",
+     "Via de link inloggen om het even te controleren"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Haast, dreigen en een betaallink zijn signalen van een nepbericht. Klik niet. Bel zelf de BelastingTelefoon (0800-0543).",
+   "bronnen": [
+    "bdVals",
+    "bdPhishing",
+    "bdTel"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mees krijgt een sms van 'Dienst Toeslagen'. Hij twijfelt of die echt is. Hoe checkt hij het veilig?",
+   "opties": [
+    [
+     "a",
+     "Hij opent de link, maar vult er verder niets in"
+    ],
+    [
+     "b",
+     "Hij belt het nummer dat in de sms staat"
+    ],
+    [
+     "c",
+     "Hij stuurt een sms terug en vraagt het na"
+    ],
+    [
+     "d",
+     "Hij logt zelf in, zonder de link te openen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Twijfel je over een bericht? Klik niet op de link. Log zelf in. Gebruik niets uit het bericht zelf, ook geen nummer.",
+   "bronnen": [
+    "bdPhishing",
+    "digidVals",
+    "bdVals"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: 'Voorschot op je schatting' is onduidelijk. Maak: 'Omdat het een voorschot is, op basis van je schatting'."
+   ],
+   "vraag": "Waarom kan je zorgtoeslag na het jaar nog veranderen?",
+   "opties": [
+    [
+     "a",
+     "Omdat je zorgverzekeraar het bedrag aanpast"
+    ],
+    [
+     "b",
+     "Omdat het een voorschot op je schatting is"
+    ],
+    [
+     "c",
+     "Omdat de gemeente elk jaar opnieuw kiest"
+    ],
+    [
+     "d",
+     "Omdat je schoolcijfers dan bekend zijn"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je krijgt zorgtoeslag vooraf, op basis van het inkomen dat je schat. Na het jaar komt de definitieve berekening met je echte inkomen.",
+   "bronnen": [
+    "bdVoorschot",
+    "bdVoorkom"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Mila krijgt vanaf juli meer loon. Wie geeft dat door voor haar toeslag?",
+   "opties": [
+    [
+     "a",
+     "Haar werkgever, die kent haar nieuwe loon"
+    ],
+    [
+     "b",
+     "Niemand, dat gaat allemaal vanzelf goed"
+    ],
+    [
+     "c",
+     "Haar zorgverzekeraar, bij de volgende factuur"
+    ],
+    [
+     "d",
+     "Mila zelf, in Mijn toeslagen met haar DigiD"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je geeft een nieuwe schatting zelf door in Mijn toeslagen. Je logt in met DigiD. Niemand doet dat voor je.",
+   "bronnen": [
+    "bdWijzigen",
+    "bdMijnToeslagen"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Ahmed kreeg € 1.080 voorschot. Hij had recht op € 900. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Hij betaalt € 900 terug"
+    ],
+    [
+     "b",
+     "Hij krijgt € 180 erbij"
+    ],
+    [
+     "c",
+     "Hij betaalt € 180 terug"
+    ],
+    [
+     "d",
+     "Hij betaalt € 1.080 terug"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Voorschot min recht is het verschil. € 1.080 min € 900 is € 180. Dat betaalt Ahmed terug.",
+   "bronnen": [
+    "bdZtTerug",
+    "bdWaaromTerug"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Welk inkomen gebruikt Dienst Toeslagen na het jaar voor de definitieve berekening?",
+   "opties": [
+    [
+     "a",
+     "Het inkomen dat de Belastingdienst vaststelt"
+    ],
+    [
+     "b",
+     "Het inkomen dat je bank op je saldo ziet"
+    ],
+    [
+     "c",
+     "Het inkomen dat jij zelf het laatst schatte"
+    ],
+    [
+     "d",
+     "Het inkomen dat je werkgever per maand opgeeft"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Na het jaar telt je echte inkomen. Dat komt van de Belastingdienst, ook uit je aangifte. Vaststellen betekent: officieel bepalen.",
+   "bronnen": [
+    "bdInkomenKlopt",
+    "bdZtTerug"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Tamara moet € 480 terugbetalen. Ze heeft dat geld niet in één keer. Wat is een goede stap?",
+   "opties": [
+    [
+     "a",
+     "Snel geld lenen bij een app, dat lost het op"
+    ],
+    [
+     "b",
+     "Een betalingsregeling krijgen en in delen betalen"
+    ],
+    [
+     "c",
+     "De brief laten liggen tot het vanzelf weg is"
+    ],
+    [
+     "d",
+     "Haar aangifte intrekken, dan vervalt de schuld ook"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Kun je niet alles in één keer betalen? Dan kun je een betalingsregeling krijgen. Je betaalt dan in delen. Snel lenen maakt een nieuwe, dure schuld.",
+   "bronnen": [
+    "bdRegeling"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Welke drie dingen in een bericht zijn signalen van een nepbericht?",
+   "opties": [
+    [
+     "a",
+     "Een juiste naam en een juist bedrag"
+    ],
+    [
+     "b",
+     "Een korte tekst zonder enige spelfout"
+    ],
+    [
+     "c",
+     "Haast, dreigen en een betaallink"
+    ],
+    [
+     "d",
+     "Een logo, je naam en nette taal"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Haast, dreigen en een betaallink zijn signalen van een nepbericht. Een juiste naam of een juist bedrag bewijst niets: oplichters kennen die soms.",
+   "bronnen": [
+    "bdVals",
+    "bdPhishing",
+    "digidVals"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Ruben krijgt een sms met zijn echte naam en het bedrag uit zijn echte brief. Er staat een betaallink in. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Het is echt, want het bedrag klopt precies"
+    ],
+    [
+     "b",
+     "Het is echt, want oplichters weten dit nooit"
+    ],
+    [
+     "c",
+     "Kan nep zijn: een juist bedrag bewijst niets"
+    ],
+    [
+     "d",
+     "Het is nep, want het bedrag is altijd te hoog"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Oplichters kennen soms echte namen en bedragen. Een betaallink is een signaal van een nepbericht. Log zelf in om het na te gaan.",
+   "bronnen": [
+    "bdVals",
+    "bdPhishing",
+    "bdVoorbeelden"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Esra kreeg € 960 voorschot. Ze had recht op € 700. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Ze moet € 260 terugbetalen"
+    ],
+    [
+     "b",
+     "Ze betaalt de € 700 terug"
+    ],
+    [
+     "c",
+     "Ze betaalt alle € 960 terug"
+    ],
+    [
+     "d",
+     "Ze krijgt nog € 260 erbij"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je betaalt alleen het verschil terug. € 960 min € 700 is € 260. De € 700 was haar recht: dat mag ze houden.",
+   "bronnen": [
+    "bdZtTerug",
+    "bdWaaromTerug"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Wesley krijgt meer uren. Zijn baas zegt: \"Je nieuwe loon geef ik wel door.\" Is zijn toeslag nu goed geregeld?",
+   "opties": [
+    [
+     "a",
+     "Ja, zijn baas regelt het voor de toeslag"
+    ],
+    [
+     "b",
+     "Nee, dat doet Wesley zelf in Mijn toeslagen"
+    ],
+    [
+     "c",
+     "Ja, het gaat via de loonstrook vanzelf"
+    ],
+    [
+     "d",
+     "Nee, hij meldt het bij zijn zorgverzekeraar"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Voor je toeslag geef je een nieuwe schatting zelf door in Mijn toeslagen, met DigiD. Wat je baas doorgeeft, regelt dat niet.",
+   "bronnen": [
+    "bdWijzigen",
+    "bdMijnToeslagen"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Jara verdient sinds maart veel meer. Ze denkt: \"Na het jaar rekenen ze het toch uit.\" Wat gebeurt er als ze wacht?",
+   "opties": [
+    [
+     "a",
+     "Niets, na het jaar klopt alles weer vanzelf"
+    ],
+    [
+     "b",
+     "Haar voorschot wordt vanzelf hoger"
+    ],
+    [
+     "c",
+     "Ze betaalt later waarschijnlijk geld terug"
+    ],
+    [
+     "d",
+     "Ze krijgt een boete van haar werkgever"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Wacht Jara, dan blijft haar voorschot te hoog. Het teveel betaalt ze later terug. Geef het snel door, dan past het voorschot zich aan.",
+   "bronnen": [
+    "bdWaaromTerug",
+    "bdVoorkom",
+    "bdNaWijziging"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Hamza verdiende minder dan hij schatte. Hij had recht op meer dan zijn voorschot. Wat gebeurt er?",
+   "opties": [
+    [
+     "a",
+     "Hij betaalt toch altijd een deel terug"
+    ],
+    [
+     "b",
+     "Er gebeurt niets, voorschot is voorschot"
+    ],
+    [
+     "c",
+     "Hij moet een nieuwe aanvraag indienen"
+    ],
+    [
+     "d",
+     "Hij krijgt het verschil nog uitbetaald"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Had je recht op meer dan je voorschot? Dan krijg je het verschil nog. Een definitieve berekening is dus niet altijd slecht nieuws.",
+   "bronnen": [
+    "bdNabetaling"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/vervolgcheck/F6",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Stijn twijfelt over een mail van 'Dienst Toeslagen'. Onderaan staat een telefoonnummer. Wat is veilig?",
+   "opties": [
+    [
+     "a",
+     "Het telefoonnummer onderaan de mail bellen"
+    ],
+    [
+     "b",
+     "Zelf inloggen of de BelastingTelefoon bellen"
+    ],
+    [
+     "c",
+     "Op de knop in de mail drukken om het te checken"
+    ],
+    [
+     "d",
+     "De mail beantwoorden en om uitleg vragen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Twijfel je? Gebruik niets uit het bericht, ook geen nummer. Log zelf in of bel zelf de BelastingTelefoon: 0800-0543.",
+   "bronnen": [
+    "bdPhishing",
+    "digidVals",
+    "bdTel"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Selin (19) zit op het mbo en krijgt zorgtoeslag. Vanaf september loopt ze stage. Ze krijgt een stagevergoeding. Toen ze haar inkomen schatte, wist ze dat nog niet.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Wat doet Selin het best?",
+   "opties": [
+    [
+     "a",
+     "Niets, een stagevergoeding telt niet mee"
+    ],
+    [
+     "b",
+     "Haar stagebedrijf geeft het voor haar door"
+    ],
+    [
+     "c",
+     "Een nieuwe jaarschatting in Mijn toeslagen"
+    ],
+    [
+     "d",
+     "Pas iets doen als de definitieve brief komt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een stagevergoeding is loon. Die telt mee voor je inkomen. Verandert je inkomen, dan geef je zelf een nieuwe schatting voor het hele jaar door in Mijn toeslagen.",
+   "bronnen": [
+    "bdInkomenWijzigt",
+    "bdWijzigen",
+    "bdMijnToeslagen"
+   ]
+  },
+  {
+   "id": "toeslag-terugbetalen/transfer/T1-2",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Mohammed werkt fulltime en krijgt zorgtoeslag. Vanaf september werkt hij in het weekend extra. Zo verdient hij dit jaar meer dan hij schatte.",
+   "vraag": "Wat doet Mohammed het best?",
+   "opties": [
+    [
+     "a",
+     "Wachten tot de definitieve berekening na het jaar"
+    ],
+    [
+     "b",
+     "Een nieuwe jaarschatting geven in Mijn toeslagen"
+    ],
+    [
+     "c",
+     "Alleen het loon van september melden bij zijn baas"
+    ],
+    [
+     "d",
+     "Niets, want zijn werkgever geeft het al door"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Verandert je inkomen? Dan geef je zelf je nieuwe schatting voor het hele jaar door in Mijn toeslagen. Wacht je, dan blijft je voorschot te hoog. Het teveel betaal je later terug.",
+   "bronnen": [
+    "bdInkomenWijzigt",
+    "bdWijzigen",
+    "bdWaaromTerug"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "wat",
+   "foutAntwoord": "d: een vast bedrag dat zeker blijft",
+   "tekst": "Je was zeker, maar de € 110 staat nog niet vast. Het is een voorschot: na het jaar wordt uitgerekend of het klopt. Het voelt vast, omdat het elke maand hetzelfde is.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "jaar",
+   "foutAntwoord": "€ 110 (één maand in plaats van het hele jaar)",
+   "tekst": "Je was zeker, maar de vraag gaat over heel 2027. Reken 12 keer € 110. Dat is € 1.320.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "basis",
+   "foutAntwoord": "d: wat haar zorgverzekering kost",
+   "tekst": "Je was zeker, maar het voorschot hangt vooral af van het inkomen dat Fenna schatte. Het woord zorgtoeslag doet je denken aan de verzekering, dat is logisch.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "nieuw",
+   "foutAntwoord": "€ 33.000 (12 keer € 2.750)",
+   "tekst": "Je was zeker, maar het hogere loon telt pas vanaf april. Dus 3 keer € 2.500 plus 9 keer € 2.750. Dat is € 32.250.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "waar",
+   "foutAntwoord": "a: bij haar baas",
+   "tekst": "Je was zeker, maar Fenna geeft het zelf door in Mijn toeslagen, met DigiD. Haar baas kent haar loon, maar regelt haar toeslag niet.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "wachten",
+   "foutAntwoord": "c: haar voorschot wordt vanzelf hoger",
+   "tekst": "Je was zeker, maar er gaat niets vanzelf. Geeft Fenna niets door, dan blijft haar voorschot te hoog. Het teveel betaalt ze later terug.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "terug",
+   "foutAntwoord": "€ 420 (het recht in plaats van het verschil)",
+   "tekst": "Je was zeker, maar je betaalt alleen het verschil terug. € 720 min € 420 is € 300. De € 420 mocht Fenna houden.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "bron",
+   "foutAntwoord": "c: van de schatting die Fenna maakte",
+   "tekst": "Je was zeker, maar na het jaar telt de schatting niet meer. Dan gebruikt Dienst Toeslagen het inkomen van de Belastingdienst. De schatting was alleen voor het voorschot.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "regeling",
+   "foutAntwoord": "a: een flitskrediet afsluiten",
+   "tekst": "Je was zeker, maar een flitskrediet is snel en duur lenen. Dan heb je er een schuld bij. Fenna kan een betalingsregeling krijgen en in delen betalen.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "echt",
+   "foutAntwoord": "a: echt, want het bedrag klopt met haar brief",
+   "tekst": "Je was zeker, maar oplichters kennen soms echte bedragen. Een juist bedrag bewijst dus niets. Haast, een boete en een betaallink zijn de signalen.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "post",
+   "foutAntwoord": "c: in een mail met een knop om in te loggen",
+   "tekst": "Je was zeker, maar een knop in een mail is net zo riskant als een link. Fenna koos digitale post, dus kijkt ze zelf in haar Berichtenbox op MijnOverheid.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "hulp",
+   "foutAntwoord": "b: haar werkgever, die kent haar loon",
+   "tekst": "Je was zeker, maar haar werkgever kent haar loon, niet haar toeslag. Gratis hulp krijgt ze bij de BelastingTelefoon (0800-0543) of haar gemeente.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "voorschot.clue",
+   "foutAntwoord": "8 (12 keer € 70 gerekend)",
+   "tekst": "Je was zeker, maar het gaat om 10 maanden, niet om 12. 10 keer € 70 is € 700. Het eerste cijfer is 7.",
+   "bron": null,
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Doe het nu: jouw toeslagcheck in 5 minuten",
+  "waarom": "Wie het nu regelt, vergeet het straks niet. Je typt niets persoonlijks in. Je zoekt alleen de goede plekken op.",
+  "alsHetNietKan": "Geen telefoon of laptop? Schrijf de twee nummers en je herinnering op je papiertje 'Mijn toeslagcheck'. Nog geen DigiD? Omcirkel 'ga ik regelen' en vraag iemand die je vertrouwt om hulp. Nog geen 18 of geen toeslag? Doe stap 1 tot en met 4 toch: dan weet je het straks al.",
+  "klaarZin": "Klaar! Je weet waar Mijn toeslagen is, je hebt de gratis nummers en je herinnering staat.",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open de pagina van Mijn toeslagen. Log niet in. Kijk alleen waar je later inlogt met DigiD. Zet de pagina bij je favorieten.",
+    "url": "https://www.belastingdienst.nl/portal_toeslagen/link_49.html",
+    "bron": "bdMijnToeslagen",
+    "minuten": 1,
+    "_status": "ongecontroleerd"
+   },
+   {
+    "nr": 2,
+    "tekst": "Zet twee gratis nummers in je telefoon. BelastingTelefoon: 0800-0543. Geldfit: 0800-8115. Dan hoef je nooit een nummer uit een bericht te gebruiken.",
+    "url": "",
+    "bron": "bdTel",
+    "minuten": 1,
+    "_status": "ongecontroleerd"
+   },
+   {
+    "nr": 3,
+    "tekst": "Open de pagina met voorbeelden van valse berichten. Bekijk er één met je buur. Zoek samen: haast, dreigen of een betaallink?",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/voorbeelden-van-valse-whatsapp-berichten-sms-berichten-mails-en-brieven",
+    "bron": "bdVoorbeelden",
+    "minuten": 2,
+    "_status": "ongecontroleerd"
+   },
+   {
+    "nr": 4,
+    "tekst": "Zet een herinnering in je telefoon: 'Check mijn toeslagschatting'. Kies zelf een datum en een tijd. Bijvoorbeeld de dag na je eerste loon van een nieuwe baan.",
+    "url": "",
+    "bron": "bdInkomenWijzigt",
+    "minuten": 1,
+    "_status": "ongecontroleerd"
+   },
+   {
+    "nr": 5,
+    "tekst": "Vanavond thuis, alleen als je toeslag krijgt: kijk met iemand die je vertrouwt welk inkomen je hebt geschat. Klopt het nog? Dan ben je klaar.",
+    "url": "",
+    "bron": "bdVoorkom",
+    "minuten": 0,
+    "_status": "ongecontroleerd"
+   }
+  ],
+  "controle": "gesteund"
+ }
+}

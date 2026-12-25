@@ -1,0 +1,128 @@
+{
+ "les": "belasting-terug",
+ "onthoud": "Brief gekregen? Dan moet je. Geen brief? Dan mag je. En log altijd zelf in.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Op je jaaropgaaf staat: \"Ingehouden loonheffing € 310\". Wat is dat?",
+   "opties": [
+    "Het bedrag dat je zeker terugkrijgt",
+    "Het bedrag dat je nog moet betalen",
+    "Je vakantiegeld van dat jaar",
+    "Belasting die al van je loon af is"
+   ],
+   "goed": 4,
+   "waarom": "Je werkgever hield dit al in op je loon: belasting en premies. Je hebt het bedrag nodig om je aangifte te controleren.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Soms krijg je alles terug, soms een deel, soms niets. Dat zie je pas als je je aangifte invult."
+   },
+   "bron": [
+    "bdJaaropgaaf",
+    "bdTerug"
+   ],
+   "basis": "eigen: regel jaaropgaven/r1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Mehmet werkte maar twee weken. Er ging geen loonheffing van zijn loon af. Toch krijgt hij een aangiftebrief. Wat doet hij?",
+   "opties": [
+    "Niets, want hij verdiende heel weinig",
+    "Niets, want hij krijgt toch geen geld terug",
+    "Aangifte doen, want hij kreeg een brief",
+    "Wachten tot er een tweede brief komt"
+   ],
+   "goed": 3,
+   "waarom": "Kreeg je een aangiftebrief? Dan moet je aangifte doen, vóór de datum in de brief. Ook als je weinig verdiende.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Weinig verdiend, dus het zal wel niet hoeven. Maar de brief beslist, niet je loon."
+   },
+   "bron": [
+    "awr8",
+    "bdMoet"
+   ],
+   "basis": "transfer/T2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Fenna krijgt geld terug. Ze heeft geen eigen betaalrekening en wil die van haar moeder opgeven. Kan dat?",
+   "opties": [
+    "Ja, als haar moeder het goed vindt",
+    "Nee, het moet op haar eigen naam staan",
+    "Ja, zolang ze nog geen 18 is",
+    "Nee, ze krijgt het dan contant bij het loket"
+   ],
+   "goed": 2,
+   "waarom": "Het geld komt op het nummer bij \"Mijn gegevens\". Dat moet een betaalrekening op je eigen naam zijn.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Haar moeder wil vast helpen. Maar ook dan kan het niet. Regel dus eerst een eigen rekening."
+   },
+   "bron": [
+    "bdRek",
+    "bdGeld"
+   ],
+   "basis": "transfer/T3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Jamal kreeg geen aangiftebrief. Hij weet niet of hij moet bijbetalen of juist geld terugkrijgt. Wat is slim?",
+   "opties": [
+    "Eerst invullen en de uitkomst bekijken",
+    "Niets doen, want hij kreeg geen brief",
+    "Meteen versturen, dan is hij ervan af",
+    "Zijn werkgever vragen om het voor hem te doen"
+   ],
+   "goed": 1,
+   "waarom": "Vul je aangifte in en kijk naar de uitkomst. Pas daarna verstuur je. Zo weet je of je moet of mag.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Geen brief betekent niet altijd: niets doen. Moet je flink bijbetalen, dan moet je toch aangifte doen."
+   },
+   "bron": [
+    "bdMoet"
+   ],
+   "basis": "eigen: regels moet/r3 en r6",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Sem verstuurt zijn aangifte op 20 maart. Wanneer krijgt hij bericht van de Belastingdienst?",
+   "opties": [
+    "Binnen een week",
+    "Vóór 1 juli",
+    "Vóór 1 april",
+    "Na een jaar"
+   ],
+   "goed": 2,
+   "waarom": "Deed je vóór 1 april aangifte? Dan krijg je vóór 1 juli bericht. Het geld komt meestal binnen een week na de datum op de aanslag.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Een week geldt wel, maar pas later: na de datum op de aanslag. Eerst komt het bericht."
+   },
+   "bron": [
+    "bdHoren",
+    "bdGeld"
+   ],
+   "basis": "eigen: regels veilig/r4 en r5",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Vind je jaaropgaaf",
+  "stap": "Had je in 2026 een baan? Zet in je telefoon: \"Jaaropgaaf 2026 zoeken en bewaren\". Kies een dag waarop je thuis bent. Geen baan gehad? Zet het klaar voor volgend jaar.",
+  "link": {
+   "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen",
+   "tekst": "Moet ik aangifte doen? (Belastingdienst)"
+  },
+  "zonder": "Schrijf het op papier. Je hoeft in de les nergens in te loggen.",
+  "bron": [
+   "bdMoet",
+   "bdJaaropgaaf"
+  ]
+ }
+}

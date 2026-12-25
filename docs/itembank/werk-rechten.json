@@ -1,0 +1,1311 @@
+{
+ "les": "werk-rechten",
+ "titel": "Je rechten op je werk",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "atw": {
+   "naam": "Arbeidstijdenwet (art. 5:4 pauze)",
+   "url": "https://wetten.overheid.nl/BWBR0007671",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bw7": {
+   "naam": "Burgerlijk Wetboek Boek 7 (art. 7:628a, 7:629, 7:634, 7:637, 7:640a)",
+   "url": "https://wetten.overheid.nl/BWBR0005290",
+   "gecontroleerd": "2026-11-19"
+  },
+  "jlLoon": {
+   "naam": "Juridisch Loket, Voorbeeldbrief loondoorbetaling bij ziekte",
+   "url": "https://www.juridischloket.nl/voorbeeldbrieven/voorbeeldbrief-loondoorbetaling-ziekte/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "jlZiek": {
+   "naam": "Juridisch Loket, Wat zijn mijn rechten en plichten als ik ziek ben? (70% loon, ziek melden, vakantiedagen)",
+   "url": "https://www.juridischloket.nl/werk-en-inkomen/ziekte-en-zwangerschap/ziekteverzuim/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "nlaMelden": {
+   "naam": "Nederlandse Arbeidsinspectie, Ik wil iets melden",
+   "url": "https://www.nlarbeidsinspectie.nl/onderwerpen/ik-wil-iets-melden",
+   "gecontroleerd": "2026-11-19"
+  },
+  "opOproep": {
+   "naam": "Ondernemersplein (RVO), Regels voor oproepkrachten",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-oproepkrachten/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "opVakantierecht": {
+   "naam": "Ondernemersplein (RVO), Vakantiedagen voor werknemers",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/vakantierecht/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roOproep": {
+   "naam": "Rijksoverheid, Welke contracten zijn er voor oproepkrachten?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/arbeidsovereenkomst-en-cao/welke-contracten-zijn-er-voor-oproepkrachten",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roPauze": {
+   "naam": "Rijksoverheid, Wat zijn de wettelijke regels voor pauzes tijdens het werk?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/werktijden/wettelijke-regels-pauzes-tijdens-werk",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roPauze1617": {
+   "naam": "Rijksoverheid, Hoeveel pauze moet ik krijgen als ik 16 of 17 jaar ben?",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/bijbaan-vakantiewerk-en-stage-door-jongeren/vraag-en-antwoord/hoeveel-pauze-16-17-jaar",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roVakDagen": {
+   "naam": "Ondernemersplein (RVO), Vakantiedagen voor werknemers: 4 keer de weekuren",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/vakantierecht/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roVakGeld": {
+   "naam": "Rijksoverheid, Hoe hoog is mijn vakantiegeld?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roZiekLoon": {
+   "naam": "Rijksoverheid, Hoe lang krijg ik loon doorbetaald als ik ziek ben? (2 jaar, wachtdagen)",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/ziekteverzuim-van-het-werk/hoe-lang-krijg-ik-loon-doorbetaald-als-ik-ziek-ben",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roZiekMelden": {
+   "naam": "Rijksoverheid, Ziekteverzuim en herstel naar werk: vraag en antwoord",
+   "url": "https://www.rijksoverheid.nl/onderwerpen/ziekteverzuim-van-het-werk/vraag-en-antwoord",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roZiekVakantie": {
+   "naam": "Rijksoverheid, Moet ik vakantiedagen inleveren tegen ziektedagen of bijzonder verlof?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/mag-mijn-werkgever-mij-vragen-om-ziektedagen-of-bijzonder-verlof-in-te-ruilen-tegen-vakantiedagen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "uwvWacht": {
+   "naam": "UWV, Wachtdagen",
+   "url": "https://www.uwv.nl/nl/ziek/wachtdagen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "wml": {
+   "naam": "Wet minimumloon en minimumvakantiebijslag (art. 15 vakantiebijslag)",
+   "url": "https://wetten.overheid.nl/BWBR0002638",
+   "gecontroleerd": "2026-11-19"
+  }
+ },
+ "items": [
+  {
+   "id": "werk-rechten/parallel/C1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daan werkt in een fietsenwinkel. Hij heeft griep. Zijn contract noemt geen wachtdagen. Een wachtdag is een ziektedag zonder loon. Hoeveel van zijn loon krijgt hij minstens?",
+   "opties": [
+    [
+     "a",
+     "Minstens 50% van zijn loon"
+    ],
+    [
+     "b",
+     "Minstens 70% van zijn loon"
+    ],
+    [
+     "c",
+     "Niets op de eerste ziektedag"
+    ],
+    [
+     "d",
+     "Altijd 100% van zijn loon"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Bij ziekte krijg je minstens 70% van je loon. Het eerste jaar is dat ook minstens het minimumloon. Staan er geen wachtdagen in je contract? Dan krijg je vanaf de eerste dag loon.",
+   "bronnen": [
+    "roZiekLoon",
+    "jlZiek",
+    "uwvWacht"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/C1-P1-2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor werkt in een supermarkt. Ze is drie dagen ziek. Haar contract noemt geen wachtdagen. Hoeveel loon krijgt ze minstens?",
+   "opties": [
+    [
+     "a",
+     "Minstens 60% van het loon"
+    ],
+    [
+     "b",
+     "Geen loon op de eerste dagen"
+    ],
+    [
+     "c",
+     "Minstens 70% van haar loon"
+    ],
+    [
+     "d",
+     "Minstens 100% van haar loon"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Bij ziekte krijg je minstens 70% van je loon. Een wachtdag zonder loon mag alleen als je cao of contract dat zegt. Hier staat dat er niet in.",
+   "bronnen": [
+    "roZiekLoon",
+    "jlZiek",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/C1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Daan valt van zijn fiets en blijft een week thuis. In zijn contract staan geen wachtdagen. Hoeveel loon krijgt hij minstens?",
+   "opties": [
+    [
+     "a",
+     "Minstens 70% van zijn loon"
+    ],
+    [
+     "b",
+     "Pas loon vanaf dag drie"
+    ],
+    [
+     "c",
+     "Minstens 50% van het loon"
+    ],
+    [
+     "d",
+     "Zijn volle loon, dus 100% ervan"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je krijgt minstens 70% van je loon als je ziek bent. Zonder wachtdagen in je contract krijg je vanaf de eerste dag loon. Veel cao's geven meer. Dat staat dan in je cao of contract.",
+   "bronnen": [
+    "roZiekLoon",
+    "jlZiek",
+    "uwvWacht",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/C2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf werkt 10 uur per week bij een bakkerij. Op hoeveel vakantie-uren per jaar heeft hij minstens recht?",
+   "opties": [
+    [
+     "a",
+     "Minstens 10 uur, één week"
+    ],
+    [
+     "b",
+     "Minstens 40 uur per jaar"
+    ],
+    [
+     "c",
+     "Zo'n 20 uur per jaar"
+    ],
+    [
+     "d",
+     "Precies 52 uur, één per week"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Per jaar krijg je minstens 4 keer het aantal uren dat je per week werkt. 4 keer 10 is 40 uur. Het gaat niet om één uur per week.",
+   "bronnen": [
+    "roVakDagen",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/C2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mila werkt 6 uur per week in een kledingwinkel. Op hoeveel vakantie-uren per jaar heeft ze minstens recht?",
+   "opties": [
+    [
+     "a",
+     "Precies 52 uur, één per week"
+    ],
+    [
+     "b",
+     "Zo'n 12 uur per jaar"
+    ],
+    [
+     "c",
+     "Minstens 36 uur per jaar"
+    ],
+    [
+     "d",
+     "Minstens 24 uur per jaar"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je krijgt minstens 4 keer je weekuren aan vakantie. 4 keer 6 is 24 uur. Twee keer je weekuren is te weinig.",
+   "bronnen": [
+    "roVakDagen",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Fatima is 12 maanden oproepkracht. Ze kreeg 416 uur betaald in 52 weken. Wat moet haar baas doen?",
+   "opties": [
+    [
+     "a",
+     "Haar minstens 16 vaste uren aanbieden"
+    ],
+    [
+     "b",
+     "Niets, oproepwerk blijft altijd zo"
+    ],
+    [
+     "c",
+     "Haar minstens 8 vaste uren aanbieden"
+    ],
+    [
+     "d",
+     "Haar meteen 40 uur vast geven"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Na 12 maanden oproepwerk moet je baas je vaste uren aanbieden. Het aanbod is minstens je gemiddelde per week: 416 gedeeld door 52 is 8 uur. Het dubbele of 40 uur hoeft niet.",
+   "bronnen": [
+    "roOproep",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/C3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Bram werkt 12 maanden op oproepbasis, gemiddeld 7 uur per week. Hij vroeg nooit om vaste uren. Wat moet zijn baas doen?",
+   "opties": [
+    [
+     "a",
+     "Wachten tot Bram er zelf om vraagt"
+    ],
+    [
+     "b",
+     "Hem minstens 14 vaste uren aanbieden"
+    ],
+    [
+     "c",
+     "Hem een vast contract van 40 uur geven"
+    ],
+    [
+     "d",
+     "Hem minstens 7 vaste uren aanbieden"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "De baas moet zelf een aanbod doen, ook als Bram niets vraagt. Het aanbod is minstens zijn gemiddelde: 7 uur per week. Bram mag het aanbod wel weigeren.",
+   "bronnen": [
+    "roOproep",
+    "bw7",
+    "opOproep"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/C4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Opties c en d zeggen 'je', de vraag gaat over Kevin. Maak ervan: 'Bij zijn werkgever, opnieuw' en 'Bij zijn zorgverzekeraar'."
+   ],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Kevin was ziek, maar zijn baas betaalt die dagen niet. Praten helpt niet. Hij is geen vakbondslid. Waar krijgt hij gratis juridisch advies?",
+   "opties": [
+    [
+     "a",
+     "Bij de Belastingdienst"
+    ],
+    [
+     "b",
+     "Bij het Juridisch Loket"
+    ],
+    [
+     "c",
+     "Bij je werkgever, opnieuw"
+    ],
+    [
+     "d",
+     "Bij je zorgverzekeraar"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Het Juridisch Loket geeft gratis advies over je werk bij een laag inkomen. Daar vind je ook een voorbeeldbrief over loon bij ziekte. Een vakbond helpt vooral zijn leden.",
+   "bronnen": [
+    "jlLoon",
+    "jlZiek"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/C4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: 'Geen vakbond' is onduidelijk. Schrijf: 'Ze heeft een laag inkomen. Ze is geen vakbondslid.'"
+   ],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Ilse krijgt haar loon van vorige maand niet. Ze vroeg het al twee keer. Ze heeft een laag inkomen en geen vakbond. Waar krijgt ze gratis advies?",
+   "opties": [
+    [
+     "a",
+     "Bij de gemeente, het loket"
+    ],
+    [
+     "b",
+     "Bij de Belastingdienst"
+    ],
+    [
+     "c",
+     "Bij het UWV, dat betaalt"
+    ],
+    [
+     "d",
+     "Bij het Juridisch Loket"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Gratis juridisch advies over je werk krijg je bij het Juridisch Loket, bij een laag inkomen. Het UWV lijkt logisch, maar het advies over je rechten geeft het Juridisch Loket.",
+   "bronnen": [
+    "jlLoon",
+    "jlZiek"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Mehmet werkt in een bakkerij en heeft griep. Zijn contract noemt geen wachtdagen. Wat krijgt hij minstens?",
+   "opties": [
+    [
+     "a",
+     "Altijd 100%, ziek is ziek"
+    ],
+    [
+     "b",
+     "Minstens 70% van zijn loon"
+    ],
+    [
+     "c",
+     "Niets op dag één, daarna 70%"
+    ],
+    [
+     "d",
+     "Minstens de helft van zijn loon"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Bij ziekte krijg je minstens 70% van je loon. Een wachtdag zonder loon mag alleen als je cao of contract dat zegt, en dat staat er hier niet in.",
+   "bronnen": [
+    "roZiekLoon",
+    "uwvWacht"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Fenna is bezorger en kan door een zware verkoudheid niet werken. Haar contract zegt niets over wachtdagen. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Niets voor de eerste twee dagen"
+    ],
+    [
+     "b",
+     "Minstens 80%, want ze is jong"
+    ],
+    [
+     "c",
+     "Alleen loon met een doktersbrief"
+    ],
+    [
+     "d",
+     "Vanaf dag één minstens 70% loon"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je krijgt bij ziekte minstens 70% van je loon. Twee wachtdagen mogen alleen als je cao of contract dat noemt.",
+   "bronnen": [
+    "roZiekLoon",
+    "uwvWacht"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yara vult vakken in een supermarkt, 6 uur per week. Op hoeveel vakantie-uren per jaar heeft ze minstens recht?",
+   "opties": [
+    [
+     "a",
+     "Minstens 6 uur"
+    ],
+    [
+     "b",
+     "Minstens 24 uur"
+    ],
+    [
+     "c",
+     "Minstens 120 uur"
+    ],
+    [
+     "d",
+     "Minstens 12 uur"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Per jaar krijg je minstens 4 keer je weekuren: 4 keer 6 is 24 uur. Met weinig uren bouw je ook gewoon vakantie op.",
+   "bronnen": [
+    "roVakDagen",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Thijs werkt 9 uur per week in een fietsenwinkel. Hoeveel vakantie-uren per jaar krijgt hij minstens?",
+   "opties": [
+    [
+     "a",
+     "Minstens 18 uur"
+    ],
+    [
+     "b",
+     "Minstens 9 uur"
+    ],
+    [
+     "c",
+     "Minstens 180 uur"
+    ],
+    [
+     "d",
+     "Minstens 36 uur"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "De regel is 4 keer je weekuren: 4 keer 9 is 36 uur. Twee keer je weekuren is te weinig.",
+   "bronnen": [
+    "roVakDagen",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Vraag gaat over Priya, opties zeggen 'je' en 'jij'. Maak de opties: 'Haar minstens 7 vaste uren per week aanbieden'."
+   ],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Priya is 12 maanden oproepkracht in een kledingzaak. Ze werkte gemiddeld 7 uur per week. Wat moet haar baas doen?",
+   "opties": [
+    [
+     "a",
+     "Je minstens 14 vaste uren per week aanbieden"
+    ],
+    [
+     "b",
+     "Wachten tot jij zelf om vaste uren vraagt"
+    ],
+    [
+     "c",
+     "Je minstens 7 vaste uren per week aanbieden"
+    ],
+    [
+     "d",
+     "Je meteen een vast contract van 38 uur geven"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Na 12 maanden moet je baas je vaste uren aanbieden, minstens je gemiddelde per week. Je hoeft er niet zelf om te vragen.",
+   "bronnen": [
+    "roOproep",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund, taalpunt",
+   "punten": [
+    "taal: Vraag gaat over Kofi, opties zeggen 'je'. Maak de opties: 'Hem minstens 5 vaste uren per week aanbieden'."
+   ],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Kofi is 12 maanden oproepkracht. Hij kreeg in 52 weken samen 260 uur betaald. Wat moet zijn baas doen?",
+   "opties": [
+    [
+     "a",
+     "Je minstens 5 vaste uren per week aanbieden"
+    ],
+    [
+     "b",
+     "Je minstens 10 vaste uren per week aanbieden"
+    ],
+    [
+     "c",
+     "Niets, een oproepcontract blijft altijd zo"
+    ],
+    [
+     "d",
+     "Je meteen een vast contract van 32 uur geven"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Het aanbod is minstens het gemiddelde per week: 260 gedeeld door 52 is 5 uur. Een oproepcontract blijft niet zomaar altijd zo.",
+   "bronnen": [
+    "roOproep",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor (19) werkt in een bakkerij. Haar baas betaalt haar vakantiegeld niet. Praten helpt niet. Ze heeft een laag inkomen en is geen vakbondslid. Waar krijgt ze gratis juridisch advies? Juridisch advies is uitleg over je rechten.",
+   "opties": [
+    [
+     "a",
+     "Bij een vakbond, ook zonder dat je lid bent"
+    ],
+    [
+     "b",
+     "Bij het Juridisch Loket, bij laag inkomen"
+    ],
+    [
+     "c",
+     "Bij de Belastingdienst, via je aangifte"
+    ],
+    [
+     "d",
+     "Bij het UWV, dat betaalt het dan uit"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Het Juridisch Loket geeft gratis advies over je werk bij een laag inkomen. Een vakbond helpt vooral zijn eigen leden, en Noor is geen lid.",
+   "bronnen": [
+    "jlLoon",
+    "jlZiek"
+   ]
+  },
+  {
+   "id": "werk-rechten/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Daan (18) was een week ziek. Zijn werkgever betaalt die dagen niet uit. Daan vroeg het al twee keer. Hij heeft een laag inkomen en geen vakbond. Waar krijgt hij gratis juridisch advies?",
+   "opties": [
+    [
+     "a",
+     "Bij je werkgever, in nog een gesprek"
+    ],
+    [
+     "b",
+     "Bij de gemeente, via een formulier"
+    ],
+    [
+     "c",
+     "Bij het Juridisch Loket, gratis advies"
+    ],
+    [
+     "d",
+     "Bij je zorgverzekeraar, want je was ziek"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Bij loon dat niet betaald wordt, zoals ziekteloon, geeft het Juridisch Loket gratis advies. Nog een gesprek met de baas lijkt logisch, maar Daan vroeg het al twee keer zonder resultaat.",
+   "bronnen": [
+    "jlLoon",
+    "jlZiek"
+   ]
+  },
+  {
+   "id": "werk-rechten/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daan werkt in een supermarkt. Hij is drie dagen ziek. Zijn contract noemt geen wachtdagen. Wat krijgt hij voor de eerste dag?",
+   "opties": [
+    [
+     "a",
+     "Niets, de eerste dag is altijd onbetaald"
+    ],
+    [
+     "b",
+     "Vanaf dag 1 minstens 70% van zijn loon"
+    ],
+    [
+     "c",
+     "Alleen loon als hij een doktersbriefje heeft"
+    ],
+    [
+     "d",
+     "Hooguit de helft, want hij werkt niet"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een wachtdag is een ziektedag zonder loon. Die mag alleen als je cao of contract dat zegt. Daan krijgt dus vanaf dag 1 minstens 70%.",
+   "bronnen": [
+    "roZiekLoon",
+    "jlZiek"
+   ]
+  },
+  {
+   "id": "werk-rechten/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Kevin is ziek. Zijn baas zegt: ik boek het als vakantiedag. Mag dat zomaar?",
+   "opties": [
+    [
+     "a",
+     "Ja, de baas beslist over vrije dagen"
+    ],
+    [
+     "b",
+     "Ja, want dan krijgt hij meer loon"
+    ],
+    [
+     "c",
+     "Nee, niet zonder dat Kevin instemt"
+    ],
+    [
+     "d",
+     "Nee, want hij moet eerst bellen"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Instemmen is zeggen dat je het goed vindt. Een ziektedag wordt alleen een vakantiedag met extra vakantiedagen, en alleen als jij instemt.",
+   "bronnen": [
+    "roZiekVakantie"
+   ]
+  },
+  {
+   "id": "werk-rechten/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mila werkt 10 uur per week in een bakkerij. Op hoeveel vakantie-uren per jaar heeft ze minstens recht?",
+   "opties": [
+    [
+     "a",
+     "Minstens 10 uur"
+    ],
+    [
+     "b",
+     "Minstens 52 uur"
+    ],
+    [
+     "c",
+     "Minstens 120 uur"
+    ],
+    [
+     "d",
+     "Minstens 40 uur"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Per jaar krijg je minstens 4 keer je weekuren. 4 keer 10 is 40 uur.",
+   "bronnen": [
+    "roVakDagen"
+   ]
+  },
+  {
+   "id": "werk-rechten/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "hersteld en daarna gesteund",
+   "punten": [],
+   "vraag": "Noor bouwde in 2027 wettelijke vakantie-uren op. Ze kon ze gewoon opnemen. Haar contract zegt er niets over. Tot wanneer kan ze dat nog doen?",
+   "opties": [
+    [
+     "a",
+     "Tot en met 30 juni 2028"
+    ],
+    [
+     "b",
+     "Tot en met 1 mei 2028"
+    ],
+    [
+     "c",
+     "Tot en met 31 december 2028"
+    ],
+    [
+     "d",
+     "Tot en met 31 maart 2028"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Wettelijke uren vervallen 6 maanden na het jaar waarin je ze opbouwde. Dus tot en met 30 juni 2028.",
+   "bronnen": [
+    "opVakantierecht",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ilias is 12 maanden oproepkracht. Hij werkte 416 uur in 52 weken. Wat moet zijn baas doen?",
+   "opties": [
+    [
+     "a",
+     "Niets, hij moet er zelf om vragen"
+    ],
+    [
+     "b",
+     "Minstens 8 vaste uren per week aanbieden"
+    ],
+    [
+     "c",
+     "Meteen een vast contract van 40 uur"
+    ],
+    [
+     "d",
+     "Minstens 16 vaste uren per week aanbieden"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "416 gedeeld door 52 is 8. De baas moet binnen een maand minstens 8 vaste uren aanbieden. Ilias mag het aanbod weigeren.",
+   "bronnen": [
+    "roOproep"
+   ]
+  },
+  {
+   "id": "werk-rechten/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Fatima (17) en Ruben (19) werken allebei een dienst van 5 uur. Wie heeft volgens de wet recht op pauze?",
+   "opties": [
+    [
+     "a",
+     "Allebei, want ze werken even lang"
+    ],
+    [
+     "b",
+     "Alleen Ruben, want hij is 18 of ouder"
+    ],
+    [
+     "c",
+     "Alleen Fatima, want zij is nog 17"
+    ],
+    [
+     "d",
+     "Niemand, 5 uur is te kort voor pauze"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Onder de 18 krijg je bij meer dan 4,5 uur werk minstens 30 minuten pauze. Vanaf 18 pas bij meer dan 5,5 uur.",
+   "bronnen": [
+    "roPauze1617",
+    "roPauze"
+   ]
+  },
+  {
+   "id": "werk-rechten/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "vraag": "Bilal bouwde in 2027 wettelijke vakantie-uren op. Hij kon ze gewoon opnemen. Zijn contract zegt er niets over. Tot wanneer kan hij ze nog opnemen?",
+   "opties": [
+    [
+     "a",
+     "Tot en met 31 december 2027"
+    ],
+    [
+     "b",
+     "Tot en met 30 juni 2028"
+    ],
+    [
+     "c",
+     "Tot en met 31 maart 2028"
+    ],
+    [
+     "d",
+     "Tot en met 31 december 2028"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, maar wettelijke uren vervallen 6 maanden na het jaar van opbouw. Dus tot en met 30 juni 2028.",
+   "bronnen": [
+    "opVakantierecht",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Noor werkt in een fietsenwinkel. Haar brutoloon voor vakantiegeld is € 5.000. Hoeveel vakantiegeld krijgt ze minstens?",
+   "opties": [
+    [
+     "a",
+     "Minstens € 480"
+    ],
+    [
+     "b",
+     "Minstens € 40"
+    ],
+    [
+     "c",
+     "Minstens € 800"
+    ],
+    [
+     "d",
+     "Minstens € 400"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Je was zeker, maar het is minstens 8% van jouw eigen brutoloon. 8% van € 5.000 is € 400.",
+   "bronnen": [
+    "roVakGeld",
+    "wml"
+   ]
+  },
+  {
+   "id": "werk-rechten/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Priya is 19. Ze werkt van 9:00 tot 14:30 uur. Heeft ze volgens de wet recht op pauze?",
+   "opties": [
+    [
+     "a",
+     "Nee, ze werkt niet meer dan 5,5 uur"
+    ],
+    [
+     "b",
+     "Ja, want ze werkt meer dan 4,5 uur"
+    ],
+    [
+     "c",
+     "Ja, iedereen krijgt na 4 uur pauze"
+    ],
+    [
+     "d",
+     "Nee, volwassenen hebben nooit recht"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je was zeker, maar de grens van 4,5 uur geldt alleen onder de 18. Vanaf 18 krijg je pauze bij meer dan 5,5 uur werk.",
+   "bronnen": [
+    "roPauze",
+    "atw"
+   ]
+  },
+  {
+   "id": "werk-rechten/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "gebruiktInTerugblik": true,
+   "vraag": "Mehmet is 13 maanden oproepkracht. Zijn baas biedt hem 8 vaste uren per week aan. Mehmet wil liever flexibel blijven. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Hij moet het aannemen, dat zegt de wet"
+    ],
+    [
+     "b",
+     "Weigeren kan, maar dan is hij ontslagen"
+    ],
+    [
+     "c",
+     "Hij mag het aanbod gewoon weigeren"
+    ],
+    [
+     "d",
+     "Hij mag alleen weigeren met een reden"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je was zeker, maar weigeren mag gewoon. Dan blijft Mehmet oproepkracht.",
+   "bronnen": [
+    "roOproep",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Femke is ziek. Haar baas boekt die dag als vakantiedag. Femke heeft daar niets over gezegd. Mag dat?",
+   "opties": [
+    [
+     "a",
+     "Ja, dan krijgt ze 100% en niet 70%"
+    ],
+    [
+     "b",
+     "Nee, dat kan alleen als Femke instemt"
+    ],
+    [
+     "c",
+     "Ja, de baas beslist over vakantiedagen"
+    ],
+    [
+     "d",
+     "Nee, ziek en vakantie gaan nooit samen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Je was zeker, want meer loon klinkt goed. Maar een ziektedag wordt alleen een vakantiedag als jij instemt. Je mag nee zeggen.",
+   "bronnen": [
+    "roZiekVakantie",
+    "jlZiek"
+   ]
+  },
+  {
+   "id": "werk-rechten/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Noor (19) is al 12 maanden oproepkracht bij een fietsenwinkel. Oproepkracht betekent: je werkt alleen als je baas je belt. In die 12 maanden kreeg ze 364 uur betaald, in 52 weken.",
+   "vraag": "Haar baas moet haar vaste uren aanbieden. Hoeveel uur per week moet dat aanbod minstens zijn?",
+   "opties": [
+    [
+     "a",
+     "Zoveel uur als de baas wil"
+    ],
+    [
+     "b",
+     "Minstens 7 vaste uren per week"
+    ],
+    [
+     "c",
+     "Minstens 14 vaste uren per week"
+    ],
+    [
+     "d",
+     "Geen, haar uren wisselden te veel"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Na 12 maanden oproepwerk moet je baas vaste uren aanbieden. Het aanbod is minstens je gemiddelde per week. 364 gedeeld door 52 is 7 uur. Ook als je uren wisselden, telt het gemiddelde.",
+   "bronnen": [
+    "roOproep",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Daan (18) werkt in een bakkerij en is drie dagen ziek. In zijn contract staat: de eerste 3 ziektedagen krijg je geen loon. Een wachtdag is een ziektedag zonder loon.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Mag zijn werkgever hem 3 wachtdagen geven?",
+   "opties": [
+    [
+     "a",
+     "Ja, want het staat in zijn contract"
+    ],
+    [
+     "b",
+     "Nee, wachtdagen mogen nooit"
+    ],
+    [
+     "c",
+     "Nee, er mogen er hooguit 2 zijn"
+    ],
+    [
+     "d",
+     "Ja, als hij zich op tijd meldt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een wachtdag mag alleen als je cao of contract dat zegt. En dan hooguit 2 dagen. Een contract mag dus niet meer wachtdagen geven.",
+   "bronnen": [
+    "uwvWacht",
+    "bw7"
+   ]
+  },
+  {
+   "id": "werk-rechten/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Fatima (18) heeft een bijbaan in een supermarkt. Ze werkt maar een paar uur per week. Haar brutoloon over het jaar is € 3.500. Brutoloon is je loon vóór belasting.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Hoeveel vakantiegeld krijgt ze minstens?",
+   "opties": [
+    [
+     "a",
+     "Minstens € 280"
+    ],
+    [
+     "b",
+     "Minstens € 350"
+    ],
+    [
+     "c",
+     "Minstens € 35"
+    ],
+    [
+     "d",
+     "Minstens € 2.800"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Vakantiegeld is minstens 8% van je brutoloon. Dat geldt ook bij een kleine bijbaan. 8% van € 3.500 is € 280.",
+   "bronnen": [
+    "roVakGeld",
+    "wml"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "ziekmelden",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar een appje is niet altijd genoeg. Je volgt de regels van je werkgever, en bij Groenvink moet Lina vóór 9:00 uur bellen. Appen voelt snel en makkelijk, daarom lijkt het genoeg.",
+   "bron": "roZiekMelden",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "procent",
+   "foutAntwoord": "0",
+   "tekst": "Je was zeker, maar een wachtdag zonder loon mag alleen als je cao of contract dat zegt. Groenvink heeft geen wachtdagen, dus Lina krijgt minstens 70%. Veel mensen denken dat de eerste ziektedag altijd onbetaald is.",
+   "bron": "roZiekLoon",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "vakantiedag",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar je werkgever mag een ziektedag niet zomaar als vakantiedag boeken. Dat kan alleen als Lina instemt, dus als ze zegt dat ze het goed vindt. Het klinkt logisch dat de baas over vakantie beslist.",
+   "bron": "roZiekVakantie",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "uren",
+   "foutAntwoord": "15",
+   "tekst": "Je was zeker, maar je krijgt per jaar minstens 4 keer je weekuren aan vakantie. Lina werkt 15 uur per week, dus 4 keer 15 is 60 uur. Het getal 15 staat in haar contract, daarom springt het eruit.",
+   "bron": "roVakDagen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "vervallen",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar wettelijke vakantie-uren vervallen 6 maanden na het jaar waarin je ze opbouwde. Uren uit 2026 kan Lina dus opnemen tot en met 30 juni 2027. Drie maanden is ook een korte termijn, dus die lijkt snel goed.",
+   "bron": "opVakantierecht",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "vakgeld",
+   "foutAntwoord": "60",
+   "tekst": "Je was zeker, maar vakantiegeld is minstens 8% van je brutoloon. 1% van € 6.000 is € 60, dus 8% is € 480. Bij rekenen stop je soms te vroeg na de eerste stap.",
+   "bron": "roVakGeld",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "gemiddeld",
+   "foutAntwoord": "14",
+   "tekst": "Je was zeker, maar het aanbod gaat over het gemiddelde van alle 12 maanden. Sem werkte 520 uur in 52 weken, dat is 10 uur per week. De drukke zomer met 182 uur trekt je blik, maar telt maar voor een kwart mee.",
+   "bron": "roOproep",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "geenaanbod",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar na 12 maanden oproepwerk moet je baas binnen een maand vaste uren aanbieden. Doet hij dat niet, dan kan Sem loon over die uren vragen. Een aanbod klinkt vrijwillig, maar hier is het een plicht van de baas.",
+   "bron": "bw7",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "weigeren",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar het aanbod is een plicht voor de baas, niet voor Sem. Hij mag het aannemen of weigeren. Omdat de wet de baas verplicht, lijkt het alsof Sem ook moet.",
+   "bron": "roOproep",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "pauze",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar de pauzeregel hangt af van je leeftijd. Jip is 17 en werkt meer dan 4,5 uur, dus hij krijgt pauze. Lina is 18 en krijgt pas pauze bij meer dan 5,5 uur werk.",
+   "bron": "roPauze1617",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "inspectie",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar werktijden en pauzes meld je bij de Nederlandse Arbeidsinspectie. Dat is de overheid die let op regels over werk. Het UWV hoort ook bij werk, daarom lijkt het een goede plek.",
+   "bron": "nlaMelden",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "advies",
+   "foutAntwoord": "d",
+   "tekst": "Je was zeker, maar gratis juridisch advies over je werk krijg je bij het Juridisch Loket, bij een laag inkomen. Juridisch advies is uitleg over je rechten. Het UWV gaat ook over werk en ziekte, dus die gedachte is logisch.",
+   "bron": "jlLoon",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Raak je vakantie-uren niet kwijt",
+  "waarom": "Wettelijke vakantie-uren vervallen 6 maanden na het jaar waarin je ze opbouwde (opVakantierecht). Let je niet op? Dan verlies je vrije uren.",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open met je duo de pagina van Ondernemersplein over vakantierecht. Zoek de zin over vervallen na 6 maanden.",
+    "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/vakantierecht/",
+    "bron": "opVakantierecht",
+    "minuten": 2
+   },
+   {
+    "nr": 2,
+    "tekst": "Reken samen uit: uren uit 2026 vervallen 6 maanden later. Schrijf de laatste dag op je strookje: 30 juni 2027.",
+    "url": "",
+    "bron": "opVakantierecht",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Zet een herinnering in je telefoon, ruim vóór 1 juli. Tekst: oude vakantie-uren checken en opnemen.",
+    "url": "",
+    "bron": "opVakantierecht",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf op je strookje wat je vanavond doet. Kijk in de app of op je loonstrook naar je oude uren.",
+    "url": "",
+    "bron": "roVakOpnemen",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Schrijf de herinnering op je strookje en in je agenda. Geen bijbaan? Schrijf op wat je straks bij je eerste baan checkt.",
+  "klaarZin": "Ik ga mijn oude vakantie-uren checken op ...",
+  "controle": "hersteld en daarna gesteund"
+ }
+}

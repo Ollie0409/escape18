@@ -1,0 +1,127 @@
+{
+ "les": "je-eerste-maand-vmbo",
+ "onthoud": "Regel het zelf en op tijd. En klik nooit op een link met haast.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Kevin zit in vmbo 4. Na de zomer wil hij naar het mbo. Waar meldt hij zich aan?",
+   "opties": [
+    "In Studielink, net als bij het hbo",
+    "Bij zijn eigen vmbo-school",
+    "Op de site van de mbo-school",
+    "Bij de gemeente waar hij woont"
+   ],
+   "goed": 3,
+   "waarom": "Voor het mbo meld je je aan bij de school van de opleiding. Je decaan kan helpen, maar je doet het zelf.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Studielink ken je misschien van je broer of zus. Dat is voor hbo en universiteit, niet voor het mbo."
+   },
+   "bron": [
+    "rijkMbo"
+   ],
+   "basis": "vervolgcheck/F4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Op de loonstrook van Joris staat: \"Vakantiegeld opgebouwd: € 16\". Waar is dat geld?",
+   "opties": [
+    "Het zit al bij zijn loon van deze maand",
+    "Hij krijgt het later, vaak in mei of juni",
+    "Zijn baas houdt het zelf, net als de belasting",
+    "Hij krijgt het pas als hij stopt met werken"
+   ],
+   "goed": 2,
+   "waarom": "Opgebouwd betekent: het wordt voor je bewaard. Kijk in mei of juni of je het hebt gekregen.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Het staat op je loonstrook, dus het lijkt al betaald. Maar kijk op je rekening: het zit er nog niet bij."
+   },
+   "bron": [
+    "rijkVakantie",
+    "nibudVak"
+   ],
+   "basis": "herhaalquiz/H3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Esra krijgt een sms van \"haar bank\": \"Je pas wordt vandaag geblokkeerd. Log binnen 1 uur in via deze link.\" Wat zijn de twee signalen van oplichting?",
+   "opties": [
+    "De naam van de bank en de link",
+    "De naam van de bank en de tijd van de dag",
+    "De haast en het woord pas",
+    "De haast en de link in het bericht"
+   ],
+   "goed": 4,
+   "waarom": "Haast of een dreiging, en een link om in te loggen of te betalen. Open zelf de app of de site van je bank.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "De naam zegt niets. Een oplichter zet er juist de naam van een echt bedrijf in."
+   },
+   "bron": [
+    "fhVerdacht",
+    "viSmishing"
+   ],
+   "basis": "herhaalquiz/H4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Sem werkt in een snackbar. Zijn brutoloon is € 240. Er gaat € 10 loonheffing af. Hoeveel komt er op zijn rekening?",
+   "opties": [
+    "€ 230",
+    "€ 240",
+    "€ 250",
+    "€ 221"
+   ],
+   "goed": 1,
+   "waarom": "Nettoloon is je brutoloon min de loonheffing. € 240 min € 10 is € 230. Dat bedrag zie je op je rekening.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "€ 240 is bruto: het loon voordat er iets af gaat. Netto is wat je echt krijgt."
+   },
+   "bron": [
+    "bdBruto",
+    "fnvLoon"
+   ],
+   "basis": "eigen: regel nettoloon",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Milan kreeg een nepbericht. Hij klikte niet op de link. Wat doet hij nu met het bericht?",
+   "opties": [
+    "STOP terugsturen",
+    "Melden en dan wissen",
+    "Bewaren voor later",
+    "Het nummer terugbellen"
+   ],
+   "goed": 2,
+   "waarom": "Meld het bij de Fraudehelpdesk en verwijder het. Antwoord niet en bel niet terug.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "STOP sturen is ook antwoorden. De regel is: niets terugsturen."
+   },
+   "bron": [
+    "viHelpdesk",
+    "rijkPhishing"
+   ],
+   "basis": "herhaalquiz/H5",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Plan je DigiD",
+  "stap": "Heb je nog geen DigiD? Zet in je telefoon op welke dag je hem thuis aanvraagt. De code komt per brief. Dat duurt een paar werkdagen. Heb je hem al? Zet dan in je agenda wanneer je je aanmeldt voor het mbo.",
+  "link": {
+   "url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+   "tekst": "DigiD aanvragen (digid.nl)"
+  },
+  "zonder": "Schrijf de dag op papier. Aanvragen doe je thuis, niet in de les.",
+  "bron": [
+   "digidAanvr"
+  ]
+ }
+}

@@ -1,0 +1,1203 @@
+{
+ "les": "lenen-en-rood-staan",
+ "titel": "Rood staan en lenen",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "bkrFaq": {
+   "naam": "BKR, Uw kredietregistratie bij BKR (veelgestelde vragen)",
+   "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/uw-kredietregistratie-bij-bkr",
+   "gecontroleerd": "2026-11-19"
+  },
+  "bkrRood": {
+   "naam": "BKR, Rood staan",
+   "url": "https://www.mijnkredietregistratie.nl/nl/mijn-situatie/rood-staan",
+   "gecontroleerd": "2026-11-19"
+  },
+  "euKrediet": {
+   "naam": "Europese Unie, Your Europe: Consumentenkredieten en leningen",
+   "url": "https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/consumer-credits-and-loans/index_nl.htm",
+   "gecontroleerd": "2026-11-19"
+  },
+  "opReclame": {
+   "naam": "Ondernemersplein (RVO), Waarschuwing bij reclame lenen en beleggen",
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/reclame-voor-financiele-dienstverlening/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roGeldstress": {
+   "naam": "Rijksoverheid, Campagne helpt jongeren met geldzorgen (14 oktober 2026)",
+   "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roHoeKom": {
+   "naam": "Rijksoverheid, Hoe kom ik van beginnende geldzorgen of schulden af?",
+   "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/schulden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af",
+   "gecontroleerd": "2026-11-19"
+  },
+  "roRisico": {
+   "naam": "Rijksoverheid, Hoe kan ik verantwoord geld lenen?",
+   "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/bescherming-van-consumenten/hoe-kom-ik-te-weten-welke-risico-s-ik-loop-bij-het-afsluiten-van-een-lening",
+   "gecontroleerd": "2026-11-19"
+  },
+  "wft434": {
+   "naam": "Wet op het financieel toezicht, art. 4:32 en 4:34 (kredietregistratie en kredietwaardigheid)",
+   "url": "https://wetten.overheid.nl/BWBR0020368/",
+   "gecontroleerd": "2026-11-19"
+  },
+  "wigLenen": {
+   "naam": "Wijzer in geldzaken, Voordat je gaat lenen",
+   "url": "https://www.wijzeringeldzaken.nl/lenen/voordat-je-gaat-lenen/voordat-je-gaat-lenen.pdf",
+   "gecontroleerd": "2026-11-19"
+  }
+ },
+ "items": [
+  {
+   "id": "lenen-en-rood-staan/parallel/C1-p1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor staat een hele maand € 1.800 rood. De rente is 8% per jaar. Hoeveel rente betaalt ze die maand?",
+   "opties": [
+    [
+     "a",
+     "€ 144"
+    ],
+    [
+     "b",
+     "€ 0"
+    ],
+    [
+     "c",
+     "€ 12"
+    ],
+    [
+     "d",
+     "€ 18"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "8% van € 1.800 is € 144 per jaar. Deel dat door 12. Dan is het € 12 per maand. € 144 is dus de rente voor een heel jaar.",
+   "bronnen": [
+    "bkrRood",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/C1-p2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daan staat een hele maand € 2.400 rood. De rente is 5% per jaar. Hoeveel rente betaalt hij die maand?",
+   "opties": [
+    [
+     "a",
+     "€ 10"
+    ],
+    [
+     "b",
+     "€ 120"
+    ],
+    [
+     "c",
+     "€ 0"
+    ],
+    [
+     "d",
+     "€ 24"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "5% van € 2.400 is € 120 per jaar. Gedeeld door 12 is dat € 10 per maand. Er komt geen rekening, maar de rente gaat wel van je saldo af.",
+   "bronnen": [
+    "bkrRood",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/C2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ilse vergelijkt twee leningen van € 2.000. P: € 90 per maand, JKP 8%. Q: € 70 per maand, JKP 11%. Welke lening is per jaar het goedkoopst?",
+   "opties": [
+    [
+     "a",
+     "Lening Q: die heeft het laagste maandbedrag"
+    ],
+    [
+     "b",
+     "Lening P: het JKP is lager dan bij Q"
+    ],
+    [
+     "c",
+     "Allebei even duur: het bedrag is gelijk"
+    ],
+    [
+     "d",
+     "Lening Q: die betaal je langer terug"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Het JKP telt rente en kosten samen, per jaar. Een laag bedrag per maand voelt goedkoop. Maar dan betaal je vaak langer en dus meer.",
+   "bronnen": [
+    "euKrediet",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/C2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Daan wil € 900 lenen. K: € 60 per maand, JKP 5%. L: € 45 per maand, JKP 10%. Bij L staat: 'Laag bedrag per maand!' Welke is per jaar het goedkoopst?",
+   "opties": [
+    [
+     "a",
+     "Lening L: de reclame zegt laag per maand"
+    ],
+    [
+     "b",
+     "Dat zie je pas als je alles hebt betaald"
+    ],
+    [
+     "c",
+     "Lening K: het JKP van K is lager dan bij L"
+    ],
+    [
+     "d",
+     "Lening L: het bedrag per maand is veel lager"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Vergelijk met het JKP, niet met het bedrag per maand. De reclame zegt niets over de kosten per jaar.",
+   "bronnen": [
+    "euKrediet",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/C3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor heeft een lening van € 4.500. Die staat bij BKR. Over een paar jaar wil ze een huis kopen. Wat kan die lening dan doen?",
+   "opties": [
+    [
+     "a",
+     "Ze krijgt juist een hogere hypotheek"
+    ],
+    [
+     "b",
+     "Ze mag dan nooit een huis kopen"
+    ],
+    [
+     "c",
+     "BKR geeft haar dan een flinke boete"
+    ],
+    [
+     "d",
+     "Ze kan minder lenen voor een huis"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "De bank kijkt bij BKR. Met een lening kun je minder lenen voor een huis. Het is geen verbod: kopen kan nog wel.",
+   "bronnen": [
+    "bkrRood",
+    "wigLenen"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/C3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Youssef heeft een lening die nog loopt. Die staat bij BKR. Nu vraagt hij een hypotheek aan. Wat doet de bank?",
+   "opties": [
+    [
+     "a",
+     "De bank kijkt niet bij BKR voor een huis"
+    ],
+    [
+     "b",
+     "De bank ziet de lening en geeft minder"
+    ],
+    [
+     "c",
+     "De bank geeft meer, want hij leent al"
+    ],
+    [
+     "d",
+     "De bank weigert hem voor altijd een huis"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Bij een hypotheek kijkt de bank ook bij BKR. Een lening die loopt, verlaagt wat je kunt lenen. BKR is geen zwarte lijst.",
+   "bronnen": [
+    "bkrRood",
+    "wigLenen"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/C4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Lotte kan deze maand haar termijn niet betalen. Wat doet ze het eerst?",
+   "opties": [
+    [
+     "a",
+     "Een nieuwe lening nemen om de oude te betalen"
+    ],
+    [
+     "b",
+     "Wachten tot de aanbieder een boete stuurt"
+    ],
+    [
+     "c",
+     "Meteen de aanbieder bellen voor een regeling"
+    ],
+    [
+     "d",
+     "Niets doen en hopen dat het vanzelf goed komt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Neem meteen contact op en vraag een betalingsregeling. Een nieuwe lening lijkt een snelle oplossing, maar kost weer rente.",
+   "bronnen": [
+    "roHoeKom",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/C4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mehmet appt je: 'Ik kan mijn termijn niet betalen.' Wat raad je hem eerst aan?",
+   "opties": [
+    [
+     "a",
+     "Neem nu contact op en vraag een regeling"
+    ],
+    [
+     "b",
+     "Wacht eerst af tot er een derde brief komt"
+    ],
+    [
+     "c",
+     "Leen snel bij een ander bedrijf, dat helpt"
+    ],
+    [
+     "d",
+     "Bel pas als de aanbieder dreigt met BKR"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "De regel is: meteen contact opnemen met de aanbieder. Wachten maakt het niet beter. Een tweede lening kost weer rente.",
+   "bronnen": [
+    "roHoeKom",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Amira staat een hele maand € 1.500 rood. De rente is 8% per jaar. Hoeveel rente betaalt ze die maand?",
+   "opties": [
+    [
+     "a",
+     "€ 10 rente"
+    ],
+    [
+     "b",
+     "€ 120 rente"
+    ],
+    [
+     "c",
+     "€ 0 rente"
+    ],
+    [
+     "d",
+     "€ 60 rente"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Reken de rente per jaar uit en deel die door 12. 8% van € 1.500 is € 120 per jaar, dus € 10 per maand. € 120 is de rente voor een heel jaar, niet voor een maand.",
+   "bronnen": [
+    "bkrRood",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daan staat een hele maand € 2.400 rood. De rente is 6% per jaar. Hoeveel rente betaalt hij die maand?",
+   "opties": [
+    [
+     "a",
+     "€ 0 rente"
+    ],
+    [
+     "b",
+     "€ 144 rente"
+    ],
+    [
+     "c",
+     "€ 12 rente"
+    ],
+    [
+     "d",
+     "€ 72 rente"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "6% van € 2.400 is € 144 per jaar. Gedeeld door 12 is dat € 12 per maand. Rood staan is lenen, dus het is niet gratis.",
+   "bronnen": [
+    "bkrRood",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Lisa vergelijkt twee leningen van hetzelfde bedrag. P: € 90 per maand, JKP 8%. Q: € 110 per maand, JKP 5%. Welke is per jaar het goedkoopst?",
+   "opties": [
+    [
+     "a",
+     "Lening P: het bedrag per maand is lager"
+    ],
+    [
+     "b",
+     "Dat weet je pas aan het eind van de lening"
+    ],
+    [
+     "c",
+     "Lening P: de reclame noemt P voordelig"
+    ],
+    [
+     "d",
+     "Lening Q: het JKP is lager dan bij P"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Het JKP telt rente en kosten samen, per jaar. Een laag bedrag per maand zegt niet alles: je betaalt dan vaak langer.",
+   "bronnen": [
+    "euKrediet",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Youssef vergelijkt twee leningen van hetzelfde bedrag. R: € 75 per maand, JKP 10%. S: € 85 per maand, JKP 6%. Welke is per jaar het goedkoopst?",
+   "opties": [
+    [
+     "a",
+     "Lening R: daar betaal je per maand minder"
+    ],
+    [
+     "b",
+     "Lening S: het JKP is lager dan bij R"
+    ],
+    [
+     "c",
+     "Dat kun je zonder rekenen niet zien"
+    ],
+    [
+     "d",
+     "Lening R: de reclame zegt 'laag per maand'"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vergelijk leningen met het JKP en de totale kosten. Een lager bedrag per maand lijkt goedkoop, maar zegt niet alles.",
+   "bronnen": [
+    "euKrediet",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Noor heeft een lening van € 4.000 bij BKR. Ze wil later een huis kopen. Wat betekent dat?",
+   "opties": [
+    [
+     "a",
+     "Ze kan minder lenen voor een huis"
+    ],
+    [
+     "b",
+     "Ze mag nooit meer een huis kopen"
+    ],
+    [
+     "c",
+     "Ze kan meer lenen voor een huis"
+    ],
+    [
+     "d",
+     "Ze krijgt een lagere rente op haar huis"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Bij een huis kijkt de bank ook bij BKR. Met een lening kun je minder lenen voor een huis. Kopen mag nog wel: BKR is geen verbod.",
+   "bronnen": [
+    "bkrRood",
+    "wigLenen"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Mehmet heeft een lening van € 2.500 bij BKR. Hij wil over vier jaar een huis kopen. Wat betekent dat?",
+   "opties": [
+    [
+     "a",
+     "Hij krijgt juist een hogere hypotheek"
+    ],
+    [
+     "b",
+     "BKR verbiedt hem ooit een huis te kopen"
+    ],
+    [
+     "c",
+     "De lening telt bij een huis niet mee"
+    ],
+    [
+     "d",
+     "Hij kan dan minder lenen voor een huis"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "De bank ziet de lening bij BKR. Daardoor kan hij minder lenen voor een huis. De lening telt dus wel mee.",
+   "bronnen": [
+    "bkrRood",
+    "wigLenen"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Fenna kan een termijn van haar lening niet betalen. Wat doet ze het eerst?",
+   "opties": [
+    [
+     "a",
+     "Wachten tot de aanbieder zelf belt"
+    ],
+    [
+     "b",
+     "Bij een ander bedrijf snel bijlenen"
+    ],
+    [
+     "c",
+     "Meteen de aanbieder bellen of mailen"
+    ],
+    [
+     "d",
+     "De aanbieder pas bellen na twee brieven"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Kun je een termijn niet betalen? Neem meteen contact op en vraag een betalingsregeling. Bijlenen om een lening te betalen kost weer rente.",
+   "bronnen": [
+    "roHoeKom",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Joris mist deze maand een termijn van zijn lening. Wat raad je hem eerst aan?",
+   "opties": [
+    [
+     "a",
+     "De aanbieder direct bellen of mailen"
+    ],
+    [
+     "b",
+     "Een nieuwe lening nemen om dit te betalen"
+    ],
+    [
+     "c",
+     "Niets doen tot er een boete komt"
+    ],
+    [
+     "d",
+     "Eerst de volgende brief afwachten"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Neem meteen contact op met de aanbieder en vraag een betalingsregeling. Wachten lost niets op, en een nieuwe lening kost weer rente.",
+   "bronnen": [
+    "roHoeKom",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "vraag": "Daan staat een hele maand € 240 rood. De rente is 10% per jaar. Hoeveel rente betaalt hij die maand?",
+   "opties": [
+    [
+     "a",
+     "€ 24"
+    ],
+    [
+     "b",
+     "€ 0"
+    ],
+    [
+     "c",
+     "€ 2"
+    ],
+    [
+     "d",
+     "€ 20"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "10% van € 240 is € 24 per jaar. Gedeeld door 12 is dat € 2 per maand. Je was zeker van € 24? Dat is de rente voor een heel jaar.",
+   "bronnen": [
+    "bkrRood",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Amira leent € 1.000. Ze betaalt 20 keer € 54 terug. Hoeveel kost de lening in totaal?",
+   "opties": [
+    [
+     "a",
+     "€ 54"
+    ],
+    [
+     "b",
+     "€ 80"
+    ],
+    [
+     "c",
+     "€ 20"
+    ],
+    [
+     "d",
+     "€ 10"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "20 keer € 54 is € 1.080. Min € 1.000 geleend is € 80 kosten. Totale kosten: alles wat je terugbetaalt, min wat je leent.",
+   "bronnen": [
+    "roRisico",
+    "euKrediet"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "vraag": "Twee leningen voor hetzelfde bedrag. P: € 60 per maand, JKP 10%. Q: € 90 per maand, JKP 6%. Wat zegt het meest over de kosten per jaar?",
+   "opties": [
+    [
+     "a",
+     "Het bedrag per maand, dus P"
+    ],
+    [
+     "b",
+     "De mooiste reclame, dus Q"
+    ],
+    [
+     "c",
+     "De langste looptijd, dus P"
+    ],
+    [
+     "d",
+     "Het laagste JKP, dus Q"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Het JKP telt rente en andere kosten samen, per jaar. Je was zeker van P? Een laag bedrag per maand voelt goedkoop, maar je betaalt vaak langer.",
+   "bronnen": [
+    "euKrediet",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Femke vraagt € 2.000 te lenen. Ze krijgt maar € 1.200. Waarom keek de aanbieder naar haar inkomen en BKR?",
+   "opties": [
+    [
+     "a",
+     "Hij moet eerst checken of ze kan betalen"
+    ],
+    [
+     "b",
+     "Hij wil haar gegevens aan anderen verkopen"
+    ],
+    [
+     "c",
+     "Hij wil weten of ze korting kan krijgen"
+    ],
+    [
+     "d",
+     "Hij mag alleen lenen aan mensen met een baan"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Een aanbieder moet eerst checken of je een lening kunt betalen. Dat staat in de wet. Hij kijkt naar inkomen, vaste lasten en BKR.",
+   "bronnen": [
+    "wft434",
+    "bkrFaq"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Lotte lost haar lening af in mei 2029. Ze betaalde alles op tijd. Tot wanneer blijft de lening meestal zichtbaar bij BKR?",
+   "opties": [
+    [
+     "a",
+     "Tot mei 2029"
+    ],
+    [
+     "b",
+     "Tot ze 21 wordt"
+    ],
+    [
+     "c",
+     "Tot mei 2034"
+    ],
+    [
+     "d",
+     "Tot mei 2031"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Na het aflossen blijft een lening meestal nog 5 jaar zichtbaar. Je was zeker dat het weg is na aflossen? Ook leningen zonder problemen blijven even staan. Wil je een huis kopen, dan kan dat minder lenen betekenen.",
+   "bronnen": [
+    "bkrFaq",
+    "bkrRood"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het langst"
+   ],
+   "lijktOpMeting": {
+    "vraag": "C4",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Yusuf kan zijn termijn deze maand niet betalen. Wat doet hij het eerst?",
+   "opties": [
+    [
+     "a",
+     "Een nieuwe lening nemen om het te betalen"
+    ],
+    [
+     "b",
+     "De aanbieder bellen en een regeling vragen"
+    ],
+    [
+     "c",
+     "Wachten tot er een tweede brief komt"
+    ],
+    [
+     "d",
+     "Pas bellen als er een boete komt"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Neem meteen contact op en vraag een betalingsregeling. Je was zeker van een nieuwe lening? Die kost weer rente. Hulp van de gemeente en Geldfit is gratis.",
+   "bronnen": [
+    "roHoeKom",
+    "roRisico",
+    "roGeldstress"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Ilse leent € 600. Ze betaalt 12 keer € 54 terug. Hoeveel kost de lening haar in totaal?",
+   "opties": [
+    [
+     "a",
+     "€ 648 aan kosten"
+    ],
+    [
+     "b",
+     "€ 54 aan kosten"
+    ],
+    [
+     "c",
+     "€ 48 aan kosten"
+    ],
+    [
+     "d",
+     "€ 600 aan kosten"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Je was zeker van € 648? Dat is alles wat Ilse terugbetaalt. Kosten zijn alles wat je terugbetaalt, min wat je leent. 12 keer € 54 is € 648. Min € 600 is € 48.",
+   "bronnen": [
+    "roRisico",
+    "euKrediet"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Fatima lost haar lening af in mei 2029. Ze betaalde alles op tijd. Tot wanneer staat de lening meestal nog bij BKR?",
+   "opties": [
+    [
+     "a",
+     "Tot mei 2034"
+    ],
+    [
+     "b",
+     "Tot mei 2029"
+    ],
+    [
+     "c",
+     "Tot mei 2031"
+    ],
+    [
+     "d",
+     "Voor altijd"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je dacht misschien: afgelost is weg. Maar na het aflossen blijft een lening meestal nog 5 jaar zichtbaar bij BKR. Dat is tot mei 2034.",
+   "bronnen": [
+    "bkrFaq",
+    "bkrRood"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "vraag": "Mila heeft geldzorgen. Ze denkt aan hulp van de gemeente of Geldfit. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Die hulp kost een vast bedrag"
+    ],
+    [
+     "b",
+     "Die hulp is gratis voor haar"
+    ],
+    [
+     "c",
+     "Alleen ouders mogen hulp vragen"
+    ],
+    [
+     "d",
+     "Je betaalt een deel van je schuld"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Veel mensen denken dat hulp duur is. Maar hulp van de gemeente is gratis. Geldfit is ook gratis, en daar kan het anoniem.",
+   "bronnen": [
+    "roHoeKom",
+    "roGeldstress"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "nakijken",
+   "controle": "gesteund",
+   "punten": [
+    "goed antwoord is het kortst"
+   ],
+   "gebruiktInTerugblik": true,
+   "vraag": "Yusuf vraagt € 2.000 te lenen. Hij mag maar € 900 lenen. Waarom kan dat?",
+   "opties": [
+    [
+     "a",
+     "Aanbieders lenen nooit veel aan jongeren"
+    ],
+    [
+     "b",
+     "Hij moet eerst bij die aanbieder sparen"
+    ],
+    [
+     "c",
+     "De aanbieder checkt of hij kan betalen"
+    ],
+    [
+     "d",
+     "De aanbieder geeft altijd wat je vraagt"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een aanbieder geeft niet zomaar wat je vraagt. Hij moet eerst checken of je kunt betalen. Hij kijkt naar je inkomen, je vaste lasten en BKR.",
+   "bronnen": [
+    "wft434",
+    "bkrFaq"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Noor (19) heeft een lening. Deze maand kan ze haar termijn niet betalen. Een termijn is het bedrag dat je elke maand terugbetaalt. Op haar telefoon ziet ze reclame voor een snelle lening.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Wat doet Noor het eerst?",
+   "opties": [
+    [
+     "a",
+     "Ze leent snel geld bij een ander bedrijf"
+    ],
+    [
+     "b",
+     "Ze belt de aanbieder en vraagt een regeling"
+    ],
+    [
+     "c",
+     "Ze wacht rustig af tot er een nieuwe brief komt"
+    ],
+    [
+     "d",
+     "Ze gaat extra rood staan bij haar eigen bank"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Regel: kun je een termijn niet betalen? Neem dan meteen contact op met de aanbieder. Vraag een betalingsregeling. Dan betaal je de achterstand in delen. Een nieuwe lening om een oude te betalen kost weer rente. Extra rood staan is ook lenen.",
+   "bronnen": [
+    "roHoeKom",
+    "roRisico"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C2",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "situatie": "Ayoub (18) wil € 900 lenen. Lening A: 9 maanden € 105 per maand. Lening B: 18 maanden € 54 per maand.",
+   "vraag": "Welke lening kost in totaal het minst?",
+   "opties": [
+    [
+     "a",
+     "Lening B: het bedrag per maand is lager"
+    ],
+    [
+     "b",
+     "Lening B: hij betaalt langer, dus rustiger"
+    ],
+    [
+     "c",
+     "Lening A: de totale kosten zijn € 45"
+    ],
+    [
+     "d",
+     "Ze kosten allebei € 900 in totaal"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Regel: vergelijk met de totale kosten, niet alleen het bedrag per maand. A: 9 keer € 105 is € 945, dus € 45 kosten. B: 18 keer € 54 is € 972, dus € 72 kosten. Hoe langer je terugbetaalt, hoe meer je in totaal betaalt.",
+   "bronnen": [
+    "roRisico",
+    "euKrediet"
+   ]
+  },
+  {
+   "id": "lenen-en-rood-staan/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "C1",
+    "waarom": "grotendeels dezelfde inhoudswoorden"
+   },
+   "situatie": "Lotte (18) staat een hele maand € 300 rood. Rood staan betekent: je saldo is lager dan nul. Haar bank rekent 8% rente per jaar.",
+   "vraag": "Hoeveel rente betaalt Lotte over die maand?",
+   "opties": [
+    [
+     "a",
+     "€ 24"
+    ],
+    [
+     "b",
+     "€ 0"
+    ],
+    [
+     "c",
+     "€ 8"
+    ],
+    [
+     "d",
+     "€ 2"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Regel: rood staan is lenen, en je betaalt rente over het bedrag dat je rood staat. Reken de rente per jaar uit en deel die door 12. 8% van € 300 is € 24 per jaar. Gedeeld door 12 is dat € 2 per maand.",
+   "bronnen": [
+    "bkrRood",
+    "roRisico"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "lenen",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar de bank gaf Jesse geen cadeau. Hij gaf meer uit dan hij had, en dat is lenen. Het voelt als gratis geld, omdat je betaling gewoon doorgaat.",
+   "bron": "bkrRood",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "rente",
+   "foutAntwoord": "€ 36",
+   "tekst": "Je was zeker, maar € 36 is de rente voor een heel jaar. Deel die door 12, dan heb je de rente over één maand: € 3.",
+   "bron": "roRisico",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "saldo",
+   "foutAntwoord": "€ 50",
+   "tekst": "Je was zeker, maar de bank haalt ook de rente van € 3 af. Je vergeet die snel, want er komt geen rekening. Het saldo wordt dus € 47.",
+   "bron": "bkrRood",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "kosten",
+   "foutAntwoord": "€ 1.320",
+   "tekst": "Je was zeker, maar € 1.320 is alles wat Jesse terugbetaalt. De kosten zijn dat bedrag min de € 1.200 die hij leende. Dat is € 120.",
+   "bron": "roRisico",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "goedkoop",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een laag bedrag per maand voelt goedkoop. Je betaalt dan vaak langer. Het JKP telt rente en kosten samen, per jaar.",
+   "bron": "euKrediet",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "zin",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar die zin is geen grapje. Hij moet in elke reclame voor een lening staan. Hij herinnert je eraan dat lenen geld kost.",
+   "bron": "opReclame",
+   "controle": "hersteld en daarna gesteund"
+  },
+  {
+   "bijVraag": "waarom",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar het gaat niet alleen om werk. De wet zegt: een aanbieder checkt eerst of je de lening kunt betalen. Daarom kijkt hij naar je inkomen, je vaste lasten en BKR.",
+   "bron": "wft434",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "huis",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een lening bij BKR is geen verbod op een huis. De bank ziet de lening wel, en daardoor kun je minder lenen voor een huis.",
+   "bron": "wigLenen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "eind",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar na het aflossen blijft een lening meestal nog 5 jaar zichtbaar bij BKR. Logisch dat je dacht dat hij meteen weg is, want alles is betaald.",
+   "bron": "bkrFaq",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "eerst",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar een nieuwe lening om een oude te betalen kost weer rente. Beter bel je de aanbieder meteen en vraag je een betalingsregeling.",
+   "bron": "roRisico",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "hersteld",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar BKR haalt de melding niet zelf weg. Haal je de achterstand in, dan meldt de aanbieder dat die hersteld is.",
+   "bron": "bkrFaq",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "gratis",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar de les noemt geen leeftijd bij deze hulp. Hulp van de gemeente is gratis. Geldfit is ook gratis, en daar kan het anoniem.",
+   "bron": "roHoeKom",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Weet nu al wat je doet als betalen niet lukt",
+  "waarom": "Kun je een termijn niet betalen? Neem meteen contact op met de aanbieder. Een nieuwe lening om een oude te betalen kost weer rente (roHoeKom, roRisico).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open met je duo deze pagina van de Rijksoverheid. Zoek wie je gratis helpt bij geldzorgen.",
+    "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/schulden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af",
+    "bron": "roHoeKom",
+    "minuten": 2
+   },
+   {
+    "nr": 2,
+    "tekst": "Zet Geldfit als contact in je telefoon: 0800-8115. Hulp van Geldfit is gratis en mag anoniem.",
+    "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/14/campagne-helpt-jongeren-met-geldzorgen",
+    "bron": "roGeldstress",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Schrijf op je briefje: termijn niet betaald? Meteen de aanbieder bellen. Vraag een betalingsregeling: betalen in delen.",
+    "url": "",
+    "bron": "roHoeKom",
+    "minuten": 1
+   },
+   {
+    "nr": 4,
+    "tekst": "Schrijf eronder: geen nieuwe lening om een oude te betalen. Die kost weer rente.",
+    "url": "",
+    "bron": "roRisico",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Schrijf 0800-8115 op je briefje en kijk mee op de laptop van je duo. Ben je onder de 18? Doe alles gewoon mee. Dan heb je het klaar voor later.",
+  "klaarZin": "Ik ga de aanbieder meteen bellen als ik een termijn niet kan betalen, en Geldfit staat in mijn telefoon op ...",
+  "controle": "hersteld en daarna gesteund"
+ }
+}

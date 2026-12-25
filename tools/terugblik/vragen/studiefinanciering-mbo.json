@@ -1,0 +1,129 @@
+{
+ "les": "studiefinanciering-mbo",
+ "onthoud": "Bol: vraag het zelf aan bij DUO. Lening? Die betaal je altijd terug.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Yara doet bbl bij een bakker. In april wordt ze 18. Krijgt ze dan studiefinanciering?",
+   "opties": [
+    "Ja, vanaf de eerste dag dat ze 18 is",
+    "Nee, bij de bbl krijg je dat niet",
+    "Ja, maar alleen een lening",
+    "Nee, pas als ze een diploma heeft"
+   ],
+   "goed": 2,
+   "waarom": "In de bbl krijg je geen studiefinanciering van DUO. Ook niet als je 18 bent. Bij de bol kan het wel.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Bij 18 worden gaat er veel veranderen. Maar dit hangt af van je leerweg: bol wel, bbl niet."
+   },
+   "bron": [
+    "duoVoorw",
+    "roSfMbo"
+   ],
+   "basis": "herhaalquiz/H2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Noor is 16 en begint aan een bol-opleiding. Wat kan ze nu al krijgen van DUO?",
+   "opties": [
+    "Niets, want DUO is er pas vanaf 18",
+    "Een basisbeurs voor elke maand",
+    "Het studentenreisproduct",
+    "Een lening, met rente"
+   ],
+   "goed": 3,
+   "waarom": "Doe je bol? Dan kun je ook voor je 18e al reizen met het studentenreisproduct. Een beurs of lening kan pas later.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Dat klopt voor een beurs en een lening. Maar het reisproduct is de uitzondering: dat kan al eerder."
+   },
+   "bron": [
+    "duoVoorw",
+    "roReis"
+   ],
+   "basis": "eigen: regels bijna18/r1 en r2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Milan doet mbo niveau 2. Hij stopt zonder diploma. Moet hij zijn beurs terugbetalen?",
+   "opties": [
+    "Nee, op niveau 2 is het altijd een gift",
+    "Ja, want hij haalde geen diploma",
+    "Ja, maar alleen de laatste maanden",
+    "Nee, als hij binnen een jaar weer begint"
+   ],
+   "goed": 1,
+   "waarom": "Op niveau 1 en 2 zijn je beurzen en je reisproduct altijd een gift. Alleen een lening betaal je terug.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Dat geldt voor niveau 3 en 4. Daar heb je binnen 10 jaar een diploma nodig. Op niveau 2 niet."
+   },
+   "bron": [
+    "duoGift",
+    "roReis"
+   ],
+   "basis": "eigen: regel gift/r4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Yasmina doet niveau 4 en kreeg vanaf het begin aanvullende beurs. Na 30 maanden stopt ze, zonder diploma. Hoeveel maanden aanvullende beurs betaalt ze terug?",
+   "opties": [
+    "0 maanden",
+    "12 maanden",
+    "30 maanden",
+    "18 maanden"
+   ],
+   "goed": 4,
+   "waarom": "De aanvullende beurs uit je eerste 12 maanden is altijd een gift. 30 min 12 is 18 maanden terugbetalen.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Zonder diploma alles terug: dat klinkt logisch. Maar de eerste 12 maanden mag ze houden."
+   },
+   "bron": [
+    "duoAanvullend",
+    "wsf47"
+   ],
+   "basis": "transfer/T1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Ruben leende geld bij DUO. Hij stopt met school en heeft nog geen werk. Moet hij meteen gaan terugbetalen?",
+   "opties": [
+    "Ja, vanaf de volgende maand",
+    "Nee, een lening wordt later een gift",
+    "Ja, maar alleen de rente",
+    "Nee, de eerste 2 jaar nog niet"
+   ],
+   "goed": 4,
+   "waarom": "Na het stoppen betaal je minstens 2 jaar nog niets. Daarna bepaalt je inkomen hoeveel je per maand betaalt.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Een beurs kan een gift worden. Een lening nooit. Die betaal je terug, met rente."
+   },
+   "bron": [
+    "duoTerug",
+    "duoTbRegels"
+   ],
+   "basis": "eigen: regels gift/r1 tot en met r3",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Zet DUO in je agenda",
+  "stap": "Doe je bol, of ga je dat doen? Zoek op de pagina hoe lang van tevoren je aanvraagt. Zet een herinnering in je telefoon: \"DUO: beurs en aanvullende beurs aanvragen\".",
+  "link": {
+   "url": "https://duo.nl/particulier/studiefinanciering/aanvragen.jsp",
+   "tekst": "Studiefinanciering aanvragen (DUO)"
+  },
+  "zonder": "Schrijf op papier in welke maand je 18 wordt en zet erbij: DUO.",
+  "bron": [
+   "duoAanvragen"
+  ],
+  "docent": "DUO schrijft: vraag het liefst minstens 8 weken van tevoren aan."
+ }
+}

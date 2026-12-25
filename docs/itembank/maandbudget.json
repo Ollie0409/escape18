@@ -1,0 +1,1245 @@
+{
+ "les": "maandbudget",
+ "titel": "Je eerste maandbudget",
+ "herkomst": "API-runs van december 2026, gemaakt en nagekeken door modellen, niet door een mens",
+ "bronnen": {
+  "cbsNibud": {
+   "naam": "CBS, Wat is genoeg om van te leven? (2024), over de indeling van de Nibud-begrotingen",
+   "url": "https://www.cbs.nl/nl-nl/longread/rapportages/2024/wat-is-genoeg-om-van-te-leven-?onepage=true",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudBuffer": {
+   "naam": "Nibud, Een financiële buffer opbouwen: zo pak je het aan",
+   "url": "https://www.nibud.nl/onderwerpen/sparen/een-financiele-buffer-opbouwen/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudSparen": {
+   "naam": "Nibud, Sparen: zo pak je het aan",
+   "url": "https://www.nibud.nl/onderwerpen/sparen/sparen-zo-pak-je-het-aan/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudStap": {
+   "naam": "Nibud, Stappenplan Maandelijks geld opzij zetten",
+   "url": "https://www.nibud.nl/tools/stappenplan-maandelijks-sparen/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "nibudVuist": {
+   "naam": "Nibud, Vuistregels Check, Plan, Spaar, Bewaar",
+   "url": "https://www.nibud.nl/onderwerpen/rondkomen/vuistregels-check-plan-spaar-bewaar/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "wigPotjes": {
+   "naam": "Wijzer in geldzaken, 5 spaarpotjes voor nu en later",
+   "url": "https://www.wijzeringeldzaken.nl/Werken/5-spaarpotjes-voor-nu-en-later/",
+   "gecontroleerd": "2026-12-04"
+  },
+  "wigStappen": {
+   "naam": "Wijzer in geldzaken, 5 stappen om je inkomsten en uitgaven op een rij te zetten",
+   "url": "https://www.wijzeringeldzaken.nl/geldzaken-op-orde/5-stappen-om-je-inkomsten-en-uitgaven-op-een-rij-te-zetten/5-stappen-om-je-inkomsten-en-uitgaven-op-een-rij-te-zetten.pdf",
+   "gecontroleerd": "2026-12-04"
+  }
+ },
+ "items": [
+  {
+   "id": "maandbudget/parallel/A1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Lotte (18) werkt in een bakkerij. Welke van haar uitgaven is een vaste last?",
+   "opties": [
+    [
+     "a",
+     "Haar nieuwe winterjas"
+    ],
+    [
+     "b",
+     "Haar etentje met vrienden"
+    ],
+    [
+     "c",
+     "Haar cadeau voor haar zus"
+    ],
+    [
+     "d",
+     "Haar streamingabonnement"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een abonnement komt elke maand terug en is ongeveer even hoog. Dat is een vaste last. Een jas, een etentje en een cadeau verschillen per maand.",
+   "bronnen": [
+    "wigStappen"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/A1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Youssef zet zijn uitgaven van deze maand op een rij. Welke is een vaste last?",
+   "opties": [
+    [
+     "a",
+     "Zijn telefoonabonnement"
+    ],
+    [
+     "b",
+     "Zijn friet na het sporten"
+    ],
+    [
+     "c",
+     "Zijn nieuwe spelletje"
+    ],
+    [
+     "d",
+     "Zijn kaartje voor de bios"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Je telefoonabonnement betaal je elke maand. Het bedrag is ongeveer even hoog. Friet, een spel en de bios zijn dagelijkse uitgaven.",
+   "bronnen": [
+    "wigStappen"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/A2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Fatima krijgt € 300 netto per maand voor haar bijbaan. Hoeveel spaart ze volgens de richtlijn van het Nibud?",
+   "opties": [
+    [
+     "a",
+     "€ 60"
+    ],
+    [
+     "b",
+     "€ 3"
+    ],
+    [
+     "c",
+     "€ 30"
+    ],
+    [
+     "d",
+     "€ 150"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Het Nibud raadt aan: spaar minstens 10 procent van je netto inkomen. Netto is wat echt op je rekening komt. 10 procent van € 300 is € 30.",
+   "bronnen": [
+    "nibudSparen",
+    "nibudVuist"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/A2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Bram werkt in de zomer en krijgt € 900 netto per maand. Hoeveel spaart hij volgens het Nibud?",
+   "opties": [
+    [
+     "a",
+     "€ 45"
+    ],
+    [
+     "b",
+     "€ 90"
+    ],
+    [
+     "c",
+     "€ 9"
+    ],
+    [
+     "d",
+     "€ 180"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "10 procent is een tiende. € 900 gedeeld door 10 is € 90. Het Nibud noemt dit een richtlijn. Minder sparen is ook een begin.",
+   "bronnen": [
+    "nibudSparen",
+    "nibudVuist"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/A3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Ayla woont op kamer. Haar wasmachine gaat kapot. Ze heeft een buffer. Wat is slim?",
+   "opties": [
+    [
+     "a",
+     "Gebruiken en daarna stoppen met sparen"
+    ],
+    [
+     "b",
+     "Laten staan en de reparatie later betalen"
+    ],
+    [
+     "c",
+     "Gebruiken en daarna elke maand aanvullen"
+    ],
+    [
+     "d",
+     "Laten staan en geld lenen bij vrienden"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een buffer is voor onverwachte, noodzakelijke uitgaven. Je mag hem dan gebruiken. Daarna vul je hem weer aan door elke maand te sparen.",
+   "bronnen": [
+    "nibudBuffer",
+    "wigPotjes"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/A3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "De koelkast in de kamer van Ricardo gaat stuk. Hij heeft spaargeld als buffer. Wat doet hij?",
+   "opties": [
+    [
+     "a",
+     "Gebruiken en daarna weer aanvullen"
+    ],
+    [
+     "b",
+     "Laten staan en een lening afsluiten"
+    ],
+    [
+     "c",
+     "Gebruiken en dan maar niet meer sparen"
+    ],
+    [
+     "d",
+     "Laten staan en achteraf betalen"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Hiervoor is een buffer juist bedoeld. Met een buffer hoef je niet te lenen of later te betalen. Daarna spaar je hem weer vol.",
+   "bronnen": [
+    "nibudBuffer"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/A4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "geen bron bij het item"
+   ],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "dezelfde antwoorden"
+   },
+   "vraag": "Sven wil € 240 sparen voor een nieuwe gameconsole. Hij heeft 6 maanden. Hoeveel zet hij per maand opzij?",
+   "opties": [
+    [
+     "a",
+     "€ 30"
+    ],
+    [
+     "b",
+     "€ 1.440"
+    ],
+    [
+     "c",
+     "€ 60"
+    ],
+    [
+     "d",
+     "€ 40"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Deel het bedrag door het aantal maanden. € 240 gedeeld door 6 is € 40 per maand.",
+   "bronnen": []
+  },
+  {
+   "id": "maandbudget/parallel/A4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "geen bron bij het item"
+   ],
+   "lijktOpMeting": {
+    "vraag": "A4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Priya wil over 3 maanden naar een concert. Het kaartje kost € 90. Hoeveel spaart ze per maand?",
+   "opties": [
+    [
+     "a",
+     "€ 270"
+    ],
+    [
+     "b",
+     "€ 30"
+    ],
+    [
+     "c",
+     "€ 45"
+    ],
+    [
+     "d",
+     "€ 20"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "€ 90 gedeeld door 3 is € 30 per maand. Keer 3 doen geeft € 270, maar dat is te veel.",
+   "bronnen": []
+  },
+  {
+   "id": "maandbudget/parallel/B1-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Noah betaalt deze maand een paar dingen. Welke uitgave hoort bij zijn vaste lasten?",
+   "opties": [
+    [
+     "a",
+     "Zijn nieuwe trainingsjack"
+    ],
+    [
+     "b",
+     "Zijn pizza op vrijdagavond"
+    ],
+    [
+     "c",
+     "Zijn sportschoolabonnement"
+    ],
+    [
+     "d",
+     "Zijn cadeau voor zijn moeder"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een abonnement voor de sportschool komt elke maand terug en is even hoog. Dus is het een vaste last. De rest verschilt per maand.",
+   "bronnen": [
+    "wigStappen"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/B1-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B1",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Esra (18) heeft nu een eigen zorgverzekering. Welke van haar uitgaven is een vaste last?",
+   "opties": [
+    [
+     "a",
+     "De zorgpremie van haar verzekering"
+    ],
+    [
+     "b",
+     "Haar kaartjes voor een popconcert"
+    ],
+    [
+     "c",
+     "Haar boodschappen voor een verjaardag"
+    ],
+    [
+     "d",
+     "Haar nieuwe rugzak voor haar stage"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "De zorgpremie betaal je elke maand. Het is ongeveer steeds hetzelfde bedrag. Boodschappen, kaartjes en een rugzak zijn dagelijkse uitgaven.",
+   "bronnen": [
+    "wigStappen",
+    "cbsNibud"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/B2-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Milan verdient € 700 netto per maand als bezorger. Hoeveel spaart hij volgens de richtlijn van het Nibud?",
+   "opties": [
+    [
+     "a",
+     "€ 140"
+    ],
+    [
+     "b",
+     "€ 7"
+    ],
+    [
+     "c",
+     "€ 35"
+    ],
+    [
+     "d",
+     "€ 70"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "10 procent van € 700 is € 70. Deel het bedrag door 10. Het Nibud noemt dit een richtlijn, geen verplichting.",
+   "bronnen": [
+    "nibudSparen",
+    "nibudVuist"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/B2-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "B2",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Sofia krijgt elke maand € 800 netto op haar rekening. Hoeveel is 10 procent sparen voor haar?",
+   "opties": [
+    [
+     "a",
+     "€ 80"
+    ],
+    [
+     "b",
+     "€ 160"
+    ],
+    [
+     "c",
+     "€ 8"
+    ],
+    [
+     "d",
+     "€ 40"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Netto is wat echt op je rekening komt. 10 procent van € 800 is € 80. € 8 is maar 1 procent.",
+   "bronnen": [
+    "nibudSparen",
+    "nibudVuist"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/B3-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "De telefoon van Ravi valt op de grond. Het scherm is kapot. Wat doet hij met zijn buffer?",
+   "opties": [
+    [
+     "a",
+     "Laten staan en geld lenen van een vriend"
+    ],
+    [
+     "b",
+     "Laten staan, want die is voor leuke dingen"
+    ],
+    [
+     "c",
+     "Laten staan en het achteraf betalen"
+    ],
+    [
+     "d",
+     "Gebruiken en daarna elke maand aanvullen"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Een kapotte telefoon is onverwacht en nodig. Daar is een buffer voor. Daarna vul je hem weer aan.",
+   "bronnen": [
+    "nibudBuffer",
+    "wigPotjes"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/B3-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A3",
+    "waarom": "optie deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Iris zit op haar bril. Die is nu kapot en ze heeft hem nodig voor school. Wat doet ze met haar buffer?",
+   "opties": [
+    [
+     "a",
+     "Laten staan en de bril achteraf betalen"
+    ],
+    [
+     "b",
+     "Gebruiken en daarna weer aanvullen"
+    ],
+    [
+     "c",
+     "Gebruiken en daarna stoppen met sparen"
+    ],
+    [
+     "d",
+     "Laten staan en een lening nemen"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "De buffer is voor onverwachte, noodzakelijke kosten. Zo hoeft Iris niet te lenen of later te betalen. Daarna spaart ze hem weer vol.",
+   "bronnen": [
+    "nibudBuffer"
+   ]
+  },
+  {
+   "id": "maandbudget/parallel/B4-P1",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "geen bron bij het item"
+   ],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Emre wil € 180 sparen voor een weekend weg. Hij heeft 4 maanden. Hoeveel zet hij per maand apart?",
+   "opties": [
+    [
+     "a",
+     "€ 720"
+    ],
+    [
+     "b",
+     "€ 60"
+    ],
+    [
+     "c",
+     "€ 45"
+    ],
+    [
+     "d",
+     "€ 36"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "€ 180 gedeeld door 4 is € 45 per maand. Keer 4 doen geeft € 720. Dat is veel te veel.",
+   "bronnen": []
+  },
+  {
+   "id": "maandbudget/parallel/B4-P2",
+   "soort": "variant van een checkvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [
+    "geen bron bij het item"
+   ],
+   "lijktOpMeting": {
+    "vraag": "B4",
+    "waarom": "gemaakt als variant van deze checkvraag"
+   },
+   "vraag": "Zoë spaart voor een nieuwe fiets van € 210. Ze heeft 7 maanden. Hoeveel per maand?",
+   "opties": [
+    [
+     "a",
+     "€ 30"
+    ],
+    [
+     "b",
+     "€ 1.470"
+    ],
+    [
+     "c",
+     "€ 35"
+    ],
+    [
+     "d",
+     "€ 70"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Deel het bedrag door het aantal maanden. € 210 gedeeld door 7 is € 30.",
+   "bronnen": []
+  },
+  {
+   "id": "maandbudget/herhaalquiz/H1",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Mila kijkt naar haar uitgaven. Welke is een dagelijkse uitgave en geen vaste last?",
+   "opties": [
+    [
+     "a",
+     "De premie voor haar zorgverzekering"
+    ],
+    [
+     "b",
+     "Het abonnement van haar telefoon"
+    ],
+    [
+     "c",
+     "Het cadeau voor haar vriendin Joy"
+    ],
+    [
+     "d",
+     "Het abonnement van de sportschool"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een cadeau koop je niet elke maand voor hetzelfde bedrag. Dus is het een dagelijkse uitgave. De andere drie komen elke maand terug.",
+   "bronnen": [
+    "wigStappen"
+   ]
+  },
+  {
+   "id": "maandbudget/herhaalquiz/H2",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Kofi verdient € 500. Hij betaalt € 150 zorgpremie, € 20 voor zijn telefoon en € 40 aan kleding. Hoeveel houdt hij over na de vaste lasten?",
+   "opties": [
+    [
+     "a",
+     "€ 290"
+    ],
+    [
+     "b",
+     "€ 330"
+    ],
+    [
+     "c",
+     "€ 310"
+    ],
+    [
+     "d",
+     "€ 350"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Vaste lasten zijn zorgpremie en telefoon: € 170. Kleding hoort er niet bij. € 500 min € 170 is € 330.",
+   "bronnen": [
+    "wigStappen"
+   ]
+  },
+  {
+   "id": "maandbudget/herhaalquiz/H3",
+   "soort": "ophaalvraag",
+   "status": "niet voor pilot",
+   "controle": "gesteund",
+   "punten": [],
+   "lijktOpMeting": {
+    "vraag": "A2",
+    "waarom": "vraag deelt 5 woorden achter elkaar"
+   },
+   "vraag": "Je krijgt € 600 netto per maand. Hoeveel spaar je volgens de richtlijn van het Nibud?",
+   "opties": [
+    [
+     "a",
+     "€ 6"
+    ],
+    [
+     "b",
+     "€ 120"
+    ],
+    [
+     "c",
+     "€ 30"
+    ],
+    [
+     "d",
+     "€ 60"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "Het Nibud raadt minstens 10 procent van je netto inkomen aan. 10 procent van € 600 is € 60.",
+   "bronnen": [
+    "nibudSparen",
+    "nibudVuist"
+   ]
+  },
+  {
+   "id": "maandbudget/herhaalquiz/H4",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Hoe vaak raadt het Nibud aan om je saldo en je uitgaven te checken? Saldo is hoeveel geld er op je rekening staat.",
+   "opties": [
+    [
+     "a",
+     "Elke dag"
+    ],
+    [
+     "b",
+     "Elke maand"
+    ],
+    [
+     "c",
+     "Elke week"
+    ],
+    [
+     "d",
+     "Elk jaar"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Het Nibud zegt: check elke week je saldo en je uitgaven. Dan zie je op tijd als iets niet klopt.",
+   "bronnen": [
+    "nibudVuist"
+   ]
+  },
+  {
+   "id": "maandbudget/herhaalquiz/H5",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Welke uitgave betaal je uit je buffer?",
+   "opties": [
+    [
+     "a",
+     "Een kaartje voor een festival"
+    ],
+    [
+     "b",
+     "Een reparatie aan je kapotte fiets"
+    ],
+    [
+     "c",
+     "Een cadeau voor een verjaardag"
+    ],
+    [
+     "d",
+     "Een nieuwe winterjas in de uitverkoop"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een buffer is voor onverwachte, noodzakelijke kosten. Zoals iets dat kapotgaat. Een kaartje of cadeau weet je van tevoren.",
+   "bronnen": [
+    "nibudBuffer",
+    "wigPotjes"
+   ]
+  },
+  {
+   "id": "maandbudget/herhaalquiz/H6",
+   "soort": "ophaalvraag",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Wanneer zet je je spaargeld het best apart?",
+   "opties": [
+    [
+     "a",
+     "Op de dag dat je geld binnenkomt"
+    ],
+    [
+     "b",
+     "Aan het eind, als er wat over is"
+    ],
+    [
+     "c",
+     "Als je er die maand zin in hebt"
+    ],
+    [
+     "d",
+     "Vlak voordat je het geld nodig hebt"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Spaar op de dag dat je geld binnenkomt, het liefst automatisch. Wat aan het eind van de maand over is, is vaak al op.",
+   "bronnen": [
+    "nibudStap",
+    "wigStappen"
+   ]
+  },
+  {
+   "id": "maandbudget/vervolgcheck/F1",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Bilal betaalt elke maand € 20 voor de sportschool. Hij gaat er bijna nooit heen. Is het een vaste last?",
+   "opties": [
+    [
+     "a",
+     "Nee, want hij gaat er bijna nooit heen"
+    ],
+    [
+     "b",
+     "Ja, het komt elke maand even hoog terug"
+    ],
+    [
+     "c",
+     "Nee, want sport is een dagelijkse uitgave"
+    ],
+    [
+     "d",
+     "Ja, maar alleen als hij er vaak heen gaat"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Het gaat om het betalen, niet om het gebruik. Het abonnement gaat elke maand van zijn rekening. Dus is het een vaste last.",
+   "bronnen": [
+    "wigStappen"
+   ]
+  },
+  {
+   "id": "maandbudget/vervolgcheck/F2",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Chantal heeft € 300 in haar buffer. Ze wil deze zomer een weekend weg van € 120. Daar heeft ze niet apart voor gespaard. Mag ze de buffer gebruiken?",
+   "opties": [
+    [
+     "a",
+     "Ja, het is gewoon haar eigen spaargeld"
+    ],
+    [
+     "b",
+     "Ja, als ze de buffer daarna weer aanvult"
+    ],
+    [
+     "c",
+     "Nee, een buffer is voor onverwachte kosten"
+    ],
+    [
+     "d",
+     "Nee, spaargeld mag je nooit zomaar uitgeven"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een weekend weg is niet onverwacht en niet noodzakelijk. Daar spaar je apart voor. Houd je buffer en je spaardoel apart.",
+   "bronnen": [
+    "nibudBuffer",
+    "wigPotjes"
+   ]
+  },
+  {
+   "id": "maandbudget/vervolgcheck/F3",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Dewi krijgt één keer per maand loon. Hoe vaak checkt ze volgens het Nibud het best haar saldo?",
+   "opties": [
+    [
+     "a",
+     "Elke dag"
+    ],
+    [
+     "b",
+     "Elke week"
+    ],
+    [
+     "c",
+     "Elke maand"
+    ],
+    [
+     "d",
+     "Bij twijfel"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Het Nibud zegt: elke week. Ook als je loon maar één keer per maand komt. Zo zie je op tijd als iets niet klopt.",
+   "bronnen": [
+    "nibudVuist"
+   ]
+  },
+  {
+   "id": "maandbudget/vervolgcheck/F4",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Jayden wil € 40 per maand sparen. Zijn loon komt op de 20e. Wat werkt het best?",
+   "opties": [
+    [
+     "a",
+     "Op de 20e meteen € 40 apart zetten"
+    ],
+    [
+     "b",
+     "Op de 30e sparen wat er nog is"
+    ],
+    [
+     "c",
+     "Pas gaan sparen als hij een doel heeft"
+    ],
+    [
+     "d",
+     "Elke dag een beetje apart zetten"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Zet je spaargeld apart op de dag dat je loon binnenkomt. Dat kan automatisch. Wat op de 30e over is, is vaak al op.",
+   "bronnen": [
+    "nibudStap",
+    "wigStappen"
+   ]
+  },
+  {
+   "id": "maandbudget/vervolgcheck/F5",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "vraag": "Hira betaalde € 70 uit haar buffer. Ze spaart elke maand € 40 terug. Na hoeveel hele maanden is de € 70 weer terug?",
+   "opties": [
+    [
+     "a",
+     "1 maand"
+    ],
+    [
+     "b",
+     "2 maanden"
+    ],
+    [
+     "c",
+     "3 maanden"
+    ],
+    [
+     "d",
+     "1,75 maand"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Na 1 maand is er € 40 terug. Dat is minder dan € 70. Na 2 maanden is er € 80. Dus na 2 maanden.",
+   "bronnen": [
+    "nibudBuffer"
+   ]
+  },
+  {
+   "id": "maandbudget/vervolgcheck/F6",
+   "soort": "nieuwe situatie, kort",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "gebruiktInTerugblik": true,
+   "vraag": "Luuk krijgt € 350 netto per maand. 10 procent sparen lukt hem niet. Wat klopt?",
+   "opties": [
+    [
+     "a",
+     "Dan heeft sparen voor hem geen zin"
+    ],
+    [
+     "b",
+     "Hij moet het volgens de wet toch doen"
+    ],
+    [
+     "c",
+     "Hij leent geld om toch te sparen"
+    ],
+    [
+     "d",
+     "Een kleiner bedrag sparen helpt ook"
+    ]
+   ],
+   "goed": "d",
+   "uitleg": "10 procent is een richtlijn van het Nibud, geen verplichting. Lukt dat niet, dan helpt een kleiner bedrag ook.",
+   "bronnen": [
+    "nibudSparen"
+   ]
+  },
+  {
+   "id": "maandbudget/transfer/T1",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Fatima heeft € 180 in haar buffer. Haar fietsremmen zijn kapot en ze fietst elke dag naar school. Ook is er een koptelefoon in de aanbieding, die ze graag wil.",
+   "vraag": "Waarvoor gebruikt Fatima haar buffer het best?",
+   "opties": [
+    [
+     "a",
+     "De koptelefoon, want de aanbieding is maar kort"
+    ],
+    [
+     "b",
+     "De fiets, en daarna vult ze de buffer weer aan"
+    ],
+    [
+     "c",
+     "Geen van beide, een buffer laat je altijd staan"
+    ],
+    [
+     "d",
+     "De fiets, maar die betaalt ze liever achteraf"
+    ]
+   ],
+   "goed": "b",
+   "uitleg": "Een buffer is voor onverwachte en noodzakelijke uitgaven, zoals iets dat kapotgaat. Je mag hem gebruiken en daarna vul je hem weer aan. Een aanbieding is niet onverwacht of nodig.",
+   "bronnen": [
+    "nibudBuffer",
+    "wigPotjes"
+   ]
+  },
+  {
+   "id": "maandbudget/transfer/T2",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Mehmet wil sparen. Hij zet elke maand opzij wat er aan het eind over is. Maar aan het eind van de maand is zijn geld steeds op.",
+   "gebruiktInTerugblik": true,
+   "vraag": "Wat helpt Mehmet het meest om wel te sparen?",
+   "opties": [
+    [
+     "a",
+     "Sparen op de dag dat zijn loon binnenkomt"
+    ],
+    [
+     "b",
+     "Aan het eind van de maand beter rekenen"
+    ],
+    [
+     "c",
+     "Wachten tot hij een hoger loon krijgt"
+    ],
+    [
+     "d",
+     "Sparen alleen in maanden met weinig uitgaven"
+    ]
+   ],
+   "goed": "a",
+   "uitleg": "Zet je spaargeld apart op de dag dat je geld binnenkomt. Dat kan automatisch. Wat je aan het eind van de maand over wilt houden, is vaak al op.",
+   "bronnen": [
+    "nibudStap",
+    "wigStappen"
+   ]
+  },
+  {
+   "id": "maandbudget/transfer/T3",
+   "soort": "nieuwe situatie, langer",
+   "status": "kandidaat",
+   "controle": "gesteund",
+   "punten": [],
+   "situatie": "Daan maakt een lijst van zijn uitgaven. Hij tankt elke week benzine voor zijn scooter. Hij betaalt ook elke maand hetzelfde bedrag aan zijn voetbalclub.",
+   "vraag": "Welke uitgave van Daan is een vaste last?",
+   "opties": [
+    [
+     "a",
+     "Benzine, want hij tankt elke week opnieuw"
+    ],
+    [
+     "b",
+     "Een concertkaartje dat hij in mei kocht"
+    ],
+    [
+     "c",
+     "De voetbalclub, elke maand een vast bedrag"
+    ],
+    [
+     "d",
+     "Snoep in de pauze, want dat koopt hij vaak"
+    ]
+   ],
+   "goed": "c",
+   "uitleg": "Een vaste last komt elke maand terug en is ongeveer even hoog, zoals een abonnement. Iets wat je vaak koopt, zoals benzine of snoep, verschilt per maand. Dat is een dagelijkse uitgave.",
+   "bronnen": [
+    "wigStappen"
+   ]
+  }
+ ],
+ "zekerMaar": [
+  {
+   "bijVraag": "vast",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar kleding koop je vaak, en het bedrag verschilt per maand. Een vaste last komt elke maand terug en is ongeveer even hoog, zoals de zorgpremie.",
+   "bron": "wigStappen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "totaalvast",
+   "foutAntwoord": "289",
+   "tekst": "Je was zeker, maar je telde ook kleding, de snack en het cadeau mee. Dat zijn dagelijkse uitgaven, want ze verschillen per maand.",
+   "bron": "wigStappen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "over",
+   "foutAntwoord": "351",
+   "tekst": "Je was zeker, maar je haalde ook de dagelijkse uitgaven eraf. Na alleen de vaste lasten houdt Sam € 425 over om uit te geven of te sparen.",
+   "bron": "wigStappen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "tienprocent",
+   "foutAntwoord": "100",
+   "tekst": "Je was zeker, maar een rond bedrag voelt makkelijk. Het Nibud raadt minstens 10 procent van je netto inkomen aan: een tiende van € 640 is € 64.",
+   "bron": "nibudSparen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "check",
+   "foutAntwoord": "c",
+   "tekst": "Je was zeker, maar één keer per maand lijkt logisch, want je loon komt ook maandelijks. Het Nibud raadt aan elke week je saldo en uitgaven te checken.",
+   "bron": "nibudVuist",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "rest",
+   "foutAntwoord": "145",
+   "tekst": "Je was zeker, maar je vergat waarschijnlijk het sparen. Ook de € 64 gaat van het loon af, dus blijft er € 81 over.",
+   "bron": "wigStappen",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "waarvoor",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar sparen voelt vaak als iets voor leuke dingen. Een buffer is juist voor onverwachte, noodzakelijke uitgaven, zoals een kapotte telefoon.",
+   "bron": "nibudBuffer",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "nadien",
+   "foutAntwoord": "315",
+   "tekst": "Je was zeker, maar je telde de reparatie erbij op. Sam betaalt uit de buffer, dus gaat er € 95 af: er blijft € 125 over.",
+   "bron": "nibudBuffer",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "aanvullen",
+   "foutAntwoord": "1",
+   "tekst": "Je was zeker, maar na 1 maand is er pas € 64 terug. Dat is minder dan € 95, dus is de buffer pas na 2 maanden weer aangevuld.",
+   "bron": "nibudBuffer",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "permaand",
+   "foutAntwoord": "450",
+   "tekst": "Je was zeker, maar je vermenigvuldigde in plaats van te delen. Deel het bedrag door het aantal maanden: € 150 gedeeld door 3 is € 50.",
+   "bron": null,
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "wanneer",
+   "foutAntwoord": "b",
+   "tekst": "Je was zeker, maar aan het eind van de maand is het geld vaak al op. Zet je spaargeld apart op de dag dat je loon binnenkomt, dat kan automatisch.",
+   "bron": "nibudStap",
+   "controle": "gesteund"
+  },
+  {
+   "bijVraag": "apart",
+   "foutAntwoord": "a",
+   "tekst": "Je was zeker, maar spaargeld is niet allemaal hetzelfde. Een kaartje is een spaardoel, en de buffer houd je apart voor onverwachte kosten.",
+   "bron": "wigPotjes",
+   "controle": "gesteund"
+  }
+ ],
+ "doeHetNu": {
+  "titel": "Start nu je buffer",
+  "waarom": "Met een buffer hoef je niet te lenen of later te betalen als er iets kapotgaat (nibudBuffer).",
+  "stappen": [
+   {
+    "nr": 1,
+    "tekst": "Open de pagina van het Nibud over de buffer. Zoek samen de zin die zegt waarvoor een buffer is.",
+    "url": "https://www.nibud.nl/onderwerpen/sparen/een-financiele-buffer-opbouwen/",
+    "bron": "nibudBuffer",
+    "minuten": 1
+   },
+   {
+    "nr": 2,
+    "tekst": "Schrijf op je briefje twee dingen die bij jou onverwacht kapot kunnen gaan. Denk aan een telefoon, fiets of laptop.",
+    "url": "",
+    "bron": "wigPotjes",
+    "minuten": 1
+   },
+   {
+    "nr": 3,
+    "tekst": "Reken 10 procent uit van je loon of zakgeld. Heb je geen geld binnen? Neem de € 640 van Sam. Zeg niets hardop.",
+    "url": "",
+    "bron": "nibudSparen",
+    "minuten": 2
+   },
+   {
+    "nr": 4,
+    "tekst": "Zet een herinnering in je telefoon op de dag dat je geld binnenkomt: eerst geld apart zetten voor mijn buffer.",
+    "url": "https://www.nibud.nl/tools/stappenplan-maandelijks-sparen/",
+    "bron": "nibudStap",
+    "minuten": 1
+   }
+  ],
+  "alsHetNietKan": "Geen telefoon? Schrijf de dag waarop je geld binnenkomt op je briefje en hang het thuis op. Geen eigen geld? Reken met het loon van Sam.",
+  "klaarZin": "Ik ga € ... apart zetten voor mijn buffer op ...",
+  "controle": "hersteld en daarna gesteund"
+ },
+ "actie": {
+  "duursteFouten": [
+   {
+    "fout": "Iets gaat kapot en je kiest voor lenen of achteraf betalen.",
+    "gevolg": "Tot je betaalt, heb je een schuld. Met een buffer hoef je niet te lenen of later te betalen.",
+    "bron": "nibudBuffer"
+   },
+   {
+    "fout": "Je betaalt iets leuks, zoals een festivalkaartje, uit je buffer.",
+    "gevolg": "Gaat er daarna iets kapot, dan is er geen geld meer voor onverwachte kosten.",
+    "bron": "wigPotjes"
+   },
+   {
+    "fout": "Je spaart pas aan het eind van de maand, met wat er over is.",
+    "gevolg": "Wat je aan het eind van de maand nog over hebt, is vaak al op.",
+    "bron": "nibudStap"
+   }
+  ],
+  "framing": [
+   "Kapot? Betaal uit je buffer, niet met lenen of later betalen.",
+   "Buffer is voor onverwachte kosten. Een kaartje is een spaardoel.",
+   "Spaar op de dag dat je geld binnenkomt, niet aan het eind.",
+   "Buffer gebruikt? Vul hem elke maand weer aan."
+  ],
+  "strookjeZin": "Ik ga € ... apart zetten op de dag dat mijn geld binnenkomt.",
+  "controle": "gesteund"
+ }
+}

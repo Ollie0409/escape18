@@ -1,0 +1,129 @@
+{
+ "les": "eerste-maand",
+ "onthoud": "Regel het zelf en op tijd: DigiD, zorgtoeslag en je aanmelding. En vertrouw geen link.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Esra is 18 en betaalt elke maand zorgpremie. Krijgt ze nu vanzelf zorgtoeslag?",
+   "opties": [
+    "Ja, haar zorgverzekeraar regelt dat",
+    "Ja, het begint vanzelf als je 18 wordt",
+    "Nee, alleen haar ouders vragen het aan",
+    "Nee, ze vraagt het zelf aan met DigiD"
+   ],
+   "goed": 4,
+   "waarom": "Zorgtoeslag vraag je zelf aan in Mijn toeslagen. Je logt in met je DigiD.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Je betaalt aan de verzekeraar, dus dat lijkt logisch. Maar de toeslag komt van Dienst Toeslagen, en alleen als je hem aanvraagt."
+   },
+   "bron": [
+    "rijkToeslag",
+    "dtMijn"
+   ],
+   "basis": "vervolgcheck/F2",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "In een brief van je zorgverzekeraar staat: \"Vanaf 1 juli betaal je zelf premie. Geef uiterlijk 20 juni door hoe je wilt betalen.\" Voor welke datum moet jij iets doen?",
+   "opties": [
+    "1 juli, want dan begint de premie",
+    "20 juni, want dan moet het doorgegeven zijn",
+    "1 augustus, want dan betaal je de eerste keer",
+    "Geen datum, want de brief is alleen uitleg"
+   ],
+   "goed": 2,
+   "waarom": "Zoek de zin die iets van jou vraagt. Het woord \"uiterlijk\" laat zien wat je laatste dag is.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Die datum staat ook in de brief. Maar op 1 juli begint er iets. Op 20 juni moet jij iets gedaan hebben."
+   },
+   "bron": [
+    "cbZorg",
+    "ro18jaar"
+   ],
+   "basis": "vervolgcheck/F1",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Omar verdiende deze maand € 200 bruto. Hoeveel vakantiegeld bouwt hij minstens op?",
+   "opties": [
+    "€ 16,00",
+    "€ 20,00",
+    "€ 8,00",
+    "€ 1,60"
+   ],
+   "goed": 1,
+   "waarom": "Vakantiegeld is minstens 8 procent van je brutoloon. 8 procent van € 200 is € 16. Vaak krijg je het pas eind mei.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "10 procent rekent lekker makkelijk, maar het is 8 procent. Reken: 1 procent is € 2, dus 8 procent is € 16."
+   },
+   "bron": [
+    "rijkVakantie",
+    "fnvLoon"
+   ],
+   "basis": "herhaalquiz/H3",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Je weet zeker dat een sms nep is. Je hebt nergens op geklikt. Wat doe je met het bericht?",
+   "opties": [
+    "STOP terugsturen, dan houdt het op",
+    "Laten staan, want er is niets gebeurd",
+    "Melden bij de Fraudehelpdesk en wissen",
+    "Het nummer bellen en zeggen dat het nep is"
+   ],
+   "goed": 3,
+   "waarom": "Meld het bij de Fraudehelpdesk en verwijder het. Antwoord niet en bel niet terug.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "STOP sturen is ook antwoorden. De regel is: niet antwoorden en niet terugbellen. Alleen melden en wissen."
+   },
+   "bron": [
+    "rijkPhishing",
+    "viHelpdesk"
+   ],
+   "basis": "herhaalquiz/H5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Het is 20 januari 2027. Daan wil in september een hbo-opleiding doen met een numerus fixus. Er is dus maar een vast aantal plekken. Kan hij zich nog aanmelden?",
+   "opties": [
+    "Ja, voor het hbo geldt altijd 1 mei",
+    "Nee, dat kon tot en met 15 januari",
+    "Ja, maar zonder studiekeuzecheck",
+    "Nee, dat kon tot en met 31 december"
+   ],
+   "goed": 2,
+   "waarom": "Met een numerus fixus meld je je uiterlijk 15 januari aan. Daarna kan het niet meer.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "1 mei hoor je vaak, maar die datum geldt alleen zonder numerus fixus of andere selectie."
+   },
+   "bron": [
+    "rijkAanmeld",
+    "skAanmeld"
+   ],
+   "basis": "transfer/T2",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Plan je DigiD",
+  "stap": "Heb je nog geen DigiD? Zet in je telefoon op welke dag je hem thuis aanvraagt. De code komt per brief, dat duurt een paar werkdagen. Heb je hem al? Zet dan op de dag na je 18e verjaardag: \"Zorgtoeslag checken\".",
+  "link": {
+   "url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+   "tekst": "DigiD aanvragen (digid.nl)"
+  },
+  "zonder": "Schrijf de dag op papier en neem het mee naar huis. Aanvragen doe je thuis, niet in de les.",
+  "bron": [
+   "digidAanvr",
+   "dtMijn"
+  ]
+ }
+}

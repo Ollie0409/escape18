@@ -1,0 +1,128 @@
+{
+ "les": "werk-rechten",
+ "onthoud": "Je hebt meer rechten dan je denkt. Vraag het na voor je ja zegt.",
+ "vragen": [
+  {
+   "soort": "ophalen",
+   "vraag": "Femke is ziek. Haar baas boekt die dag als vakantiedag. Femke wist van niets. Mag dat?",
+   "opties": [
+    "Ja, de baas gaat over de vrije dagen",
+    "Ja, want zo krijgt ze haar hele loon",
+    "Nee, dat mag alleen als zij het goed vindt",
+    "Nee, ze krijgt dan een boete van haar baas"
+   ],
+   "goed": 3,
+   "waarom": "Dat kan alleen met extra vakantiedagen, en alleen als jij het goed vindt. Je mag dus nee zeggen.",
+   "zeker": {
+    "bij": 2,
+    "tekst": "Heel je loon klinkt beter dan 70 procent. Maar je raakt er een vakantiedag door kwijt."
+   },
+   "bron": [
+    "roZiekVakantie",
+    "jlZiek"
+   ],
+   "basis": "vervolgcheck/F5",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Fatima (17) en Ruben (19) werken samen een dienst van 5 uur. Wie heeft volgens de wet recht op pauze?",
+   "opties": [
+    "Alleen Fatima, want zij is nog 17",
+    "Alleen Ruben, want hij is volwassen",
+    "Allebei, want ze werken even lang",
+    "Geen van beiden"
+   ],
+   "goed": 1,
+   "waarom": "Onder de 18 krijg je pauze als je meer dan 4,5 uur werkt. Vanaf 18 pas bij meer dan 5,5 uur.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Eerlijk zou je zeggen: gelijk werk, gelijke pauze. Maar de wet beschermt jongeren onder de 18 extra."
+   },
+   "bron": [
+    "roPauze1617",
+    "roPauze"
+   ],
+   "basis": "herhaalquiz/H6",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "In Daans contract staat: \"De eerste 3 ziektedagen krijg je geen loon.\" Mag dat?",
+   "opties": [
+    "Ja, want hij heeft het zelf getekend",
+    "Ja, als hij zich te laat ziek meldt",
+    "Nee, dat mag nooit",
+    "Nee, er mogen er hooguit 2 zijn"
+   ],
+   "goed": 4,
+   "waarom": "Zo'n dag heet een wachtdag. Die mag alleen als het in je cao of contract staat, en dan hooguit 2 dagen.",
+   "zeker": {
+    "bij": 1,
+    "tekst": "Een handtekening telt. Maar een contract mag je niet minder geven dan de wet."
+   },
+   "bron": [
+    "uwvWacht",
+    "bw7"
+   ],
+   "basis": "transfer/T2",
+   "gelezen": null
+  },
+  {
+   "soort": "ophalen",
+   "vraag": "Mehmet werkt 13 maanden als oproepkracht. Zijn baas biedt hem 8 vaste uren per week aan. Mehmet wil liever flexibel blijven. Wat klopt?",
+   "opties": [
+    "Hij moet ja zeggen",
+    "Hij mag weigeren, zonder reden",
+    "Hij mag weigeren, maar verliest zijn baan",
+    "Hij mag alleen weigeren met een goede reden"
+   ],
+   "goed": 2,
+   "waarom": "De baas moet het aanbieden, maar jij kiest. Zeg je nee, dan blijf je oproepkracht.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Nee zeggen tegen je baas voelt riskant. Maar bij dit aanbod mag je gewoon kiezen."
+   },
+   "bron": [
+    "roOproep",
+    "bw7"
+   ],
+   "basis": "vervolgcheck/F4",
+   "gelezen": "2026-12-23"
+  },
+  {
+   "soort": "nieuw",
+   "vraag": "Priya werkt een paar uur per week in een supermarkt. Over het hele jaar verdient ze € 3.500 bruto. Hoeveel vakantiegeld krijgt ze minstens?",
+   "opties": [
+    "€ 280",
+    "€ 350",
+    "€ 0",
+    "€ 35"
+   ],
+   "goed": 1,
+   "waarom": "Vakantiegeld is minstens 8 procent van je brutoloon, ook bij een kleine bijbaan. 8 procent van € 3.500 is € 280.",
+   "zeker": {
+    "bij": 3,
+    "tekst": "Een kleine bijbaan telt gewoon mee. Meestal krijg je het in mei of juni. Kijk dan of het erbij staat."
+   },
+   "bron": [
+    "roVakGeld",
+    "wml"
+   ],
+   "basis": "transfer/T3",
+   "gelezen": "2026-12-23"
+  }
+ ],
+ "doen": {
+  "titel": "Raak je vakantie-uren niet kwijt",
+  "stap": "Zet in je telefoon, op een dag in mei: \"Vakantie-uren van vorig jaar opnemen, vóór 1 juli\". Geen baan? Zet erbij: \"Straks vragen bij mijn eerste baan\".",
+  "link": {
+   "url": "https://ondernemersplein.overheid.nl/wetten-en-regels/vakantierecht/",
+   "tekst": "Vakantiedagen voor werknemers (Ondernemersplein)"
+  },
+  "zonder": "Schrijf het op papier of in je agenda.",
+  "bron": [
+   "opVakantierecht"
+  ]
+ }
+}
