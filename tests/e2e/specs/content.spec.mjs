@@ -684,3 +684,18 @@ test('ouders-thuis.pdf and the leerdoelenkaarten are tagged, A4 and carry the li
   }
   expect(problems).toEqual([]);
 });
+for (const [slug, dir, ids] of [['zorgpremie-achterstand', 'zorgpremie-achterstand', ['C2', 'C4', 'C1', 'C3', 'XA-2']]]) {
+  test('terugblik-' + slug + ' matches the lesson check (prompts, options, answer key)', () => {
+    const tpl = fs.readFileSync(REPO + '/tools/terugblik-' + slug + '.html', 'utf8').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    const les = fs.readFileSync(REPO + '/' + dir + '/index.html', 'utf8');
+    const key = [...tpl.matchAll(/<tr><td>(\d)<\/td><td><b>(\w)<\/b><\/td>/g)].map((k) => k[2]);
+    expect(key.length, 'answer key rows').toBe(ids.length);
+    ids.forEach((id, n) => {
+      const m = les.match(new RegExp('\\{"id":"' + id + '","prompt":"(.*?)","options":(\\[\\[.*?\\]\\]),"correct":"(\\w)"'));
+      expect(m, 'question ' + id + ' in ' + dir).toBeTruthy();
+      expect(tpl, 'prompt ' + id).toContain(JSON.parse('"' + m[1] + '"'));
+      for (const [, t] of JSON.parse(m[2])) expect(tpl, 'option of ' + id).toContain(t);
+      expect(key[n], 'answer key for question ' + (n + 1) + ' (' + id + ')').toBe(m[3]);
+    });
+  });
+}
