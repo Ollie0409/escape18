@@ -77,7 +77,7 @@ test('v1.2 keeps the start and end check byte for byte, lock code 4379 and the v
 test('v1.2: version route-18-v1.2-<date>-<sha>; the shared engine, the other lessons and the event whitelist are unchanged', async ({ page }) => {
   await page.goto(SITE() + 'route-18/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^route-18-v1\.2-20261224-[0-9a-f]{7}$/);
+  expect(v).toMatch(/^route-18-v1\.2-20261225-[0-9a-f]{7}$/);
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   expect(man['route-18'].build).toBe(v);
   const shared = crypto.createHash('sha1').update(tpl('belasting-terug.html.tpl'), 'utf8').digest('hex');
@@ -396,14 +396,14 @@ test('Chromebook 1366 x 768: in the sort puzzles of case 1 and 3 the rules head 
         const rules = document.querySelector('.esc-qv .esc-rules-box'), sort = document.querySelector('.v12-sort'), go = document.querySelector('[data-act="sort-ok"]');
         return { n: document.querySelectorAll('.esc-qv .esc-rules-box').length, inDocs: !!rules.closest('.esc-docs'), firstInDocs: !!rules.closest('.esc-docs') && rules.closest('.esc-docs').firstElementChild === rules,
           beforeSort: !!(rules.compareDocumentPosition(sort) & Node.DOCUMENT_POSITION_FOLLOWING), rulesTop: y(rules), rulesBottom: b(rules), sortTop: y(sort), goTop: y(go), goBottom: b(go),
-          rows: getComputedStyle(document.querySelector('.v12-item')).display }; });
+          rows: [...document.querySelectorAll('.v12-rows .v12-item')].every(it => { const n = it.querySelector('legend').getBoundingClientRect(), o = it.querySelector('.opts').getBoundingClientRect(); return o.left >= n.right && o.top < n.bottom; }) }; });
       expect(m.n, id).toBe(1);
       expect(m.rulesTop, id).toBeLessThan(m.goTop);
       if (vp.width === 1366) {
         expect(m.firstInDocs, id).toBe(true);
         expect(m.rulesBottom, id).toBeLessThanOrEqual(768);
         expect(m.goBottom, id).toBeLessThanOrEqual(1.5 * 768);
-        expect(m.rows, id).toBe('grid'); // name and buckets on one row
+        expect(m.rows, id).toBe(true); // name left, buckets next to it, in every engine (Safari ignores grid and flex on a fieldset with a legend)
       } else {
         expect(m.inDocs, id).toBe(false);
         expect(m.beforeSort, id).toBe(true);

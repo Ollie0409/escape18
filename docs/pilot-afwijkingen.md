@@ -439,3 +439,13 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - **Gevolg voor de meting:** de vragen en de telling veranderen niet. Er kan een regel `teacher_start` meer in de Sheet staan; het rekenscript telt die niet. Er vallen minder klassen weg.
 - **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.
 - **Niet opgelost:** staat alleen het klasbord van "Gok, kijk, doe" nog open, dan vraagt dat niets. Heeft de docent een link van de dag ervoor gedeeld en opent hij in de les een nieuw docentenscherm, dan is de oude code nog steeds te oud.
+
+## 22. Route 18 v1.2, Verzekerd v1.2 en Route 18 "Gok, kijk, doe": de sorteerpuzzel in Safari (25 december 2026, ingaand bij de merge)
+
+- **Wanneer:** 25 december 2026, vóór de eerste januariles. Branch `claude/januari-pakket-2`, bovenop nummer 21. Mergen vóór 2 januari.
+- **Versies in de logs:** `route-18-v1.2-20261225-f10b7ce` (nummer 21) wordt `route-18-v1.2-20261225-976b7e3`; `verzekerd-v1.2-20261225-21d0f86` wordt `verzekerd-v1.2-20261225-043edb5`; `route-18-vcycli-1.0-20261225-548fb86` wordt `route-18-vcycli-1.0-20261225-ea1450e`. De lesversies blijven 1.2 en cycli-1.0.
+- **Waarom:** gevonden in WebKit (de motor van Safari), ook in de grootte van een iPad. Vanaf 861 px breed stonden in de sorteerpuzzel de twee knoppen onder elkaar in een smalle eerste kolom, met woorden van een paar letters per regel. Safari negeert grid op een veld met een kopregel (`fieldset` met `legend`). Zaak 1 van Route 18 begint met zo'n puzzel.
+- **Wat:** alleen CSS. De regel staat links, de knoppen ernaast, zonder grid. Onder 861 px staat de regel in Safari nu binnen het kader, zoals in Chrome.
+- **Gelijk:** start- en eindcheck (byte voor byte), alle andere lesdata behalve het wijzigingslogboek, events, toegestane velden, `tools/e18_analyse.py`, `backend/Code.gs`, slotcodes en startcodes. Bewijs: `python3 tools/lesfabriek/vergelijk_meting.py --oud 3266a342` en `python3 tools/structuur-proef/vergelijk_meting.py --oud 3266a342`.
+- **Niet getest:** op een echte iPad of Mac.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.

@@ -2254,6 +2254,11 @@
    "v": "cycli-1.0",
    "date": "2026-12-25",
    "text": "Kleine herstelling voor de lessen van januari 2027, alleen op het docentenscherm. Vraagt het scherm of er dezelfde klas of een nieuwe klas is, en kiest u Dezelfde klas, dan tellen de antwoorden mee, ook als u een dag eerder op Start tikte. Vragen, missies, startcodes, slot en start- en eindcheck zijn niet veranderd."
+  },
+  {
+   "v": "cycli-1.0",
+   "date": "2026-12-25",
+   "text": "Kleine herstelling voor de lessen van januari 2027, alleen in de opmaak. Op iPad en Mac (Safari) stonden in de sorteerpuzzel de knoppen samengeperst naast elke regel. Nu passen regel en knoppen weer naast of onder elkaar. Vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
   }
  ],
  "boss": {
