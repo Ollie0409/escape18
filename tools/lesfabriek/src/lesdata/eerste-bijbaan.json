@@ -250,7 +250,7 @@
    "id": "contract",
    "title": "Je contract",
    "where": "vrijdag 28 augustus tot donderdag 17 september 2026",
-   "intro": "Je bent 16. Op vrijdag 28 augustus krijg je je contract van Buurtsuper Zeezicht.",
+   "intro": "In dit verhaal ben je 16. Op vrijdag 28 augustus krijg je je contract van Buurtsuper Zeezicht.",
    "docs": {
     "contract": {
      "type": "letter",
@@ -462,7 +462,7 @@
    "id": "uurloon",
    "title": "Je uurloon",
    "where": "dinsdag 20 oktober (je verjaardag) tot maandag 30 november 2026",
-   "intro": "Op 20 oktober ben je 17 geworden. Het is maandag 30 november. Je kijkt naar je uren van november.",
+   "intro": "In dit verhaal ben je op 20 oktober 17 geworden. Het is maandag 30 november. Je kijkt naar je uren van november.",
    "docs": {
     "uren": {
      "type": "table",
@@ -689,7 +689,7 @@
      },
      "retry": "Leg elke rij naast de tabel. Hoe oud ben je in november?",
      "hint": "Reken niets uit. Vergelijk de bedragen per uur.",
-     "explain": "Je bent 17, dus je krijgt minstens € 5,92 per uur. Op je urenoverzicht staat € 5,17: die rij klopt niet.",
+     "explain": "In dit verhaal ben je 17, dus je krijgt minstens € 5,92 per uur. Op je urenoverzicht staat € 5,17: die rij klopt niet.",
      "sources": [
       "rMinimumloon2026",
       "govMinimumWage"
@@ -789,7 +789,7 @@
    "id": "rooster",
    "title": "Je rooster",
    "where": "donderdag 3 december 2026, rooster voor week 50 (7 tot en met 13 december)",
-   "intro": "Je bent 17. Het is donderdag 3 december. Ilse stuurt je rooster voor week 50. Vrijdag 11 december is een studiedag: geen les.",
+   "intro": "In dit verhaal ben je 17. Het is donderdag 3 december. Ilse stuurt je rooster voor week 50. Vrijdag 11 december is een studiedag: geen les.",
    "docs": {
     "app": {
      "type": "chat",

@@ -820,7 +820,7 @@
      "docs": [
       "zorg"
      ],
-     "prompt": "Wat betaalt ze dan in 2027 in totaal meer of minder dan nu? Tel eigen risico en premie mee.",
+     "prompt": "Betaalt Noor in 2027 meer of minder dan zonder vrijwillig eigen risico, en hoeveel? Tel het eigen risico en de premiekorting mee.",
      "situ": "Stel: Noor had € 500 vrijwillig extra gekozen en kreeg € 20 korting per maand. Haar ziekenhuisrekeningen zijn samen € 470. Die tellen ook mee voor het vrijwillig eigen risico. Er komt in 2027 geen zorg meer bij.",
      "options": [
       [
@@ -850,8 +850,8 @@
       }
      ],
      "retry": "Reken twee dingen uit: hoeveel meer eigen risico, en hoeveel korting in 12 maanden.",
-     "hint": "Met € 900 eigen risico: hoeveel van de € 470 betaalt Noor zelf?",
-     "explain": "Met € 900 eigen risico betaalt Noor de € 470 helemaal zelf: € 70 meer dan nu. De korting is 12 × € 20 = € 240. Samen betaalt ze € 170 minder. Met een grote ziekenhuisrekening betaal je tot € 900. Dan is het € 260 duurder.",
+     "hint": "Stap 1: met € 900 eigen risico betaalt Noor de € 470 zelf. Dat is € 70 meer dan met € 400 eigen risico. Stap 2: de premiekorting is 12 keer € 20.",
+     "explain": "Met € 900 eigen risico betaalt Noor de € 470 helemaal zelf: € 70 meer dan met € 400 eigen risico. De premiekorting is 12 × € 20 = € 240. Samen betaalt ze € 170 minder. Met een grote ziekenhuisrekening betaal je tot € 900. Dan is het € 260 duurder.",
      "sources": [
       "zvw20",
       "roER",
