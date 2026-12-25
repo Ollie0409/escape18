@@ -1,0 +1,218 @@
+{
+  "schema": "escape18-actiekaarten/1",
+  "versie": "0.1",
+  "label": "versie 0.1, nog niet getest in de klas",
+  "uitleg": "Per les een actiekaart met 1 tot 3 acties die een leerling binnen een week kan doen. Elke actie heeft een 'basis': een stukje tekst uit de les zelf dat de actie onderbouwt (staat niet op de kaart, wel in de test). 'hulp' is de sleutel van een bron die in die les al wordt gebruikt; naam en site komen uit de lesdata. Alleen feiten, bedragen, data en organisaties uit de les zelf.",
+  "kaarten": [
+    {
+      "slug": "eerste-maand",
+      "titel": "Na je 18e: DigiD, premie en nepberichten",
+      "acties": [
+        {"tekst": "Heb je nog geen DigiD? Vraag er een aan. De code komt per post en dat duurt een paar werkdagen.", "basis": "De brief met je DigiD-code duurt een paar werkdagen"},
+        {"tekst": "Ben je 18 of word je 18? Zet in je agenda vanaf wanneer je zelf premie betaalt: de maand na je 18e verjaardag.", "basis": "Vanaf de maand na je 18e verjaardag moet er premie betaald worden."},
+        {"tekst": "Zet een notitie in je telefoon: 'Haast of een betaallink? Niet klikken. Zelf checken en melden bij de Fraudehelpdesk.'", "basis": "Haast of een betaallink? Niet klikken: check het zelf en meld het."}
+      ],
+      "hulp": "ro18jaar"
+    },
+    {
+      "slug": "verzekerd",
+      "titel": "Check je verzekeringen",
+      "acties": [
+        {"tekst": "Pak een polis van thuis en lees wat er bij 'Wie is verzekerd' staat. Sta jij erbij? Schrijf op: ja, nee of weet ik niet.", "basis": "lees ik op een polis van thuis wat er bij 'Wie is verzekerd' staat"},
+        {"tekst": "Komt er een scooter, brommer, motor of auto op jouw naam? Dan is een WA-verzekering bijna altijd verplicht. Regel die op tijd.", "basis": "Dan is een WA-verzekering bijna altijd verplicht"},
+        {"tekst": "Zoek op hoe hoog het verplicht eigen risico is en schrijf het bedrag op.", "basis": "zoek ik op hoe hoog het verplicht eigen risico is"}
+      ],
+      "hulp": "ro18"
+    },
+    {
+      "slug": "eerste-bijbaan",
+      "titel": "Check je bijbaan",
+      "acties": [
+        {"tekst": "Zoek bij de Rijksoverheid het minimumloon voor jouw leeftijd op. Leg het naast het uurloon op je loonstrook.", "basis": "zoek ik het minimumloon voor mijn leeftijd op bij de Rijksoverheid"},
+        {"tekst": "Ben je jonger dan 18? Kijk of er een dienst na 23:00 uur op je rooster staat. Staat er een? Spreek je werkgever erop aan.", "basis": "Onder de 18 werk je nooit na 23:00 uur."},
+        {"tekst": "Heb je twee bijbanen? Laat de loonheffingskorting bij maar één werkgever toepassen.", "basis": "laat ik de loonheffingskorting bij maar één werkgever toepassen"}
+      ],
+      "hulp": "rOnderbetaald"
+    },
+    {
+      "slug": "op-kamers",
+      "titel": "Op kamers: veilig huren",
+      "acties": [
+        {"tekst": "Zoek je een kamer? Bekijk de kamer eerst en betaal pas als je alles hebt gecheckt.", "basis": "bekijk ik de kamer eerst en betaal ik pas als ik alles heb gecheckt"},
+        {"tekst": "Heb je een huurcontract? Reken na of de borg niet hoger is dan 2 keer de kale huur.", "basis": "reken ik na of de borg niet hoger is dan 2 keer de kale huur"},
+        {"tekst": "Ben je verhuisd? Geef je nieuwe adres binnen 5 dagen door aan je nieuwe gemeente. Zet de deadline nu in je agenda.", "basis": "geef ik mijn adres binnen 5 dagen door aan mijn nieuwe gemeente"}
+      ],
+      "hulp": "roVerhuis"
+    },
+    {
+      "slug": "studiefinanciering",
+      "titel": "Studiefinanciering aanvragen",
+      "acties": [
+        {"tekst": "Heb je een DigiD? Zo niet, vraag er een aan. Je hebt hem nodig voor Mijn DUO.", "basis": "Regel op tijd een DigiD."},
+        {"tekst": "Vraag in Mijn DUO studiefinanciering, de aanvullende beurs en je reisproduct aan.", "basis": "vraag ik in Mijn DUO studiefinanciering, de aanvullende beurs en mijn reisproduct aan"},
+        {"tekst": "Ga je op kamers? Schrijf je in bij je nieuwe gemeente en zet in Mijn DUO dat je uitwonend bent.", "basis": "schrijf ik me in bij mijn nieuwe gemeente en zet ik mijn woonsituatie in Mijn DUO"}
+      ],
+      "hulp": "duoAanvragen"
+    },
+    {
+      "slug": "route-18",
+      "titel": "Jouw route na school",
+      "acties": [
+        {"tekst": "Zoek één meeloopdag, open dag of proefstudeerdag op en zet de datum in je agenda.", "basis": "zoek ik één meeloopdag of proefstudeerdag op en zet ik de datum in mijn agenda"},
+        {"tekst": "Zet de aanmelddata die voor jou gelden in je agenda: 15 januari (numerus fixus), 1 april (mbo), 1 mei (andere bachelors).", "basis": "15 januari voor een numerus fixus, 1 april voor het mbo, 1 mei voor andere bachelors"},
+        {"tekst": "Vraag je mentor of decaan om toestemming van school voor je meeloopdag of open dag.", "basis": "Toestemming van school regel ik bij"}
+      ],
+      "hulp": "roDeadline"
+    },
+    {
+      "slug": "belasting-terug",
+      "titel": "Geld terug van de Belastingdienst",
+      "acties": [
+        {"tekst": "Had je vorig jaar een bijbaan? Kijk of je een aangiftebrief kreeg. Zo ja, doe aangifte vóór de datum in de brief.", "basis": "Aangiftebrief? Dan moet je aangifte doen, vóór de datum in de brief."},
+        {"tekst": "Bewaar je jaaropgaven op een vaste plek, zodat je ze in maart bij de hand hebt.", "basis": "Mijn jaaropgaven bewaar ik hier"},
+        {"tekst": "Zorg dat je een eigen DigiD hebt. Klik nooit op een knop in een mail over belasting: log zelf in.", "basis": "Klik niet op een knop in een mail over belasting. Log zelf in."}
+      ],
+      "hulp": "bdMoet"
+    },
+    {
+      "slug": "eerste-bijbaan-mbo",
+      "titel": "Check je loon en je rooster",
+      "acties": [
+        {"tekst": "Pak je loonstrook. Kloppen de gewerkte uren, het brutoloon, de loonheffing en het nettoloon? Klopt iets niet? Praat eerst met je werkgever.", "basis": "Kijk je loonstrook altijd na: gewerkte uren, brutoloon, loonheffing en nettoloon."},
+        {"tekst": "Ben je jonger dan 18? Kijk of er nachtwerk op je rooster staat. Onder de 18 mag dat niet, vanaf 18 wel.", "basis": "Onder de 18 geen nachtwerk, ook niet in de zorg. Vanaf 18 wel."},
+        {"tekst": "Zoek je een stage? Check op stagemarkt.nl of het bedrijf erkend is.", "basis": "check ik op stagemarkt.nl of het bedrijf erkend is"}
+      ],
+      "hulp": "roOnder"
+    },
+    {
+      "slug": "rekening-blijft-liggen",
+      "titel": "Laat geen rekening liggen",
+      "acties": [
+        {"tekst": "Betaal je weleens achteraf? Zet bij elke rekening de laatste betaaldag in je agenda.", "basis": "zet ik de laatste dag in mijn agenda"},
+        {"tekst": "Lees je mail elke week.", "basis": "Ik lees mijn mail elke week"},
+        {"tekst": "Snap je een brief niet? Zoek de datum en de kosten in de brief. Kom je er niet uit? Vraag een betalingsregeling of app Geldfit.", "basis": "vraag ik een betalingsregeling of app ik Geldfit"}
+      ],
+      "hulp": "roHoeKom"
+    },
+    {
+      "slug": "studiefinanciering-mbo",
+      "titel": "Studiefinanciering in het mbo",
+      "acties": [
+        {"tekst": "Ben je jonger dan 18: je krijgt alleen het reisproduct. Studiefinanciering komt vanaf het kwartaal na je 18e.", "basis": "Voor je 18e: alleen het reisproduct. Vanaf het kwartaal na je 18e: studiefinanciering."},
+        {"tekst": "Doe je bbl: dan krijg je geen studiefinanciering.", "basis": "In de bbl krijg je geen studiefinanciering."},
+        {"tekst": "Ben je 18 of ouder: vraag in Mijn DUO studiefinanciering en de aanvullende beurs aan.", "basis": "vraag ik studiefinanciering en de aanvullende beurs aan in Mijn DUO"}
+      ],
+      "hulp": "duoAanvragen"
+    },
+    {
+      "slug": "je-eerste-stem",
+      "titel": "Klaar om te stemmen",
+      "acties": [
+        {"tekst": "Kijk tot wanneer je identiteitsbewijs geldig is. Een ID mag maximaal 5 jaar verlopen zijn.", "basis": "Je ID mag maximaal 5 jaar verlopen zijn."},
+        {"tekst": "Zoek op wanneer de volgende verkiezing is en zet de datum in je agenda. Je leeftijd op de dag van de stemming telt: ben je dan 18, dan mag je stemmen.", "basis": "zoek ik op wanneer de volgende verkiezing is"},
+        {"tekst": "Krijg je een stempas? Leg hem op een vaste plek. Ben je die dag weg? Lees hoe een volmacht werkt.", "basis": "lees ik hoe een volmacht werkt"}
+      ],
+      "hulp": "roNodig"
+    },
+    {
+      "slug": "zorgpremie-achterstand",
+      "titel": "Zorgpremie: zelf betalen",
+      "acties": [
+        {"tekst": "Word je 18? Vanaf de maand na je 18e verjaardag betaal je zelf premie. Zet de premie in je maandoverzicht.", "basis": "Vanaf de maand na je 18e verjaardag betaal je zelf premie."},
+        {"tekst": "Check of je zorgtoeslag kunt krijgen. Die vraag je zelf aan.", "basis": "Zorgtoeslag vraag je zelf aan."},
+        {"tekst": "Lukt betalen een keer niet? Chat of bel met Geldfit of met je gemeente. Hulp vragen is slim.", "basis": "chat of bel ik met Geldfit of mijn gemeente"}
+      ],
+      "hulp": "ro18"
+    },
+    {
+      "slug": "lenen-en-rood-staan",
+      "titel": "Rood staan en lenen",
+      "acties": [
+        {"tekst": "Zoek uit of je rood mag staan en tot hoeveel. Zoek ook op hoeveel rente rood staan kost.", "basis": "Ik weet of ik rood mag staan, en tot hoeveel"},
+        {"tekst": "Wil je geld lenen? Vergelijk het JKP en de totale kosten, niet alleen het bedrag per maand.", "basis": "Vergelijk leningen met het JKP en de totale kosten, niet alleen het bedrag per maand."},
+        {"tekst": "Lukt betalen niet? Neem meteen contact op met de aanbieder en vraag een regeling. Hulp van de gemeente en Geldfit is gratis.", "basis": "Hulp van de gemeente en Geldfit is gratis."}
+      ],
+      "hulp": "wigLenen"
+    },
+    {
+      "slug": "huurder-rechten",
+      "titel": "Huren: borg, huur en toeslag",
+      "acties": [
+        {"tekst": "Ga je een kamer of studio huren? Maak foto's van de woning als je erin gaat en als je eruit gaat.", "basis": "maak ik foto's van de woning"},
+        {"tekst": "Doe de huurprijscheck van de Huurcommissie en kijk of je huur niet te hoog is.", "basis": "doe ik de huurprijscheck van de Huurcommissie"},
+        {"tekst": "Krijg je huurtoeslag? Zet een herinnering in je telefoon: veranderingen geef je binnen 4 weken door.", "basis": "veranderingen geef je binnen 4 weken door"}
+      ],
+      "hulp": "hcCheckZ"
+    },
+    {
+      "slug": "toeslag-terugbetalen",
+      "titel": "Toeslag: houd je schatting kloppend",
+      "acties": [
+        {"tekst": "Krijg je een toeslag? Kijk in Mijn toeslagen welk inkomen je hebt geschat. Verandert je inkomen? Geef je nieuwe schatting door.", "basis": "Verandert je inkomen? Geef snel je nieuwe schatting door in Mijn toeslagen."},
+        {"tekst": "Zet een herinnering in je telefoon om je schatting te checken.", "basis": "Hier zet ik een herinnering om mijn schatting te checken"},
+        {"tekst": "Krijg je een bericht met een betaallink? Klik niet op de link. Log zelf in.", "basis": "log ik zelf in en klik ik niet op de link"}
+      ],
+      "hulp": "bdMijnToeslagen"
+    },
+    {
+      "slug": "studieschuld",
+      "titel": "DUO: lenen met overzicht",
+      "acties": [
+        {"tekst": "Ga je lenen? Reken eerst uit wat je echt nodig hebt.", "basis": "reken ik uit wat ik echt nodig heb"},
+        {"tekst": "Krijg je een vreemd bericht van DUO? Klik niet op de link. Log zelf in via duo.nl.", "basis": "Klik nooit op een link in een vreemd DUO-bericht."},
+        {"tekst": "Zoek op waar je in Mijn DUO je schuld en je rente ziet.", "basis": "Ik weet waar ik later mijn schuld en rente zie"}
+      ],
+      "hulp": "duoLenen"
+    },
+    {
+      "slug": "werk-rechten",
+      "titel": "Ken je rechten op je werk",
+      "acties": [
+        {"tekst": "Zoek op hoe je je ziek moet melden op jouw werk. Schrijf de regel op.", "basis": "zoek ik op hoe ik me ziek moet melden"},
+        {"tekst": "Check op je loonstrook je vakantie-uren en je vakantiegeld.", "basis": "check ik mijn vakantie-uren en vakantiegeld"},
+        {"tekst": "Zet het Juridisch Loket in je telefoon, voor als je baas zich niet aan de regels houdt. Het is gratis bij een laag inkomen.", "basis": "gratis bij een laag inkomen"}
+      ],
+      "hulp": "jlZiek"
+    },
+    {
+      "slug": "maandbudget",
+      "titel": "Je eerste maandbudget",
+      "acties": [
+        {"tekst": "Schrijf je vaste lasten per maand op, ongeveer.", "basis": "Mijn vaste lasten per maand (ongeveer)"},
+        {"tekst": "Zet zodra je loon binnenkomt eerst geld apart. Spaar elke maand 10 procent als het kan.", "basis": "Spaar elke maand 10 procent als het kan"},
+        {"tekst": "Check elke week je saldo. Zet er een herinnering voor in je telefoon.", "basis": "check elke week je saldo"}
+      ],
+      "hulp": "wigStappen"
+    },
+    {
+      "slug": "bankzaken",
+      "titel": "Houd je bankrekening veilig",
+      "acties": [
+        {"tekst": "Zoek op hoe je je pas blokkeert, in de app of met het telefoonnummer van je bank.", "basis": "Zo blokkeer ik mijn pas (app of telefoonnummer van mijn bank)"},
+        {"tekst": "Krijg je een link om in te loggen? Klik niet. Open zelf je bank-app.", "basis": "Geen link, geen inlog. Open zelf je bank-app."},
+        {"tekst": "Kies iemand die je vertrouwt. Vertel die persoon het als iemand je vraagt om je pas, pincode of rekening te lenen.", "basis": "Iemand die ik kan vertellen dat ik benaderd ben"}
+      ],
+      "hulp": "roFhd"
+    },
+    {
+      "slug": "kopen-onder-druk",
+      "titel": "Kopen onder druk",
+      "acties": [
+        {"tekst": "Wil je online iets kopen? Wacht een dag voordat je betaalt.", "basis": "Een timer is druk. Wacht een dag."},
+        {"tekst": "Prijst een influencer iets aan? Zoek of het reclame is. Een gratis product of een eigen kortingscode betekent reclame.", "basis": "Gratis product of eigen kortingscode? Dan is het reclame"},
+        {"tekst": "Kijk in je apps of 'later betalen' aanstaat. Kies zelf hoe je betaalt.", "basis": "kies ik zelf hoe ik betaal"}
+      ],
+      "hulp": "cwBedenktijd"
+    },
+    {
+      "slug": "je-eerste-maand-vmbo",
+      "titel": "Na je 18e: DigiD, mbo en nepberichten",
+      "acties": [
+        {"tekst": "Heb je nog geen DigiD? Vraag er een aan. De code komt per post en dat duurt een paar dagen.", "basis": "De code voor DigiD komt per post."},
+        {"tekst": "Wil je naar het mbo? Zet 1 april in je agenda. Uiterlijk die dag meld je je aan bij de school van de opleiding.", "basis": "Naar het mbo? Meld je uiterlijk 1 april aan bij de school van de opleiding."},
+        {"tekst": "Zet een notitie in je telefoon: 'Haast of een betaallink? Niet klikken. Zelf checken en melden bij de Fraudehelpdesk.'", "basis": "Haast of een betaallink? Niet klikken: check het zelf en meld het."}
+      ],
+      "hulp": "rijkMbo"
+    }
+  ]
+}
