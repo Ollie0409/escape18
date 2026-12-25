@@ -1115,9 +1115,9 @@
    "until": "€ 325 maximum (Rijksoverheid alleen): check Jan 2027"
   },
   "roVerhuisProduct": {
-   "name": "Rijksoverheid, reporting a move (in Dutch)",
-   "url": "https://www.rijksoverheid.nl/wetten-en-regelingen/productbeschrijvingen/verhuizing-melden",
-   "checked": "2026-11-06",
+   "name": "Government.nl, informing the municipality of a change of address",
+   "url": "https://www.government.nl/documents/question-and-answer/how-do-i-inform-the-municipality-of-a-change-of-address",
+   "checked": "2026-12-25",
    "until": "€ 325 maximum (Rijksoverheid alleen): check Jan 2027"
   },
   "rdamVerhuis": {
