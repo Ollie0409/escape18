@@ -721,7 +721,6 @@
      "explain": "Geef je verhuizing door vanaf 4 weken ervoor tot uiterlijk 5 dagen erna. Te laat? Dan kan de gemeente een boete geven.",
      "sources": [
       "roVerhuis",
-      "roVerhuisProduct",
       "gemVerhuis"
      ]
     },
@@ -1198,12 +1197,6 @@
   "roVerhuis": {
    "name": "Rijksoverheid, hoe kan ik mijn verhuizing doorgeven",
    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/gemeenten/hoe-kan-ik-mijn-verhuizing-doorgeven-aan-de-gemeente",
-   "checked": "2026-11-06",
-   "until": "€ 325 maximum (Rijksoverheid alleen): check Jan 2027"
-  },
-  "roVerhuisProduct": {
-   "name": "Rijksoverheid, verhuizing melden",
-   "url": "https://www.rijksoverheid.nl/wetten-en-regelingen/productbeschrijvingen/verhuizing-melden",
    "checked": "2026-11-06",
    "until": "€ 325 maximum (Rijksoverheid alleen): check Jan 2027"
   },
