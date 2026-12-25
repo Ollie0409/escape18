@@ -28,6 +28,10 @@ for (const [label, url, prep] of [
   ['klasrapport', 'docenten/klasrapport.html', null],
   ['route-18 start', 'route-18/', null],
   ['route-18 question', 'route-18/', async page => { const L = await lessonData(page); await playLesson(page, L, { stopAt: 'q' }); }],
+  // Didactiek 1 (audit 7 Dec 2026): the colour bar of rooms 2, 3 and 4 on a question (room 1 is the line above)
+  ...[2, 3, 4].map(n => [`route-18 room ${n} question (room colour)`, 'route-18/', async page => { const L = await lessonData(page);
+    for (let i = 0; i < n; i++) { await playLesson(page, L, { stopAt: 'intro' }); await page.locator('[data-act="go-q"]').click(); }
+    await expect(page.locator('body')).toHaveAttribute('data-room', String(n)); }]),
   ['route-18 teacher', 'route-18/#docent', async page => { await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); }],
   ['verzekerd board', 'verzekerd/#docent', async page => { await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); await page.locator('#tproj').click(); }],
   ['eerste-maand hub', 'eerste-maand/', null],
