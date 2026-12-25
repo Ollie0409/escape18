@@ -349,7 +349,7 @@ test.describe('verzekerd-a2 (concept A2, unlisted)', () => {
     await page.goto(SITE() + S + '/');
     await expect(page).toHaveTitle(/concept A2/);
     await expect(page.locator('#e18-ra-toggle')).toBeVisible();
-    const L = await lessonData(page), B = data('verzekerd');
+    const L = await lessonData(page), B = data('verzekerd-v11'); // the A2 lesson was made from v1.1; v1.2 has other rooms
     expect(L.title).toBe('Verzekerd na je 18e (concept A2)');
     expect(L.checked).toBe(B.checked);
     const amounts = s => new Set([...JSON.stringify(s).matchAll(/€ ?[\d.]*\d(,\d+)?/g)].map(m => m[0]));
