@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process'; import { createRequire } from
 const S = 'route-18-bram', LD = k => JSON.parse(fs.readFileSync(path.join(REPO, 'tools/lesfabriek/src/lesdata', k + '.json'), 'utf8')), L = LD(S), B = L.bram, py = (...a) => execFileSync('python3', a, { cwd: REPO, encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
 const strings = (x, o = []) => { if (typeof x === 'string') o.push(x); else if (Array.isArray(x)) x.forEach(y => strings(y, o)); else if (x && typeof x === 'object') Object.entries(x).forEach(([k, y]) => k[0] !== '_' && strings(y, o)); return o; };
 const board = p => p.evaluate(() => JSON.parse(JSON.stringify(window.E18_BRAMBORD_TEST.st))), T0 = '2027-01-12T09:00:00+01:00';
-test.describe.configure({ timeout: 300000 });
+test.describe.configure({ timeout: 600000 }); // a whole pair on a fake clock takes one to four minutes
 
 async function begin(p, link, { goed = 2, wie = 'sterk' } = {}) { // from the link to the first screen after the start check
   await p.goto(link); const K = NEP(p); await klik(p, '#brstart'); await expect(p.locator('form[data-form="check"]')).toBeVisible(); const D = await lessonData(p); await check(p, D, goed, K, 200); await expect(p.locator('.br-spel')).toBeVisible(); return { K, D, P: PERSONEN[wie] };
