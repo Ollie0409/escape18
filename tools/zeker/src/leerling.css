@@ -36,7 +36,7 @@
 .opties{display:grid;gap:9px}.opties.vier{grid-template-columns:1fr 1fr}.opties.drie{grid-template-columns:repeat(3,1fr)}
 .optie{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:56px;padding:10px 16px;background:transparent;border:2.5px solid var(--geel);border-radius:18px 5px 18px 18px;font:400 19px/1.25 var(--app);color:var(--papier);transition:background .12s,transform .12s}
 .optie .nr{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font:700 16px/1 Bricolage,sans-serif;opacity:.85}
-.optie:not(:disabled):hover{background:var(--ink3);transform:translateX(3px)}
+.optie:not(:disabled):not([aria-pressed=true]):hover{background:var(--ink3);transform:translateX(3px)}
 .optie[aria-pressed=true]{background:var(--geel);color:#16232D}
 .optie.juist{border-color:var(--groen);background:#17382F;color:var(--papier)}.optie.fout{border-color:var(--rood);background:#43201A;color:var(--papier)}.optie.dof{border-color:var(--lijn);color:var(--grijs)}
 .hoe{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:op .25s cubic-bezier(.2,1.2,.4,1)}
@@ -106,7 +106,7 @@
 .wie .b{font-size:19px;width:100%}
 .dagen3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
 .dg{border:2.5px solid var(--geel);background:transparent;border-radius:11px;min-height:46px;font-weight:700;font-size:17px;padding:5px 4px;line-height:1.1}
-.dg:not(:disabled):hover{background:var(--ink3)}
+.dg:not(:disabled):not([aria-pressed=true]):hover{background:var(--ink3)}
 .dg[aria-pressed=true]{background:var(--geel);color:#16232D}
 .dg:disabled{opacity:1;border-color:var(--lijn);color:var(--grijs);background:transparent}
 .dg.juist{background:var(--groen)!important;border-color:var(--groen)!important;color:#0C2A1E!important}.dg.fout{background:var(--rood)!important;border-color:var(--rood)!important;color:#1B0A05!important;text-decoration:line-through}
@@ -178,9 +178,9 @@ input[type=date]{border:3px solid var(--papier);border-radius:12px;background:va
   .merk{font-size:12px}.ronde{font-size:16px;margin-left:0!important}.ronde:not(:empty)~.klas{margin-left:auto}.kop:has(.ronde:not(:empty)) .merk{display:none}.ronde:empty~.klas{margin-left:auto}
   .cijfers{position:absolute;right:12px;top:56px;flex-direction:column;gap:4px;z-index:5}.cijfers li{min-width:0;height:28px;padding:1px 8px;font-size:16px;border-width:1.5px}.cijfers li:not(.heb){display:none}
   .hok{position:relative;height:150px;flex:none;border-bottom:3px solid var(--ink3)}
-  .hoophost{inset:0 34% 0 24%}
+  .hoophost{inset:0 30% 0 31%}
   .maat{left:14px;bottom:10px;width:31%}.maat b{font-size:22px;display:block}.maat span{font-size:16px;display:block;line-height:1.1}.maat small{font-size:16px;line-height:1.15}
-  .pm{font-size:24px;top:12%;padding:6px 12px 0}
+  .pm{font-size:24px;top:18px;z-index:6;padding:6px 12px 0}
   .vel,.rustig .vel{padding:14px 14px 26px;flex:1}
   .inh{margin:0;gap:12px}
   .sit{font-size:19px}.chat .b{font-size:18px}.opties.vier,.opties.drie{grid-template-columns:1fr}.optie{min-height:48px;padding:8px 13px;font-size:18px}
@@ -188,7 +188,7 @@ input[type=date]{border:3px solid var(--papier);border-radius:12px;background:va
   .uitslag{grid-template-columns:1fr;padding:13px 15px}.uitslag .knop{justify-self:start;margin-top:4px}.u-k{font-size:19px}.u-t{font-size:18px}
   .groot{font-size:32px}.titel{font-size:42px}.uitleg{font-size:19px}
   .stuurkaart .b{font-size:19px;min-width:0;width:100%}.schaal{grid-template-columns:1fr 1fr}.sch:nth-child(1){order:1}.sch:nth-child(4){order:2}.sch:nth-child(2){order:3}.sch:nth-child(3){order:4}.sch{min-height:58px}
-  .vieren{grid-template-columns:1fr;gap:12px}.dagen3{margin-top:5px}.keten{padding-left:14px}.keten li:before{left:-23px}
+  .dagen3.groot .dg{font-size:17px;padding-left:4px;padding-right:4px;white-space:nowrap}.vieren{grid-template-columns:1fr;gap:12px}.dagen3{margin-top:5px}.keten{padding-left:14px}.keten li:before{left:-23px}
   .cijfers small{font-size:16px}.code{gap:7px}.code label{font-size:16px}.code label b{font-size:16px;letter-spacing:-.03em}.code input{font-size:30px;padding:12px 0 2px;border-width:3px}
   .zeg p{font-size:21px}.zeg{padding-left:14px}.bedrag{font-size:46px}.s5b{width:48px;height:48px}.dk-d{font-size:26px!important}.cloze{font-size:18px}
   .mr{padding:10px 13px;font-size:17px}

@@ -60,7 +60,7 @@
       if (vuil <= 0 && praat <= 0 && !strak && tel % 3) return; teken(dt * (vuil <= 0 && praat <= 0 && !strak ? 3 : 1)); }
     function teken(dt) { maat(); vuil--; kx += (doelx - kx) * Math.min(1, dt * 5 + (KALM ? 1 : 0)); ky += (doely - ky) * Math.min(1, dt * 5 + (KALM ? 1 : 0)); open += ((praat > 0 ? .35 + .5 * Math.abs(Math.sin(t * 9)) : strak ? .02 : .14) - open) * Math.min(1, dt * 14 + (KALM ? 1 : 0));
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(dpr, 0, 0, dpr, dpr * W / 2, dpr * grond()); const k = kaarten.length, R = straal(k), adem = KALM ? 0 : Math.sin(t * 1.35);
-      if (k) { c.fillStyle = 'rgba(0,0,0,.34)'; c.beginPath(); c.ellipse(0, s * .06, R * 1.02 + s * .35, s * .15, 0, 0, 7); c.fill(); } const klem = Math.min(1, (W / 2 - s * .6) / Math.max(1, R * 1.1));
+      if (k) { c.fillStyle = 'rgba(0,0,0,.34)'; c.beginPath(); c.ellipse(0, s * .06, R * 1.02 + s * .35, s * .15, 0, 0, 7); c.fill(); } const klem = Math.min(1, (W / 2 - s * .6) / Math.max(1, R * 1.3));
       for (let i = k - 1; i >= 0; i--) { const kk = kaarten[i]; if (kk.wacht > 0) { kk.wacht -= dt * 1.6; vuil = Math.max(vuil, 30); continue; } const h = thuis(kk.i, k); h[0] *= klem; const ax = (h[0] - kk.x) * 62 - kk.vx * 10.5, ay = (h[1] - kk.y) * 62 - kk.vy * 10.5; if (dt) { kk.vx += ax * dt; kk.vy += ay * dt; kk.x += kk.vx * dt; kk.y += kk.vy * dt; if (Math.abs(ax) + Math.abs(ay) > 60) vuil = Math.max(vuil, 12); }
         const zw = KALM ? 0 : Math.sin(t * 1.1 + kk.fase) * s * .02 + (onrust > 0 ? Math.sin(t * 31 + kk.fase * 3) * s * .05 * onrust : 0), hoogte = -kk.y / Math.max(1, R * 1.7); plaat(kk, zw + kx * hoogte * s * .28, adem * hoogte * s * .07 + zw * .5, i < 3 ? .98 : 1); }
       gezicht(k);
