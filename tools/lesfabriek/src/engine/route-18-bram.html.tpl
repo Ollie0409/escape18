@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-XkLcnOG7YRQWmLvD3z80/IkEfoSI1J751EBcLFSDjYY=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-9uVmTB/xfW7IPO+gYaZaK51CC13P+llDfONXY2BznXs=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1150,7 +1150,7 @@ html.br-vol .e18-ra{display:none}
 .br-kast i{flex:1;display:flex;align-items:center;font-style:normal;font-size:16px;line-height:1.1;font-weight:700;background:var(--staal2);border:3px solid var(--inkt);border-radius:7px;padding:0 8px;min-height:0;max-height:54px;white-space:nowrap;overflow:hidden}
 .br-kast i.vol{background:var(--geel);color:var(--inkt)}.br-kast i.nu{outline:3px solid #fff}
 .br-cijfers{height:100%;background:var(--wit);padding:16px;display:flex;flex-direction:column;justify-content:space-around;font-size:17px;line-height:1.25;font-weight:700}.br-cijfers b{font:900 34px/1 Archivo,sans-serif}
-.br-punt{position:absolute;right:110px;top:110px;font:900 74px/1 Archivo,sans-serif;pointer-events:none;opacity:0;z-index:5;color:var(--geel);-webkit-text-stroke:10px var(--inkt);paint-order:stroke fill}.br-punt.min{color:#ffb3a6}.br-punt.toon{animation:br-stijg 1.2s forwards}
+.br-punt{position:absolute;left:62%;top:52%;font:900 74px/1 Archivo,sans-serif;pointer-events:none;opacity:0;z-index:5;color:var(--geel);-webkit-text-stroke:10px var(--inkt);paint-order:stroke fill}.br-punt.min{color:#ffb3a6}.br-punt.toon{animation:br-stijg 1.2s forwards}
 .br-toneel.staar::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:#17161f66;z-index:0;animation:br-in .2s}
 .br-toneel.staar .br-bram,.br-toneel.staar .br-brB,.br-toneel.staar .br-wie{z-index:1}.br-toneel.staar .br-bram{transform:scale(1.12);transform-origin:50% 100%}.br-bram{transition:transform .25s ease-out}
 .br-deck{background:var(--hout);border-top:7px solid var(--inkt);box-shadow:inset 0 8px 0 #dfae80;padding:22px 24px 20px;min-height:254px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;position:relative;z-index:2}
@@ -1214,7 +1214,7 @@ html.br-vol .e18-ra{display:none}
  .br-brB{margin-left:6px;margin-top:4px}.br-brB.hard{font-size:21px;border-width:4px}.br-brB.hard::before{left:-20px}.br-brB.hard::after{left:-12px}
  .br-lijst.vlag::before{font-size:16px;padding:5px 9px}.br-wie.later{z-index:3}.br-wie.later .br-bij{position:absolute;left:124px;top:4px;margin:0;max-width:none;width:calc(100vw - 150px);padding:9px 12px;line-height:1.25}
  .br-kast{padding:8px;gap:4px}.br-kast p{font-size:16px}.br-kast i{font-size:0;border-width:2px}.br-cijfers{padding:6px;font-size:0;line-height:1}.br-cijfers b{font-size:24px}.br-cijfers p{font-size:16px;line-height:1.05}.br-cijfers p{display:none}.br-cijfers p:first-child{display:block;margin:auto}
- .br-punt{font-size:56px;right:26px;top:56px}.br-toneel.staar .br-bram{transform:scale(1.16)}
+ .br-punt{font-size:56px;left:auto;right:22px;top:auto;bottom:10px}.br-toneel.staar .br-bram{transform:scale(1.16)}
  .br-deck{padding:16px 10px 12px;min-height:296px;gap:10px;justify-content:flex-start}.br .br-op{font-size:18px}
  .br-keus{gap:10px}.br .br-briefje{width:calc(50% - 6px);min-height:88px;font-size:18px;padding:8px}.br .br-briefje.op{font-size:16px;gap:4px}.br-briefje.op svg{width:30px}
  .br .br-la,.br .br-keus.veel .br-la{width:calc(50% - 5px);min-height:46px;padding:4px 6px 13px;font-size:16px;border-width:3px}.br-la::after{bottom:4px;height:6px}.br-keus.veel{gap:7px 10px}.br-la>span{font-size:16px;padding:5px 9px;max-width:92vw}
@@ -2582,12 +2582,13 @@ globalThis.BRAM = globalThis.BRAM || {};
     const kast = (L, open) => lijst(`<div class="br-kast"><p>Zijn laatjes</p>${L.map(l => `<i class="${st.hoofd[l] !== undefined && l !== open ? 'vol' : ''}${l === open ? ' nu' : ''}">${B.laatjes[l].naam}</i>`).join('')}</div>`);
 
     /* onderkant */
-    const deck = (opdracht, html, klas) => { const o = $('#br-op'), k = $('#br-keus'); o.textContent = opdracht || ''; o.hidden = !opdracht; k.className = 'br-keus ' + (klas || ''); k.innerHTML = html || ''; rust = performance.now() + 230; klikker = null; const b = k.querySelectorAll('button'); if (b.length === 1) b[0].focus({ preventScroll: true }); };
+    let toetsen = false; /* wie met het toetsenbord speelt, staat meteen op de eerste keuze */
+    const deck = (opdracht, html, klas) => { const o = $('#br-op'), k = $('#br-keus'); o.textContent = opdracht || ''; o.hidden = !opdracht; k.className = 'br-keus ' + (klas || ''); k.innerHTML = html || ''; rust = performance.now() + 230; klikker = null; const b = k.querySelectorAll('button:not([disabled])'); if (b.length === 1 || (toetsen && b.length)) b[0].focus({ preventScroll: true }); };
     const kies = () => { const mijn = beurt, n = lusNr; return new Promise(r => { klikker = (k, b) => { if (leeft(mijn) && n === lusNr) r([k, b]); }; }); };
     const druk = b => { if (dood || !b || b.disabled || !klikker || performance.now() < rust) return; S.wek(); const k = klikker; klikker = null; k(b.dataset.k, b); };
     const dicht = () => $('#br-keus').querySelectorAll('button').forEach(b => { b.disabled = true; });
-    const opKlik = e => { const b = e.target.closest('[data-k]'); if (b && host.contains(b) && !b.dataset.gesleept) druk(b); };
-    const opToets = e => { if (dood || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === 'm' || e.key === 'M') { $('#br-demp').click(); return; }
+    const opKlik = e => { if (e.detail > 0) toetsen = false; const b = e.target.closest('[data-k]'); if (b && host.contains(b) && !b.dataset.gesleept) druk(b); };
+    const opToets = e => { if (/^(Tab|Enter| |[0-9])$/.test(e.key)) toetsen = true; if (dood || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === 'm' || e.key === 'M') { $('#br-demp').click(); return; }
       const n = e.key === '0' ? 10 : +e.key; if (!(n >= 1) || e.repeat) return; const b = [...host.querySelectorAll(app.classList.contains('post') ? '#br-mail [data-k]' : '#br-keus [data-k]')].filter(x => !x.disabled)[n - 1]; if (b) { e.preventDefault(); druk(b); } };
     document.addEventListener('click', opKlik); document.addEventListener('keydown', opToets);
     /* een briefje mag je ook naar Bram slepen */

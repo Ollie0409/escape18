@@ -45,12 +45,13 @@
     const kast = (L, open) => lijst(`<div class="br-kast"><p>Zijn laatjes</p>${L.map(l => `<i class="${st.hoofd[l] !== undefined && l !== open ? 'vol' : ''}${l === open ? ' nu' : ''}">${B.laatjes[l].naam}</i>`).join('')}</div>`);
 
     /* onderkant */
-    const deck = (opdracht, html, klas) => { const o = $('#br-op'), k = $('#br-keus'); o.textContent = opdracht || ''; o.hidden = !opdracht; k.className = 'br-keus ' + (klas || ''); k.innerHTML = html || ''; rust = performance.now() + 230; klikker = null; const b = k.querySelectorAll('button'); if (b.length === 1) b[0].focus({ preventScroll: true }); };
+    let toetsen = false; /* wie met het toetsenbord speelt, staat meteen op de eerste keuze */
+    const deck = (opdracht, html, klas) => { const o = $('#br-op'), k = $('#br-keus'); o.textContent = opdracht || ''; o.hidden = !opdracht; k.className = 'br-keus ' + (klas || ''); k.innerHTML = html || ''; rust = performance.now() + 230; klikker = null; const b = k.querySelectorAll('button:not([disabled])'); if (b.length === 1 || (toetsen && b.length)) b[0].focus({ preventScroll: true }); };
     const kies = () => { const mijn = beurt, n = lusNr; return new Promise(r => { klikker = (k, b) => { if (leeft(mijn) && n === lusNr) r([k, b]); }; }); };
     const druk = b => { if (dood || !b || b.disabled || !klikker || performance.now() < rust) return; S.wek(); const k = klikker; klikker = null; k(b.dataset.k, b); };
     const dicht = () => $('#br-keus').querySelectorAll('button').forEach(b => { b.disabled = true; });
-    const opKlik = e => { const b = e.target.closest('[data-k]'); if (b && host.contains(b) && !b.dataset.gesleept) druk(b); };
-    const opToets = e => { if (dood || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === 'm' || e.key === 'M') { $('#br-demp').click(); return; }
+    const opKlik = e => { if (e.detail > 0) toetsen = false; const b = e.target.closest('[data-k]'); if (b && host.contains(b) && !b.dataset.gesleept) druk(b); };
+    const opToets = e => { if (/^(Tab|Enter| |[0-9])$/.test(e.key)) toetsen = true; if (dood || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === 'm' || e.key === 'M') { $('#br-demp').click(); return; }
       const n = e.key === '0' ? 10 : +e.key; if (!(n >= 1) || e.repeat) return; const b = [...host.querySelectorAll(app.classList.contains('post') ? '#br-mail [data-k]' : '#br-keus [data-k]')].filter(x => !x.disabled)[n - 1]; if (b) { e.preventDefault(); druk(b); } };
     document.addEventListener('click', opKlik); document.addEventListener('keydown', opToets);
     /* een briefje mag je ook naar Bram slepen */
