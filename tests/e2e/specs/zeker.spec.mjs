@@ -15,7 +15,8 @@ const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe
 const words = async loc => (await loc.innerText()).split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;
 const sideways = p => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const stap = async p => (await st(p)).stap;
-test.describe.configure({ timeout: 240000 });
+test.use({ trace: 'off', contextOptions: { reducedMotion: 'reduce' } }); // long lessons with many taps: a trace and moving screens triple the time; the play test below runs with motion
+test.describe.configure({ timeout: 180000 });
 
 // A pair from the start screen to "klaar". o: {code, r, goed: (id) => bool, stop: step}
 async function speel(p, o) {
@@ -79,7 +80,7 @@ test('Nee sends nothing at all, also when a pupil types the code without the lin
 });
 
 test('play test: ?speeltest=1 sends nothing and ends with a card for the supervisor', async ({ page, mock }) => {
-  await page.goto(SITE() + S + '/?speeltest=1'); const code = await codeFor(page, 'A', 1); await speel(page, { code }); await expect(page.locator('.speelkaart')).toContainText('Uit het hoofd: 5 van 5'); expect(mock.backend.events()).toHaveLength(0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.goto(SITE() + S + '/?speeltest=1'); const code = await codeFor(page, 'A', 1); await speel(page, { code }); await expect(page.locator('.speelkaart')).toContainText('Uit het hoofd: 5 van 5'); expect(mock.backend.events()).toHaveLength(0);
 });
 
 // ---------- 3. the next class ----------

@@ -123,6 +123,11 @@ def stemmen(d):
 <table><thead><tr><th>Bestand</th><th>Wie</th><th>Tekst, en hoe</th><th>Lengte</th></tr></thead><tbody>{rij}</tbody></table>''', 'print.css')
 
 
+def nl_datum(iso):
+    j, m, dag = iso.split('-')
+    return f"{int(dag)} {'januari februari maart april mei juni juli augustus september oktober november december'.split()[int(m) - 1]} {j}"
+
+
 def bouw_les():
     if CHECK:
         r = subprocess.run([sys.executable, f'{REPO}/tools/lesfabriek/build_all.py', '--verify', SLUG], capture_output=True, text=True)
@@ -147,7 +152,7 @@ if __name__ == '__main__':
     schrijf(f'{REPO}/{SLUG}/print.css', lees(f'{Z}/src/print.css'))
     schrijf(f'{REPO}/{SLUG}/stemmen.html', stemmen(d))
     if os.path.exists(f'{Z}/docent-a4.html'):
-        schrijf(f'{REPO}/{SLUG}/docent-a4.html', pagina('Docent-A4 · Zeker weten?', lees(f'{Z}/docent-a4.html').strip(), 'print.css'))
+        schrijf(f'{REPO}/{SLUG}/docent-a4.html', pagina('Docent-A4 · Zeker weten?', lees(f'{Z}/docent-a4.html').strip().replace('{{CHECKED}}', nl_datum(d['checked'])), 'print.css'))
     if CHECK:
         print('zeker: ' + ('OK' if not fout else 'niet gelijk aan de bron: ' + ', '.join(fout)))
         sys.exit(1 if fout else 0)

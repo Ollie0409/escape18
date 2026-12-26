@@ -36,7 +36,7 @@
 .opties{display:grid;gap:9px}.opties.vier{grid-template-columns:1fr 1fr}.opties.drie{grid-template-columns:repeat(3,1fr)}
 .optie{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:56px;padding:10px 16px;background:transparent;border:2.5px solid var(--geel);border-radius:18px 5px 18px 18px;font:400 19px/1.25 var(--app);color:var(--papier);transition:background .12s,transform .12s}
 .optie .nr{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font:700 16px/1 Bricolage,sans-serif;opacity:.85}
-.optie:not(:disabled):not([aria-pressed=true]):hover{background:var(--ink3);transform:translateX(3px)}
+.optie:not(:disabled):not([aria-pressed=true]):hover{background:var(--ink3)}
 .optie[aria-pressed=true]{background:var(--geel);color:#16232D}
 .optie.juist{border-color:var(--groen);background:#17382F;color:var(--papier)}.optie.fout{border-color:var(--rood);background:#43201A;color:var(--papier)}.optie.dof{border-color:var(--lijn);color:var(--grijs)}
 .hoe{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:op .25s cubic-bezier(.2,1.2,.4,1)}
@@ -44,14 +44,14 @@
 .zk b{display:block;font:400 21px/1.6 Boldonse,sans-serif;letter-spacing:-.01em}.zk small{display:block;font-size:17px;line-height:1.2}
 .zk.z{background:var(--papier);color:#16232D;border:2.5px solid var(--papier)}
 .zk.t{background:transparent;border:2.5px dashed var(--grijs)}
-.zk:not(:disabled):hover{transform:translateY(-2px)}
+.zk:not(:disabled):hover{filter:brightness(1.08)}
 .zk.niet{opacity:.3}
 .uitslag{border-radius:16px;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:center;animation:op .28s cubic-bezier(.2,1.2,.4,1);color:#16232D}
 .uitslag.ja{background:#CFF3DF}.uitslag.nee{background:#FFD9CF}
 .uitslag p{margin:0}.u-k{font-weight:700;font-size:20px;line-height:1.22}.u-g{font-size:18px;margin-top:3px!important}.u-g span{font-weight:700}.u-t{font-size:18.5px;line-height:1.34;margin-top:3px!important;text-wrap:pretty}
 .knop{position:relative;overflow:hidden;border:0;background:var(--geel);color:#16232D;font-weight:700;font-size:20px;line-height:1.1;border-radius:13px;padding:14px 24px;min-height:54px;white-space:nowrap}
 .uitslag .knop{background:#16232D;color:var(--papier)}
-.knop:not(:disabled):hover{transform:translateY(-2px)}
+.knop:not(:disabled):hover{filter:brightness(1.08)}
 .knop span{position:relative;z-index:1}
 .knop:disabled:not(.vult){background:var(--ink3);color:var(--grijs)}
 .uitslag .knop.vult{background:#5C6B76}
@@ -95,7 +95,7 @@
 .sch.z{background:var(--papier);border-color:var(--papier);color:#16232D}.sch.t{border-style:dashed}
 .sch.stop.z{background:var(--rood);border-color:var(--rood);color:#1B0A05}.sch.stop.t{border-color:var(--rood)}
 .sch.licht{outline:4px solid var(--geel);outline-offset:2px}.sch.niet{opacity:.3}
-.sch:not(:disabled):hover{transform:translateY(-2px)}
+.sch:not(:disabled):hover{filter:brightness(1.08)}
 .stip{display:flex;gap:7px;margin:0;padding:0;list-style:none}.stip li{width:34px;height:8px;border-radius:9px;background:var(--ink3)}.stip .ja{background:var(--groen)}.stip .nee{background:var(--rood)}.stip .nu{background:var(--geel)}
 .reeks{margin:0;font-weight:700;color:var(--groen);min-height:1.3em;font-size:17px}
 

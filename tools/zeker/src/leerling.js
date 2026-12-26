@@ -45,7 +45,7 @@
     document.body.classList.toggle('rustig', ['check1', 'check2', 'mening', 'plan', 'hoofd'].includes(S.stap) || LOS); document.body.dataset.stap = S.stap;
   }
   // een scherm neerzetten. o: {focus: selector, stil: zelfde scherm, dus geen rust en geen scroll}
-  function zet(html, o) { o = o || {}; inh.innerHTML = html; H.verf(inh); $('voet').innerHTML = ''; if (!o.stil) { schermAt = performance.now(); g.scrollTo(0, 0); $('vel').scrollTop = 0; inh.classList.remove('nieuw'); void inh.offsetWidth; inh.classList.add('nieuw'); const f = o.focus ? inh.querySelector(o.focus) : inh.querySelector('h1,h2,.sit'); if (f) { if (!f.matches('input,button')) f.tabIndex = -1; f.focus({ preventScroll: true }); } else inh.focus({ preventScroll: true }); } }
+  function zet(html, o) { o = o || {}; inh.innerHTML = html; H.verf(inh); $('voet').innerHTML = ''; voet(); if (!o.stil) { schermAt = performance.now(); g.scrollTo(0, 0); $('vel').scrollTop = 0; inh.classList.remove('nieuw'); void inh.offsetWidth; inh.classList.add('nieuw'); const f = o.focus ? inh.querySelector(o.focus) : inh.querySelector('h1,h2,.sit'); if (f) { if (!f.matches('input,button')) f.tabIndex = -1; f.focus({ preventScroll: true }); } else inh.focus({ preventScroll: true }); } }
   app.addEventListener('click', e => { if (S.stap !== 'start' && performance.now() - schermAt < REST && e.target.closest('#inh')) { e.stopPropagation(); e.preventDefault(); } }, true);
   const op = (sel, f, wortel) => (wortel || inh).querySelectorAll(sel).forEach(x => x.addEventListener('click', e => f(x, e)));
   function vulknop(b, sec) { const ms = LEES != null ? LEES : sec * 1000; if (ms <= 0) return b.focus({ preventScroll: true }); b.disabled = true; b.classList.add('vult'); b.style.setProperty('--vul', ms + 'ms'); straks(() => { b.disabled = false; b.classList.remove('vult'); b.focus({ preventScroll: true }); }, ms); }
@@ -189,9 +189,9 @@
   function bordKlaar() { const k = S.stap; if (k === 'b2') { ronde(2); return gaStap('r2'); } if (k === 'b3') { ronde(3); return gaStap('r3'); } gaStap(NA[k][0]); }
   const SCHERM = {
     start, check1: () => check('start'), wacht,
-    r1() { ronde(1); verder(); voet(); }, r2() { ronde(2); verder(); voet(); }, r3() { ronde(3); verder(); voet(); },
+    r1() { ronde(1); verder(); }, r2() { ronde(2); verder(); }, r3() { ronde(3); verder(); },
     b1: () => bord('Kijk naar het bord.', 'Wat nog open staat, komt later terug.'),
-    s2a() { stem(2, 1); voet(); }, s2b() { stem(2, 2); voet(); }, s3() { stem(3, 1); voet(); },
+    s2a() { stem(2, 1); }, s2b() { stem(2, 2); }, s3() { stem(3, 1); },
     praat() { kop(); const st = S.stem[2], c = set().r2[0]; zet(`<h2 class="groot">Draai je om.</h2><p class="uitleg">Vraag een ander tweetal: waarom denken jullie dat?</p>${st ? `<div class="chat">${mijn(c.opties.find(p => p.id === st.k).t)}</div><p class="uitleg klein">Nog niet verstuurd. Straks mag je wisselen.</p>` : ''}${S.solo ? '<div class="rij"><button type="button" class="knop" id="v"><span>Opnieuw kiezen</span></button></div>' : ''}`); if ($('v')) { vulknop($('v'), 6); $('v').addEventListener('click', () => gaStap('s2b')); } voet(); },
     b2() { if (S.solo) return bordKlaar(); bord('Kijk naar het bord.', 'Laptop half dicht mag.', S.open ? 'Het antwoord is geweest' : ''); },
     b2c: () => bord('Kijk naar het bord.', ''),
