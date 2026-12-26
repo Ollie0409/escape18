@@ -366,7 +366,7 @@ test('MUST 2: after 1 May the bachelor date has passed too; the screen says to r
 
 test('the gift is always conditional: the three points stand in the rule, and no line promises a gift or its loss without them (MUST 3)', () => {
   const src = SRC(), z2 = src.rooms.find(R => R.id === 'z2-beginnen'), l = Object.fromEntries(z2.docs.infoblad.lines);
-  expect(l.b2).toContain('kloppen deze drie punten? Dan wordt je beurs van dat jaar een gift'); expect(z2.v13.regel).toEqual(['infoblad', 'b2', 'b3', 'b4', 'b5', 'b6']);
+  expect(l.b2).toContain('kloppen de drie punten? Dan is je beurs van dat jaar een gift'); expect(z2.v13.regel).toEqual(['infoblad', 'b2', 'b3', 'b4', 'b5', 'b6']);
   expect(z2.docs.infoblad.plain).toContain('binnen 10 jaar een diploma'); expect(JSON.stringify(src.rooms.map(R => R.v13))).not.toMatch(/geen gift/);
 });
 

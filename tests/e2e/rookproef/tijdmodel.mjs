@@ -1,7 +1,7 @@
 // Tijdmodel van de hele les Route 18 v1.3 op de echte pagina, met een stilgezette klok (23 december 2026, afwijking 12). Een model, geen meting.
 //   node rookproef/tijdmodel.mjs [--runs 3] [--tempo 0.6] [--paar sterk] [--min 0.1] [--pagina route-18-v13] [--json bestand] [--trace]   (vanuit tests/e2e)
 // Per tweetal ook de minuten per fase, en hoe lang het klaar is voordat de nabespreking begint (lesminuut 30: 24 minuten na de startcheck): `over`, en wat daarvan
-// over is na drie leerlingen uit De wachtrij en het alvast beginnen met Doe het nu: `niets nieuws` (De wachtrij gaat dan door).
+// over is na de eerste ronde van De wachtrij en het alvast beginnen met Doe het nu: `niets nieuws` (De wachtrij gaat dan door).
 // Vier verzonnen tweetallen spelen de les van de startcheck tot en met stap 1 van het eindscherm. Per scherm telt het script de woorden die het tweetal
 // echt ziet (nieuw: hele tekst; een document dat het al las: een derde), de denkstappen en de tikken, zet de klok zo ver vooruit en doet dan de stap.
 // Fout antwoord: uitleg lezen en opnieuw. Alle gevallen van de les doen dus mee: korte zaken, bonus, spoedzaken, Tijd! en de eindbaas.
@@ -81,11 +81,11 @@ export async function speel(browser, url, naam, seed) {
     if (await page.locator('#nudge[data-read="wait"]').count()) await wait(11);
   }
   out.eind = at(); s = await look(page); out.stap1 = Math.round(out.eind + TEMPO * (s.fresh * P.skim / P.wpm * 60 * LEES + 6 * P.tap + 2 * P.think)); out.sloten = out.zaken.filter(x => x != null).length; out.bossItems = bossItems; out.bossOk = bossOk;
-  // time left on step 1: three pupils of De wachtrij, then the pupil on the left starts Doe het nu (4 minutes, as in the class part)
+  // time left on step 1: the first round of De wachtrij, then Doe het nu (4 minutes per pupil, as in the class part)
   await wait(Math.max(0, out.stap1 - at())); out.rij = 0; out.vroeg = 0;
   if (await page.locator('#v13qgo').count()) { const van = at(); await page.locator('#v13qgo').click();
-    for (let k = 0; k < 3 && await page.locator('[data-v13qa]').count(); k++) { s = await look(page); await wait(TEMPO * (1.2 + s.fresh * P.skim / P.wpm * 60 * LEES + 5 * .8 * P.think + P.tap + P.talk)); await page.locator('[data-v13qa]').nth(Math.floor(rnd() * 5)).click(); if (await page.locator('#v13qnext').count()) { s = await look(page); await wait(TEMPO * (1.2 + s.fresh * P.skim / P.wpm * 60 + P.tap)); await page.locator('#v13qnext').click(); } }
-    out.rij = at() - van; if (await page.locator('#v13qstop').count()) await page.locator('#v13qstop').click(); if (await page.locator('#v13early').count()) out.vroeg = 240; }
+    for (let k = 0; k < 12 && await page.locator('[data-v13qa]').count(); k++) { s = await look(page); await wait(TEMPO * (1.2 + s.fresh * P.skim / P.wpm * 60 * LEES + 5 * .8 * P.think + P.tap + P.talk)); await page.locator('[data-v13qa]').nth(Math.floor(rnd() * 5)).click(); if (await page.locator('#v13q3').count()) break; if (await page.locator('#v13qnext').count()) { s = await look(page); await wait(TEMPO * (1.2 + s.fresh * P.skim / P.wpm * 60 + P.tap)); await page.locator('#v13qnext').click(); } }
+    out.rij = at() - van; if (await page.locator('#v13qstop').count()) await page.locator('#v13qstop').click(); if (await page.locator('#v13early').count()) out.vroeg = Math.min(/dan rechts/.test(await page.locator('#v13early').innerText()) ? 480 : 240, NABESPREKING - at()); }
   // minutes per phase: the four cases (until the note), the cabinet, the expert cases, the end check, the eindbaas with step 1, and the time left
   const Z = out.zaken, d = (a, b) => a == null || b == null ? null : Math.max(0, b - a), kast = out.kast == null ? null : out.kast;
   out.fasen = { zaak1: d(0, Z[0]), zaak2: d(Z[0], Z[1]), zaak3: d(Z[1], Z[2]), zaak4: d(Z[2], Z[3]), kast: d(Z[3], kast), spoed: d(kast, out.echeck), eindcheck: d(out.echeck, out.boss == null ? out.eind : out.boss), baas: d(out.boss, out.eind), stap1: d(out.eind, out.stap1), over: Math.max(0, NABESPREKING - out.stap1), rij: out.rij, vroeg: out.vroeg, leeg: Math.max(0, NABESPREKING - out.stap1 - out.rij - out.vroeg) };

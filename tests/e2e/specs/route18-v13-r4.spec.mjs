@@ -28,7 +28,7 @@ test('film, teacher line and card say the same: voltreffers do not count, the la
   const a4 = execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', path.join(REPO, 'route-18-v13', 'spelleiderskaart.pdf'), '-'], { encoding: 'utf8' });
   const [front, back] = a4.split('\f').map(s => s.replace(/\s+/g, ' '));
   // the front alone runs the lesson: every time block, the four statements, the last blow; the back is reference
-  for (const m of ['0-4', '4-6', '6-26', '26-30', '30-35', '35-43', '43-45', 'Klopt niet', 'De laatste klap', 'STAP MET DATUM', 'Drie uit De wachtrij']) expect(front, m).toContain(m);
+  for (const m of ['0-4', '4-6', '6-26', '26-30', '30-35', '35-43', '43-45', 'Klopt niet', 'De laatste klap', 'STAP MET DATUM', 'De wachtrij, en alvast beginnen met Doe het nu']) expect(front, m).toContain(m);
   expect(back).toContain('Voltreffers niet'); expect(back).toContain('De laatste klap is een stap met een datum'); expect(a4).not.toContain('elke hand is een klap');
 });
 
@@ -39,17 +39,18 @@ test('a pair that opened the cabinet in time and helps nobody at the eindbaas re
   await expect(p.locator('#app')).not.toContainText(/\b0 punten|Record: 0|Stagiair/); await p.locator('#bossdone').click(); await expect(p.locator('#bosswin')).not.toContainText(/\b0 punten|Record: 0|Stagiair/);
 });
 
-test('a pair that is done early reads three cases of De wachtrij first, above the recap; after three it is ready for the debrief', async ({ context }) => {
+test('a pair that is done early reads cases of De wachtrij first, above the recap: eight with more than 8 minutes left, else three; then it starts Doe het nu', async ({ context }) => {
   const { p, L } = await pupil(context); const Q = L.v13.queue; await playLesson(p, L, {});
-  await expect(p.locator('#v13qgo')).toHaveText(Q.go3); expect(await p.evaluate(() => document.querySelector('#v13qc').previousElementSibling.classList.contains('v13-hero'))).toBe(true); // right under the cabinet
-  await p.locator('#v13qgo').click(); await expect(p.locator('#v13qc .eyebrow, .v13-q .eyebrow').first()).toContainText('1 van 3');
+  await expect(p.locator('#v13qgo')).toHaveText('Help 8 leerlingen'); expect(await p.evaluate(() => document.querySelector('#v13qc').previousElementSibling.classList.contains('v13-hero'))).toBe(true); // right under the cabinet
+  await p.locator('#v13qgo').click(); await expect(p.locator('#v13qc .eyebrow, .v13-q .eyebrow').first()).toContainText('1 van 8');
   const solve = async () => { const x = await p.locator('#v13qh').textContent(), dip = Q.dips.find(d => x.includes(d[1])), g = Q.goals.filter(y => x.includes(y[1]))[0], dt = Q.dates.filter(d => x.endsWith(d[0] + '.')).sort((a, b) => b[0].length - a[0].length)[0], D = L.v13.transfer.dates.find(y => y[0] === g[2]);
     const late = dt[1][0] > D[2][0] || (dt[1][0] === D[2][0] && dt[1][1] > D[2][1]); return !g[3].includes(dip[0]) ? 'om' : late ? 'laat' : g[2]; };
-  for (let i = 1; i <= 3; i++) { await p.locator(`[data-v13qa="${await solve()}"]`).click(); await expect(p.locator('#v13qrow b')).toHaveText(String(i)); }
+  for (let i = 1; i <= 8; i++) { await p.locator(`[data-v13qa="${await solve()}"]`).click(); await expect(p.locator('#v13qrow b')).toHaveText(String(i)); }
   await expect(p.locator('#v13q3')).toContainText('Klaar voor de nabespreking');
   // 26 Dec 2026: long before the debrief the pupil on the left starts Doe het nu; with less than 3 minutes left the offer is gone
-  await p.locator('#v13qstop').click(); await expect(p.locator('#v13early')).toContainText('Leerling links'); await p.locator('#v13earlygo').click(); await expect(p.locator('#v13endh')).toHaveText('Doe het nu');
+  await p.locator('#v13qstop').click(); await expect(p.locator('#v13early')).toContainText('Eerst leerling links, dan rechts'); await p.locator('#v13earlygo').click(); await expect(p.locator('#v13endh')).toHaveText('Doe het nu');
   await p.locator('[data-v13end="2"]').click(); await p.clock.fastForward('21:10'); await p.locator('[data-v13end="1"]').click(); await expect(p.locator('#v13early')).toHaveCount(0);
+  const { p: q, L: L2 } = await pupil(await p.context().browser().newContext()); await playLesson(q, L2, { stopAt: 'check-end' }); await q.clock.fastForward('16:30'); await playLesson(q, L2, {}); await expect(q.locator('#v13qgo')).toHaveText('Help 3 leerlingen');
 });
 
 test('one gauge in the header: four locks, the stars and how far to gold; the class clock stays', async ({ context }) => {
