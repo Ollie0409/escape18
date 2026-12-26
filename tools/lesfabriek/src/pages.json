@@ -245,5 +245,11 @@
   "build": "route-18-vcycli-1.0-20261225-4e21210",
   "data_sha1": "208885386dfebfe84a4c44609cee33a531f6b32e",
   "engine_sha1": "06ed835fba9ead89482b25bb1fd857f9152fc087"
+ },
+ "route-18-zeker": {
+  "engine": "route-18-zeker.html.tpl",
+  "build": "route-18-vzeker-1.0-20261226-51822ca",
+  "data_sha1": "10fce9c50c12ee7db5d0e084bf532b1626ea687f",
+  "engine_sha1": "99d02199e6b0e98c94bee7bc65cc475f7044ac65"
  }
 }
