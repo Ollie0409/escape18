@@ -144,6 +144,7 @@ export async function playLesson(page, L, opts = {}) {
       if ($('.v13-win')) return 'win'; // Route 18 v1.3: the end screen in three steps
       if ($('[data-boss]') || $('.bx-hud')) return 'boss'; // Route 18 v1.2 eindbaas
       if ($('[data-act="call"]')) return 'call'; // Route 18 v1.3 (23 Dec 2026): a phone call inside case 3 and 4
+      if ($('#rcnext')) return 'recall-next'; // Route 18 v1.3 (26 Dec 2026): a wrong Weet je nog?: the reason, then on
       if ($('#spoed')) return 'spoed'; // and the expert cases after the cabinet
       if ($('#opennext')) return 'open';
       if ($('#pskip')) return 'stop';
@@ -179,6 +180,8 @@ export async function playLesson(page, L, opts = {}) {
       if (!hit) throw new Error('recall question not in lesson data: ' + rc);
       const v = short ? ((short.recall.short.ok !== !!opts.recallWrong) ? 'ja' : 'nee') : opts.recallWrong ? hit.recall.options.find(o => o[0] !== hit.recall.correct)[0] : hit.recall.correct;
       await page.locator(`[data-act="recall"][data-v="${v}"]`).click();
+    } else if (view === 'recall-next') {
+      await page.locator('#rcnext').click();
     } else if (view === 'intro') {
       await page.locator('[data-act="go-q"]').click();
     } else if (view === 'q') {

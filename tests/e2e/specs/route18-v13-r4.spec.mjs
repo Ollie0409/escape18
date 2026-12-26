@@ -6,13 +6,13 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { REPO } from '../lib/servers.mjs';
 
-const SRC = () => JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'src', 'lesdata', 'route-18.json'), 'utf8'));
+const SRC = () => JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'src', 'lesdata', 'route-18-v13.json'), 'utf8'));
 test.describe.configure({ timeout: 180000 });
-async function pupil(context, vp) { const p = await context.newPage(); await p.addInitScript(() => { window.E18_REST_MS = 0; }); /* also in a context made by hand: the clock stands still between two taps */ if (vp) await p.setViewportSize(vp); await p.clock.install({ time: new Date('2027-01-12T09:00:00Z') }); await p.goto(SITE() + 'route-18/?speeltest=1'); return { p, L: await lessonData(p) }; }
+async function pupil(context, vp) { const p = await context.newPage(); await p.addInitScript(() => { window.E18_REST_MS = 0; }); /* also in a context made by hand: the clock stands still between two taps */ if (vp) await p.setViewportSize(vp); await p.clock.install({ time: new Date('2027-01-12T09:00:00Z') }); await p.goto(SITE() + 'route-18-v13/?speeltest=1'); return { p, L: await lessonData(p) }; }
 async function until(p, L, sel) { for (let i = 0; i < 200 && !(await p.locator(sel).count()); i++) await playLesson(p, L, { maxSteps: 1 }).catch(() => {}); await expect(p.locator(sel).first()).toBeVisible(); }
 
 test('Papierberg: whatever the class opens, the last part waits for the hands with a date; then it is gone', async ({ page }) => {
-  await page.goto(SITE() + 'route-18/#docent');
+  await page.goto(SITE() + 'route-18-v13/#docent');
   await page.locator('[data-act="t-share"][data-v="nee"]').click(); await page.locator('[data-act="t-start"]').click(); await page.locator('[data-act="proj"]').first().click();
   await page.locator('[data-v13m="berg"]').click(); const hp = page.locator('.v13-hp b'); await expect(hp).toHaveText('nog 192 van 192');
   for (const k of ['s0', 's1', 's2', 's3', 'k', 'b']) for (let i = 0; i < 12; i++) await page.locator(`[data-v13b="${k}"][data-d="1"]`).click(); // every pair opens everything
@@ -25,7 +25,7 @@ test('film, teacher line and card say the same: voltreffers do not count, the la
   const L = SRC(), sub = L.v13.intro.find(s => s.k === 'klas').sub;
   expect(sub).toBe('Open slot, open kast, eindbaas: elke keer een klap. De laatste klap is jouw stap met een datum.'); expect(sub).not.toMatch(/voltreffer/i);
   expect(JSON.stringify(L.teacher.plan)).toContain('dit is de laatste klap'); expect(JSON.stringify(L.teacher.plan)).not.toContain('elke hand is een klap');
-  const a4 = execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', path.join(REPO, 'pilotpakket', 'route-18-spelleiderskaart.pdf'), '-'], { encoding: 'utf8' });
+  const a4 = execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', path.join(REPO, 'route-18-v13', 'spelleiderskaart.pdf'), '-'], { encoding: 'utf8' });
   const [front, back] = a4.split('\f').map(s => s.replace(/\s+/g, ' '));
   // the front alone runs the lesson: every time block, the four statements, the last blow; the back is reference
   for (const m of ['0-4', '4-6', '6-26', '26-30', '30-35', '35-43', '43-45', 'Klopt niet', 'De laatste klap', 'STAP MET DATUM', 'Drie uit De wachtrij']) expect(front, m).toContain(m);
@@ -47,6 +47,9 @@ test('a pair that is done early reads three cases of De wachtrij first, above th
     const late = dt[1][0] > D[2][0] || (dt[1][0] === D[2][0] && dt[1][1] > D[2][1]); return !g[3].includes(dip[0]) ? 'om' : late ? 'laat' : g[2]; };
   for (let i = 1; i <= 3; i++) { await p.locator(`[data-v13qa="${await solve()}"]`).click(); await expect(p.locator('#v13qrow b')).toHaveText(String(i)); }
   await expect(p.locator('#v13q3')).toContainText('Klaar voor de nabespreking');
+  // 26 Dec 2026: long before the debrief the pupil on the left starts Doe het nu; with less than 3 minutes left the offer is gone
+  await p.locator('#v13qstop').click(); await expect(p.locator('#v13early')).toContainText('Leerling links'); await p.locator('#v13earlygo').click(); await expect(p.locator('#v13endh')).toHaveText('Doe het nu');
+  await p.locator('[data-v13end="2"]').click(); await p.clock.fastForward('21:10'); await p.locator('[data-v13end="1"]').click(); await expect(p.locator('#v13early')).toHaveCount(0);
 });
 
 test('one gauge in the header: four locks, the stars and how far to gold; the class clock stays', async ({ context }) => {
@@ -57,7 +60,7 @@ test('one gauge in the header: four locks, the stars and how far to gold; the cl
 
 test('case 4 puzzle 1 is tapped card by card, with the same answers and the same event shape (sort)', async ({ context }) => {
   const { p, L } = await pupil(context); const Q = L.rooms[3].questions.find(q => q.id === 'z4a-doelen'); expect(Q.type).toBe('sort'); expect(Q.layout).toBe('tik');
-  await until(p, L, '.v13-tik');
+  for (let i = 0; i < 200 && (await p.locator('#qp').count() ? await p.locator('#qp').textContent() : '') !== Q.prompt; i++) await playLesson(p, L, { maxSteps: 1 }).catch(() => {}); // case 2 has the same form
   for (let i = 0; i < Q.items.length; i++) { const id = await p.locator('.v13-tik').getAttribute('data-veeg'); await expect(p.locator('.v13-tikb button')).toHaveCount(3); await p.locator(`.v13-tikb [data-v="${Q.correct[id]}"]`).click(); }
   for (const [id] of Q.items) await expect(p.locator(`input[data-sort="${id}"][value="${Q.correct[id]}"]`)).toBeChecked();
 });
@@ -81,10 +84,11 @@ for (const [width, height] of [[1366, 768], [1366, 600]]) test(`time line at ${w
   expect(m).toEqual({ pins: false, sticky: false, cover: false });
 });
 
-test('phone 360 px: every puzzle is at most three screens high; the document folds away; read aloud only with a Dutch voice on the device', async ({ context }) => {
+test('phone 360 px: every puzzle is at most three screens high; the chat stands before the answers; read aloud only with a Dutch voice on the device', async ({ context }) => {
   const { p, L } = await pupil(context, { width: 360, height: 740 }); const seen = new Map();
   await playLesson(p, L, { stopAt: 'pro' }); await p.locator('#progo').click();
   for (let i = 0; i < 160 && !(await p.locator('form[data-form="lock"]').count()); i++) {
+    if (await p.locator('.esc-phone').count() && await p.locator('[data-act="pick"]').count()) { const y = await p.evaluate(() => [document.querySelector('.esc-phone').getBoundingClientRect().bottom, document.querySelector('[data-act="pick"]').getBoundingClientRect().top]); expect(y[0]).toBeLessThanOrEqual(y[1]); }
     if (await p.locator('#qp').count() && !(await p.locator('#fb').count())) seen.set(await p.locator('#qp').textContent(), await p.evaluate(() => document.documentElement.scrollHeight / innerHeight));
     await playLesson(p, L, { maxSteps: 1, bonus: true }).catch(() => {});
   }

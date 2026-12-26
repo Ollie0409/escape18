@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-BB+3xMWqbQ5fr6xZnJ4OpAyA6to7obEZlEBlx/1vwHQ=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-tK3BsgDKRHxievzJmzGnsYq6HA2UR3Dz5CgwJGiYWxE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -903,8 +903,9 @@ body[data-view="teacher"] .v13-snd,body[data-view="proj"] .v13-snd{display:none}
 .v13-panel[hidden]{display:none}.v13-panel{display:flex;flex-direction:column;gap:12px;min-width:0}
 /* Controleer stays in view at the bottom of the screen while the answers are on screen */
 .v13-stick{position:sticky;bottom:0;z-index:6;padding:10px 0 12px;margin-top:-6px;background:linear-gradient(to bottom,transparent,var(--bg) 26%)}
-.v13-rfold{border:1.5px dashed var(--teal);border-radius:14px;padding:4px 12px;background:var(--panel)}
-.v13-rfold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--teal)}.v13-rfold[open]>summary{margin-bottom:6px}
+.v13-regel{margin:4px 0 0;padding:12px 16px;border:2px solid var(--teal);border-radius:14px;background:var(--teal-soft)}.v13-regel ul{margin:0;padding-left:1.1em}.v13-regel li{margin:3px 0;font-size:clamp(17px,1.5vw,19px);line-height:1.4}
+.v13-gl{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline dotted 2px;text-underline-offset:3px;text-decoration-color:var(--teal)}.v13-gl:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:3px}.v13-glt{font-weight:600;color:var(--teal)}
+.v13-help small{font:600 14px/1 var(--body);opacity:.85;margin-left:4px}.v13-help .btn{min-height:44px}.v13-how>summary,.v13-bxall>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--teal)}
 /* goals, stakes, worked example, level */
 .v13-goals{border-radius:14px;padding:10px 14px;background:var(--teal-soft);border-left:5px solid var(--teal)}
 .v13-goals-h{font-weight:700;margin:0 0 4px}.v13-goals ol{margin:0;padding-left:1.3em}.v13-goals li{margin:2px 0}
@@ -997,7 +998,7 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .r18-open .btn.ghost#opennext{background:transparent;color:#fff;border-color:#fffc}
 .esc-card.v13-good,.v13-call .esc-card.v13-good:disabled,.v13-spoed .esc-card.v13-good:disabled{opacity:1;text-decoration:none;border-color:var(--ok);background:var(--ok-soft);border-bottom-width:4px}
 .v13-veeg{display:grid;gap:10px}.v13-veegn{display:flex;align-items:center;gap:10px;margin:0;font-weight:700}.v13-dots{display:inline-flex;gap:6px}.v13-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.v13-dots i.on{background:var(--teal)}.v13-dots i.now{background:var(--sun);transform:scale(1.25)}
-.v13-veegt{margin:0;font:700 clamp(20px,2.2vw,25px)/1.35 var(--body)}.v13-veegt:focus{outline:none}.v13-veeg .vf-b{font-size:18px}.v13-tikc{padding:18px;border-radius:16px;background:var(--panel);border:2px solid var(--teal);min-height:104px;display:grid;align-content:center}.v13-tikb{display:flex;flex-wrap:wrap;gap:8px}.v13-tikb .btn{flex:1 1 140px;min-height:52px;font-size:17px}.v13-rev{margin:0;font-weight:700}html.v13 .v13-sayq{display:none;align-self:flex-start;min-height:44px}html.v13.e18-spk .v13-sayq{display:inline-flex}@media (max-width:860px){html.v13 .esc-qv.v13-fold>.esc-docs{display:none}}html.v13 .v13-gauge{gap:3px;padding:5px 10px;border-radius:14px;border:2px solid var(--sun)}html.v13 .esc-hud .v13-gauge .v13-gs{background:none;color:inherit;padding:0;min-width:0}html.v13 .v13-gs>span[aria-hidden]{flex-direction:row;gap:8px;align-items:baseline}html.v13 .v13-gs b{font-size:16px}html.v13 .v13-gs.r18-mini{background:var(--sun);color:var(--sun-ink);padding:6px 12px;position:fixed}@media (max-width:640px){html.v13 .esc-hud.acc .v13-gauge{grid-column:1/-1;grid-row:2;flex-direction:row;justify-content:space-between;gap:10px;padding:4px 8px}html.v13 .esc-hud.acc .v13-gauge .esc-slots{grid-row:auto;grid-column:auto}html.v13 .esc-hud.acc .v13-gauge .v13-gs{grid-row:auto;grid-column:auto}}html.v13 .vl-line{column-gap:14px}html.v13 .vl-here .vl-card{font-size:14px;padding:6px 7px;overflow-wrap:anywhere;hyphens:auto}html.v13 .vl-pin{padding-left:0;padding-right:0;font-size:15px}.v13-rev:focus{outline:none}
+.v13-veegt{margin:0;font:700 clamp(20px,2.2vw,25px)/1.35 var(--body)}.v13-veegt:focus{outline:none}.v13-veeg .vf-b{font-size:18px}.v13-tikc{padding:18px;border-radius:16px;background:var(--panel);border:2px solid var(--teal);min-height:104px;display:grid;align-content:center}.v13-tikb{display:flex;flex-wrap:wrap;gap:8px}.v13-tikb .btn{flex:1 1 140px;min-height:52px;font-size:17px}.v13-rev{margin:0;font-weight:700}html.v13 .v13-sayq{display:none;align-self:flex-start;min-height:44px}html.v13.e18-spk .v13-sayq{display:inline-flex}@media (max-width:860px){html.v13 .esc-stage.esc-qv.v13-own{grid-template-areas:"a" "docs" "b"}}html.v13 .v13-gauge{gap:3px;padding:5px 10px;border-radius:14px;border:2px solid var(--sun)}html.v13 .esc-hud .v13-gauge .v13-gs{background:none;color:inherit;padding:0;min-width:0}html.v13 .v13-gs>span[aria-hidden]{flex-direction:row;gap:8px;align-items:baseline}html.v13 .v13-gs b{font-size:16px}html.v13 .v13-gs.r18-mini{background:var(--sun);color:var(--sun-ink);padding:6px 12px;position:fixed}@media (max-width:640px){html.v13 .esc-hud.acc .v13-gauge{grid-column:1/-1;grid-row:2;flex-direction:row;justify-content:space-between;gap:10px;padding:4px 8px}html.v13 .esc-hud.acc .v13-gauge .esc-slots{grid-row:auto;grid-column:auto}html.v13 .esc-hud.acc .v13-gauge .v13-gs{grid-row:auto;grid-column:auto}}html.v13 .vl-line{column-gap:14px}html.v13 .vl-here .vl-card{font-size:14px;padding:6px 7px;overflow-wrap:anywhere;hyphens:auto}html.v13 .vl-pin{padding-left:0;padding-right:0;font-size:15px}.v13-rev:focus{outline:none}
 html.v13 .esc-qv .vl-pin{font-size:15px}
 .v13-spo{width:min(100%,560px);margin:0 auto;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:left;position:relative;z-index:4}.v13-spo p{margin:0}
 .v13-spoed{border:2px solid var(--stop);max-width:860px}.v13-sph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.v13-sph .eyebrow{color:var(--stop)}.v13-sps{display:inline-flex;gap:6px;margin:0}.v13-sps i{width:26px;height:12px;border-radius:6px;background:var(--line)}.v13-sps i.ok{background:var(--ok)}.v13-sps i.no{background:var(--stop)}.v13-sps i.now{background:var(--sun)}.v13-spoed h1{margin:0}
@@ -2209,14 +2210,26 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // point: list of line ids of this document that the retry pointer marks (one or more).
   let markCls = 'point';
+  // Moeilijke woorden (v1.3, 26 Dec 2026; lesson field v13.woorden: [word, meaning]): the first time a word stands on a screen it is a small button; a tap
+  // shows the meaning behind it. Only in rules, letters, situations and explanations, never inside an answer (no button in a button).
+  const GLW = ((RAW.v13 || {}).woorden || []).slice().sort((a, b) => b[0].length - a[0].length), GLRE = GLW.length ? new RegExp('(^|[^\\p{L}-])(' + GLW.map(w => w[0]).join('|') + ')(?![\\p{L}-])', 'iu') : null;
+  let glSeen = new Set(), glOn = false; // set by render(): once per screen, and only on pupil screens (never on paper or the teacher screen)
+  function gl(x) {
+    let left = String(x == null ? '' : x), out = ''; if (!GLRE || !glOn) return esc(left);
+    for (let k = 0; k < 9; k++) { const m = GLRE.exec(left); if (!m) break; const at = m.index + m[1].length, w = m[2], i = GLW.findIndex(y => y[0].toLowerCase() === w.toLowerCase());
+      out += esc(left.slice(0, at)) + (glSeen.has(i) ? esc(w) : `<button type="button" class="v13-gl" data-v13gl="${i}" aria-expanded="false">${esc(w)}</button>`); glSeen.add(i); left = left.slice(at + w.length); }
+    return out + esc(left);
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-v13gl]'); if (!b) return; const n = b.nextElementSibling, on = n && n.classList.contains('v13-glt');
+    if (on) n.remove(); else { const m = document.createElement('span'); m.className = 'v13-glt'; m.setAttribute('role', 'note'); m.textContent = ' (' + GLW[Number(b.dataset.v13gl)][1] + ')'; b.after(m); } b.setAttribute('aria-expanded', String(!on)); });
   function docHtml(key, D, point, plainPart) {
     const pts = [].concat(point || []);
     const at = (id, extra) => `class="ln${extra ? ' ' + extra : ''}${pts.includes(id) ? ' ' + markCls : ''}" id="ln-${key}-${esc(id)}" tabindex="-1"`;
-    const plain = D.plain ? `<p class="esc-plain"><b>${t('hardWords')}</b>${plainPart ? markIn(D.plain, plainPart, 'ln-plain') : esc(D.plain)}</p>` : '';
+    const plain = D.plain && !(glOn && GLRE) ? `<p class="esc-plain"><b>${t('hardWords')}</b>${plainPart ? markIn(D.plain, plainPart, 'ln-plain') : esc(D.plain)}</p>` : '';
     const note = D.note ? `<p class="esc-note">${esc(D.note)}</p>` : '';
     const kind = `<span class="doc-kind">${esc(D.kind || t('kind.' + D.type))}</span>`;
     if (D.type === 'letter') return `<article class="esc-letter" aria-label="${esc(t('letterFrom', D.from))}">${kind}<header><b>${esc(D.from)}</b><span>${esc(D.place || '')}</span></header>`
-      + (D.greeting ? `<p>${esc(D.greeting)}</p>` : '') + D.lines.map(([id, x]) => `<p ${at(id)}>${esc(x)}</p>`).join('') + (D.sign ? `<p>${esc(D.sign)}</p>` : '') + note + plain + '</article>';
+      + (D.greeting ? `<p>${esc(D.greeting)}</p>` : '') + D.lines.map(([id, x]) => `<p ${at(id)}>${gl(x)}</p>`).join('') + (D.sign ? `<p>${esc(D.sign)}</p>` : '') + note + plain + '</article>';
     if (D.type === 'table' && D.head) return `<section class="esc-doc esc-slip" aria-label="${esc(D.title)}">${kind}<div class="esc-slip-h"><h3>${esc(D.title)}</h3><span>${esc(D.from || '')}</span></div>`
       + `<div class="esc-tscroll" role="region" tabindex="0" aria-label="${esc(t('tableScroll', D.title))}"><table class="esc-grid${D.head.length >= 4 ? ' wide c' + Math.min(5, D.head.length) : ''}"><thead><tr>${D.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>`
       + D.rows.map(r => { const [id, ...rest] = r, cells = rest.slice(0, D.head.length), flag = rest[D.head.length];
@@ -2252,7 +2265,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const RU = R.rules; if (!RU || !RU.lines || !RU.lines.length) return '';
     const pts = [].concat(point || []), many = RU.lines.length > 1, head = RU.title || (many ? t('rulesH') : t('ruleH'));
     return `<aside class="esc-rules-box" aria-label="${esc(head)}"><p class="esc-rules-h"><span class="esc-rules-ic" aria-hidden="true">!</span>${esc(head)}</p><ul>`
-      + RU.lines.map(([id, x], i) => only && !only.includes(id) && !pts.includes(id) ? '' : `<li class="ln${pts.includes(id) ? ' ' + markCls : ''}" id="ln-rules-${esc(id)}" tabindex="-1">${many ? `<b>${esc(t('ruleN', i + 1))}</b> ${esc(x)}` : esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join('') + '</ul></aside>';
+      + RU.lines.map(([id, x], i) => only && !only.includes(id) && !pts.includes(id) ? '' : `<li class="ln${pts.includes(id) ? ' ' + markCls : ''}" id="ln-rules-${esc(id)}" tabindex="-1">${many ? `<b>${esc(t('ruleN', i + 1))}</b> ${gl(x)}` : esc(x.charAt(0).toUpperCase() + x.slice(1))}</li>`).join('') + '</ul></aside>';
   }
   // A situation or intro line with the pointed part marked "Kijk hier" (the whole line when the part is not found).
   function markIn(text, part, id) {
@@ -2326,18 +2339,23 @@ window.E18_LESSON=@@E18_LESSON@@;
     accRules: () => ['Samen op één scherm. De bestuurder tikt, de checker vraagt: waarom?', 'In één keer goed: een ster. Bij de tweede keer goed: een halve ster.', 'Vier sloten open? Dan kraken jullie de kast. De andere spelregels komen per zaak.'],
     accProjRules: s => ['Bestuurder tikt. Checker vraagt: waarom?', `Fout? Eerst ${s} seconden lezen.`, 'Wissel bij elke zaak.'], v13New: 'Nieuw:',
     // fixed roles (23 Dec 2026): the reader of v1.2 is the checker, the other pupil the driver; they swap every case
-    v12Lezer: who => `Checker: ${who}`, v12Roles1: 'Links checkt: lees voor, vraag waarom. Rechts tikt als jullie het eens zijn.', v12Swap: (a, b) => `Wissel! ${a} checkt, ${b.toLowerCase()} tikt.`,
+    v12Lezer: who => `Checker: ${who}`, v12Roles1: 'Links leest voor en vraagt: waarom? Rechts tikt.', v12Swap: (a, b) => `Wissel! ${a} checkt, ${b.toLowerCase()} tikt.`,
     toDigit: 'Zaak sluiten', v12NextIntro: (i, n) => (i === n ? 'Laatste zaak! ' : '') + (stdQs(L.rooms[i - 1]).length < 2 ? `Zaak ${i} van ${n}, kort: 1 puzzel, dan gaat slot ${i} open.` : `Zaak ${i} van ${n}: 2 puzzels, dan gaat slot ${i} open.`),
     v12NextQ1: i => stdQs(L.rooms[i - 1]).length < 2 ? `Eén puzzel. Daarna gaat slot ${i} open.` : `Puzzel 1 van 2. Daarna nog 1, dan slot ${i}.`, v12NextDone2: i => `Zeg het hardop, dan gaat slot ${i} open.`,
     v13NextCall: 'Een telefoontje tussendoor. Geen ster, geen straf.', v13ShortL: 'Korte versie: één puzzel. Zo halen jullie alle vier de sloten.',
-    v13ConfQ: 'Hoe zeker zijn jullie?', v13Zeker: 'Zeker', v13Gok: 'Gok', v13Volt: 'Voltreffer: zeker én goed!', v13ZmAll: 'Je was zeker, maar dit klopte niet. Lees de uitleg goed: juist zo\'n fout onthoud je.',
-    v13GokOk: 'Goed gegokt. Lees even waarom het klopt.', v13ZNudge: 'Jullie waren zeker. Toch klopt er iets niet.', v13GNudge: 'Een gok mag mis zijn.',
+    v13RuleH: 'Lees samen. Daarna gaat dit dicht.', v13RuleGo: 'Dicht. Naar de puzzel', v13Peek: 'Spiekblad', v13PeekCost: 'halve ster', v13HintCost: 'kost de ster', v13WasSure: 'Jullie waren zeker, maar', v13About: 'Over deze les',
+    v13BxShort: (b, n, g, f, w) => [`Help ${b} van de ${n} leerlingen.`, `Goed: ${g} seconden erbij. Fout: ${f} eraf, bij waar of niet waar ${w}.`, 'Meer goed op rij? Meer punten.'], v13BxAll: 'Alle spelregels',
+    accRead: () => 'Lees dit eerst samen.', v13RcNext: 'Naar de regels', v13EarlyH: 'Nog tijd.', v13EarlyT: 'Leerling links zoekt nu al een echte open dag. Rechts is straks aan de beurt.', v13EarlyGo: 'Begin met Doe het nu',
+    v13QLate: (x, d) => `Het is ${x}. De laatste dag was ${d}.`, v13QEarly: (x, d) => `Het is ${x}. De laatste dag is ${d}: nog op tijd.`, v13QFits: 'Dit diploma past wel. Een omweg is niet nodig.',
+    v12RecallSub: 'Zonder te kijken. Geen ster, geen straf.', v12BonusText: 'Jullie liggen voor. Nog een puzzel, voor een extra ster?', bxOpenLine: s => `Eindbaastijd: ${s} seconden. Die staat vast. Neem dus rustig de tijd voor de eindcheck.`,
+    v13ConfQ: 'Hoe zeker zijn jullie?', v13Zeker: 'Zeker', v13Gok: 'Gok', v13Volt: 'Voltreffer: zeker én goed!',
+    v13GokOk: 'Goed gegokt. Lees even waarom het klopt.',
     v13Joker: 'Zet de joker in', v13JokerSub: 'Eén per les. Nu goed? Dan toch een hele ster.', v13JokerOn: 'Joker ingezet. Gebruik gerust de hint. Nu goed? Dan toch een hele ster.', v13JokerChip: '1 joker', v13JokerGot: 'Joker! Toch een hele ster.',
     v13FirstH: 'Raak!', v13FirstT: 'De eerste puzzel is opgelost.',
-    v13WhyH: i => `Zeg hardop waarom. Dan gaat slot ${i} open.`, v13WhyT: (a, b) => `De bestuurder (${b}) maakt de zin af:`, v13WhyGo: i => `Gezegd! Open slot ${i}`, v13WhyWait: 'Eerst hardop zeggen ...', v13WhyM: 'Zo kun je het zeggen:',
+    v13WhyH: i => `Zeg hardop waarom. Dan gaat slot ${i} open.`, v13WhyT: (a, b) => `De bestuurder (${b}) zegt:`, v13WhyGo: i => `Gezegd! Open slot ${i}`, v13WhyWait: 'Eerst hardop zeggen ...', v13WhyM: 'Zo kun je het zeggen:',
     v13CallK: z => `Telefoon! Terug naar zaak ${z}`, v13CallH: x => `${x} belt`, v13CallOk: 'Goed geholpen!', v13CallNo: 'Niet helemaal.', v13CallNext: 'Ophangen en verder',
     v13VeegN: (k, n) => `Kaart ${k} van ${n}`, v13VeegHint: 'Veeg of tik.', v13VeegKeys: 'Pijltjes werken ook.', v13LineTurn: x => `<b>${esc(x)}</b>: tik de datum.`, v13VeegRev: 'Klopt het zo? Je kunt nog wisselen.', v13LineAll: 'Alles staat op de tijdlijn. Klopt het? Kies zeker of gok.',
-    v13SpN: (i, n) => `${i} van ${n}`, v13SpScore: (a, n) => `${a} goed, ${n} spoedzaken`, v13SpOk: 'Goed!', v13SpVolt: 'Voltreffer: zeker én goed!', v13SpNo: 'Niet goed.', v13SpZNo: 'Je was zeker, maar dit klopt niet.', v13SpNext: 'Volgende spoedzaak', v13SpLast: 'Klaar',
+    v13SpN: (i, n) => `${i} van ${n}`, v13SpScore: (a, n) => `${a} goed, ${n} spoedzaken`, v13SpOk: 'Goed!', v13SpVolt: 'Voltreffer: zeker én goed!', v13SpNo: 'Niet goed.', v13SpNext: 'Volgende spoedzaak', v13SpLast: 'Klaar',
     v13SpEnd: (a, n) => `${a} van de ${n} spoedzaken goed`, v13SpAll: 'Mevrouw Bakker kan jullie wel aannemen. Nu de eindcheck.', v13SpSome: 'Knap: dit waren de moeilijkste. Nu de eindcheck.', v13SpLate: 'Tijd! De klastimer staat op 00:00. Nu de eindcheck. Neem rustig de tijd.',
     bxMiniH: 'Nog één klap: de eindbaas', bxMiniT: (s, n) => `Er wachten nog leerlingen. Jullie hebben ${s} seconden. Help er ${n}, dan is de eindbaas verslagen.`, bxMiniDone: 'De tijd is op. Goed gewerkt!', bxMiniEnd: (a, w) => w ? 'Jullie hielpen de laatste leerlingen. Mevrouw Bakker kan naar huis!' : a ? `Jullie hielpen nog ${a} ${a === 1 ? 'leerling' : 'leerlingen'}.` : 'Dit waren snelle vragen. Kijk hieronder wat klopt.', bxMiniOpen: 'Na de eindcheck: nog één klap, de eindbaas.', v13BxQueue: 'De rij is klaar. Goed gewerkt!', v13PlanThuis: 'Een open dag is niet thuis. Kies een andere plek.',
     v13QQ: (w, d, g, x) => `${w} ${d}. ${w} kiest ${g}. Vandaag is het ${x}.`, v13QRow: 'op rij', v13QBest: (n, k) => `Beste reeks: ${n}${k ? ' (' + k + ')' : ''}.`, v13QNext: (n, k) => `Vanaf ${n} op rij: ${k}.`, v13QGo: 'Volgende leerling', v13QEnd: 'De nabespreking begint. Tik op Terug.', v13QOf: (i, n) => `${i} van ${n}`, v13Gold0: 'op weg naar goud', v13GoldOn: 'op koers voor goud', v13GoldNog: n => `goud: nog ${n} op rij`, v13GoldNo: 'op weg naar zilver', v13Q3Done: n => `${n} geholpen! Klaar voor de nabespreking.`,
@@ -2371,9 +2389,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     // pupil strings of v1.3
     v13GoalsH: 'Na deze les kun je:', v13GoalsPro: 'Jullie doelen', v13GoalGot: n => `Doel ${n} gehaald`, v13GoalPart: n => `Doel ${n}: half gehaald`,
     v13ClockSr: 'Klastijd over:', v13Guide: (i, x) => `zaak ${i} klaar bij ${x}`, v13Pace: 'Jullie lopen iets achter. Overleg kort, kies en ga door. Vast? Tik op Hint.',
-    v13Warn: 'Nog 1 minuut! Rond deze puzzel af. Om 00:00 gaan jullie naar de eindcheck.', v13Stakes: 'Wat staat er op het spel?', v13ExH: 'Voorbeeld, al uitgewerkt', v13Lvl: ['opwarmer', 'pittig', 'expert'], v13LvlSr: 'Moeilijkheid:',
+    v13Warn: 'Nog 1 minuut! Rond deze puzzel af. Om 00:00 gaan jullie naar de eindcheck.', v13Stakes: 'Wat staat er op het spel?', v13ExH: 'Voorbeeld', v13Lvl: ['opwarmer', 'pittig', 'expert'], v13LvlSr: 'Moeilijkheid:',
     v13Klopt: 'Klopt', v13KloptNiet: 'Klopt niet', v13KloptQ: 'Klopt dit?', v13KloptA: 'het klopt', v13KloptNietA: 'het klopt niet',
-    v13TabsL: 'Documenten', v13RulesFold: 'Regels nodig? Probeer het eerst zonder. Tik hier om ze te zien.',
+    v13TabsL: 'Documenten',
     v13SndL: 'Geluid', v13SndOn: 'aan', v13SndOff: 'uit', v13SndBoard: 'Geluid op het bord', v13SndTipOn: 'Tik om het geluid aan te zetten', v13SndTipOff: 'Tik om het geluid uit te zetten',
     v13Grace: 'Tijd! Maar jullie sloten zijn al open. Jullie krijgen nog 1 minuut voor de kast.', v13TimeH: 'Tijd! De klastimer staat op 00:00.', v13TimeLead: (k, n) => `Jullie sloten ${k} van de ${n} zaken.`, v13TimeNext: 'Nu de eindcheck: dezelfde soort vragen als aan het begin. Neem rustig de tijd.',
     v13MailL: 'De mail', v13Found: (a, n) => `Gevonden: ${a} van ${n} tekens van nep.`, v13Sign: 'Teken van nep.', v13NoSign: 'Geen teken van nep.', v13Missed: 'Deze zag je niet.',
@@ -2509,17 +2527,18 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<div class="v13-tabs"><div class="v13-tablist" role="tablist" aria-label="${esc(t('v13TabsL'))}">` + list.map(k => `<button type="button" role="tab" class="v13-tab" id="${v13Id(k)}-t" aria-controls="${v13Id(k)}-p" aria-selected="${k === on}" tabindex="${k === on ? 0 : -1}" data-v13tab="${esc(k)}">${esc(v13DocName(k, R.docs[k]))}</button>`).join('') + '</div>'
       + list.map(k => `<div class="v13-panel" role="tabpanel" id="${v13Id(k)}-p" aria-labelledby="${v13Id(k)}-t" tabindex="0"${k === on ? '' : ' hidden'}>${docHtml(k, R.docs[k], pd.filter(p => p.doc === k).map(p => p.line), pp && R.docs[k].plain && R.docs[k].plain.includes(pp.line) ? pp.line : null)}</div>`).join('') + '</div>';
   }
-  function v13Stage(R, Q, pts, rulesTop, P) {
-    if (!Q) return { docs: '', left: '', n: 0 }; // the intro of a case: the story, the stakes and the example; rules and documents come with the puzzle that needs them (23 Dec 2026)
-    const r = run(), q = Q ? r.q : null, list = docKeys(R, Q ? Q.docs : null, pts);
-    if (Q && !rulesTop && !list.length && v12Kind(Q) && !Q.recallFirst) { const ru = rulesFor(R, pts, Q); if (ru) return { docs: '', left: ru, n: 0 }; } // a phone: the rules before the answers, not after them
-    if (list.length < 2 && !(Q && Q.recallFirst)) return P;
-    let rules = rulesFor(R, pts, Q);
-    if (rules && Q && Q.recallFirst) { const open = q && (q.state === 'retry' || q.state === 'gate') && pts.some(p => p.doc === '@rules'); rules = `<details class="v13-rfold"${open ? ' open' : ''}><summary>${esc(t('v13RulesFold'))}</summary>${rules}</details>`; }
-    const cur = Q ? q.tab : (String(r.v13tab || '').split(':')[0] === String(r.ri) ? String(r.v13tab).slice(String(r.ri).length + 1) : '');
-    const docs = list.length >= 2 ? v13Tabs(R, list, pts, cur) : docsOnly(R, Q ? Q.docs : null, pts);
-    if (rulesTop) return { docs: rules + docs, left: '', n: list.length };
-    return docs ? { docs, left: rules, n: list.length } : { docs: rules, left: '', n: 0 };
+  // Before the first answer only the material of the puzzle itself is open (a chat, an agenda: Q.docs). The rules and the letter with the rule (R.rules,
+  // Q.spiek) are closed: Spiekblad. Opening it is allowed and costs half the star (q.peek); after a wrong answer it opens by itself, because then reading helps.
+  const v13PeekHas = (R, Q) => !!Q && Q.pointNone == null && ((R.rules && Q.rules !== false) || (Q.spiek || []).length > 0);
+  const v13PeekOpen = q => !!q && (q.peek ? q.state !== 'done' : q.state === 'retry' || q.state === 'gate'); // after the answer the explanation is enough
+  // Opened by the pair: the whole sheet with the worked example. Opened by a wrong answer: only the lines this puzzle turns on (Q.pointTo).
+  function v13Stage(R, Q, pts) {
+    if (!Q) return { docs: '', left: '', n: 0 }; // the intro of a case shows the rule itself (v13Intro)
+    const q = run().q, open = v13PeekHas(R, Q) && v13PeekOpen(q), own = docKeys(R, Q.docs || [], []), sp = open ? (Q.spiek || []) : [], list = own.concat(sp), at = pointsOf(Q.pointTo), few = open && !q.peek && at.length > 0;
+    const R2 = few ? Object.assign({}, R, { docs: Object.assign({}, R.docs, Object.fromEntries(sp.map(k => [k, Object.assign({}, R.docs[k], { lines: (R.docs[k].lines || []).filter(l => at.some(p => p.doc === k && p.line === l[0])) })]))) }) : R;
+    const seen = pts.filter(p => p.doc[0] === '@' || list.includes(p.doc)), rules = !open ? '' : ruleBox(R, seen.filter(p => p.doc === '@rules').map(p => p.line), few ? at.filter(p => p.doc === '@rules').map(p => p.line) : Q.ruleIds) + (q.peek ? v13Example(R) : '');
+    const docs = list.length >= 2 ? v13Tabs(R2, list, seen, q.tab) : list.length ? docsOnly(R2, list, seen) : '';
+    return { docs: rules + docs, left: '', n: 0, own: own.length > 0 || !!q.peek }; // own: on a phone before the answers (it is the question, or asked for)
   }
   function v13TabGo(b, focus) {
     const box = b.closest('.v13-tabs'); if (!box) return;
@@ -2537,7 +2556,6 @@ window.E18_LESSON=@@E18_LESSON@@;
   document.addEventListener('click', e => {
     const b = V13 && e.target.closest && e.target.closest('[data-act="show-line"]'); if (!b) return; const el = document.getElementById(b.dataset.id); if (!el) return;
     const p = el.closest('.v13-panel'); if (p && p.hidden) { const tb = document.getElementById(p.getAttribute('aria-labelledby')); if (tb) v13TabGo(tb, false); }
-    const f = el.closest('details.v13-rfold'); if (f) f.open = true;
   }, true);
 
   // ----- goals, stakes, worked example, level -----
@@ -2549,13 +2567,16 @@ window.E18_LESSON=@@E18_LESSON@@;
   function v13NoteGoal(R) { // the goal this case completes (or half of it)
     const r = run(), G = X13.goals || [], out = [];
     G.forEach((g, n) => { if (!(g.rooms || []).includes(R.id)) return; const done = v13GoalDone(g, r);
-      out.push(`<p class="v13-goalgot${done ? '' : ' half'}${r.fx === 'note' ? ' pop' : ''}" id="v13goalgot"><span class="v13-tick" aria-hidden="true">${done ? '✓' : '½'}</span><span><b>${esc(t(done ? 'v13GoalGot' : 'v13GoalPart', n + 1))}</b>${done ? ' ' + esc(g.text) : ''}</span></p>`); });
+      out.push(`<p class="v13-goalgot${done ? '' : ' half'}${r.fx === 'note' ? ' pop' : ''}" id="v13goalgot"><span class="v13-tick" aria-hidden="true">${done ? '✓' : '½'}</span><span><b>${esc(t(done ? 'v13GoalGot' : 'v13GoalPart', n + 1))}</b></span></p>`); });
     return out.join('');
   }
+  // 26 Dec 2026: lezen, dichtdoen, doen. The intro shows the rule of the case (R.v13.regel: ['@rules' or a document, line ids]) and nothing else to study; in the
+  // puzzles the same lines are closed (Spiekblad, v13Peek). The worked example stands on that sheet, for who needs it.
+  function v13RuleLines(R) { const X = (R.v13 || {}).regel; if (!X) return []; const src = X[0] === '@rules' ? (R.rules || {}).lines : (R.docs[X[0]] || {}).lines; return (src || []).filter(l => X.slice(1).includes(l[0])); }
+  function v13Example(R) { const X = (R.v13 || {}).example || []; return X.length ? `<div class="v13-ex" id="v13ex"><p class="v13-ex-h">${esc(t('v13ExH'))}</p><ol>${X.map((x, i) => `<li${i === X.length - 1 ? ' class="so"' : ''}>${gl(x)}</li>`).join('')}</ol></div>` : ''; }
   function v13Intro(R) {
-    const X = R.v13 || {};
-    return (X.rule ? `<p class="v13-new" id="v13new"><b>${esc(t('v13New'))}</b> ${esc(X.rule)}</p>` : '') + (X.stakes ? `<p class="v13-stakes"><b>${esc(t('v13Stakes'))}</b> ${esc(X.stakes)}</p>` : '')
-      + (X.example && X.example.length ? `<div class="v13-ex" id="v13ex"><p class="v13-ex-h">${esc(t('v13ExH'))}</p><ol>${X.example.map((x, i) => `<li${i === X.example.length - 1 ? ' class="so"' : ''}>${esc(x)}</li>`).join('')}</ol></div>` : '');
+    const X = R.v13 || {}, l = v13RuleLines(R);
+    return (X.stakes ? `<p class="v13-stakes">${esc(X.stakes)}</p>` : '') + (l.length ? `<div class="v13-regel" id="v13regel"><ul>${l.map(x => `<li>${gl(x[1])}</li>`).join('')}</ul></div>` : '');
   }
   const v13Level = Q => { const n = Math.max(1, Math.min(3, Q.level || (Q.bonus ? 3 : 1))); return ` <span class="v13-lvl l${n}"><span class="sr">${esc(t('v13LvlSr'))} </span><span aria-hidden="true">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span> ${esc(t('v13Lvl')[n - 1])}</span>`; };
   // Weet je nog? for every pair (v1.2 skipped it for a pair behind). A pair more than recallLagSec behind the guide time of the previous case gets the
@@ -2634,7 +2655,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const chk = L.check && A && Z ? `<section class="card esc-wide v13-chk"><p id="v13chk">${esc(t('v13ChkLine', A.score, A.max, Z.score, Z.max))}</p>${strook}<details><summary>${esc(t('v13ChkMore'))}</summary>${xa != null || xz != null ? `<p id="xline">${esc(t('ctlLine', xa, xz))}</p>` : ''}<table class="esc-chk-t"><thead><tr><th scope="col">${t('colQ')}</th><th scope="col">${t('colRight')}</th><th scope="col">${t('colResult')}</th></tr></thead><tbody>
       <tr><th colspan="3" scope="colgroup">${t('colBefore')}</th></tr>${rows(A)}<tr><th colspan="3" scope="colgroup">${t('colAfter')}</th></tr>${rows(Z)}</tbody></table></details></section>` : '';
     const head = `<h1 class="esc-won" tabindex="-1" id="v13endh">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}`;
-    return `<div class="v13-cols"><div class="v13-col"><div class="r18-vault r18-hero v13-hero r18-${rk || 'goud'}">${rk ? '<i class="r18-glow"></i>' : ''}${head}${rankCard(r, false)}</div>${v13QDone(r) ? '' : v13QCard(r)}
+    return `<div class="v13-cols"><div class="v13-col"><div class="r18-vault r18-hero v13-hero r18-${rk || 'goud'}">${rk ? '<i class="r18-glow"></i>' : ''}${head}${rankCard(r, false)}</div>${v13QDone(r) ? v13Early(r) : v13QCard(r)}
       <p class="v13-statline" id="statfirst">${esc(t('v12FirstLine', r.first, r.done))} · ${esc(t('statHints'))}: ${r.hints}</p>${v13QDone(r) ? v13QCard(r) : ''}${v13Klas(r)}${bossWinCard()}</div><div class="v13-col">${v13Fb(r)}${chk}</div></div>`;
   }
   // The goals to tick stand with the debrief (23 Dec 2026: step 1 got the class points and must stay within 1.5 screens).
@@ -2725,28 +2746,32 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   // ----- zeker or gok -----
   const v13Ask = q => V13 && !!q && q.state === 'ask';
-  const v13Conf = (act, lock) => `<div class="row v13-conf" role="group" aria-labelledby="v13confq"><span class="v13-confq" id="v13confq">${esc(t('v13ConfQ'))}</span><button class="btn esc-go" data-act="${act}" data-conf="z" ${lock ? 'disabled' : ''}>${esc(t('v13Zeker'))}</button><button class="btn esc-go v13-gok" data-act="${act}" data-conf="g" ${lock ? 'disabled' : ''}>${esc(t('v13Gok'))}</button></div>`;
+  const v13Conf = (act, lock) => `<div class="row v13-conf" role="group" aria-labelledby="v13confq"><span class="v13-confq" id="v13confq">${esc(t('v13ConfQ'))}</span><button class="btn esc-go" data-act="${act}" data-conf="z" ${lock ? 'disabled' : ''}>${esc(t('v13Zeker'))}</button><button class="btn esc-go v13-gok" data-act="${act}" data-conf="g" ${lock ? 'disabled' : ''}>${esc(t('v13Gok'))}</button></div>${S.view === 'q' && !(v13Cf(run()).z + v13Cf(run()).g) ? `<p class="v13-new" id="v13new">${esc((L.rooms[0].v13 || {}).rule || '')}</p>` : ''}`;
   function v13Pick(v) { const q = run().q; if (!v13Ask(q)) return; q.sel = v; render(`[data-act="pick"][data-v="${CSS.escape(String(v))}"]`, true); const c = app.querySelector('.v13-conf'); if (c && c.getBoundingClientRect().bottom > innerHeight) c.scrollIntoView({ block: 'end' }); }
   function v13Answered(Q, q) { // after the state of the answer is set, before the render
     const r = run(), c = v13Cf(r), ok = q.state === 'done' && q.right;
-    if (q.tries === 1 && q.conf === 'z') { c.z++; if (ok) { c.zg++; if (!q.hint) { c.v++; q.volt = 1; } } else if (c.v > 0) { c.v--; q.volt = -1; } }
+    if (q.tries === 1 && q.conf === 'z') { c.z++; if (ok) { c.zg++; if (!q.hint && !q.peek) { c.v++; q.volt = 1; } } else if (c.v > 0) { c.v--; q.volt = -1; } }
     else if (q.tries === 1 && q.conf === 'g') { c.g++; if (ok) c.gg++; }
     if (ok && !r.cel) { r.cel = true; q.cel = true; }
     if (q.state === 'done') v13CutRoom();
   }
-  function v13Zm(Q, q) { // the line for this confident error; the general one when the lesson has none
-    const M = Q.zm || {}, f = [].concat(q.first == null ? [] : q.first).map(String); let k = '';
-    if (Q.type === 'sort') k = f.map(x => { const i = x.lastIndexOf('-'); return [x.slice(0, i), x.slice(i + 1)]; }).filter(([i, b]) => Q.correct[i] !== b).map(([i, b]) => i + ':' + b).find(x => M[x]) || '';
-    else k = f.filter(x => !(Array.isArray(Q.correct) ? Q.correct : [Q.correct]).includes(x)).find(x => M[x]) || '';
-    return M[k] || t('v13ZmAll');
+  // The reason belongs to the wrong answer the pair chose (Q.why: option id, 'item:bucket' of a sort, a line that was no error, or '-line' for an error it
+  // missed). One reason, the first one, so the rest of the puzzle stays theirs. Recall, phone call, spoedzaken, wachtrij and eindbaas do the same with `why`.
+  const v13Low = x => String(x || '').replace(/^./, c => c.toUpperCase());
+  function v13Why1(Q, v) {
+    const M = Q.why || {}, f = [].concat(v == null ? [] : v).map(String); let k = '';
+    if (Q.type === 'sort') k = Q.items.map(([i]) => f.map(x => [x.slice(0, x.lastIndexOf('-')), x.slice(x.lastIndexOf('-') + 1)]).find(p => p[0] === i)).filter(p => p && Q.correct[p[0]] !== p[1]).map(p => p[0] + ':' + p[1]).find(x => M[x]) || '';
+    else if (Q.type === 'spot') k = f.filter(x => !Q.correct.includes(x)).find(x => M[x]) || Q.correct.filter(x => !f.includes(x)).map(x => '-' + x).find(x => M[x]) || '';
+    else k = f.find(x => x !== String(Q.correct) && M[x]) || '';
+    return M[k] || '';
   }
+  const v13WhyP = (Q, v, conf) => { const x = v13Why1(Q, v); return x ? `<p class="v13-zm" id="v13zm">${conf === 'z' ? esc(t('v13WasSure')) + ' ' + gl(x) : gl(v13Low(x))}</p>` : ''; };
   const BOLT = '<svg class="v13-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L5 13.5h5.6L9.5 22 19 9.8h-6z"/></svg>';
   function v13FbExtra(Q, q) {
     return (q.cel ? `<p class="v13-cel"><b>${esc(t('v13FirstH'))}</b> ${esc(t('v13FirstT'))}</p>` : '') + (q.volt === 1 ? `<p class="v13-volt" id="v13volt">${BOLT}${esc(t('v13Volt'))}</p>` : '')
-      + (q.conf === 'z' && (q.tries > 1 || !q.right) ? `<p class="v13-zm" id="v13zm">${esc(v13Zm(Q, q))}</p>` : '') + (q.conf === 'g' && q.right && q.tries === 1 ? `<p class="v13-zm ok" id="v13zm">${esc(t('v13GokOk'))}</p>` : '');
+      + (q.conf === 'g' && q.right && q.tries === 1 ? `<p class="v13-zm ok" id="v13zm">${esc(t('v13GokOk'))}</p>` : '');
   }
-  const v13Nudge = q => (q.conf ? `<p class="v13-znudge">${esc(t(q.conf === 'z' ? 'v13ZNudge' : 'v13GNudge'))}</p>` : '')
-    + (q.joker ? `<p class="v13-jk on" id="v13jk" tabindex="-1">${esc(t('v13JokerOn'))}</p>` : !run().jokerUsed && v13JokerOn(run()) ? `<div class="v13-jk"><button class="btn small" data-act="joker" id="jokerbtn">${JOKER}${esc(t('v13Joker'))}</button><small>${esc(t('v13JokerSub'))}</small></div>` : '');
+  const v13Nudge = q => (q.joker ? `<p class="v13-jk on" id="v13jk" tabindex="-1">${esc(t('v13JokerOn'))}</p>` : !run().jokerUsed && v13JokerOn(run()) ? `<div class="v13-jk"><button class="btn small" data-act="joker" id="jokerbtn">${JOKER}${esc(t('v13Joker'))}</button><small>${esc(t('v13JokerSub'))}</small></div>` : '');
   const JOKER = '<svg class="v13-jkc" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M12 7.4l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z"/></svg>';
   const v13JokerOn = r => r.ri >= Number(X13.jokerFrom || 0); // the joker comes with the case that explains it
   const v13JokerChip = r => r.jokerUsed || !v13JokerOn(r) ? '' : `<span class="v13-jchip">${JOKER}${esc(t('v13JokerChip'))}</span>`;
@@ -2779,7 +2804,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), R = room(), C = v13CallOf(R), a = (r.calls || {})[R.id], ok = a === C.correct, done = a && a !== 'ask', src = (C.sources || []).map(srcLink).filter(Boolean).join('; '), fx = r.fx === 'q' ? ' v12-enter' : ''; r.fx = '';
     return hud() + `<div class="esc-stage nodocs${fx}"><section class="esc-a card v13-call"><div class="v13-callh"><span class="v13-ph${done ? '' : ' ring'}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3l3 4.2-1.9 2.2c1.2 2.7 3.2 4.7 5.9 5.9l2.2-1.9 4.2 3-1 4c-9 .9-17.3-7.4-16.4-16.4z"/></svg></span><div><p class="eyebrow">${esc(t('v13CallK', C.zaak))}</p><h2 tabindex="-1" id="callh">${esc(t('v13CallH', C.who))}</h2><p class="note">${esc(C.sub || '')}</p></div></div>
       <p class="v13-say">${esc(C.say)}</p><div class="esc-cards" role="group" aria-label="${t('answers')}">${ordered({ id: 'call-' + R.id, options: C.options }).map(([id, x]) => `<button class="esc-card${done && id === C.correct ? ' v13-good' : ''}${done && id === a && !ok ? ' tried' : ''}" data-act="call" data-v="${esc(id)}" ${done ? 'disabled' : ''}><span class="esc-card-t">${esc(x)}</span></button>`).join('')}</div>
-      ${done ? `<div class="v12-recall-fb${ok ? ' ok' : ''}" id="callfb" tabindex="-1"><p><b>${esc(ok ? t('v13CallOk') : t('v13CallNo'))}</b> ${esc(C.fix)}</p></div>${src ? `<details class="esc-src v12-src"><summary>${t('v12Sources', C.sources.length)}</summary><p>${src}</p></details>` : ''}<div class="row"><button class="btn esc-go" data-act="call-next" id="callnext">${esc(t('v13CallNext'))}</button></div>` : ''}</section></div>`;
+      ${done ? `<div class="v12-recall-fb${ok ? ' ok' : ''}" id="callfb" tabindex="-1"><p><b>${esc(ok ? t('v13CallOk') : t('v13CallNo'))}</b> ${esc(!ok && C.why && C.why[a] ? v13Low(C.why[a]) : C.fix)}</p></div>${src ? `<details class="esc-src v12-src"><summary>${t('v12Sources', C.sources.length)}</summary><p>${src}</p></details>` : ''}<div class="row"><button class="btn esc-go" data-act="call-next" id="callnext">${esc(t('v13CallNext'))}</button></div>` : ''}</section></div>`;
   }
 
   // ----- swipe cards and the time line inside the cases (the forms of the eindbaas; the answer keeps the shape of a sort) -----
@@ -2819,7 +2844,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const src = (it.sources || []).map(srcLink).filter(Boolean).join('; ');
     return top + `${sp.i === 0 && !A ? `<p>${esc(X.lead)}</p>` : ''}<p class="esc-situ">${esc(it.situ)}</p><h1 class="esc-prompt" id="spoedh" tabindex="-1">${esc(it.q)}</h1>
       <div class="esc-cards" role="group" aria-label="${t('answers')}">${ordered(it).map(([id, x]) => `<button class="esc-card${A && id === it.correct ? ' v13-good' : ''}${A && id === A.v && !A.ok ? ' tried' : ''}${!A && sp.sel === id ? ' sel' : ''}" data-act="spoed-pick" data-v="${esc(id)}" aria-pressed="${A ? A.v === id : sp.sel === id}" ${A ? 'disabled' : ''}><span class="esc-card-t">${esc(x)}</span></button>`).join('')}</div>
-      ${A ? `<div class="v12-recall-fb${A.ok ? ' ok' : ''}" id="spoedfb" tabindex="-1"><p><b>${esc(t(A.ok ? (A.c === 'z' ? 'v13SpVolt' : 'v13SpOk') : (A.c === 'z' ? 'v13SpZNo' : 'v13SpNo')))}</b> ${esc(it.why)}</p></div>${src ? `<details class="esc-src v12-src"><summary>${t('v12Sources', it.sources.length)}</summary><p>${src}</p></details>` : ''}<div class="row"><button class="btn esc-go" data-act="spoed-next" id="spoednext">${esc(sp.i + 1 < n ? t('v13SpNext') : t('v13SpLast'))}</button></div>`
+      ${A ? `<div class="v12-recall-fb${A.ok ? ' ok' : ''}" id="spoedfb" tabindex="-1"><p><b>${esc(t(A.ok ? (A.c === 'z' ? 'v13SpVolt' : 'v13SpOk') : 'v13SpNo'))}</b> ${A.ok || !(it.whyWrong || {})[A.v] ? gl(it.why) : (A.c === 'z' ? esc(t('v13WasSure')) + ' ' + gl(it.whyWrong[A.v]) : gl(v13Low(it.whyWrong[A.v])))}</p></div>${src ? `<details class="esc-src v12-src"><summary>${t('v12Sources', it.sources.length)}</summary><p>${src}</p></details>` : ''}<div class="row"><button class="btn esc-go" data-act="spoed-next" id="spoednext">${esc(sp.i + 1 < n ? t('v13SpNext') : t('v13SpLast'))}</button></div>`
         : sp.sel ? v13Conf('spoed-ok', false) : ''}</section>`;
   }
   function v13SpoedOk(c) { const r = run(), sp = r.spoed, it = X13.spoed.items[sp.i]; if (!it || !sp.sel || sp.a[sp.i]) return; const ok = sp.sel === it.correct, k = v13Cf(r); sp.a[sp.i] = { v: sp.sel, c, ok };
@@ -2828,8 +2853,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   app.addEventListener('click', e => { // before the lesson's own click handler (added later): which button closed the first answer
     const b = V13 && e.target.closest && e.target.closest('[data-act]'); if (!b || b.disabled || !S.run) return; const a = b.dataset.act, v = b.dataset.v, r = run();
     if (b.dataset.conf && S.view === 'q' && v13Ask(r.q)) r.q.conf = b.dataset.conf === 'z' ? 'z' : 'g';
-    if (a === 'single-ok' && S.view === 'q' && v13Ask(r.q) && r.q.sel) answer(r.q.sel);
-    else if ((a === 'to-docs' || a === 'show-line') && S.view === 'q' && r.q) { r.q.docsOpen = true; const s = app.querySelector('.esc-qv'); if (s) s.classList.remove('v13-fold'); }
+    if (a === 'peek' && S.view === 'q' && v13Ask(r.q) && !r.q.peek) { r.q.peek = true; render('#qdocs', true); inView('#qdocs'); }
+    else if (a === 'single-ok' && S.view === 'q' && v13Ask(r.q) && r.q.sel) answer(r.q.sel);
     else if (a === 'veeg') v13Swipe(v);
     else if (a === 'zl-pick' || a === 'zl-put') v13Line(a === 'zl-put' ? 'put' : 'pick', v);
     else if (a === 'joker' && S.view === 'q' && r.q && r.q.state === 'retry' && !r.jokerUsed) { r.jokerUsed = true; r.q.joker = true; v13Snd('unlock'); render('#v13jk', true); }
@@ -2863,15 +2888,18 @@ window.E18_LESSON=@@E18_LESSON@@;
       const fits = g[3].includes(dip[0]), late = dt[1][0] > D[2][0] || (dt[1][0] === D[2][0] && dt[1][1] > D[2][1]), a = !fits ? 'om' : late ? 'laat' : g[2]; it = { who: pick(X.names), dip: dip[0], dt: dt[0], dipT: dip[1], goal: g[1], end: g[2], a };
       if (a === want && (!prev || it.who !== prev.who)) break; }
     return it; }
-  const v13QWhy = it => { const W = X13.queue.why || {}; return it.a === 'om' ? (W.om || {})[it.dip] || '' : W[it.end] || ''; };
+  const v13QWhy = (it, v) => { const W = X13.queue.why || {}, D = ((X13.transfer || {}).dates || []).find(x => x[0] === it.end) || ['', '']; if (it.a === 'om') return (W.om || {})[it.dip] || '';
+    return v != null && v !== it.a && it.a === 'laat' ? t('v13QLate', it.dt, D[1]) : v === 'laat' && it.a !== 'laat' ? t('v13QEarly', it.dt, D[1]) : v === 'om' && it.a !== 'om' ? t('v13QFits') : W[it.end] || ''; };
   function v13QOpenGo() { const r = run(); r.wr = Object.assign({ best: 0, n: 0, ok: 0 }, r.wr, { on: true, row: 0, last: null, it: v13QMake() }); render('#v13qh'); }
-  function v13QAns(v) { const r = run(), w = r.wr; if (!w || !w.on || !w.it || w.hold) return; const ok = w.it.a === v; w.n++; w.last = { ok, why: v13QWhy(w.it) }; v13Snd(ok ? 'right' : 'wrong');
+  function v13QAns(v) { const r = run(), w = r.wr; if (!w || !w.on || !w.it || w.hold) return; const ok = w.it.a === v; w.n++; w.last = { ok, why: v13QWhy(w.it, v) }; v13Snd(ok ? 'right' : 'wrong');
     if (ok) { w.ok++; w.row++; w.best = Math.max(w.best, w.row); w.it = v13QMake(w.it); } else { w.row = 0; w.hold = true; w.last.v = v; } render(ok ? '#v13qh' : '#v13qnext', true); inView('.v13-q'); }
   const v13QRank = n => { let k = ''; (X13.queue.ranks || []).forEach(([m, x]) => { if (n >= m) k = x; }); return k; };
   // Every pair that is done before the queue closes first helps three (about a minute); after that the row goes on for who still has time.
   const v13QFirst = () => Number((X13.queue || {}).first || 3), v13QDone = r => !!r.wr && r.wr.n >= v13QFirst();
   const v13QCard = r => { if (!v13QOpen()) return ''; const X = X13.queue, three = !v13QDone(r);
     return `<section class="card esc-wide v13-qc" id="v13qc" aria-labelledby="v13qch"><h2 class="h3" id="v13qch">${esc(three ? X.h3 : X.h)}</h2><p>${esc(three ? X.lead3 : X.lead)}${r.wr && r.wr.best ? ' <b>' + esc(t('v13QBest', r.wr.best, v13QRank(r.wr.best))) + '</b>' : ''}</p><div class="row"><button type="button" class="btn${three ? ' esc-go' : ''}" data-v13q="open" id="v13qgo">${esc(three ? X.go3 : X.go)}</button></div></section>`; };
+  // A pair that is done long before the debrief: the pupil on the left starts Doe het nu (the real step). In the class part the pupil on the right then has more time.
+  const v13Early = r => v13QDone(r) && elapsed() < (LIMIT_MIN + 4) * 60 - Number(X13.vroegSec || 1e9) ? `<section class="card esc-wide v13-early" id="v13early"><p><b>${esc(t('v13EarlyH'))}</b> ${esc(t('v13EarlyT'))}</p><div class="row"><button type="button" class="btn esc-go" data-v13end="3" id="v13earlygo">${esc(t('v13EarlyGo'))}</button></div></section>` : '';
   function v13QView(r) { const X = X13.queue, w = r.wr, it = w.it, nx = (X.ranks || []).find(([m]) => w.best < m), src = (X.sources || []).map(srcLink).filter(Boolean).join('; ');
     const res = w.last ? `<div class="v12-recall-fb${w.last.ok ? ' ok' : ''}" id="v13qfb" role="status"><p><b>${esc(t(w.last.ok ? 'v13SpOk' : 'v13SpNo'))}</b> ${esc(w.last.why)}</p></div>` : '';
     const i = w.hold ? w.n : w.n + 1, of = i <= v13QFirst() ? ' · ' + t('v13QOf', i, v13QFirst()) : '';
@@ -3167,7 +3195,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<section class="esc-rank r18-${rk}${anim ? ' anim' : ''}" id="rankcard" aria-labelledby="rankh"><p class="esc-rank-top"><span class="mark" aria-hidden="true">18</span>${esc(r.stopped ? 'Escape 18' : t('accRankKicker'))}</p>
       <h2 class="esc-rank-title" id="rankh">${esc(L.title)}</h2><div class="r18-award" aria-hidden="true"><i class="r18-rays"></i><div class="r18-medal">${medalSvg()}<b><i></i></b></div></div><p class="r18-rk" id="rankname"><span class="sr">${t('accRankH')}: </span>${esc(t('accRank')[rk])}</p>
       <p class="esc-rank-line" id="rankline"><span class="r18-cnt" aria-hidden="true"></span><span class="r18-n">${V12 ? fmtPts(pts) : r.first}</span>${esc(t(r.stopped ? 'accRankLineStop' : 'accRankLine', pts, r.done).slice(String(V12 ? fmtPts(pts) : r.first).length))}</p><p class="esc-rank-stars" aria-hidden="true">${stars}</p>
-      ${r.stopped ? '' : `<p class="esc-rank-key">${esc(t('accRankKey', rankMin(ACC.gold || 0.9), rankMin(ACC.silver || 0.75), r))}</p>`}</section>`;
+      ${r.stopped || V13 ? '' : `<p class="esc-rank-key">${esc(t('accRankKey', rankMin(ACC.gold || 0.9), rankMin(ACC.silver || 0.75), r))}</p>`}</section>`;
   }
   const timeUpHtml = () => `<div class="esc-timeup" role="status" id="timeup"><p><b>${t('timeUp')}</b> ${t('timeUpText')}</p><button class="btn" data-act="we-stop">${t('weStop')}</button></div>`;
   // Always under the escape views: the teacher may stop the escape before the escape time is up.
@@ -3175,7 +3203,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const stopEarly = () => !run().timeUp && elapsed() < (LIMIT_MIN - 5) * 60;
   const stopBar = () => run().stopAsk
     ? `<div class="esc-stopbar esc-stopask" role="group" aria-labelledby="westopq"><p id="westopq">${t('weStopSure')}</p><button class="btn small" data-act="we-stop-yes" id="westopyes">${t('weStopYes')}</button><button class="btn ghost small" data-act="we-stop-no" id="westopno">${t('weStopNo')}</button></div>`
-    : `<div class="esc-stopbar"><p>${t('weStopAsk')}</p><button class="btn ghost small" data-act="we-stop" data-bar="1" id="westop">${t('weStop')}</button></div>`;
+    : `<div class="esc-stopbar">${V13 ? '' : `<p>${t('weStopAsk')}</p>`}<button class="btn ghost small" data-act="we-stop" data-bar="1" id="westop">${t('weStop')}</button></div>`;
 
   // ----- pupil views -----
   // Start screen (stem G4 E6): Start is in the first screen at 1366 x 768 and 360 x 740. From 701 px "Zo werkt het" and the start card sit side by side;
@@ -3190,8 +3218,8 @@ window.E18_LESSON=@@E18_LESSON@@;
       <div class="row"><button class="btn esc-go" data-act="resume" id="resumego">${t('resumeGo')}</button><button class="btn ghost" data-act="resume-no" id="resumeno">${t('resumeNo')}</button></div></section>` : '';
     return `<header class="top">${brand()}<div class="row">${langSwitch()}${teacherRoute() ? `<button class="btn ghost small" data-act="teacher">${t('forTeacher')}</button>` : ''}</div></header>${nt}${resume}
       <section class="esc-intro"><div class="esc-intro-l"><p class="eyebrow">${t('eyebrowStart', L.rooms.length, esc(L.minutes))}</p><h1 class="esc-title${String(L.title).length > 28 ? ' long' : ''}" tabindex="-1">${esc(L.title)}</h1><p class="esc-lead">${esc(L.lead)}</p></div>
-      <ol class="esc-map" aria-label="${t('roomsList')}">${map}<li><span class="esc-mapn" aria-hidden="true">#</span><span>${t('lockItem', lockCode().length)}</span></li></ol></section>
-      <div class="esc-startrow"><section class="card esc-rules">${V13 ? v13Goals('start') : ''}<h2 class="h3">${t('howTitle')}</h2><ul>${(ACC ? t('accRules', READ_S) : t('rules')).concat(L.rulesExtra || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="esc-fic">${esc(L.fictional)}</p></section>
+      ${V13 ? '' : `<ol class="esc-map" aria-label="${t('roomsList')}">${map}<li><span class="esc-mapn" aria-hidden="true">#</span><span>${t('lockItem', lockCode().length)}</span></li></ol>`}</section>
+      <div class="esc-startrow"><section class="card esc-rules">${V13 ? `<details class="v13-how"><summary>${t('howTitle')}</summary>` : `<h2 class="h3">${t('howTitle')}</h2>`}<ul>${(ACC ? t('accRules', READ_S) : t('rules')).concat(L.rulesExtra || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${V13 ? '</details><details class="v13-how"><summary>' + t('v13About') + '</summary>' + v13Goals('start') : ''}<p class="esc-fic">${esc(L.fictional)}</p>${V13 ? '</details>' : ''}</section>
       <form class="card esc-startf" data-form="start" novalidate>${klas}${consent}<div class="row"><button class="btn esc-go big" type="submit">${t('start')}</button></div></form></div>${teacherRoute() ? '' : `<p class="esc-thint" id="thint">${t('teacherHint')}</p>`}`;
   }
 
@@ -3216,19 +3244,19 @@ window.E18_LESSON=@@E18_LESSON@@;
   function v12RecallAsk(R) {
     const rc = R.recall, fx = run().fx === 'intro' ? ' v12-enter' : '', prog = v12Prog(run().ri); run().fx = '';
     return hud() + `<div class="esc-stage nodocs${fx}"><section class="esc-a card v12-recall"><p class="eyebrow">${t('roomN', run().ri + 1)}</p>${prog}<h2 tabindex="-1" id="rt">${t('v12RecallH')}</h2><p class="v12-recall-sub">${t('v12RecallSub')}</p>
-      <p class="v12-recall-q" id="rcq">${esc(V13 ? v13RecallQ(rc) : rc.q)}</p><div class="esc-cards v12-recall-o" role="group" aria-labelledby="rcq">${(V13 ? v13RecallOpts(rc) : rc.options).map(([id, x]) => `<button class="esc-card" data-act="recall" data-v="${esc(id)}"><span class="esc-card-t">${esc(x)}</span></button>`).join('')}</div></section></div>`;
+      <p class="v12-recall-q" id="rcq">${esc(V13 ? v13RecallQ(rc) : rc.q)}</p><div class="esc-cards v12-recall-o" role="group" aria-labelledby="rcq">${(V13 ? v13RecallOpts(rc) : rc.options).map(([id, x]) => run().rcWait ? `<button class="esc-card${v13RecallOk(rc, id) ? ' v13-good' : id === run().rcq ? ' tried' : ''}" disabled><span class="esc-card-t">${esc(x)}</span></button>` : `<button class="esc-card" data-act="recall" data-v="${esc(id)}"><span class="esc-card-t">${esc(x)}</span></button>`).join('')}</div>${run().rcWait ? v12RecallDone(R) + `<div class="row"><button class="btn esc-go" data-act="recall-next" id="rcnext">${esc(t('v13RcNext'))}</button></div>` : ''}</section></div>`;
   }
   function v12RecallDone(R) {
     const rc = R.recall, a = run().rcq; if (!rc || !a || a === 'ask') return '';
     const ok = V13 ? v13RecallOk(rc, a) : a === rc.correct, right = V13 ? v13RecallRight(rc) : (rc.options.find(o => o[0] === rc.correct) || [, ''])[1];
-    return `<div class="v12-recall-fb${ok ? ' ok' : ''}" id="rcfb" tabindex="-1"><p><b>${t('v12RecallH')}</b> ${ok ? t('v12RecallOk') : `${t('v12RecallNo')} ${esc(right)}.`}</p><p>${esc(rc.fix)}</p></div>`;
+    return `<div class="v12-recall-fb${ok ? ' ok' : ''}" id="rcfb" tabindex="-1"><p>${V13 ? '' : `<b>${t('v12RecallH')}</b> `}${ok ? t('v12RecallOk') : V13 ? `<b>${esc(t('v13CallNo'))}</b>` : `${t('v12RecallNo')} ${esc(right)}.`}</p>${V13 && ok ? '' : `<p>${esc(V13 && rc.why && rc.why[a] ? v13Low(rc.why[a]) : rc.fix)}</p>`}</div>`;
   }
   function viewRoomIntro() {
-    const R = room(); let P = stageParts(R, null, null); if (V13) P = v13Stage(R, null, [], false, P);
-    if (V12 && run().rcq === 'ask' && R.recall) return v12RecallAsk(R);
+    const R = room(), P = V13 ? v13Stage(R, null, []) : stageParts(R, null, null);
+    if (V12 && (run().rcq === 'ask' || run().rcWait) && R.recall) return v12RecallAsk(R);
     const fx = V12 && run().fx === 'intro' ? ' v12-enter' : '', rd = V12 ? v12Reader(run().ri) : null;
-    const html = hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}${fx}"><section class="esc-a card">${V12 && R.recall ? v12RecallDone(R) : ''}<p class="eyebrow">${t('roomN', run().ri + 1)}</p>${V12 ? v12Prog(run().ri) : ''}<h2 tabindex="-1" id="rt">${esc(R.title)}</h2><p class="esc-cluetext">${esc(R.intro)}</p>${V13 && v13Short(R) ? `<p class="v13-shortl" id="v13short">${esc(t('v13ShortL'))}</p>` : ''}${V13 ? v13Intro(R) : ''}<p class="esc-swap"><b>${V12 ? (run().ri === 0 ? t('v12Roles1') : t('v12Swap', rd[0], rd[1])) : t('swap')}</b></p></section>
-      ${P.docs ? `<div class="esc-docs">${P.docs}</div>` : ''}<div class="esc-b">${P.left}<div class="row"><button class="btn esc-go" data-act="go-q">${t('firstQ')}</button></div></div></div>`;
+    const html = hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}${fx}"><section class="esc-a card">${V12 && R.recall && !(V13 && !v13RecallOk(R.recall, run().rcq)) ? v12RecallDone(R) : ''}${V13 ? '' : `<p class="eyebrow">${t('roomN', run().ri + 1)}</p>`}${V12 ? v12Prog(run().ri) : ''}<h2 tabindex="-1" id="rt">${esc(V13 ? t('v13RuleH') : R.title)}</h2>${V13 ? '' : `<p class="esc-cluetext">${esc(R.intro)}</p>`}${V13 && v13Short(R) ? `<p class="v13-shortl" id="v13short">${esc(t('v13ShortL'))}</p>` : ''}${V13 ? v13Intro(R) : ''}<p class="esc-swap"><b>${V12 ? (run().ri === 0 ? t('v12Roles1') : t('v12Swap', rd[0], rd[1])) : t('swap')}</b></p></section>
+      ${P.docs ? `<div class="esc-docs">${P.docs}</div>` : ''}<div class="esc-b">${P.left}<div class="row"><button class="btn esc-go" data-act="go-q">${t(V13 ? 'v13RuleGo' : 'firstQ')}</button></div></div></div>`;
     if (V12) run().fx = ''; // the entry animation plays once, not on a later render of the same screen
     return html;
   }
@@ -3245,9 +3273,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   // readOpen(), so focus and scroll stay. The status line is a polite live region: "Lees eerst de regel ...", then "Kies nu opnieuw."
   let readT = 0, readIv = 0;
   const readReady = q => !ACC || !q || q.state !== 'retry' || now() - (q.readAt || 0) >= READ_MS;
-  const hintOf = q => ACC ? !!(q.hint || q.spot) : q.hint; // B2: "Toon waar het staat" after a wrong answer counts as a hint in the answer event
+  const hintOf = q => ACC ? !!(q.hint || q.spot || q.peek) : q.hint; // B2: "Toon waar het staat" after a wrong answer counts as a hint in the answer event
   const accNudge = (Q, q, point, showBtn) => { const ready = readReady(q);
-    return `<div class="esc-nudge" id="nudge" tabindex="-1" data-read="${ready ? 'ok' : 'wait'}"><p><b>${t('notGood')}</b> ${V12 && q.tally ? `<span class="v12-tally">${esc(q.tally)}</span> ` : ''}${esc(Q.retry)}</p>${V12 && Q.consequence ? `<p class="v12-cons"><b>${t('v12Cons')}</b> ${esc(Q.consequence)}</p>` : ''}`
+    return `<div class="esc-nudge" id="nudge" tabindex="-1" data-read="${ready ? 'ok' : 'wait'}"><p><b>${t('notGood')}</b> ${V12 && q.tally ? `<span class="v12-tally">${esc(q.tally)}</span> ` : ''}${V13 && v13Why1(Q, q.last) ? '' : esc(Q.retry)}</p>${V13 ? v13WhyP(Q, q.last, q.conf) : V12 && Q.consequence ? `<p class="v12-cons"><b>${t('v12Cons')}</b> ${esc(Q.consequence)}</p>` : ''}`
       + `<div class="r18-read${ready ? ' ok' : ''}"><span class="r18-ring" aria-hidden="true">${ready ? '' : '<span class="esc-readbar"><i></i><i></i></span><b id="readsec"></b>'}</span><p class="esc-readwait" id="readwait" role="status" aria-live="polite">${ready ? t('accReadGo') : esc(t('accRead', READ_S))}</p></div>`
       + (point ? `<div class="row esc-spotrow"><button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>${q.spot ? '' : `<small>${t(v12Kind(Q) ? 'v12ShowCost' : 'accSpotCost')}</small>`}</div>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : '') + (V13 ? v13Nudge(q) : '') + '</div>'; };
   function readOpen() {
@@ -3268,7 +3296,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   const gateReady = q => (q.spotSeen || q.noSpot) && now() - (q.gateAt || 0) >= GATE_MS;
   const gateNudge = (Q, q, point, showBtn) => { if (!point) q.noSpot = true; const ready = gateReady(q);
-    return `<div class="esc-nudge" id="nudge" tabindex="-1"><p><b>${t('notGood')}</b> ${point ? t('gateLead') : t('gateNoSpot')}</p>${point ? `<button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>` : ''}`
+    return `<div class="esc-nudge" id="nudge" tabindex="-1"><p><b>${t('notGood')}</b> ${point ? t('gateLead') : t('gateNoSpot')}</p>${V13 ? v13WhyP(Q, q.last, '') : ''}${point ? `<button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>` : ''}`
       + `<div class="row"><button class="btn esc-go" data-act="reveal" id="reveal" ${ready ? '' : 'disabled'}>${ready ? t('gateShow') : (point && !q.spotSeen) ? t('gateFirst') : t('gateWait')}</button></div></div>`; };
   function gateTick() {
     clearTimeout(gateT); const q = S.run && S.run.q; if (S.view !== 'q' || !q || q.state !== 'gate') return;
@@ -3284,8 +3312,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     const pts = (q.state === 'retry' || q.state === 'gate') ? pointsOf(Q.pointTo) : [];
     // v1.2 sort and spot (review 18 Dec 2026, MOET 1): from 861 px the rule box heads the document column, next to the question, so the rules, all rows
     // and Controleer fit on a Chromebook screen; below 861 px it comes right before the answers (the documents follow them there).
-    const rulesTop = v12Kind(Q) && !!(window.matchMedia && window.matchMedia('(min-width:861px)').matches) && !!rulesFor(R, pts);
-    let P = rulesTop ? { docs: rulesFor(R, pts, Q) + docsOnly(R, Q.docs, pts), left: '', n: docKeys(R, Q.docs, pts).length } : stageParts(R, Q.docs, pts, Q); if (V13) P = v13Stage(R, Q, pts, rulesTop, P); const docs = P.docs;
+    const rulesTop = !V13 && v12Kind(Q) && !!(window.matchMedia && window.matchMedia('(min-width:861px)').matches) && !!rulesFor(R, pts);
+    const P = V13 ? v13Stage(R, Q, pts) : rulesTop ? { docs: rulesFor(R, pts, Q) + docsOnly(R, Q.docs, pts), left: '', n: docKeys(R, Q.docs, pts).length } : stageParts(R, Q.docs, pts, Q), docs = P.docs;
     const lock = q.state === 'gate' || !readReady(q); // the gate (two wrong answers) or the read time (v1.1, one wrong answer)
     const situP = pts.find(p => p.doc === '@situ'), introP = pts.find(p => p.doc === '@intro');
     // The "Toon waar het staat" button (one label for every pointer) only when its first target is really on this screen (see pointCheck after render).
@@ -3298,12 +3326,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     const jump = P.n ? `<div class="esc-jump"><button class="btn ghost small" data-act="to-docs" id="todocs">${t('toDocs', P.n)}</button></div>` : '';
     let b = '';
     if (q.state === 'done') {
-      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${ACC && q.right && (q.tries > 1 || q.hint) ? '<svg class="r18-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.6 3.6 7.2-7.4"/></svg>' : ''}${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint ? `<p class="esc-star-got" id="stargot">${V12 ? BURST : ''}${starTxt} ${t('accStarGot')}</p>` : V12 && q.halfStar ? `<p class="esc-star-got half" id="stargot">${BURST}${halfTxt} ${t('v12HalfGot')}</p>` : V13 && q.jstar ? `<p class="esc-star-got" id="stargot">${BURST}${starTxt} ${esc(t('v13JokerGot'))}</p>` : ''}${V13 ? v13FbExtra(Q, q) : ''}
-        ${q.right || v12Kind(Q) ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}${v12Kind(Q) && (q.tries > 1 || !q.right) ? v12Result(Q, q) : ''}${V12 && Q.after ? v12After(Q) : ''}<p class="esc-explain">${esc(Q.explain)}</p>${V12 ? v12Src(Q) : srcLine(Q)}
+      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${ACC && q.right && (q.tries > 1 || q.hint) ? '<svg class="r18-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.6 3.6 7.2-7.4"/></svg>' : ''}${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint && !q.peek ? `<p class="esc-star-got" id="stargot">${V12 ? BURST : ''}${starTxt} ${t('accStarGot')}</p>` : V12 && q.halfStar ? `<p class="esc-star-got half" id="stargot">${BURST}${halfTxt} ${t('v12HalfGot')}</p>` : V13 && q.jstar ? `<p class="esc-star-got" id="stargot">${BURST}${starTxt} ${esc(t('v13JokerGot'))}</p>` : ''}${V13 ? v13FbExtra(Q, q) : ''}
+        ${q.right || v12Kind(Q) ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}${v12Kind(Q) && (q.tries > 1 || !q.right) ? v12Result(Q, q) : ''}${V12 && Q.after ? v12After(Q) : ''}<p class="esc-explain">${gl(Q.explain)}</p>${V12 ? v12Src(Q) : srcLine(Q)}
         ${V13 && last && !Q.bonus && v13WhyOf(R) ? v13Why(R) : `<div class="row"><button class="btn esc-go" data-act="next-q">${V12 && Q.bonus ? t('v12BonusBack') : last ? t('toDigit') : t('nextQ')}</button></div>`}</section>`;
     } else {
       const nudge = q.state === 'gate' ? gateNudge(Q, q, point, showBtn) : q.state === 'retry' && ACC ? accNudge(Q, q, point, showBtn) : q.state === 'retry' ? `<div class="esc-nudge" id="nudge" tabindex="-1"><p><b>${t('notGood')}</b> ${esc(Q.retry)}</p>${point ? `<button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : ''}</div>` : '';
-      const hint = q.hint ? `<p class="esc-hint" id="hint" tabindex="-1"><b>${t('hint')}</b> ${esc(Q.hint)}</p>` : `<div class="row"><button class="btn ghost" data-act="hint">${t('hintBtn')}</button></div>${ACC && q.tries === 0 ? `<p class="note esc-hintcost">${t('accHintCost')}</p>` : ''}`;
+      const hint = q.hint ? `<p class="esc-hint" id="hint" tabindex="-1"><b>${t('hint')}</b> ${esc(Q.hint)}</p>` : V13 ? '' : `<div class="row"><button class="btn ghost" data-act="hint">${t('hintBtn')}</button></div>${ACC && q.tries === 0 ? `<p class="note esc-hintcost">${t('accHintCost')}</p>` : ''}`;
+      const peek = !V13 ? '' : `<div class="row v13-help">${q.hint ? '' : `<button class="btn ghost" data-act="hint">${t('hintBtn')}${q.tries === 0 ? ` <small>${esc(t('v13HintCost'))}</small>` : ''}</button>`}${v13PeekHas(R, Q) && !v13PeekOpen(q) ? `<button class="btn ghost" data-act="peek" id="v13peek">${esc(t('v13Peek'))} <small>${esc(t('v13PeekCost'))}</small></button>` : ''}</div>`;
       let ans = '';
       if (Q.type === 'single') ans = `<div class="esc-cards" role="group" aria-label="${t('answers')}">` + ordered(Q).map(([id, x]) => { const tried = q.tried.includes(id);
         return `<button class="esc-card${tried ? ' tried' : ''}" data-act="pick" data-v="${esc(id)}" ${v13Ask(q) ? `aria-pressed="${q.sel === id}" ` : ''}${tried ? 'disabled' : lock ? 'aria-disabled="true"' : ''}><span class="esc-card-t">${tried ? `<span class="sr">${t('tried')}</span>` : ''}${esc(x)}</span></button>`; }).join('') + '</div>' + (v13Ask(q) && q.sel ? v13Conf('single-ok', lock) : '');
@@ -3314,10 +3343,10 @@ window.E18_LESSON=@@E18_LESSON@@;
       if (Q.type === 'spot') ans = v12Spot(Q, q, lock);
       // The nudge goes under the answers (sfmbo G4 E3): a wrong tap never moves the options down, so a second tap on the same spot lands on an option.
       // v1.2 (review 18 Dec 2026, MOET 1): in a sort or spot puzzle the rule box comes before the answers, so the rules and Controleer are both in view.
-      b = (v12Kind(Q) ? P.left : '') + ans + nudge + hint;
+      b = (v12Kind(Q) ? P.left : '') + ans + nudge + hint + peek;
     }
     const qfx = V12 && run().fx === 'q' ? ' v12-enter' : ''; if (V12) run().fx = '';
-    const html = hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}${qfx}${V13 && P.n && !q.docsOpen && (q.state === 'ask' || q.state === 'done') ? ' v13-fold' : ''}"><section class="esc-a"><p class="eyebrow">${V12 && Q.bonus ? `<span class="v12-bonustag">${t('v12Bonus')}</span>` : t('qOf', run().qi + 1, V12 ? stdQs(R).length : R.questions.length)}${V13 ? v13Level(Q) : ''}</p>${introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : esc(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${V13 && L.readAid ? '<button type="button" class="btn ghost small v13-sayq" data-v13say="1">Lees voor</button>' : ''}${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p class="v12-task" id="qtask"><b>${t('v12Task')}</b>${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p class="v12-example" id="qex"><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${jump}</section>
+    const html = hud() + `<div class="esc-stage esc-qv${docs ? '' : ' nodocs'}${qfx}${P.own ? ' v13-own' : ''}"><section class="esc-a"><p class="eyebrow">${V12 && Q.bonus ? `<span class="v12-bonustag">${t('v12Bonus')}</span>` : V13 ? '' : t('qOf', run().qi + 1, V12 ? stdQs(R).length : R.questions.length)}${V13 ? v13Level(Q) : ''}</p>${V13 ? '' : introP ? `<p class="esc-situ esc-introline">${markIn(R.intro, introP.line, introP.id)}</p>` : `<details class="esc-introre"><summary>${t('introAgain')}</summary><p class="esc-situ">${esc(R.intro)}</p></details>`}${Q.situ ? `<p class="esc-situ">${situP ? markIn(Q.situ, situP.line, situP.id) : gl(Q.situ)}</p>` : ''}<h2 class="esc-prompt" id="qp" tabindex="-1">${esc(Q.prompt)}</h2>${V13 && L.readAid ? '<button type="button" class="btn ghost small v13-sayq" data-v13say="1">Lees voor</button>' : ''}${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p class="v12-task" id="qtask">${V13 ? '' : `<b>${t('v12Task')}</b>`}${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p class="v12-example" id="qex"><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${jump}</section>
       ${docs ? `<div class="esc-docs" id="qdocs" tabindex="-1">${docs}${P.n ? `<div class="esc-jumpback"><button class="btn ghost small" data-act="to-q" id="toq">${t('toQ')}</button></div>` : ''}</div>` : ''}<div class="esc-b">${b}${v12Kind(Q) && q.state !== 'done' ? '' : P.left}</div></div>`;
     markCls = 'point';
     return html;
@@ -3358,7 +3387,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function v12NextLine() {
     const r = run(), i = r.ri + 1, n = L.rooms.length, R = room(), v = S.view, role = `<span class="v12-role">${esc(t('v12Lezer', v12Reader(r.ri)[0]))}</span>`;
     let x = '', withRole = false;
-    if (v === 'intro') { x = r.rcq === 'ask' ? t('v12RecallNext', i) : t('v12NextIntro', i, n); withRole = true; }
+    if (v === 'intro') { x = r.rcq === 'ask' || r.rcWait ? t('v12RecallNext', i) : t('v12NextIntro', i, n); withRole = true; }
     else if (v === 'q') { const Q = ques(), q = r.q, last = r.qi === stdQs(R).length - 1; withRole = true;
       x = Q.bonus ? t('v12NextBonus') : q && q.state === 'done' ? (last ? t('v12NextDone2', i) : t('v12NextDone1', i)) : (r.qi === 0 ? t('v12NextQ1', i) : t('v12NextQ2', i)); }
     else if (v === 'clue') x = r.ri === n - 1 ? t('v12NextNoteLast') : t('v12NextNote', i, n, L.rooms[r.ri + 1].title);
@@ -3427,14 +3456,14 @@ window.E18_LESSON=@@E18_LESSON@@;
   function viewPro() {
     const P = L.prologue;
     return `<header class="top">${brand()}${klasTag('p')}</header><section class="card v12-pro">${V13 && X13.berg ? `<div class="v13-prom" aria-hidden="true">${v13Monster(1).replace(' role="img"', '')}</div>` : ''}<p class="eyebrow">${esc(P.kicker || '')}</p><h1 id="proh" tabindex="-1">${esc(P.title)}</h1>${P.story.map(x => `<p>${esc(x)}</p>`).join('')}${V13 ? v13Goals('pro') : ''}
-      <dl>${P.blocks.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl><div class="row"><button class="btn esc-go big" data-act="pro-go" id="progo">${esc(P.button)}</button></div></section>`;
+      ${P.blocks.length ? `<dl>${P.blocks.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>` : ''}<div class="row"><button class="btn esc-go big" data-act="pro-go" id="progo">${esc(P.button)}</button></div></section>`;
   }
   // The end of a case: the note (digit, drawing, line), "Dit neem je mee" and, for a pair ahead of the guide time, the bonus puzzle.
   function viewNote() {
     const r = run(), R = room(), i = r.ri, last = i === L.rooms.length - 1, b = r.bonus[i], noteT = (v13Short(R) && (R.v13 || {}).noteShort) || R.note;
     const note = `<div class="v12-note${r.fx === 'note' ? ' stamp' : ''}" id="briefje" role="img" aria-label="${esc(t('v12Note') + ': ' + t('v12Digit', R.digit) + '. ' + noteT)}">${icon(R.icon)}<b class="v12-dg" aria-hidden="true">${esc(R.digit)}</b><p aria-hidden="true">${esc(noteT)}</p></div>`;
     const offer = b === 'offer' ? `<section class="card v12-bonus" id="bonus" aria-labelledby="bonush"><h2 class="h3" id="bonush">${t('v12BonusH')}</h2><p>${t('v12BonusText')}</p><div class="row"><button class="btn esc-go" data-act="bonus-go" id="bonusgo">${t('v12BonusGo')}</button><button class="btn ghost" data-act="bonus-skip">${t('v12BonusSkip')}</button></div></section>` : '';
-    const html = hud() + `<div class="esc-stage nodocs${r.fx === 'note' ? ' v12-enter' : ''}"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${V13 && !v13Short(R) ? v13Said(R) + v13NoteGoal(R) : ''}${R.remember ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${V13 ? v13ScamCard(R) : ''}${V13 && v13ScamOpen(R) ? '' : offer}
+    const html = hud() + `<div class="esc-stage nodocs${r.fx === 'note' ? ' v12-enter' : ''}"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${V13 && !v13Short(R) && !v13ScamOf(R) ? v13Said(R) + v13NoteGoal(R) : ''}${R.remember && !(V13 && v13ScamOpen(R)) ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${V13 ? v13ScamCard(R) : ''}${V13 && v13ScamOpen(R) ? '' : offer}
       ${b === 'offer' || (V13 && v13ScamOpen(R)) ? '' : `<div class="row"><button class="btn esc-go" data-act="next-room" id="nextroom">${last ? t('toLock') : t('nextRoom')}</button></div>`}</section></div>`;
     r.fx = ''; return html;
   }
@@ -3445,7 +3474,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const plan = `<section class="v12-doc v12-planner" aria-label="${esc(K.planner.title)}">${docHead(K.planner)}<ol>${K.planner.rows.map(([ic, x]) => `<li>${icon(ic)}<span>${esc(x)}</span></li>`).join('')}</ol></section>`;
     const inputs = code.split('').map((x, i) => `<label class="esc-digit" for="d${i}">${t('digitN', i + 1)}<input id="d${i}" inputmode="numeric" maxlength="2" autocomplete="off" data-dial="${i}" value="${esc(kept[i] || '')}"></label>`).join('');
     const playOrder = L.rooms.map(R => R.digit).join(''), err = r.lockErr ? (r.lockLast === playOrder ? K.wrongPlay : K.wrongOther) : '';
-    return hud() + `<div class="esc-stage"><section class="esc-a card"><h2 tabindex="-1" id="lt">${t('lockTitle')}</h2><p class="esc-cluetext">${esc(K.intro)}</p>${notes}<p class="v12-kastnote">${esc(t('v12Kast'))} ${esc(K.note)}</p>
+    return hud() + `<div class="esc-stage"><section class="esc-a card"><h2 tabindex="-1" id="lt">${t('lockTitle')}</h2>${K.intro ? `<p class="esc-cluetext">${esc(K.intro)}</p>` : ''}${notes}<p class="v12-kastnote">${esc(t('v12Kast'))} ${esc(K.note)}</p>
       <form data-form="lock" novalidate><div class="esc-dial" role="group" aria-label="${t('lockGroup')}">${inputs}</div>${err ? `<p class="err" role="alert" id="lockerr">${esc(err)}</p>` : ''}<div class="row"><button class="btn esc-go big" type="submit">${t('lockOpen')}</button></div></form>
       ${r.lockTries >= 3 ? `<p>${esc(K.found)} <b class="t-url">${esc(code)}</b></p>` : ''}</section><div class="esc-docs">${plan}</div></div>`;
   }
@@ -3510,7 +3539,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (ACC) { const r = run(), rk = rankOf(r.first, r.done) || 'brons', play = !RM() && fxFor !== r.openAt && now() - (r.openAt || 0) < 600;
       const lock = play && /^\d{1,6}$/.test(code) ? `<div class="r18-lock" aria-hidden="true"><svg class="r18-shk" viewBox="0 0 200 240" fill="none"><path d="M56 122V76a44 44 0 0 1 88 0v46" stroke="#8e9ca2" stroke-width="21"/><path d="M50 118V76a50 50 0 0 1 50-50" stroke="#fff8" stroke-width="4"/></svg><div class="r18-dial">${('<i><b>' + [...'●◆▲■✦●◆▲■✦●◆▲■✦●★●'].join('\n') + '</b></i>').repeat(code.length)}</div></div>` : '';
       return `<header class="top">${brand()}</header><section class="esc-win esc-opened esc-accopen r18-open ${play ? 'play' : 'done'}" id="r18scene"><div class="r18-vault r18-${rk}"><i class="r18-glow"></i>
-        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>${V13 ? v13Reveal(r) : ''}${bossOK(r) ? `<p class="bx-openline" id="bossopen">${esc(BOSS.mini && bossMiniOn(r) ? t('bxMiniOpen') : bossFix(r) < bossSec('minSec', 30) ? t('bxOpenSkip') : t('bxOpenLine', bossFix(r)))}</p>` : ''}
+        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div>${V13 ? '' : `<p class="lead">${t('accOpenLead')}</p>`}${V13 ? v13Reveal(r) : ''}${bossOK(r) && !v13SpoedOn(r) ? `<p class="bx-openline" id="bossopen">${esc(BOSS.mini && bossMiniOn(r) ? t('bxMiniOpen') : bossFix(r) < bossSec('minSec', 30) ? t('bxOpenSkip') : t('bxOpenLine', bossFix(r)))}</p>` : ''}
         ${v13SpoedOn(r) ? `<div class="v13-spo"><p><b>${esc(X13.spoed.h)}!</b> ${esc(X13.spoed.lead)}</p></div>` : ''}<div class="row">${v13SpoedOn(r) ? `<button class="btn esc-go big" data-act="spoed-go" id="spoedgo" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${esc(X13.spoed.go)}</button>` : ''}<button class="btn ${v13SpoedOn(r) ? 'ghost' : 'esc-go big'}" data-act="open-next" id="opennext" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${t('pStopSkip')}</button></div><p class="sr" role="status" id="rankann"></p></div></section>`; }
     return `<header class="top">${brand()}</header><section class="esc-win esc-opened"><div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>
       <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><p class="lead">${t('openLead')}</p><div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext">${t('pStopSkip')}</button></div></section>`;
@@ -3875,11 +3904,12 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (ok) { BS.streak++; BS.maxStreak = Math.max(BS.maxStreak, BS.streak); BS.right++; const p = (BOSS.points || 10) * bossMult() * (v13Dbl() ? 2 : 1); BS.score += p; if (sec) BS.added = bossTime(sec); return p; }
     BS.streak = 0; BS.wrong++; bossTime(-(wrongS || bossSec('wrongSec', 5))); return 0;
   }
-  function bossAnswer(ok, rv) { // rv: the reveal of a slider answer, shown above the next item in place of the fix
+  const v13RowWrong = (it, put) => { const x = it.rows.find(([id]) => put[id] && put[id] !== it.correct[id]); return x ? x[0] + ':' + put[x[0]] : ''; };
+  function bossAnswer(ok, rv, wv) { // wv (v1.3): the wrong choice, for its own reason (it.why); rv: the reveal of a slider answer, shown above the next item in place of the fix
     const it = bossItem(); if (!it) return; const w = wrongOf(it), was = bossMult(), p = bossHit(ok, bossSec('rightSec', 15), w);
     if (ok) BS.helped++; else BS.fixes.push(it.fix);
-    BS.fb = { ok, p, up: ok && bossMult() > was, w }; BS.res = { k: ok ? 'ok' : 'no', p, w, s: BS.streak, m: bossMult(), up: BS.fb.up, fix: ok ? '' : it.fix, rv: !ok && rv ? rv : null };
-    BS.say = ok ? t('bxSayOk', BS.added, BS.streak, bossMult()) : t('bxSayNo', w, it.fix);
+    BS.fb = { ok, p, up: ok && bossMult() > was, w }; BS.res = { k: ok ? 'ok' : 'no', p, w, s: BS.streak, m: bossMult(), up: BS.fb.up, fix: ok ? '' : (it.why || {})[wv] || it.fix, rv: !ok && rv ? rv : null };
+    BS.say = ok ? t('bxSayOk', BS.added, BS.streak, bossMult()) : t('bxSayNo', w, (it.why || {})[wv] || it.fix);
     if (isTf(it)) BS.swiped = (BS.swiped || 0) + 1;
     bossNextItem();
   }
@@ -3913,9 +3943,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function bossSubmit() {
     const it = bossItem(); if (!it) return;
-    if (it.type === 'tap') { const v = (BS.sel.tap || []).slice().sort(); if (!v.length) { bossErr(t('bxNeedTap')); return; } bossAnswer(v.length === it.correct.length && v.every(x => it.correct.includes(x))); }
-    else if (it.type === 'sort') { const v = BS.sel.sort || {}; if (it.rows.some(([id]) => !v[id])) { bossErr(t('bxNeedSort')); return; } bossAnswer(it.rows.every(([id]) => v[id] === it.correct[id])); }
-    else if (it.type === 'line') { const c = VORM.lineCheck(it, BS.sel.line || {}); if (!c.all) { bossErr(t('bxNeedLine')); return; } bossAnswer(c.ok); }
+    if (it.type === 'tap') { const v = (BS.sel.tap || []).slice().sort(); if (!v.length) { bossErr(t('bxNeedTap')); return; } bossAnswer(v.length === it.correct.length && v.every(x => it.correct.includes(x)), null, v.find(x => !it.correct.includes(x))); }
+    else if (it.type === 'sort') { const v = BS.sel.sort || {}; if (it.rows.some(([id]) => !v[id])) { bossErr(t('bxNeedSort')); return; } bossAnswer(it.rows.every(([id]) => v[id] === it.correct[id]), null, v13RowWrong(it, v)); }
+    else if (it.type === 'line') { const c = VORM.lineCheck(it, BS.sel.line || {}); if (!c.all) { bossErr(t('bxNeedLine')); return; } bossAnswer(c.ok, null, v13RowWrong(it, (BS.sel.line || {}).put || {})); }
     else if (it.type === 'slider') bossSlider(it, VORM.sliderNum(it, BS.sel.slider == null ? VORM.sliderStart(it) : BS.sel.slider));
   }
   function bossErr(x) { BS.err = x; const e = document.getElementById('bosserr'); if (e) { e.textContent = x; e.hidden = false; e.focus({ preventScroll: true }); } }
@@ -4019,11 +4049,12 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (BS.mini) return `<section class="card bx-intro bx-mini" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(t('bxMiniH'))}</h1><p class="bx-goal">${esc(t('bxMiniT', BS.start, beatMin()))}</p><div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
     if (BS.short) return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p class="bx-goal">${esc(t('bxShort', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15)))}</p>
       <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
-    return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${esc(B.story)}</p><p class="bx-goal">${esc(B.goal)}</p>
-      <div class="bx-startbox"><h2 class="h3">${t('bxStartH')}</h2><p class="bx-big">${BS.start} <small>${t('bxSec')}</small></p><div class="bx-bar" aria-hidden="true"><i id="bossstartbar"></i></div><p>${esc(t('bxCalc', B.baseSec || 60, B.perStarSec || 5, p, BS.base, B.maxStartSec || 120))}</p>${BS.capped ? `<p class="bx-goal">${esc(t('bxCapped', BS.start))}</p>` : ''}</div>
-      <ul class="bx-rules">${t('bxRules', bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15), beatMin(), (B.order || []).length).map((x, i) => `<li>${esc(i === 2 && bossForms() ? t('bxRuleForms') : i === 0 && BOSS.capDropSec ? t('bxRuleCap', bossSec('rightSec', 15), BOSS.capDropSec) : x)}</li>`).join('')}${V13 && BOSS.doubleSec ? `<li>${esc(t('v13DblRule', BOSS.doubleSec, BOSS.doubleLast || 0))}</li>` : ''}</ul><p>${BS.rec ? t('bxRec', BS.rec) : t('bxNoRec')}</p>
+    return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${esc(B.story)}</p>${V13 ? '' : `<p class="bx-goal">${esc(B.goal)}</p>`}
+      ${V13 ? v13BossRules() : ''}<div class="bx-startbox"><h2 class="h3">${t('bxStartH')}</h2><p class="bx-big">${BS.start} <small>${t('bxSec')}</small></p><div class="bx-bar" aria-hidden="true"><i id="bossstartbar"></i></div>${V13 ? '' : `<p>${esc(t('bxCalc', B.baseSec || 60, B.perStarSec || 5, p, BS.base, B.maxStartSec || 120))}</p>`}${BS.capped ? `<p class="bx-goal">${esc(t('bxCapped', BS.start))}</p>` : ''}</div>
+      ${V13 ? `<details class="v13-bxall"><summary>${esc(t('v13BxAll'))}</summary><p>${esc(t('bxCalc', B.baseSec || 60, B.perStarSec || 5, p, BS.base, B.maxStartSec || 120))}</p>` : ''}<ul class="bx-rules">${t('bxRules', bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15), beatMin(), (B.order || []).length).map((x, i) => `<li>${esc(i === 2 && bossForms() ? t('bxRuleForms') : i === 0 && BOSS.capDropSec ? t('bxRuleCap', bossSec('rightSec', 15), BOSS.capDropSec) : x)}</li>`).join('')}${V13 && BOSS.doubleSec ? `<li>${esc(t('v13DblRule', BOSS.doubleSec, BOSS.doubleLast || 0))}</li>` : ''}</ul>${V13 ? '</details>' : ''}${V13 && !BS.rec ? '' : `<p>${BS.rec ? t('bxRec', BS.rec) : t('bxNoRec')}</p>`}
       <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
   }
+  const v13BossRules = () => `<ul class="bx-rules v13-bxshort">${t('v13BxShort', beatMin(), (BOSS.order || []).length, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15)).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   function bossHudHtml() {
     const B = BOSS, n = BS.seq.length, q = (B.combo || [3])[0], w = !!BS.mail;
     return `<header class="bx-hud${v13Dbl() ? ' v13-sprint' : ''}" aria-label="${t('bxHudL')}"><div class="bx-ht"><p class="esc-kicker">${esc(B.kicker)} · ${esc(t('bxQueue', Math.min(BS.i + 1, n), n))}</p><h1 class="bx-h1" tabindex="-1" id="bossh">${esc(B.title)}</h1></div>
@@ -4308,7 +4339,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     return `<p class="p-digit"><b>${esc(t('paperDigit', at, R.digit.length))}:</b> ${esc(t('paperClue', String(R.clue || '')))} <span class="box">&nbsp;</span></p>`;
   }
   function paper() {
-    const q = (Q, i) => `<div class="pq">${Q.situ ? `<p>${esc(Q.situ)}</p>` : ''}<p><b>${V12 && Q.bonus ? t('v12Bonus') + ': ' : (i + 1) + '. '}${esc(Q.prompt)}</b></p>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p>${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${Q.type === 'sort' ? `<table class="v12-ptab"><thead><tr><th></th>${Q.buckets.map(b => `<th>${esc(b[1])}</th>`).join('')}</tr></thead><tbody>${Q.items.map(([id, x], n) => `<tr><td>${Q.layout === 'kaarten' ? n + 1 + '. ' : ''}${esc(x)}</td>${Q.buckets.map(() => '<td class="c">&#9744;</td>').join('')}</tr>`).join('')}</tbody></table>`
+    const q = (Q, i) => `<div class="pq">${Q.situ ? `<p>${esc(Q.situ)}</p>` : ''}<p><b>${V12 && Q.bonus ? t('v12Bonus') + ': ' : (i + 1) + '. '}${esc(Q.prompt)}</b></p>${Q.legend ? `<p class="esc-legend">${esc(Q.legend)}</p>` : ''}${V12 && Q.task ? `<p>${esc(Q.task)}</p>` : ''}${V12 && Q.example ? `<p><b>${t('v12Example')}</b> ${esc(Q.example)}</p>` : ''}${Q.type === 'sort' ? `<table class="v12-ptab"><thead><tr><th></th>${Q.buckets.map(b => `<th>${esc(b[1])}</th>`).join('')}</tr></thead><tbody>${Q.items.map(([id, x], n) => `<tr><td>${Q.layout === 'kaarten' || V13 ? n + 1 + '. ' : ''}${esc(x)}</td>${Q.buckets.map(() => '<td class="c">&#9744;</td>').join('')}</tr>`).join('')}</tbody></table>`
       : Q.type === 'spot' ? `${Q.head && Q.head.title ? `<p><b>${esc(Q.head.title)}</b></p>` : ''}<ol class="v12-plines">${Q.lines.map(l => `<li>${esc(l[1])}</li>`).join('')}</ol><p>${esc(t('v12SpotPaper', Q.correct.length))}</p>`
       : Q.type === 'number' ? `<p>${t('paperAnswer')}<span class="box">&nbsp;</span>${Q.unit ? ' ' + esc(Q.unit) : ''}</p>`
       : `<ul class="paper-opts">${Q.options.map(o => `<li>&#9744; ${esc(o[1])}</li>`).join('')}</ul>${Q.type === 'multi' ? `<p>${t('paperMulti')}</p>` : ''}`}</div>`;
@@ -4687,7 +4718,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // ----- render and focus -----
   function render(focus, keepScroll) {
     if ((S.view === 'teacher' || S.view === 'proj') && !teacherRoute()) S.view = 'start'; // R3: no teacher screen, board or answers without #docent or #bord
-    const v = S.view;
+    const v = S.view; glSeen = new Set(); glOn = v !== 'teacher' && v !== 'proj';
     const html = v === 'start' ? viewStart() : v === 'check' ? viewCheck(S.phase) : v === 'intro' ? viewRoomIntro() : v === 'q' ? viewQuestion() : v === 'pro' ? viewPro()
       : v === 'clue' ? viewClue() : v === 'lock' ? viewLock() : v === 'open' ? viewOpen() : v === 'stop' ? viewStop() : v === 'win' ? viewWin() : v === 'boss' ? viewBoss() : v === 'call' ? viewCall() : v === 'spoed' ? viewSpoed() : v === 'proj' ? viewProj() : viewTeacher();
     app.innerHTML = (outdated() ? `<p class="banner" role="note" id="outdated">${esc(L.staleText || t('outdated'))}</p>` : '') + html + (ESCAPE_VIEWS.includes(v) && S.run ? stopBar() : '');
@@ -4724,7 +4755,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     plog('start', { variant: L.variant || 'basis', lang });
     if (L.check) { S.view = 'check'; S.phase = 'start'; render(); } else enterRoom(0);
   }
-  function enterRoom(i) { const r = run(); if (!r.t0) r.t0 = now(); r.ri = i; r.qi = 0; r.roomT0 = now(); if (V13) v13EnterRoom(i); S.view = 'intro'; if (V12) { r.fx = 'intro'; r.rcq = v12RecallOn(i) ? 'ask' : null; r.rcAt = r.rcq ? now() : 0; } render('#rt'); }
+  function enterRoom(i) { const r = run(); if (!r.t0) r.t0 = now(); r.ri = i; r.qi = 0; r.roomT0 = now(); if (V13) v13EnterRoom(i); S.view = 'intro'; if (V12) { r.fx = 'intro'; r.rcq = v12RecallOn(i) ? 'ask' : null; r.rcAt = r.rcq ? now() : 0; r.rcWait = false; } render('#rt'); }
   function showQ(i) { const r = run(); if (V12) r.fx = 'q'; r.qi = i; r.q = { t0: now(), tries: 0, first: undefined, hint: false, state: 'ask', right: false, tried: [], picked: [], raw: '', numErr: false, multiErr: false, sorted: {} }; S.view = 'q'; render('#qp'); firstSpot(); }
   // Chromebook fold (stem G4 E5): at 1366 x 768 a long rule box or document can end below the screen, so the line a question needs is cut off. On the
   // first view of a question with a pointer to a rule or document line, the page scrolls just enough to bring that line (all of them for a list) into
@@ -4753,8 +4784,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     fbAt = now();
     const r = run(), q = r.q, Q = ques(), R = room();
     if (q.state === 'done' || q.state === 'gate' || !readReady(q)) return; // v1.1: no new choice during the read time
-    q.tries++; if (q.tries === 1) q.first = v;
-    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) { r.first++; if (V12 && Q.bonus) r.bstars = (r.bstars || 0) + 1; } else if (V13 && q.tries === 2 && q.joker) { q.jstar = true; r.jk = (r.jk || 0) + 1; if (Q.bonus) r.bstars = (r.bstars || 0) + 1; } else if (V12 && q.tries === 2 && !hintOf(q)) { q.halfStar = true; r.half = (r.half || 0) + 1; if (Q.bonus) r.bhalf = (r.bhalf || 0) + 1; } } // "In één keer goed": first try and no hint (stem G4 E4)
+    q.tries++; if (q.tries === 1) q.first = v; q.last = v;
+    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (V13 && q.tries === 1 && !q.hint && q.peek) { q.halfStar = true; r.half = (r.half || 0) + 1; if (Q.bonus) r.bhalf = (r.bhalf || 0) + 1; } else if (q.tries === 1 && !q.hint) { r.first++; if (V12 && Q.bonus) r.bstars = (r.bstars || 0) + 1; } else if (V13 && q.tries === 2 && q.joker) { q.jstar = true; r.jk = (r.jk || 0) + 1; if (Q.bonus) r.bstars = (r.bstars || 0) + 1; } else if (V12 && q.tries === 2 && !q.hint && !q.spot) { q.halfStar = true; r.half = (r.half || 0) + 1; if (Q.bonus) r.bhalf = (r.bhalf || 0) + 1; } } // "In één keer goed": first try and no hint (stem G4 E4)
     else if (q.tries === 1) { q.state = 'retry'; if (Q.type === 'single') q.tried.push(v); if (ACC) q.readAt = now(); if (V12) q.tally = v12Tally(Q, q, v); }
     else { q.state = 'gate'; q.right = false; q.gateAt = now(); q.spotSeen = false; q.noSpot = false; } // E18-GATE: read before the answer shows
     if (q.state === 'done') { r.done++; if (V12 && !Q.bonus) r.std = (r.std || 0) + 1; }
@@ -4911,7 +4942,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     }
     else if (act === 'lang') { setLang(b.dataset.v); render(`[data-act="lang"][data-v="${lang}"]`, true); }
     else if (act === 'go-q') showQ(0);
-    else if (act === 'recall' && V12 && S.view === 'intro' && r.rcq === 'ask') { r.rcq = String(b.dataset.v); r.rcSec = (r.rcSec || 0) + Math.min(30, Math.max(0, Math.round((now() - (r.rcAt || now())) / 1000))); r.rcAt = 0; render('#rcfb'); }
+    else if (act === 'recall' && V12 && S.view === 'intro' && r.rcq === 'ask') { r.rcq = String(b.dataset.v); r.rcSec = (r.rcSec || 0) + Math.min(30, Math.max(0, Math.round((now() - (r.rcAt || now())) / 1000))); r.rcAt = 0; if (V13) r.rcWait = !v13RecallOk(room().recall, r.rcq); render('#rcfb'); }
+    else if (act === 'recall-next' && V13 && S.view === 'intro' && r.rcWait) { r.rcWait = false; r.rcq = null; r.fx = 'intro'; render('#rt'); }
     else if (act === 'pro-go' && S.view === 'pro') enterRoom(0);
     else if (act === 'boss-go' && S.view === 'boss' && BS && BS.phase === 'intro') bossBegin();
     else if (act === 'boss-again' && S.view === 'boss' && BS && BS.phase === 'end') bossBegin();

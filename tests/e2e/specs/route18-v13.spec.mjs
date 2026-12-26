@@ -1,6 +1,7 @@
 // Route 18 v1.3 (concept-afwijking 12, 20 Dec 2026): goals, class clock and Tijd! at 00:00, sound, documents as tabs, Controleer in view, less text,
 // a worked example and a level per puzzle, Weet je nog? for every pair (short form for a pair behind), a scam moment for every pair, a reveal at the
-// open cabinet and an end screen in three steps with a plan card. Measured items stay byte for byte; nothing new is sent. v1.2 stays on route-18-v12/.
+// open cabinet and an end screen in three steps with a plan card. Measured items stay byte for byte; nothing new is sent. v1.3 has its own address route-18-v13/; route-18/ stays v1.2
+// (route18-v13-adres.spec.mjs).
 import { test, expect, SITE, teacherStart, lessonData, playLesson, answerQ, findQ, checkQ, waitQueueEmpty, lockCodeOf } from '../lib/fixtures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,8 +15,8 @@ const CHECK_SHA = '5b093514d1279705edb8d351f62da4661bc8968024bee3692c4503e5a440d
 const LF = path.join(REPO, 'tools', 'lesfabriek');
 const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
-const PAGE = () => fs.readFileSync(path.join(REPO, 'route-18', 'index.html'), 'utf8');
-const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18.json'), 'utf8'));
+const PAGE = () => fs.readFileSync(path.join(REPO, 'route-18-v13', 'index.html'), 'utf8');
+const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18-v13.json'), 'utf8'));
 const tpl = f => fs.readFileSync(path.join(LF, 'src', 'engine', f), 'utf8');
 const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -29,7 +30,7 @@ async function pupil(context, opts = {}) {
   const p = await context.newPage();
   if (opts.vp) await p.setViewportSize(opts.vp);
   if (opts.clock || opts.clockAt) await p.clock.install({ time: new Date(opts.clockAt || '2027-01-12T13:00:00Z') });
-  await p.goto(SITE() + 'route-18/' + (opts.query || '?speeltest=1'));
+  await p.goto(SITE() + 'route-18-v13/' + (opts.query || '?speeltest=1'));
   const L = await lessonData(p);
   await playLesson(p, L, { stopAt: 'pro' });
   return { p, L };
@@ -57,12 +58,12 @@ test('v1.3 keeps the start and end check byte for byte, lock code 4379, the even
   expect(crypto.createHash('sha256').update(cut(raw, '"check":', ',"rooms":'), 'utf8').digest('hex')).toBe(CHECK_SHA);
   for (const X of [L, src]) { expect(JSON.stringify(X.check)).toBe(JSON.stringify(FROZEN.check)); expect(lockCodeOf(X)).toBe('4379'); expect(X.lessonVersion).toBe('1.3'); expect(X.v13).toBeTruthy(); }
   const types = s => s.slice(s.indexOf('  const TYPES = {'), s.indexOf('  function clean('));
-  expect(types(tpl('route-18.html.tpl'))).toBe(types(tpl('route-18-v12.html.tpl')));
-  expect(types(tpl('route-18.html.tpl'))).toBe(types(tpl('belasting-terug.html.tpl')));
+  expect(types(tpl('route-18-v13.html.tpl'))).toBe(types(tpl('route-18.html.tpl')));
+  expect(types(tpl('route-18-v13.html.tpl'))).toBe(types(tpl('belasting-terug.html.tpl')));
   expect(html).toMatch(/window\.E18_LESSON=\{.*\};\n/);
   let diff = ''; try { diff = execFileSync('git', ['-C', REPO, 'diff', 'main', '--', 'tools/e18_analyse.py'], { encoding: 'utf8' }); } catch { /* no main in a shallow clone */ }
   expect(diff).toBe('');
-  await page.goto(SITE() + 'route-18/');
+  await page.goto(SITE() + 'route-18-v13/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
   expect(v).toMatch(/^route-18-v1\.3-20261226-[0-9a-f]{7}$/); // with the repairs of the January lessons
   // the per-question ids that changed in substance are new, so the tables per question never mix versions
@@ -70,70 +71,52 @@ test('v1.3 keeps the start and end check byte for byte, lock code 4379, the even
   expect(ids).toContain('z1a-mails'); expect(ids).not.toContain('z1a-inbox');
 });
 
-test('v1.2 stays on route-18-v12/: the January page with only noindex, no canonical and the reserve title; its own version in the events; it plays', async ({ page, context }) => {
-  const res = fs.readFileSync(path.join(REPO, 'route-18-v12', 'index.html'), 'utf8');
-  // back to the page of January: without the noindex line and the reserve title, with the canonical line; its sha256 is that of route-18/index.html there
-  const page12 = res.replace('<meta name="robots" content="noindex">\n', '').replace(' · reserve versie 1.2 · Escape 18</title>', ' · Escape 18</title>')
-    .replace(/(<meta name="description"[^\n]*\n)/, '$1<link rel="canonical" href="https://ollie0409.github.io/escape18/les/route-18.html">\n');
-  expect(crypto.createHash('sha256').update(page12, 'utf8').digest('hex')).toBe('fbc61a081e8ffe6ff0929e6da9b80bd294695b2530d5b097bd0897860842d553');
-  expect(res).toContain('<meta name="robots" content="noindex">');
-  const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
-  expect(man['route-18-v12']).toMatchObject({ build: 'route-18-v1.2-20261225-ed211f6', reserve: '1.2', engine: 'route-18-v12.html.tpl' });
-  expect(fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8')).not.toContain('route-18-v12');
-  await page.goto(SITE() + 'route-18-v12/?speeltest=1');
-  expect(await page.evaluate(() => window.E18_BUILD.version)).toBe('route-18-v1.2-20261225-ed211f6');
-  const L = await lessonData(page);
-  expect(L.lessonVersion).toBe('1.2'); expect(L.v13).toBeUndefined();
-  const seen = await playLesson(page, L, {});
-  expect(seen.at(-1)).toBe('win');
-  await expect(page.locator('.v13-win')).toHaveCount(0);
-});
-
 test('no lesson on the test: checkoverlap finds nothing in v1.3 (goals, examples, scam, transfer included); no key is the longest or shortest option', () => {
-  const out = execFileSync('python3', [path.join(LF, 'checkoverlap.py'), path.join(LF, 'src', 'lesdata', 'route-18.json')], { encoding: 'utf8' });
+  const out = execFileSync('python3', [path.join(LF, 'checkoverlap.py'), path.join(LF, 'src', 'lesdata', 'route-18-v13.json')], { encoding: 'utf8' });
   expect(out).toContain('checkoverlap: OK');
-  const len = execFileSync('python3', [path.join(LF, 'antwoordlengte.py'), path.join(LF, 'src', 'lesdata', 'route-18.json'), '--strikt'], { encoding: 'utf8' });
+  const len = execFileSync('python3', [path.join(LF, 'antwoordlengte.py'), path.join(LF, 'src', 'lesdata', 'route-18-v13.json'), '--strikt'], { encoding: 'utf8' });
   expect(len).not.toMatch(/^(LANG|KORT) (?!check-)/m);
   // no dashes in what pupils see, in the lesson data or in the v1.3 strings of the engine
-  const s = tpl('route-18.html.tpl'), block = s.slice(s.indexOf('// ===== Route 18 v1.3 begin'), s.indexOf('// ===== Route 18 v1.3 end'));
+  const s = tpl('route-18-v13.html.tpl'), block = s.slice(s.indexOf('// ===== Route 18 v1.3 begin'), s.indexOf('// ===== Route 18 v1.3 end'));
   expect(block).not.toMatch(/[\u2013\u2014]/);
   const L = SRC(); expect(JSON.stringify([L.rooms, L.v13, L.prologue])).not.toMatch(/[\u2013\u2014]/);
 });
 
 test('text: the standard path of each case (no bonus puzzle, only the documents it uses) stays about as long as in v1.2, with the new steps in it; less jargon (no bsa, no OER)', () => {
   // 23 Dec 2026: Waarom?, the phone calls and the swipe puzzle of case 4 brought back most of the words that v1.3 of 20 Dec cut; this test only keeps it from growing.
-  const SKIP = new Set(['sources', 'sourceNone', 'id', 'type', 'layout', 'correct', 'pointTo', 'teacherNote', 'teacherDetail', 'discuss', 'icon', 'digit', 'sheet', 'keepOrder', 'bonus', 'short', 'clue', 'level', 'recallFirst', 'tab', 'key', 'rooms', 'zm']);
+  const SKIP = new Set(['sources', 'sourceNone', 'id', 'type', 'layout', 'correct', 'pointTo', 'teacherNote', 'teacherDetail', 'discuss', 'icon', 'digit', 'sheet', 'keepOrder', 'bonus', 'short', 'clue', 'level', 'recallFirst', 'tab', 'key', 'rooms', 'why']);
   const W = x => typeof x === 'string' ? (x.match(/\S+/g) || []).length : Array.isArray(x) ? x.reduce((a, y) => a + W(y), 0) : x && typeof x === 'object' ? Object.entries(x).reduce((a, [k, v]) => a + (k.startsWith('_') || SKIP.has(k) ? 0 : W(v)), 0) : 0;
   const std = R => { const q = R.questions.filter(Q => !Q.bonus), used = new Set(q.flatMap(Q => Q.docs || Object.keys(R.docs || {}))); return Object.assign({}, R, { questions: q, docs: Object.fromEntries(Object.entries(R.docs || {}).filter(([k]) => used.has(k))) }); };
-  const old = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18-v12.json'), 'utf8')).rooms, now = SRC().rooms;
+  const old = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'route-18.json'), 'utf8')).rooms, now = SRC().rooms;
   test.info().annotations.push({ type: 'words on the standard path per case, v1.3 / v1.2', description: now.map((R, i) => `${R.id}: ${W(std(R))} / ${W(std(old[i]))}`).join('; ') });
-  now.forEach((R, i) => expect(W(std(R)) / W(std(old[i])), R.id).toBeLessThanOrEqual(1.1));
+  now.forEach((R, i) => expect(W(std(R)) / W(std(old[i])), R.id).toBeLessThanOrEqual(1));
   const pupils = JSON.stringify(now.map(({ teacherNote, teacherDetail, _bron, ...R }) => R)); expect(pupils).not.toMatch(/\bbsa\b|\bOER\b/i);
 });
 
 // ---------- goals, example, level ----------
-test('three goals on the start screen and in the prologue, without a date or a rule; a worked example, the stakes and a level in every case; the first task of case 1 has no documents', async ({ page, context }) => {
-  await page.goto(SITE() + 'route-18/?speeltest=1');
+test('three goals on the start screen and in the prologue, without a date or a rule; a worked example and a level in every case; every case starts with its rules, the puzzle has them closed', async ({ page, context }) => {
+  await page.goto(SITE() + 'route-18-v13/?speeltest=1');
   const L = await lessonData(page);
-  const goals = page.locator('#v13goals li');
+  const goals = page.locator('#v13goals li'); await expect(goals.first()).toBeHidden(); await page.locator('.v13-how summary').last().click(); // folded: fewer words before Start
   await expect(goals).toHaveCount(3);
   for (const g of await goals.allTextContents()) { expect(g).not.toMatch(/januari|april|\bmei\b|februari|\b\d+ (jan|apr|mei|feb)|studielink|numerus|propedeuse|\bmbo|\bhbo|universiteit|gift|terugbetal/i); }
   // Start stays in the first screen at 1366 x 768
   const sb = await page.locator('form[data-form="start"] button[type="submit"]').boundingBox(); expect(sb.y + sb.height).toBeLessThanOrEqual(768);
   await playLesson(page, L, { stopAt: 'pro' });
   await expect(page.locator('#v13goals li')).toHaveCount(3);
-  for (const R of L.rooms) { expect(R.v13.example.length).toBeGreaterThanOrEqual(3); expect(R.v13.example.at(-1)).toMatch(/^Dus/); expect(R.v13.stakes).toBeTruthy(); }
+  for (const R of L.rooms) { expect(R.v13.example.length).toBeGreaterThanOrEqual(3); expect(R.v13.example.at(-1)).toMatch(/^Dus/); expect(R.v13.regel.length).toBeGreaterThanOrEqual(5); }
   for (const R of L.rooms) { const std = R.questions.filter(Q => !Q.bonus); expect(std.map(Q => Q.level)).toEqual([1, 2]); expect(R.questions.find(Q => Q.bonus).level).toBe(3); }
   expect(L.rooms[0].questions[0].docs).toEqual([]);
   await page.locator('#progo').click();
-  await expect(page.locator('#v13ex')).toBeVisible(); await expect(page.locator('.v13-stakes')).toBeVisible();
+  await expect(page.locator('#v13regel li')).toHaveCount(4); await expect(page.locator('.v13-stakes')).toBeVisible(); await expect(page.locator('#v13ex')).toHaveCount(0);
   await page.locator('[data-act="go-q"]').click();
-  await expect(page.locator('.v13-lvl')).toContainText('opwarmer');
+  await expect(page.locator('.v13-lvl')).toContainText('opwarmer'); await expect(page.locator('.esc-rules-box, #v13regel')).toHaveCount(0);
+  await page.locator('#v13peek').click(); await expect(page.locator('.esc-rules-box li')).toHaveCount(3); await expect(page.locator('#v13ex li')).toHaveCount(3); await expect(page.locator('#v13peek')).toHaveCount(0);
 });
 
 // ---------- clock, pacing line, Tijd! ----------
 test('class clock and guide time on the pupil screen; a pacing line when behind; Nog 1 minuut! at 1:00; at 00:00 Tijd! and the same lock event as We stoppen; nothing else is sent', async ({ page, context, mock }) => {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, 'route-18-v13');
   const p = await context.newPage();
   await p.clock.install({ time: new Date('2027-01-12T13:00:00Z') });
   await p.goto(t.link);
@@ -209,7 +192,7 @@ test('sound: off by default on the pupil screen (control room, 20 Dec 2026) with
   p.on('dialog', d => d.accept()); // the page asks before leaving mid-escape
   await p.locator('#v13snd').click(); await p.reload(); await expect(p.locator('#v13snd')).toHaveAttribute('aria-pressed', 'true');
   // the board: its own switch, on by default (23 Dec 2026)
-  await page.goto(SITE() + 'route-18/#docent'); await page.locator('[data-act="t-share"][data-v="nee"]').click(); await page.locator('[data-act="proj"]').first().click();
+  await page.goto(SITE() + 'route-18-v13/#docent'); await page.locator('[data-act="t-share"][data-v="nee"]').click(); await page.locator('[data-act="proj"]').first().click();
   await expect(page.locator('#v13bsnd')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#v13bsnd').click(); await expect(page.locator('#v13bsnd')).toHaveAttribute('aria-pressed', 'false');
 });
@@ -266,7 +249,7 @@ test('documents as tabs (arrow keys, Home, End); Toon waar het staat opens the r
 test('Weet je nog? for a pair behind: the short form (Klopt or Klopt niet), still without rules or documents; nothing sent', async ({ context }) => {
   const p = await context.newPage();
   await p.clock.install({ time: new Date('2027-01-12T13:00:00Z') });
-  await p.goto(SITE() + 'route-18/?speeltest=1');
+  await p.goto(SITE() + 'route-18-v13/?speeltest=1');
   const L = await lessonData(p);
   await playLesson(p, L, { stopAt: 'pro' });
   await p.locator('#progo').click();
@@ -276,12 +259,12 @@ test('Weet je nog? for a pair behind: the short form (Klopt or Klopt niet), stil
   await expect(p.locator('[data-act="recall"]')).toHaveCount(2);
   await expect(p.locator('.esc-rules-box, .esc-docs, [role="tablist"]')).toHaveCount(0);
   await p.locator('[data-act="recall"][data-v="ja"]').click();
-  await expect(p.locator('#rcfb')).toContainText('Goed onthouden!');
+  await expect(p.locator('#rcfb')).toHaveText('Goed onthouden!');
 });
 
 // ---------- scam moment ----------
 test('the scam moment after case 2: for every pair, before the bonus and the next case; each tap says why; no star, nothing sent; Oefening stamp and no link', async ({ page, context, mock }) => {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, 'route-18-v13');
   const p = await context.newPage(); await p.goto(t.link);
   const L = await lessonData(p);
   await toView(p, L, '[data-v13scam]');
@@ -299,7 +282,7 @@ test('the scam moment after case 2: for every pair, before the bonus and the nex
 
 // ---------- reveal, end screen in three steps, plan card ----------
 test('the open cabinet shows what the pair saved; the end screen comes in three steps of at most 1.5 screens in the order of the lesson (feedback on step 1, debrief, plan); a reload keeps step, plan and feedback in this tab only; nothing new is sent', async ({ page, context, mock }) => {
-  const t = await teacherStart(page, 'route-18');
+  const t = await teacherStart(page, 'route-18-v13');
   const p = await context.newPage(); await p.goto(t.link);
   const L = await lessonData(p);
   await toView(p, L, '#opennext');
@@ -342,7 +325,7 @@ test('the open cabinet shows what the pair saved; the end screen comes in three 
   // kept in this tab only (sessionStorage), never in localStorage, never sent; a reload brings step 3 and the card back, the feedback is not sent again
   const local = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
   expect(local).not.toContain('HBO-ICT'); expect(local).not.toContain('2030-02-13');
-  expect(await p.evaluate(() => sessionStorage.getItem('e18-endrun-route-18'))).toContain('HBO-ICT');
+  expect(await p.evaluate(() => sessionStorage.getItem('e18-endrun-route-18-v13'))).toContain('HBO-ICT');
   await p.reload();
   await expect(p.locator('#v13endh')).toHaveText('Doe het nu'); await expect(p.locator('#v13card')).toContainText('HBO-ICT');
   await waitQueueEmpty(p);
@@ -351,7 +334,7 @@ test('the open cabinet shows what the pair saved; the end screen comes in three 
   expect(reqs.join(' ')).not.toMatch(/HBO-ICT|2030-02-13|v13|plankaart|endrun/);
   // the lesson address opened anew in this tab starts clean
   await p.goto(t.link); await expect(p.locator('.v13-win')).toHaveCount(0);
-  expect(await p.evaluate(() => sessionStorage.getItem('e18-endrun-route-18'))).toBeNull();
+  expect(await p.evaluate(() => sessionStorage.getItem('e18-endrun-route-18-v13'))).toBeNull();
 });
 
 test('MUST 2: a registration date that has passed is never shown as "Jouw datum"; the screen says what to do instead; the plan card takes no date in the past', async ({ context }) => {
@@ -381,20 +364,19 @@ test('MUST 2: after 1 May the bachelor date has passed too; the screen says to r
   await expect(q.locator('#v13your')).toContainText('Jouw datum was zaterdag 1 mei 2027. Die is al voorbij.'); await expect(q.locator('#v13your')).toContainText('vraag of ze je nog toelaten');
 });
 
-test('the stakes lines about the gift are conditional and match the infoblad (MUST 3)', () => {
-  const src = SRC(), st = Object.fromEntries(src.rooms.map(R => [R.id, (R.v13 || {}).stakes || '']));
-  for (const id of ['z2-beginnen', 'z4-kijken']) { expect(st[id]).not.toMatch(/geen gift/); expect(st[id]).toMatch(/\?/); } // a condition, then what follows
-  expect(st['z2-beginnen']).toContain('alleen nog een gift als ze binnen 10 jaar een diploma haalt'); expect(st['z4-kijken']).toContain('niet meteen een gift');
-  expect(src.rooms.find(R => R.id === 'z2-beginnen').docs.infoblad.plain).toContain('binnen 10 jaar een diploma');
+test('the gift is always conditional: the three points stand in the rule, and no line promises a gift or its loss without them (MUST 3)', () => {
+  const src = SRC(), z2 = src.rooms.find(R => R.id === 'z2-beginnen'), l = Object.fromEntries(z2.docs.infoblad.lines);
+  expect(l.b2).toContain('kloppen deze drie punten? Dan wordt je beurs van dat jaar een gift'); expect(z2.v13.regel).toEqual(['infoblad', 'b2', 'b3', 'b4', 'b5', 'b6']);
+  expect(z2.docs.infoblad.plain).toContain('binnen 10 jaar een diploma'); expect(JSON.stringify(src.rooms.map(R => R.v13))).not.toMatch(/geen gift/);
 });
 
 // ---------- teacher ----------
 test('teacher: Klaar in 10 minuten in four steps with one print file; no "kamer" or "het slot" on the teacher screen and the board (history and the housing wish aside); the board keeps its timer', async ({ page }) => {
-  await page.goto(SITE() + 'route-18/#docent');
+  await page.goto(SITE() + 'route-18-v13/#docent');
   await expect(page.locator('#qs-h')).toHaveText('Klaar in 10 minuten');
   await expect(page.locator('.qs-steps > li')).toHaveCount(4);
-  const pack = page.locator('a[data-v13qs="print"]'); await expect(pack).toHaveAttribute('href', '../pilotpakket/route-18-printpakket.pdf');
-  expect(fs.existsSync(path.join(REPO, 'pilotpakket', 'route-18-printpakket.pdf'))).toBe(true);
+  const pack = page.locator('a[data-v13qs="print"]'); await expect(pack).toHaveAttribute('href', 'printpakket.pdf');
+  expect(fs.existsSync(path.join(REPO, 'route-18-v13', 'printpakket.pdf'))).toBe(true);
   const text = await page.evaluate(() => { document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.getElementById('app').innerText; });
   const bad = text.split('\n').filter(l => /\bkamers?\b|\bhet slot\b/i.test(l) && !/^1\.[01] \(|Op kamers/.test(l.trim()));
   expect(bad).toEqual([]);
@@ -403,7 +385,7 @@ test('teacher: Klaar in 10 minuten in four steps with one print file; no "kamer"
 });
 
 test('terugblik: one hand count "Heb je je stap gedaan?" on the teacher side, pen and paper; the five questions are unchanged', () => {
-  const s = fs.readFileSync(path.join(REPO, 'tools', 'terugblik-route-18.html'), 'utf8');
+  const s = fs.readFileSync(path.join(REPO, 'tools', 'terugblik-route-18-v13.html'), 'utf8');
   expect(s).toContain('Heb je je stap gedaan?'); expect(s).toContain('Stap gedaan (handen van leerlingen)');
   let main = null; try { main = execFileSync('git', ['-C', REPO, 'show', 'main:tools/terugblik-route-18.html'], { encoding: 'utf8' }); } catch { /* shallow */ }
   if (main) { const page1 = x => x.slice(0, x.indexOf('<div class="pb"></div>')); expect(page1(s)).toBe(page1(main)); }
@@ -424,7 +406,7 @@ test('slow Chromebook (CPU 4x slower): a tap to the new screen under 100 ms for 
   expect(Math.max(...ms)).toBeLessThan(100);
   const zlib = await import('node:zlib'), gz = x => zlib.gzipSync(Buffer.from(x, 'utf8')).length;
   // only the v1.3 block (the template also carries the eindbaas forms of concept-afwijking 11, merged in; those are not v1.3)
-  const cut = (n, a, z) => n.slice(0, n.indexOf(a)) + n.slice(n.indexOf(z) + z.length), now = tpl('route-18.html.tpl');
+  const cut = (n, a, z) => n.slice(0, n.indexOf(a)) + n.slice(n.indexOf(z) + z.length), now = tpl('route-18-v13.html.tpl');
   const js = n => n.slice(n.indexOf('<script>window.E18_BUILD'), n.lastIndexOf('</script>')), css = n => n.slice(n.indexOf('<style>'), n.indexOf('</style>'));
   const old = cut(cut(now, '  // ===== Route 18 v1.3 begin', '  // ===== Route 18 v1.3 end ====='), '/* ===== Route 18 v1.3 begin', '/* ===== Route 18 v1.3 end ===== */');
   const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
@@ -439,11 +421,11 @@ test.describe('v1.3 screens: axe, keyboard, reduced motion, phone', () => {
     test(`axe (${scheme}) on the start screen with goals, a case intro with tabs, a puzzle, the scam moment, Tijd! and the three end steps`, async ({ context }) => {
       const p = await context.newPage(); await p.emulateMedia({ colorScheme: scheme });
       await p.clock.install({ time: new Date('2027-01-12T13:00:00Z') });
-      await p.goto(SITE() + 'route-18/?speeltest=1');
+      await p.goto(SITE() + 'route-18-v13/?speeltest=1');
       const L = await lessonData(p); const found = [];
       found.push(...await axe(p));
       await playLesson(p, L, { stopAt: 'pro' }); await p.locator('#progo').click(); found.push(...await axe(p));
-      await toView(p, L, '[role="tablist"]'); found.push(...await axe(p));
+      await p.locator('[data-act="go-q"]').click(); await p.locator('#v13peek').click(); found.push(...await axe(p)); // the rules on the spiekblad, with a hard word
       await toView(p, L, '[data-v13scam]'); found.push(...await axe(p));
       await p.locator('[data-v13scam="from"]').click(); found.push(...await axe(p));
       await p.clock.fastForward('25:00'); await p.clock.runFor(600); await expect(p.locator('#stoph')).toContainText('Tijd!'); found.push(...await axe(p));
@@ -470,7 +452,7 @@ test.describe('v1.3 screens: axe, keyboard, reduced motion, phone', () => {
   });
   test('reduced motion: no running animation on the v1.3 parts; 360 px without sideways scroll and buttons 44 px high', async ({ context }) => {
     const p = await context.newPage(); await p.emulateMedia({ reducedMotion: 'reduce' }); await p.setViewportSize({ width: 360, height: 740 });
-    await p.goto(SITE() + 'route-18/?speeltest=1'); const L = await lessonData(p);
+    await p.goto(SITE() + 'route-18-v13/?speeltest=1'); const L = await lessonData(p);
     await playLesson(p, L, { stopAt: 'pro' }); await p.locator('#progo').click();
     const check = async tag => {
       expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), tag).toBe(true);
@@ -485,29 +467,29 @@ test.describe('v1.3 screens: axe, keyboard, reduced motion, phone', () => {
 });
 
 // ---------- quick wins of 23 December 2026 ----------
-test('zeker or gok: a confident error says "Je was zeker, maar ..." with the rule; the joker keeps the whole star; Waarom? before the slot opens; the answer events keep their shape', async ({ page, context, mock }) => {
-  const t = await teacherStart(page, 'route-18'); const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
+test('zeker or gok: a confident error says "Jullie waren zeker, maar ..." with the reason of that answer; the joker keeps the whole star; Waarom? before the slot opens; the answer events keep their shape', async ({ page, context, mock }) => {
+  const t = await teacherStart(page, 'route-18-v13'); const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
   await playLesson(p, L, { stopAt: 'pro' }); await p.locator('#progo').click(); await p.locator('[data-act="go-q"]').click();
   const Q1 = L.rooms[0].questions[0], Q2 = L.rooms[1].questions[0];
   await expect(p.locator('.v13-jchip')).toHaveCount(0); // one new rule per case: the joker comes in case 2
   await answerQ(p, Q1, false, 'z'); await expect(p.locator('#v13volt')).toBeVisible(); await expect(p.locator('.v13-cel')).toContainText('Raak!'); await p.locator('[data-act="next-q"]').click();
-  await answerQ(p, L.rooms[0].questions[1], true, 'z'); await expect(p.locator('#nudge')).toContainText('Jullie waren zeker'); await expect(p.locator('#jokerbtn')).toHaveCount(0); await p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]')); await answerQ(p, L.rooms[0].questions[1], false);
+  await answerQ(p, L.rooms[0].questions[1], true, 'z'); await expect(p.locator('#nudge #v13zm')).toContainText('Jullie waren zeker, maar'); await expect(p.locator('#jokerbtn')).toHaveCount(0); await p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]')); await answerQ(p, L.rooms[0].questions[1], false);
   await expect(p.locator('#v13wy')).toContainText(L.rooms[0].v13.why.start); await expect(p.locator('#v13whygo')).toBeEnabled({ timeout: 5000 }); await p.locator('#v13whygo').click();
   await expect(p.locator('#v13said')).toContainText(L.rooms[0].v13.why.model);
-  for (let i = 0; i < 12 && !(await p.locator('#v13new').count()); i++) await playLesson(p, L, { maxSteps: 1 }).catch(() => {});
-  await expect(p.locator('#v13new')).toContainText('joker'); await p.locator('[data-act="go-q"]').click(); await expect(p.locator('.v13-jchip')).toHaveCount(1);
+  for (let i = 0; i < 12 && !((await p.locator('.esc-hud .esc-h1').textContent()) === L.rooms[1].title && await p.locator('[data-act="go-q"]').count()); i++) await playLesson(p, L, { maxSteps: 1 }).catch(() => {});
+  await p.locator('[data-act="go-q"]').click(); await expect(p.locator('.v13-jchip')).toHaveCount(1);
   await p.locator('[data-act="pick"][data-v="d"]').click(); await expect(p.locator('[data-act="pick"][data-v="d"]')).toHaveAttribute('aria-pressed', 'true'); await p.locator('[data-act="single-ok"][data-conf="z"]').click();
-  await expect(p.locator('#nudge')).toContainText('Jullie waren zeker'); await expect(p.locator('#nudge')).not.toContainText('een lening betaal je altijd terug'); // the rule itself comes with the answer
+  expect(norm(await p.locator('#v13zm').textContent())).toBe('Jullie waren zeker, maar ' + Q2.why.d); await expect(p.locator('#nudge')).not.toContainText(Q2.retry); // the reason of this wrong answer, not the general line (26 Dec 2026)
   await p.locator('#jokerbtn').click(); await expect(p.locator('#v13jk')).toContainText('Joker ingezet'); await p.waitForFunction(() => !document.querySelector('#nudge[data-read="wait"]'));
   await answerQ(p, Q2, false);
-  await expect(p.locator('#v13zm')).toHaveText(Q2.zm.d); await expect(p.locator('#stargot')).toContainText('hele ster'); await expect(p.locator('.v13-jchip')).toHaveCount(0);
+  await expect(p.locator('#v13zm')).toHaveCount(0); await expect(p.locator('.esc-explain')).toHaveText(Q2.explain); await expect(p.locator('#stargot')).toContainText('hele ster'); await expect(p.locator('.v13-jchip')).toHaveCount(0);
   await waitQueueEmpty(p); const ev = mock.backend.events().filter(e => e.cls === t.code && e.type === 'answer');
   expect(ev.map(e => [e.data.q, e.data.first, e.data.tries, e.data.hint, e.data.right])).toEqual([['z1a-mails', true, 1, false, true], ['z1b-route', false, 2, false, true], ['z2b-fenna', false, 2, false, true]]);
   for (const e of ev) expect(Object.keys(e.data).sort()).toEqual(['choice', 'first', 'hint', 'q', 'right', 'room', 'sec', 'tries']);
 });
 
 test('phone calls about an earlier case, the time line in case 3, the spoedzaken after an early cabinet; nothing new is sent; the blows of the pair on the end screen, without a score to call out', async ({ page, context, mock }) => {
-  const t = await teacherStart(page, 'route-18'); const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
+  const t = await teacherStart(page, 'route-18-v13'); const p = await context.newPage(); await p.goto(t.link); const L = await lessonData(p);
   const seen = await playLesson(p, L, { spoed: true, stopAt: 'boss' }); // the boss is skipped below
   expect(seen.filter(v => v === 'call')).toHaveLength(4); expect(seen.filter(v => v === 'spoed')).toHaveLength(11); // each call: the question and its answer; five cases, their answers and the end
   await playLesson(p, L, {}); await expect(p.locator('#v13klas')).toContainText('4 sloten en de kast'); await expect(p.locator('#v13klas')).not.toContainText('punten'); await waitQueueEmpty(p);
@@ -537,7 +519,7 @@ test('the calendar file: made on the device, two events with two reminders each,
 test('eindbaas: double points in the sprint; the board: class intro without a date or a rule, the Papierberg falls and is kept after a reload, Doe het nu has its own clock', async ({ page, context }) => {
   const { p, L } = await pupil(context); await playLesson(p, L, { stopAt: 'boss' }); await p.locator('#bossgo').click(); await expect(p.locator('#v13dbl')).toBeHidden();
   await p.evaluate(() => { const o = Date.now, t = o(); Date.now = () => o() + 80000; }); await expect(p.locator('#v13dbl')).toBeVisible({ timeout: 3000 });
-  await page.goto(SITE() + 'route-18/#docent'); await page.locator('[data-act="t-share"][data-v="nee"]').click(); await page.locator('[data-act="t-start"]').click(); await page.locator('[data-act="proj"]').first().click();
+  await page.goto(SITE() + 'route-18-v13/#docent'); await page.locator('[data-act="t-share"][data-v="nee"]').click(); await page.locator('[data-act="t-start"]').click(); await page.locator('[data-act="proj"]').first().click();
   expect(await page.evaluate(() => [document.documentElement.scrollWidth <= innerWidth + 1])).toEqual([true]);
   await page.locator('[data-v13m="intro"]').click(); for (const x of L.v13.intro) expect(x.big + ' ' + x.sub).not.toMatch(/januari|april|\bmei\b|februari|studielink|numerus|gift|terugbetal/i);
   await expect(page.locator('#v13kinh')).toHaveText(L.v13.intro[0].big); await page.locator('[data-v13k="next"]').click(); await expect(page.locator('#v13kinh')).toHaveText(L.v13.intro[1].big);

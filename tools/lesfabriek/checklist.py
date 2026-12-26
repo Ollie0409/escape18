@@ -50,7 +50,7 @@ def first_sentence(s): return re.split(r'(?<=[.!?])\s', s.strip())[0]
 def build(slug, short_care=0):
     d = json.load(open(f"{os.environ.get('CL_SRC', F + '/src/lesdata')}/{slug}.json", encoding='utf8')); t = d['teacher']  # CL_SRC: lesson data taken from a page (P0 on live main)
     ctl = any(q.get('control') for q in (d.get('check') or {}).get('A', []))
-    level = t.get('level') or LEVEL[slug]
+    level = t.get('level') or LEVEL[d.get('slug') if d.get('adres') else slug]
     npg = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', f'{REPO}/{slug}/docent.pdf'], capture_output=True, text=True).stdout).group(1))
     url = f'{BASE}/{slug}'
     plan = t['plan']

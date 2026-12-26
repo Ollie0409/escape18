@@ -5,13 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { REPO } from '../lib/servers.mjs';
 
-const SRC = () => JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'src', 'lesdata', 'route-18.json'), 'utf8'));
+const SRC = () => JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'src', 'lesdata', 'route-18-v13.json'), 'utf8'));
 const read = f => fs.readFileSync(path.join(REPO, f), 'utf8');
 test.describe.configure({ timeout: 180000 });
 
 async function board(page, before) {
   if (before) await page.addInitScript(before);
-  await page.goto(SITE() + 'route-18/#docent');
+  await page.goto(SITE() + 'route-18-v13/#docent');
   await page.locator('[data-act="t-share"][data-v="nee"]').click();
   await page.locator('[data-act="t-start"]').click();
   await page.locator('[data-act="proj"]').first().click();
@@ -75,9 +75,9 @@ test('class intro: reduced motion shows every scene complete and still; sound ef
 test('class intro: the voice slot. With a file in the lesson data the scenes follow the file; a file that does not play leaves the film on its own clock', async ({ page }) => {
   // a silent wav of 24 seconds, served in place of the future recording
   const n = 8000 * 24, wav = Buffer.alloc(44 + n, 128); wav.write('RIFF', 0); wav.writeUInt32LE(36 + n, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(8000, 28); wav.writeUInt16LE(1, 32); wav.writeUInt16LE(8, 34); wav.write('data', 36); wav.writeUInt32LE(n, 40);
-  const html = read('route-18/index.html'), X = SRC().v13.intro, slot = '"voice":{"file":"","at":[]}'; expect(html.split(slot).length).toBe(2);
+  const html = read('route-18-v13/index.html'), X = SRC().v13.intro, slot = '"voice":{"file":"","at":[]}'; expect(html.split(slot).length).toBe(2);
   expect(html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1]).toContain("media-src 'self'"); // only from the lesson's own address
-  await page.route(/\/route-18\/(\?.*)?$/, r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html.replace(slot, '"voice":{"file":"klasintro-stem.wav","at":[0,2,4,6,8,10,12,14]}').replace(/<meta http-equiv="Content-Security-Policy"[^>]+>/, '') }));
+  await page.route(/\/route-18-v13\/(\?.*)?$/, r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html.replace(slot, '"voice":{"file":"klasintro-stem.wav","at":[0,2,4,6,8,10,12,14]}').replace(/<meta http-equiv="Content-Security-Policy"[^>]+>/, '') }));
   let ok = true; await page.route('**/klasintro-stem.wav', r => ok ? r.fulfill({ contentType: 'audio/wav', body: wav }) : r.fulfill({ status: 404, body: '' }));
   await board(page); await page.locator('[data-v13m="intro"]').click();
   await expect(page.locator('#v13kinh')).toHaveText(X[1].big, { timeout: 6000 }); // after 2 seconds of the file, not after the 9 seconds of the scene
@@ -86,7 +86,7 @@ test('class intro: the voice slot. With a file in the lesson data the scenes fol
 });
 
 for (const width of [360, 390]) test(`phone ${width} px: with a bonus star the star chip wraps and all four locks stay on the screen (M6)`, async ({ page }) => {
-  await page.setViewportSize({ width, height: 740 }); await page.goto(SITE() + 'route-18/?speeltest=1');
+  await page.setViewportSize({ width, height: 740 }); await page.goto(SITE() + 'route-18-v13/?speeltest=1');
   await page.locator('form[data-form="start"] button[type="submit"]').click();
   for (const n of await page.$$eval('form[data-form="check"] input[type="radio"][name^="c-"]', e => [...new Set(e.map(x => x.name))])) await page.locator(`form[data-form="check"] input[name="${n}"]`).first().check();
   await page.locator('form[data-form="check"] button[type="submit"]').click(); await expect(page.locator('#progo')).toBeVisible();
@@ -103,12 +103,12 @@ test('facts P1 to P3 (fact check of 23 Dec 2026): an open day may need a registr
   const L = SRC(), raw = JSON.stringify(L, (k, v) => k.startsWith('_') || k === 'changes' ? undefined : v), it = id => L.boss.items.find(x => x.id === id);
   expect(raw).not.toMatch(/open dag vaak niet|dan kan DUO geld terugvragen/);
   expect(it('b-open')).toMatchObject({ text: 'Voor een open dag hoef je je nooit aan te melden.', answer: false }); expect(it('b-open').sources).toContain('skOpenDag'); expect(L.sources.skOpenDag.url).toContain('studiekeuze123.nl');
-  expect(it('b-vooraf')).toMatchObject({ prompt: 'Bij welke twee volg je zelf een les of minicollege?', correct: ['mee', 'proef'] });
+  expect(it('b-vooraf')).toMatchObject({ prompt: 'Bij welke twee volg je zelf een les?', correct: ['mee', 'proef'] });
   const td = L.rooms[1].teacherDetail; expect(td).toContain('In 2026 was de ov-schuld'); expect(td).toContain('Kijk eerst op duo.nl.'); expect(td).toContain('Dan kan het pas vanaf de volgende maand (DUO).');
 });
 
 // ---------- grade of 23 Dec 2026 (69,5): stop lines, the cabinet at 00:00, a boss for every pair, time left, plan date ----------
-async function pupil(context, vp) { const p = await context.newPage(); await p.addInitScript(() => { window.E18_REST_MS = 0; }); /* also in a context made by hand: the clock stands still between two taps */ if (vp) await p.setViewportSize(vp); await p.clock.install({ time: new Date('2027-01-12T09:00:00Z') }); await p.goto(SITE() + 'route-18/?speeltest=1'); return { p, L: await lessonData(p) }; }
+async function pupil(context, vp) { const p = await context.newPage(); await p.addInitScript(() => { window.E18_REST_MS = 0; }); /* also in a context made by hand: the clock stands still between two taps */ if (vp) await p.setViewportSize(vp); await p.clock.install({ time: new Date('2027-01-12T09:00:00Z') }); await p.goto(SITE() + 'route-18-v13/?speeltest=1'); return { p, L: await lessonData(p) }; }
 const leftS = async p => { const [m, s] = (await p.locator('#v13left').textContent()).trim().split(':').map(Number); return m * 60 + s; };
 
 test('the teacher screen and the board say that the pupil screens stop by themselves at 00:00 (typedNote, stopNote, accProjNote)', async ({ page }) => {
@@ -137,7 +137,7 @@ test('mini boss: a pair that never opened the cabinet plays 45 to 60 seconds aft
   await playLesson(p, L, { stopAt: 'boss' }); await expect(p.locator('.bx-mini')).toContainText('60 seconden'); await expect(p.locator('.bx-mini')).toContainText('Help er 3');
   await p.locator('#bossgo').click(); for (const id of M.order.slice(0, 2)) { await expect(p.locator('#bq')).toHaveText(L.boss.items.find(x => x.id === id).text); await playBoss(p, L, { max: 1, stay: true }); }
   await expect(p.locator('#v13dbl')).toBeHidden(); await playBoss(p, L, { max: 1, stay: true });
-  await expect(p.locator('#bossh')).toHaveText('Eindbaas verslagen!'); await expect(p.locator('#bossrank, #bossrec, #bossagain')).toHaveCount(0); expect(await p.evaluate(() => localStorage.getItem('e18-boss-best-route-18'))).toBeNull();
+  await expect(p.locator('#bossh')).toHaveText('Eindbaas verslagen!'); await expect(p.locator('#bossrank, #bossrec, #bossagain')).toHaveCount(0); expect(await p.evaluate(() => localStorage.getItem('e18-boss-best-route-18-v13'))).toBeNull();
   await p.locator('#bossdone').click(); await expect(p.locator('#v13klas')).toContainText('Jullie klappen: de eindbaas.'); await expect(p.locator('#bosswin')).not.toContainText('Stagiair');
   // the time runs out before three are helped: no score of zero, the reasons are open
   const { p: q, L: L2 } = await pupil(await p.context().browser().newContext()); await playLesson(q, L2, { stopAt: 'pro' }); await q.locator('#progo').click(); await q.clock.fastForward('20:01'); await q.clock.runFor(600);
@@ -161,12 +161,12 @@ test('a pair with time left: De wachtrij on step 1, new pupils without end, the 
 });
 
 test('De wachtrij survives a reload in the same tab (on the real clock)', async ({ context }) => {
-  const p = await context.newPage(); await p.goto(SITE() + 'route-18/?speeltest=1'); const L = await lessonData(p); await playLesson(p, L, {}); await p.locator('#v13qgo').click(); await p.keyboard.press('1');
+  const p = await context.newPage(); await p.goto(SITE() + 'route-18-v13/?speeltest=1'); const L = await lessonData(p); await playLesson(p, L, {}); await p.locator('#v13qgo').click(); await p.keyboard.press('1');
   const row = await p.locator('#v13qrow b').textContent(), q = await p.locator('#v13qh').textContent(); await p.reload(); await expect(p.locator('#v13qh')).toHaveText(q); await expect(p.locator('#v13qrow b')).toHaveText(row);
 });
 
 test('one new game rule per case; the start screen has three rules; a plan to register after the own last day is refused, another step after it carries a warning; a weak pair reads no 0 of 1 van 4', async ({ context }) => {
-  const L0 = SRC(); expect(L0.rooms.map(R => !!R.v13.rule)).toEqual([true, true, false, true]);
+  const L0 = SRC(); expect(L0.rooms.map(R => !!R.v13.rule)).toEqual([true, false, false, false]); // 26 Dec 2026: the joker and the time per star are explained where they are used
   const { p, L } = await pupil(context); await expect(p.locator('.esc-rules ul li')).toHaveCount(3); await expect(p.locator('.esc-rules ul')).not.toContainText(/joker|gok/i);
   await playLesson(p, L, { checkWrong: true }); await expect(p.locator('#v13chk')).not.toContainText(/\d van \d/); await expect(p.locator('#v13chk')).toContainText('nabespreken');
   await p.locator('#v13next').click(); await p.locator('#v13next').click();

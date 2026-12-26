@@ -32,6 +32,8 @@ spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
 | `eerste_maand_pakket_2026_12_07.py` | One-off (7 Dec 2026): same pack, blad 07 (privacy) with the fields this engine sends, and the header "bladzijde n van N" redrawn with the real number of pages. |
 | `linkcheck.py` | Static link check of the site (runtime links are covered by the e2e link specs). |
 | `checkoverlap.py` | No lesson on the test (Route 18 v1.2, pilotafwijking 4; Verzekerd v1.2, concept-afwijking 8): per check question, no pupil text in the lesson takes over 5 or more words of the question or its options, plus a fixed list of phrases per lesson (`BLOCKS`, by `slug`). Comments under keys that start with `_` do not count. Step 5 of `make.py check`, for route-18 and verzekerd. |
+| `vormen.py` | Interactive forms of the eindbaas and lesson puzzles of Route 18 v1.3 (Veeg, Tijdlijn, Schuif; afwijking 11): one source in `src/vormen/`, a copy in the template. `vormen.py check` compares the copies and the CSP style hashes; `vormen.py sync <template>` puts them in and sets the style hashes. |
+| `printpakket.py` | The one print file of Route 18 v1.3: teacher card, answers and slips (`make.py pdf route-18-v13` runs it). |
 | `lespagina.py` | The blocks "Wat leerlingen doen, zaak voor zaak" and "Wat u nodig hebt" of `les/<slug>.html` from the lesson data of a lesson with zaken (`lespagina.py route-18 verzekerd [--check]`). `lespagina_route18.py` is the old name for route-18 and calls it. |
 | `tijdbot.py` | Time model for Route 18: calibrated on the real v1.0 times (`--data` the events csv, kept outside the repository), then a simulation of v1.2 per case, with the bonus offer and the rank. A model, not a measurement. |
 | `../csp.py` | CSP check; `--write` sets the hashes of a page (or adds a default policy to a page without one). |
@@ -51,6 +53,10 @@ installed, otherwise Helvetica.
 - Route 18 v1.2 (pilotafwijking 4) is built on `route-18.html.tpl` (code only with the lesson field `prologue`). The v1.1 reserve address
   `route-18-v11/` is a frozen copy: `src/engine/route-18-v11.html.tpl` and `src/lesdata/route-18-v11.json`, with its version pinned in
   `src/pages.json` (`route-18-v1.1-20261218-3151163`). Do not edit them; a change would change the version in its events.
+- Route 18 v1.3 (afwijking 12) has its own address `route-18-v13/`: `src/engine/route-18-v13.html.tpl` and `src/lesdata/route-18-v13.json` (field `adres`: the folder,
+  the name of what the page keeps on the device, and the address in its PDFs; the `slug` stays `route-18`, so the product in the events is the same). Noindex, in no
+  list. A change to it never touches `route-18/` (v1.2) or Verzekerd, so it does not fall under the freeze of their template. After a CSS change: `vormen.py sync
+  route-18-v13.html.tpl`, then `build`. `make.py pdf route-18-v13` makes all its files in its own folder.
 - Verzekerd v1.2 (concept-afwijking 8, 19 Dec 2026) uses `route-18.html.tpl` as it is: the zaken engine of Route 18 v1.2 is data-driven, so a second
   lesson needs only its own lesson data (prologue, rooms with puzzles, kast, boss, recall, examples). No copy of the template. A change to
   `route-18.html.tpl` now changes the version of both Route 18 and Verzekerd: run `pdf` for both. Verzekerd v1.1 stays on the reserve address

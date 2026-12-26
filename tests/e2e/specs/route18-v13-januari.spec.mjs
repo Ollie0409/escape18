@@ -1,25 +1,25 @@
 // The repairs of the January lessons (pilotafwijking 16 to 23, 24 and 25 Dec 2026) in Route 18 v1.3: a next class gets its own class code, the class code is on
 // the pupil screen, a double tap fills in nothing, a teacher screen that stays open asks "same class or new class", the sort puzzle in Safari, two sources.
-// v1.2 itself (route-18-v12/) and Verzekerd: docentscherm-herstel.spec.mjs and docentscherm-dag.spec.mjs.
-// To see a repair fail on the old page of v1.3: E18_OUD=8a52d88b npx playwright test route18-v13-januari (serves route-18/index.html of that commit).
+// v1.2 itself (route-18/) and Verzekerd: docentscherm-herstel.spec.mjs and docentscherm-dag.spec.mjs.
+// To see a repair fail on the old page of v1.3: E18_OUD=c7fbb7d7 npx playwright test route18-v13-januari (serves route-18-v13/index.html of that commit).
 import { test, expect, SITE, teacherStart, lessonData, playLesson, answerQ, waitQueueEmpty } from '../lib/fixtures.mjs';
 import { newBackend } from '../lib/backend-mock.mjs';
 import { execFileSync } from 'node:child_process';
 import { REPO } from '../lib/servers.mjs';
 
-const OLD = '8a52d88b'; // v1.3 before these repairs
+const OLD = 'c7fbb7d7'; // v1.3 of the fifth round, then still on route-18/ (branch claude/v13-januari)
 const git = (c, f) => { try { return execFileSync('git', ['-C', REPO, 'show', `${c}:${f}`], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
-const isPage = u => u.pathname.endsWith('/route-18/');
+const isPage = u => u.pathname.endsWith('/route-18-v13/');
 if (process.env.E18_OUD) test.beforeEach(async ({ context }) => { const html = git(process.env.E18_OUD, 'route-18/index.html'); await context.route(isPage, r => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html })); });
 
-const MIN = 60000, H = 60 * MIN, S = 'route-18';
+const MIN = 60000, H = 60 * MIN, S = 'route-18-v13';
 const starts = (mock, code) => mock.backend.events().filter(e => e.type === 'teacher_start' && e.cls === code);
 const codeOf = page => page.locator('#tcode').textContent().then(x => x.trim());
 const later = async (page, ms) => { await page.clock.fastForward(ms); await page.clock.runFor(600); };
 const start = async (page, time, o) => { await page.clock.install({ time: new Date(time) }); const t = await teacherStart(page, S, o); await page.clock.runFor(500); return t; };
 const reopen = async (page, hash = '#docent') => { await page.goto('about:blank'); await page.goto(SITE() + S + '/' + hash); };
 const inFirstScreen = async loc => { const b = await loc.boundingBox(), vh = loc.page().viewportSize().height; expect(b.y).toBeGreaterThanOrEqual(0); expect(b.y + b.height).toBeLessThanOrEqual(vh); };
-const berg = page => page.evaluate(() => { const x = JSON.parse(localStorage.getItem('e18-tstate-route-18') || '{}'); return x.d && x.d.berg ? JSON.parse(x.d.berg) : null; });
+const berg = page => page.evaluate(() => { const x = JSON.parse(localStorage.getItem('e18-tstate-route-18-v13') || '{}'); return x.d && x.d.berg ? JSON.parse(x.d.berg) : null; });
 test.describe.configure({ timeout: 300000 });
 
 // ---------- 1. the next class ----------
@@ -204,7 +204,7 @@ test('the help of the teacher fits v1.3; the two sources point to the right page
 
 const SEED = n => { try { sessionStorage.setItem('e18-ord', 'vast' + n); } catch (e) { /* about:blank */ } let x = 1000 + n; crypto.getRandomValues = a => { for (let i = 0; i < a.length; i++) { x = (Math.imul(x, 1103515245) + 12345) >>> 0; a[i] = x >>> 16; } return a; }; };
 const strip = e => ({ type: e.type, product: e.product, session: e.type === 'teacher_start' ? typeof e.session : e.session, data: Object.fromEntries(Object.entries(e.data).map(([k, v]) => [k, k === 'sec' ? typeof v : v])) });
-test('the same play sends the same events from v1.3 before and after these repairs', async ({ page, context, mock }) => {
+test('the same play sends the same events from v1.3 before and after the sixth round (own address, rules closed, shorter texts)', async ({ page, context, mock }) => {
   const html = git(OLD, 'route-18/index.html'); test.skip(!html, 'no git history here'); let old = true; const out = {}, versions = new Set();
   await context.route(isPage, r => old ? r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }) : r.fallback());
   for (const which of ['old', 'new']) {

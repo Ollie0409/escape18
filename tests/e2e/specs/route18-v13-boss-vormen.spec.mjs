@@ -12,7 +12,7 @@ import { REPO } from '../lib/servers.mjs';
 const LF = path.join(REPO, 'tools', 'lesfabriek');
 const SHOTS = process.env.E18_SHOTS || path.resolve(new URL('../../../../e18test-report/screens/', import.meta.url).pathname);
 const SRC = slug => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', slug + '.json'), 'utf8'));
-const TPL = () => fs.readFileSync(path.join(LF, 'src', 'engine', 'route-18.html.tpl'), 'utf8');
+const TPL = () => fs.readFileSync(path.join(LF, 'src', 'engine', 'route-18-v13.html.tpl'), 'utf8');
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 async function axe(p) {
   await p.addScriptTag({ content: AXE });
@@ -27,7 +27,7 @@ const itemOf = async (p, L) => { const q = norm(await p.locator('#bq').textConte
 const pts = async p => Number(await p.locator('#bosspts b').textContent());
 const reloaded = p => p.waitForFunction(() => document.querySelector('#app') && !document.querySelector('.e18-loading'));
 async function toBoss(page, context, opts = {}) {
-  const t = opts.t || await teacherStart(page, opts.slug || 'route-18');
+  const t = opts.t || await teacherStart(page, opts.slug || 'route-18-v13');
   const p = await context.newPage();
   await p.addInitScript(s => { window.E18_BOSS_SEED = s; }, opts.seed == null ? 1 : opts.seed);
   if (opts.motion) await p.emulateMedia({ reducedMotion: opts.motion });
@@ -62,7 +62,7 @@ async function mouseDrag(p, loc, dx, dy = 0, steps = 12) { const c = await cente
 
 // ---------- data and code ----------
 test('vormen: data of Route 18 (swipe, one time line, one slider, same 16 places and mail), sources, no dashes; Verzekerd has none of it; module in sync and clean', () => {
-  const L = SRC('route-18'), B = L.boss;
+  const L = SRC('route-18-v13'), B = L.boss;
   expect(B.swipe).toBe(true);
   expect(B.order).toHaveLength(16); expect(B.order.slice(0, 4)).toEqual(['tf', 'tf', 'tf', 'mail']);
   expect(B.order.indexOf('line')).toBe(6); expect(B.order.indexOf('slider')).toBe(8); // places a havo 4 pair reaches in the time model
@@ -104,7 +104,7 @@ test('vormen: data of Route 18 (swipe, one time line, one slider, same 16 places
 // ---------- Veeg ----------
 test('Veeg: a mouse drag to the right answers Waar, to the left Niet waar; a short drag springs back; the arrow keys answer (a held key once); the hint on the first two cards', async ({ page, context }) => {
   const { p, L } = await toBoss(page, context);
-  await expect(p.locator('.bx-rules')).toContainText('een tijdlijn en een schuif');
+  await expect(p.locator('.v13-bxall .bx-rules')).toContainText('een tijdlijn en een schuif');
   await p.locator('#bossgo').click();
   await expect(p.locator('#bosscard')).toBeVisible(); await expect(p.locator('.vf-hint')).toContainText('Veeg de kaart naar rechts');
   await expect(p.locator('.vf-wide')).toBeVisible(); // a wide screen: the line about the arrow keys
@@ -342,7 +342,7 @@ test('Verzekerd plays its boss as before: true or false with the two old buttons
 test('point 1: the clock holds at most 120 s minus 5 s per pupil (and never more than the start time), so a pair that answers fast sees it fall; a white line on the bar shows the limit; the rules say it', async ({ page, context }) => {
   test.setTimeout(240000);
   const { p, L } = await toBoss(page, context, { clock: true });
-  await expect(p.locator('.bx-rules')).toContainText('tot de witte streep op de klok. Die streep zakt 5 seconden per leerling.');
+  await expect(p.locator('.v13-bxall .bx-rules')).toContainText('tot de witte streep op de klok. Die streep zakt 5 seconden per leerling.');
   const start = Number((await p.locator('.bx-big').textContent()).match(/\d+/)[0]), cap = i => Math.max(30, Math.min(start, 120 - 5 * i));
   await p.locator('#bossgo').click(); await p.clock.pauseAt(await pnow(p) + 3000);
   let left = await clockS(p), i = 0; const seen = [];
