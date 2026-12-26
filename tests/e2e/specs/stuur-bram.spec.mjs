@@ -29,8 +29,8 @@ test('no caller is a case of the start or end check, no name twice, every drawer
   const woord = t => t.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean), drie = t => { const w = woord(t); return w.map((_, i) => w.slice(i, i + 5).join(' ')).filter(x => x.split(' ').length === 5); };
   for (const q of [...L.check.A, ...L.check.B]) { const Q = new Set(drie(q.prompt)); for (const b of alle) expect(drie(b.v).filter(x => Q.has(x)), `${b.naam} x ${q.id}`).toEqual([]); }
   for (const b of alle) { expect(b.v, b.naam).not.toMatch(/geneeskunde|november|december|20 maart|9 oktober/i); expect(woord(b.v).length, b.naam).toBeLessThanOrEqual(26); } // C2 is Geneeskunde, C3/B3 name 1 December and 1 November
-  for (const t of strings(B)) { expect(t).not.toMatch(/[–—]/); expect(t).not.toMatch(/\b(gok\w*|inzet|wed(den|je)|jackpot|winst)\b/i); expect(t).not.toMatch(/\b(uw|u)\b/); }
-  for (const f of ['bord.js', 'bord.html', 'docent-a4.html', 'kaarten.html']) expect(fs.readFileSync(path.join(REPO, S, f), 'utf8'), f).not.toMatch(/[–—]/);
+  for (const t of strings(B)) { expect(t).not.toMatch(/[\u2013\u2014]/); expect(t).not.toMatch(/\b(gok\w*|inzet|wed(den|je)|jackpot|winst)\b/i); expect(t).not.toMatch(/\b(uw|u)\b/); }
+  for (const f of ['bord.js', 'bord.html', 'docent-a4.html', 'kaarten.html']) expect(fs.readFileSync(path.join(REPO, S, f), 'utf8'), f).not.toMatch(/[\u2013\u2014]/);
 });
 test('the four dates and the money rules agree with the lesson data of Route 18, on every screen, on the A4 and in the reserve', () => {
   const l = B.laatjes, R = JSON.stringify(LD('route-18')); expect([l.fixus, l.mboTot, l.bachelor].map(x => x.b[0].t)).toEqual(['15 januari', '1 april', '1 mei']); expect(l.beurs.kort[0]).toBe('Vóór 1 februari'); expect(l.lening.regel).toContain('altijd terug');

@@ -14,6 +14,7 @@ De start- en eindcheck, de bronnen en het strookje komen ongewijzigd uit de lesd
 import base64, copy, hashlib, html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True  # geen __pycache__ in de repo
 import inhoud as I  # noqa: E402
 
 LF = os.path.join(REPO, 'tools/lesfabriek/src'); UIT = os.path.join(REPO, 'route-18-bram')
