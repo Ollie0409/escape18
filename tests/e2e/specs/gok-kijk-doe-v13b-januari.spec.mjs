@@ -133,6 +133,7 @@ test.describe('touch', () => {
 const SEED = n => { try { sessionStorage.setItem('e18-ord', 'vast' + n); } catch (e) { /* about:blank */ } let x = 1000 + n; crypto.getRandomValues = a => { for (let i = 0; i < a.length; i++) { x = (Math.imul(x, 1103515245) + 12345) >>> 0; a[i] = x >>> 16; } return a; }; };
 const strip = e => ({ type: e.type, product: e.product, session: e.type === 'teacher_start' ? typeof e.session : e.session, data: Object.fromEntries(Object.entries(e.data).map(([k, v]) => [k, k === 'sec' ? typeof v : v])) });
 test('the same play sends the same events from 1.3b before and after these repairs', async ({ page, context, mock }) => {
+  test.setTimeout(1200000); // six plays of four missions each
   const html = git(OLD); test.skip(!html, 'no git history here'); let old = true; const out = {}, versions = new Set();
   await context.route(isPage, r => old ? r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: html }) : r.fallback());
   for (const which of ['old', 'new']) {
