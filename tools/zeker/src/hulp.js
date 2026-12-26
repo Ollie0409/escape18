@@ -34,7 +34,7 @@
     o = o || {}; const v = D.van[van] || [van, '#C9D2DC'];
     return `<div class="b ${o.k || ''}${o.fout ? ' weg' : ''}${o.goed ? ' juist' : ''}" data-kl="${v[1]}"${o.id ? ` id="${o.id}"` : ''}><p class="b-n"><b>${esc(v[0])}</b>${o.door ? `<span class="b-d">${IC.door}${o.door === true ? 'doorgestuurd' : esc(o.door)}</span>` : ''}</p>`
       + (o.spraak ? `<p class="b-s" aria-hidden="true"><span class="b-play"></span><span class="b-g">${golf(26, app.length)}</span><span>0:0${o.spraak}</span></p>` : '')
-      + `<p class="b-t">${esc(app)}</p>${o.fout ? '<svg class="streep" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 40C70 18 150 46 296 14"/></svg><span class="sr"> (klopt niet)</span>' : ''}${o.goed ? `<span class="b-v">${IC.ja}<span class="sr">klopt</span></span>` : ''}</div>`;
+      + `<p class="b-t">${o.fout ? `<span class="doorgehaald">${esc(app)}</span><span class="sr"> (klopt niet)</span>` : esc(app)}</p>${o.goed ? `<span class="b-v">${IC.ja}<span class="sr">klopt</span></span>` : ''}</div>`;
   }
   const mijn = (t, k) => `<div class="b ik ${k || ''}"><p class="b-t">${esc(t)}</p></div>`;
   const pil = t => `<p class="pil">${esc(t)}</p>`;

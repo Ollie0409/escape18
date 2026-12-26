@@ -1272,6 +1272,72 @@
       }
      },
      {
+      "id": "a3-datum",
+      "soort": "antwoord",
+      "kern": "datum:mbo-nog-vier-dagen",
+      "w": 10,
+      "tag": "Uit ronde 2",
+      "bron": [
+       "roMboAanmelden"
+      ],
+      "sit": "28 maart. Thijs wil naar het mbo.",
+      "van": "thijs",
+      "app": "eerst examens. in mei regel ik de rest wel",
+      "aan": "thijs",
+      "vraag": "Wat app jij Thijs?",
+      "opties": [
+       {
+        "id": "a",
+        "t": "prima, je hebt tot 1 mei",
+        "na": "mei|ze zeggen dat ik te laat ben???",
+        "waarom": "In mei is hij te laat. Mbo is uiterlijk 1 april."
+       },
+       {
+        "id": "b",
+        "t": "doe het nu, nog vier dagen",
+        "goed": true,
+        "na": "oh help. ik doe het nu"
+       },
+       {
+        "id": "c",
+        "t": "je bent al te laat",
+        "na": "serieus? oke dan niet",
+        "waarom": "Het is 28 maart. 1 april is nog niet geweest."
+       }
+      ],
+      "goed": "28 maart plus vier dagen is 1 april.",
+      "tweeling": {
+       "id": "a3-datum-t",
+       "soort": "antwoord",
+       "kern": "datum:fixus-deze-week",
+       "bron": [
+        "roFixus"
+       ],
+       "sit": "10 januari. Zoë wil een studie met een vast aantal plekken.",
+       "van": "zoe",
+       "app": "ik kijk nog ff rond tot de voorjaarsvakantie",
+       "vraag": "Wat app jij Zoë?",
+       "opties": [
+        {
+         "id": "a",
+         "t": "goed plan, het kan tot 1 mei",
+         "waarom": "1 mei geldt niet bij een vast aantal plekken."
+        },
+        {
+         "id": "b",
+         "t": "meld je deze week aan",
+         "goed": true
+        },
+        {
+         "id": "c",
+         "t": "je hebt tot 1 april",
+         "waarom": "1 april is voor het mbo."
+        }
+       ],
+       "goed": "Vast aantal plekken: uiterlijk 15 januari."
+      }
+     },
+     {
       "id": "a3-mail",
       "soort": "mail",
       "kern": "nepmail",
@@ -1377,72 +1443,6 @@
         }
        }
       ]
-     },
-     {
-      "id": "a3-datum",
-      "soort": "antwoord",
-      "kern": "datum:mbo-nog-vier-dagen",
-      "w": 10,
-      "tag": "Uit ronde 2",
-      "bron": [
-       "roMboAanmelden"
-      ],
-      "sit": "28 maart. Thijs wil naar het mbo.",
-      "van": "thijs",
-      "app": "eerst examens. in mei regel ik de rest wel",
-      "aan": "thijs",
-      "vraag": "Wat app jij Thijs?",
-      "opties": [
-       {
-        "id": "a",
-        "t": "prima, je hebt tot 1 mei",
-        "na": "mei|ze zeggen dat ik te laat ben???",
-        "waarom": "In mei is hij te laat. Mbo is uiterlijk 1 april."
-       },
-       {
-        "id": "b",
-        "t": "doe het nu, nog vier dagen",
-        "goed": true,
-        "na": "oh help. ik doe het nu"
-       },
-       {
-        "id": "c",
-        "t": "je bent al te laat",
-        "na": "serieus? oke dan niet",
-        "waarom": "Het is 28 maart. 1 april is nog niet geweest."
-       }
-      ],
-      "goed": "28 maart plus vier dagen is 1 april.",
-      "tweeling": {
-       "id": "a3-datum-t",
-       "soort": "antwoord",
-       "kern": "datum:fixus-deze-week",
-       "bron": [
-        "roFixus"
-       ],
-       "sit": "10 januari. Zoë wil een studie met een vast aantal plekken.",
-       "van": "zoe",
-       "app": "ik kijk nog ff rond tot de voorjaarsvakantie",
-       "vraag": "Wat app jij Zoë?",
-       "opties": [
-        {
-         "id": "a",
-         "t": "goed plan, het kan tot 1 mei",
-         "waarom": "1 mei geldt niet bij een vast aantal plekken."
-        },
-        {
-         "id": "b",
-         "t": "meld je deze week aan",
-         "goed": true
-        },
-        {
-         "id": "c",
-         "t": "je hebt tot 1 april",
-         "waarom": "1 april is voor het mbo."
-        }
-       ],
-       "goed": "Vast aantal plekken: uiterlijk 15 januari."
-      }
      },
      {
       "id": "a3-ov",
@@ -2308,6 +2308,72 @@
       }
      },
      {
+      "id": "b3-datum",
+      "soort": "antwoord",
+      "kern": "datum:fixus-nog-drie-dagen",
+      "w": 10,
+      "tag": "Uit ronde 2",
+      "bron": [
+       "roFixus"
+      ],
+      "sit": "12 januari. Isa wil een studie met een vast aantal plekken.",
+      "van": "isa",
+      "app": "eerst mijn toetsweek. daarna regel ik het",
+      "aan": "isa",
+      "vraag": "Wat app jij Isa?",
+      "opties": [
+       {
+        "id": "a",
+        "t": "prima, je hebt tot 1 mei",
+        "na": "februari|hij is dicht. al sinds januari",
+        "waarom": "1 mei geldt niet bij een vast aantal plekken. Dan is het 15 januari."
+       },
+       {
+        "id": "b",
+        "t": "doe het nu, nog drie dagen",
+        "goed": true,
+        "na": "oh help. ik doe het nu"
+       },
+       {
+        "id": "c",
+        "t": "rustig, je hebt tot 1 april",
+        "na": "maart|te laat dus. twee maanden",
+        "waarom": "1 april is voor het mbo."
+       }
+      ],
+      "goed": "12 januari plus drie dagen is 15 januari.",
+      "tweeling": {
+       "id": "b3-datum-t",
+       "soort": "antwoord",
+       "kern": "datum:mbo-nog-een-week",
+       "bron": [
+        "roMboAanmelden"
+       ],
+       "sit": "25 maart. Cas kiest voor het mbo.",
+       "van": "cas",
+       "app": "heb nog tot 1 mei. chill",
+       "vraag": "Wat app jij Cas?",
+       "opties": [
+        {
+         "id": "a",
+         "t": "klopt, chill",
+         "waarom": "1 mei is voor hbo en uni. Mbo is 1 april."
+        },
+        {
+         "id": "b",
+         "t": "je hebt nog een week",
+         "goed": true
+        },
+        {
+         "id": "c",
+         "t": "je bent al te laat",
+         "waarom": "1 april is nog niet geweest."
+        }
+       ],
+       "goed": "25 maart plus een week is 1 april."
+      }
+     },
+     {
       "id": "b3-mail",
       "soort": "mail",
       "kern": "nepmail",
@@ -2413,72 +2479,6 @@
         }
        }
       ]
-     },
-     {
-      "id": "b3-datum",
-      "soort": "antwoord",
-      "kern": "datum:fixus-nog-drie-dagen",
-      "w": 10,
-      "tag": "Uit ronde 2",
-      "bron": [
-       "roFixus"
-      ],
-      "sit": "12 januari. Isa wil een studie met een vast aantal plekken.",
-      "van": "isa",
-      "app": "eerst mijn toetsweek. daarna regel ik het",
-      "aan": "isa",
-      "vraag": "Wat app jij Isa?",
-      "opties": [
-       {
-        "id": "a",
-        "t": "prima, je hebt tot 1 mei",
-        "na": "februari|hij is dicht. al sinds januari",
-        "waarom": "1 mei geldt niet bij een vast aantal plekken. Dan is het 15 januari."
-       },
-       {
-        "id": "b",
-        "t": "doe het nu, nog drie dagen",
-        "goed": true,
-        "na": "oh help. ik doe het nu"
-       },
-       {
-        "id": "c",
-        "t": "rustig, je hebt tot 1 april",
-        "na": "maart|te laat dus. twee maanden",
-        "waarom": "1 april is voor het mbo."
-       }
-      ],
-      "goed": "12 januari plus drie dagen is 15 januari.",
-      "tweeling": {
-       "id": "b3-datum-t",
-       "soort": "antwoord",
-       "kern": "datum:mbo-nog-een-week",
-       "bron": [
-        "roMboAanmelden"
-       ],
-       "sit": "25 maart. Cas kiest voor het mbo.",
-       "van": "cas",
-       "app": "heb nog tot 1 mei. chill",
-       "vraag": "Wat app jij Cas?",
-       "opties": [
-        {
-         "id": "a",
-         "t": "klopt, chill",
-         "waarom": "1 mei is voor hbo en uni. Mbo is 1 april."
-        },
-        {
-         "id": "b",
-         "t": "je hebt nog een week",
-         "goed": true
-        },
-        {
-         "id": "c",
-         "t": "je bent al te laat",
-         "waarom": "1 april is nog niet geweest."
-        }
-       ],
-       "goed": "25 maart plus een week is 1 april."
-      }
      },
      {
       "id": "b3-duo",

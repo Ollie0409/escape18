@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-7dqJtyrb0HBcrU8Jd15vrmDm+W8n90aJTawmko+XviA=' 'sha256-Yz75Fqkr3GqjNP8h2jtI78+9J2k8hqijjLKVyMDo+eg=' 'sha256-zPEKCT+1QHZMkWZAldJEbXkgq+99fet1xUZcTC4eScM=' 'sha256-yy5FjtAYvDuk2JMsqL6FsFEwLzaRwFuq5WV0c/dAIyo='; font-src data:; img-src data: blob:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-7FOd9PAmOCSnCbrkjtlV/VMFTjV2p7o1yZiAnYQmCu4=' 'sha256-Yz75Fqkr3GqjNP8h2jtI78+9J2k8hqijjLKVyMDo+eg=' 'sha256-MY3UM+XNH5yVPWgd/Zk7PZfBsu0+COd2abfA/BOthKI=' 'sha256-yy5FjtAYvDuk2JMsqL6FsFEwLzaRwFuq5WV0c/dAIyo='; font-src data:; img-src data: blob:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -43,8 +43,9 @@ a{color:var(--geel)}
 .b-play{width:0;height:0;border-left:.75em solid var(--papier);border-top:.5em solid transparent;border-bottom:.5em solid transparent}
 .b-g{display:flex;align-items:center;gap:3px;height:1.8em;flex:1;max-width:14em}.b-g i{flex:1;height:var(--h);background:var(--grijs);border-radius:3px}
 .b.weg .b-t{opacity:.8}
-.streep{position:absolute;left:3%;right:3%;bottom:.25em;width:94%;height:2.6em;overflow:visible;pointer-events:none}
-.streep path,.rond path{fill:none;stroke:var(--rood);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:2400;animation:trek .5s ease-out}
+.doorgehaald{background:linear-gradient(var(--rood),var(--rood)) 0 56%/100% .14em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .15em;margin:0 -.15em;animation:haal .45s ease-out}
+@keyframes haal{from{background-size:0 .14em}}
+.rond path{fill:none;stroke:var(--rood);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:2400;animation:trek .5s ease-out}
 .b.juist{box-shadow:0 0 0 3px var(--groen)}
 .b-v{position:absolute;right:-.6em;top:-.6em;width:1.7em;height:1.7em;border-radius:50%;background:var(--groen);color:#0C2A1E;display:grid;place-items:center;font-size:.9em}
 @keyframes trek{from{stroke-dashoffset:2400}to{stroke-dashoffset:0}}
@@ -256,11 +257,11 @@ input[type=date]{border:3px solid var(--papier);border-radius:12px;background:va
 .toneel.bam{animation:dreun .5s}
 @keyframes dreun{0%,100%{margin-top:0}12%{margin-top:36px}30%{margin-top:-20px}55%{margin-top:10px}}
 .bronde{position:absolute;left:90px;top:44px;font-size:34px;color:var(--grijs)}.bronde b{color:var(--papier)}
-.binh{z-index:2;position:absolute;left:90px;top:104px;width:1090px;height:806px;display:flex;flex-direction:column;justify-content:center;gap:32px}
+.binh{z-index:2;position:absolute;left:90px;top:104px;width:1040px;height:806px;display:flex;flex-direction:column;justify-content:center;gap:32px}
 .binh.breed{width:1740px}.binh.midden{width:1740px;align-items:center;text-align:center}
 .binh.nieuw>*{animation:bop .4s cubic-bezier(.2,1.2,.4,1) backwards}.binh.nieuw>*:nth-child(2){animation-delay:.08s}.binh.nieuw>*:nth-child(3){animation-delay:.16s}.binh.nieuw>*:nth-child(4){animation-delay:.24s}
 @keyframes bop{from{transform:translateY(36px);opacity:0}}
-.bhoop{position:absolute;right:0;bottom:148px;width:830px;height:850px;z-index:0;transition:opacity .3s}.bhoop.weg,.bmaat.weg{opacity:0}
+.bhoop{position:absolute;right:0;bottom:148px;width:790px;height:850px;z-index:0;transition:opacity .3s}.bhoop.weg,.bmaat.weg{opacity:0}
 .bmaat{position:absolute;right:70px;top:44px;font-size:34px;color:var(--grijs);transition:opacity .3s}.bmaat b{font:400 46px/1 Boldonse,sans-serif;color:var(--papier);letter-spacing:-.02em}
 .toneel h1{font:400 190px/1.36 Boldonse,sans-serif;letter-spacing:-.04em}
 .toneel h2{font-size:92px;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}.toneel h2.geel{color:var(--geel)}
@@ -281,7 +282,8 @@ input[type=date]{border:3px solid var(--papier);border-radius:12px;background:va
 .vol{gap:20px!important}.vol .chat .b{font-size:36px}.vol .b-n{font-size:.8em}.vol .b-s{font-size:.8em}.vol .bk{font-size:46px}.vol .chat{gap:12px}.vol .chatkop{display:none}
 .handen{display:flex;gap:44px}.handen span{display:flex;align-items:flex-end;gap:10px;font-size:52px}.hand{width:104px;height:140px;fill:var(--papier);stroke:#16232D;stroke-width:6;stroke-linejoin:round}
 .toetsen{display:grid;gap:14px;font-size:32px;color:#DDE3E9}.toetsen p{display:flex;gap:.45em;align-items:center;flex-wrap:wrap}
-kbd{font:700 .92em/1 Bricolage,sans-serif;border:3px solid currentColor;border-radius:10px;padding:.22em .5em .26em;margin:0 .1em 0 .5em;white-space:nowrap}.toetsen p>kbd:first-child{margin-left:0}
+.toetsen span{white-space:nowrap}
+kbd{font:700 .92em/1 Bricolage,sans-serif;border:3px solid currentColor;border-radius:10px;padding:.22em .5em .26em;margin:0 .1em 0 .5em;white-space:nowrap}.toetsen kbd:first-child{margin-left:0}
 .login{display:grid;grid-template-columns:1fr 560px;gap:70px;align-items:center}.login>div:first-child{display:grid;gap:14px}
 .blink{font-size:58px;font-weight:700;color:var(--geel);line-height:1.12;overflow-wrap:anywhere}
 .bcode{font:400 170px/1.4 Boldonse,sans-serif;letter-spacing:.04em}
@@ -289,9 +291,9 @@ kbd{font:700 .92em/1 Bricolage,sans-serif;border:3px solid currentColor;border-r
 .qr{display:block;width:100%;border-radius:20px;fill:#0A1116}.qr-w{fill:#FFF}
 .startwoord{font:400 330px/1.35 Boldonse,sans-serif;letter-spacing:-.02em;color:var(--geel)}
 .bwoord{position:absolute;left:90px;bottom:156px;background:var(--ink3);border-radius:20px;padding:12px 32px;font-size:36px;display:flex;gap:22px;align-items:baseline}.bwoord b{font-size:62px;color:var(--geel);letter-spacing:.04em}.bwoord[hidden]{display:none}
-.omweg{display:flex;align-items:center;gap:22px;font-weight:700;font-size:48px;line-height:1.1}.toneel .omweg p{background:var(--papier);color:#16232D;border-radius:18px;padding:26px 30px;max-width:11em;text-align:center}.omweg i{flex:1;height:9px;border-radius:9px;background:var(--papier);position:relative;min-width:54px}.omweg i:after{content:"";position:absolute;right:-3px;top:-13px;border-left:28px solid var(--papier);border-top:17px solid transparent;border-bottom:17px solid transparent}
+.omweg{display:flex;align-items:center;gap:18px;font-weight:700;font-size:46px;line-height:1.1}.toneel .omweg p{background:var(--papier);color:#16232D;border-radius:18px;padding:26px 26px;max-width:11em;text-align:center}.omweg i{flex:1;height:9px;border-radius:9px;background:var(--papier);position:relative;min-width:54px}.omweg i:after{content:"";position:absolute;right:-3px;top:-13px;border-left:28px solid var(--papier);border-top:17px solid transparent;border-bottom:17px solid transparent}
 .omweg .later{opacity:.25}.omweg.klaar p:last-child{background:var(--groen)}
-.cijfer{font:400 420px/1.3 Boldonse,sans-serif;color:var(--geel);animation:valt .5s cubic-bezier(.3,1.4,.5,1)!important}
+.cijfer{font:400 400px/1.3 Boldonse,sans-serif;color:var(--geel);animation:valt .5s cubic-bezier(.3,1.4,.5,1)!important}
 @keyframes valt{from{transform:translateY(-600px)}}
 .jaar{position:relative;height:420px;margin-top:36px}.jaar .as{position:absolute;left:0;right:0;top:206px;height:9px;border-radius:9px;background:var(--lijn)}
 .dagp{position:absolute;top:92px;width:330px;transform:translateX(-50%);text-align:center}.dagp.vers{animation:dagop .4s cubic-bezier(.2,1.4,.4,1)}@keyframes dagop{from{transform:translate(-50%,40px);opacity:0}}
@@ -304,7 +306,7 @@ kbd{font:700 .92em/1 Bricolage,sans-serif;border:3px solid currentColor;border-r
 .kijk{display:grid;gap:44px}.kijk li{font-size:48px;line-height:1.15}.kijk b{display:block;font-size:82px;letter-spacing:-.02em;color:var(--geel)}
 .tele{display:flex;gap:30px;align-items:center}.tele .qr{width:220px;flex:none;border-radius:12px}.tele p{font-size:38px;line-height:1.24;max-width:14em;color:#DDE3E9}
 .getal{display:flex;align-items:center;gap:40px}.getal input{width:330px;border:8px solid var(--papier);border-radius:32px;background:var(--ink2);text-align:center;font:400 130px/1.4 Boldonse,sans-serif;padding:34px 0 0}.getal p{font-size:56px}
-.agenda{display:flex;flex-wrap:wrap;gap:13px;max-width:1040px}.agenda i{width:62px;height:66px;border:4px solid var(--lijn);border-radius:11px;position:relative}.agenda .heb{background:var(--papier);border-color:var(--papier);animation:plak .35s cubic-bezier(.2,1.6,.4,1) backwards}.agenda .heb:before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:18px;background:var(--rood);border-radius:11px 11px 0 0}.agenda .heb:after{content:"";position:absolute;left:14px;top:26px;width:22px;height:11px;border-left:6px solid var(--groenp);border-bottom:6px solid var(--groenp);transform:rotate(-45deg)}.agenda .half{margin-right:30px}.agenda .half+i{box-shadow:-22px 0 0 -17px var(--geel)}
+.agenda{display:flex;flex-wrap:wrap;gap:13px;max-width:1030px}.agenda i{width:62px;height:66px;border:4px solid var(--lijn);border-radius:11px;position:relative}.agenda .heb{background:var(--papier);border-color:var(--papier);animation:plak .35s cubic-bezier(.2,1.6,.4,1) backwards}.agenda .heb:before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;height:18px;background:var(--rood);border-radius:11px 11px 0 0}.agenda .heb:after{content:"";position:absolute;left:14px;top:26px;width:22px;height:11px;border-left:6px solid var(--groenp);border-bottom:6px solid var(--groenp);transform:rotate(-45deg)}.agenda .half{margin-right:30px}.agenda .half+i{box-shadow:-22px 0 0 -17px var(--geel)}
 @keyframes plak{from{transform:translateY(-70px) rotate(-14deg);opacity:0}}
 .slot4{display:flex;gap:28px}.slot4 span{font-size:34px;color:var(--grijs)}.slot4 p{font-size:42px;font-weight:700}.slot4 b{display:grid;place-items:center;width:270px;height:290px;border:9px solid var(--papier);border-radius:44px;font:400 140px/1 Boldonse,sans-serif;padding-top:34px;margin:10px 0 14px;transition:transform .5s cubic-bezier(.2,1.8,.4,1),background .25s}.slot4.open b{background:var(--geel);border-color:var(--geel);color:#16232D;transform:translateY(-18px)}.slot4.open div:nth-child(2) b{transition-delay:.1s}.slot4.open div:nth-child(3) b{transition-delay:.2s}.slot4.open div:nth-child(4) b{transition-delay:.3s}
 .slotknop{display:flex;gap:26px;margin-top:24px}.slotknop button{font-size:38px;font-weight:700;border-radius:18px;padding:20px 38px;border:4px solid var(--papier);background:transparent}.slotknop button:first-child{background:var(--papier);color:#16232D}
@@ -589,7 +591,7 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   // Het tijdplan vanaf het startwoord, in seconden. Bord en laptop lopen dit allebei af. b* = kijk naar het bord.
   const PLANNEN = [
-    [['r1', 205], ['b1', 26], ['s2a', 48], ['praat', 45], ['s2b', 24], ['b2', 40], ['r2', 200], ['b2c', 6], ['s3', 54], ['b3', 128], ['r3', 225], ['b3c', 6], ['b4', 20], ['r4', 360]],
+    [['r1', 205], ['b1', 26], ['s2a', 48], ['praat', 45], ['s2b', 24], ['b2', 40], ['r2', 200], ['b2c', 6], ['s3', 54], ['b3', 128], ['r3', 255], ['b3c', 6], ['b4', 20], ['r4', 360]],
     [['r1', 170], ['b1', 26], ['s2a', 45], ['praat', 40], ['s2b', 22], ['b2', 40], ['r2', 165], ['b2c', 6], ['s3', 52], ['b3', 128], ['r3', 185], ['b3c', 6], ['b4', 20], ['r4', 310]],
     [['r1', 140], ['b1', 26], ['s2a', 42], ['praat', 30], ['s2b', 20], ['b2', 40], ['r2', 130], ['b2c', 6], ['s3', 50], ['b3', 128], ['r3', 150], ['b3c', 6], ['b4', 20], ['r4', 260]]];
   const duur = (plan, k) => (PLANNEN[plan].find(x => x[0] === k) || [k, 0])[1];
@@ -768,7 +770,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     o = o || {}; const v = D.van[van] || [van, '#C9D2DC'];
     return `<div class="b ${o.k || ''}${o.fout ? ' weg' : ''}${o.goed ? ' juist' : ''}" data-kl="${v[1]}"${o.id ? ` id="${o.id}"` : ''}><p class="b-n"><b>${esc(v[0])}</b>${o.door ? `<span class="b-d">${IC.door}${o.door === true ? 'doorgestuurd' : esc(o.door)}</span>` : ''}</p>`
       + (o.spraak ? `<p class="b-s" aria-hidden="true"><span class="b-play"></span><span class="b-g">${golf(26, app.length)}</span><span>0:0${o.spraak}</span></p>` : '')
-      + `<p class="b-t">${esc(app)}</p>${o.fout ? '<svg class="streep" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 40C70 18 150 46 296 14"/></svg><span class="sr"> (klopt niet)</span>' : ''}${o.goed ? `<span class="b-v">${IC.ja}<span class="sr">klopt</span></span>` : ''}</div>`;
+      + `<p class="b-t">${o.fout ? `<span class="doorgehaald">${esc(app)}</span><span class="sr"> (klopt niet)</span>` : esc(app)}</p>${o.goed ? `<span class="b-v">${IC.ja}<span class="sr">klopt</span></span>` : ''}</div>`;
   }
   const mijn = (t, k) => `<div class="b ik ${k || ''}"><p class="b-t">${esc(t)}</p></div>`;
   const pil = t => `<p class="pil">${esc(t)}</p>`;
@@ -1152,7 +1154,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const sit = (c, o) => `<p class="bsit">${esc(c.sit)}</p><div class="chat">${bericht(c.van, c.app, Object.assign({ door: true, spraak: (drie.find(x => x.van === c.van) || {}).spraak }, o || {}))}</div>`;
     const reposts = (l, van, tot, tijd) => l.map((t, i) => [6 + i * (tijd - 10) / l.length, () => { const c = inh.querySelector('.repost'); if (c) { c.insertAdjacentHTML('beforeend', pil(t)); while (c.children.length > 2) c.firstChild.remove(); } G.binnen(); maat(Math.round(van + (tot - van) * (i + 1) / l.length)); hoop.praat(.7); }]);
     R = [
-      { k: 'titel', b: 1, tip: 'Laptops dicht. Zeg: "Kijk en luister."', knop: 'begin', doe() { maat(100, { direct: true }); zet(`<h1>Zeker<br>weten?</h1><div class="toetsen"><p><kbd>spatie</kbd> alleen als het onderin staat. De rest loopt vanzelf.</p><p><kbd>←</kbd> terug <kbd>→</kbd> overslaan <kbd>P</kbd> pauze <kbd>M</kbd> geluid <kbd>F</kbd> volledig scherm</p><p><kbd>S</kbd> Zeker laat je zien met: <b id="hoezo">${S.staan ? 'opstaan' : 'laptop half dicht'}</b></p></div>`); } },
+      { k: 'titel', b: 1, tip: 'Laptops dicht. Zeg: "Kijk en luister."', knop: 'begin', doe() { maat(100, { direct: true }); zet(`<h1>Zeker<br>weten?</h1><div class="toetsen"><p><kbd>spatie</kbd> alleen als het onderin staat. De rest loopt vanzelf.</p><p><span><kbd>←</kbd> terug</span> <span><kbd>→</kbd> overslaan</span> <span><kbd>P</kbd> pauze</span> <span><kbd>M</kbd> geluid</span> <span><kbd>F</kbd> groot scherm</span></p><p><kbd>S</kbd> Zeker laat je zien met: <b id="hoezo">${S.staan ? 'opstaan' : 'laptop half dicht'}</b></p></div>`); } },
       { k: 'open', b: 1, zonder: 1, na: 2.2, doe() { hoop.zet(0, { direct: true }); $('bmaat').textContent = ''; zet(chatkop() + '<div class="chat groep"></div>', 'breed'); bij(bericht('sam', 'vrijdag vrij!!', { id: 'sam1' })); G.binnen(); } },
       { k: 'open', zonder: 1, na: 1.6, doe() { bij(bericht('liv', 'huh echt')); G.binnen(); } }, { k: 'open', zonder: 1, na: 1.8, doe() { bij(bericht('dani', 'van wie heb je dat')); G.binnen(); } }, { k: 'open', zonder: 1, na: 2.4, doe() { bij(bericht('sam', 'hoorde ik. is zeker')); G.binnen(); } },
       { k: 'open', zonder: 1, na: 6, stem: 'v01-hand', doe() { inh.insertAdjacentHTML('beforeend', opdracht('Geloof je Sam? Hand omhoog.')); G.gong(); } },

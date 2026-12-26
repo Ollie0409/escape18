@@ -121,6 +121,15 @@
      "goed": "De beurs wordt een gift, want ze stopt vóór 1 februari. De lening betaalt ze terug.",
      "tweeling": {"id": "a3-fenna-t", "soort": "antwoord", "kern": "stoppen:lening-geen-gift", "bron": ["duoEerstejaars"], "sit": "Milou stopte op tijd met het hbo. Eerste beurs, en elke maand een lening.", "van": "milou", "app": "lekker, overal vanaf!!", "vraag": "Klopt dat?",
       "opties": [{"id": "a", "t": "ja, alles wordt een gift", "waarom": "De beurs wel, de lening nooit. Die betaal je altijd terug."}, {"id": "b", "t": "je beurs wel, je lening niet", "goed": true}, {"id": "c", "t": "nee, je betaalt alles terug", "waarom": "Ze stopte op tijd. Haar beurs wordt een gift."}], "goed": "Alleen de beurs kan een gift worden."}},
+    {"id": "a3-datum", "soort": "antwoord", "kern": "datum:mbo-nog-vier-dagen", "w": 10, "tag": "Uit ronde 2", "bron": ["roMboAanmelden"],
+     "sit": "28 maart. Thijs wil naar het mbo.", "van": "thijs", "app": "eerst examens. in mei regel ik de rest wel", "aan": "thijs", "vraag": "Wat app jij Thijs?",
+     "opties": [
+      {"id": "a", "t": "prima, je hebt tot 1 mei", "na": "mei|ze zeggen dat ik te laat ben???", "waarom": "In mei is hij te laat. Mbo is uiterlijk 1 april."},
+      {"id": "b", "t": "doe het nu, nog vier dagen", "goed": true, "na": "oh help. ik doe het nu"},
+      {"id": "c", "t": "je bent al te laat", "na": "serieus? oke dan niet", "waarom": "Het is 28 maart. 1 april is nog niet geweest."}],
+     "goed": "28 maart plus vier dagen is 1 april.",
+     "tweeling": {"id": "a3-datum-t", "soort": "antwoord", "kern": "datum:fixus-deze-week", "bron": ["roFixus"], "sit": "10 januari. Zoë wil een studie met een vast aantal plekken.", "van": "zoe", "app": "ik kijk nog ff rond tot de voorjaarsvakantie", "vraag": "Wat app jij Zoë?",
+      "opties": [{"id": "a", "t": "goed plan, het kan tot 1 mei", "waarom": "1 mei geldt niet bij een vast aantal plekken."}, {"id": "b", "t": "meld je deze week aan", "goed": true}, {"id": "c", "t": "je hebt tot 1 april", "waarom": "1 april is voor het mbo."}], "goed": "Vast aantal plekken: uiterlijk 15 januari."}},
     {"id": "a3-mail", "soort": "mail", "kern": "nepmail", "w": 3, "n": 3, "bron": ["duoFraude", "fhEmail", "roPhishing"],
      "sit": "Fenna stuurt een screenshot: 'moet ik hier inloggen??'", "taak": "Omcirkel de 3 tekens van nep.", "stempel": "Oefening: dit is een nepmail. DUO heeft hem niet gestuurd.",
      "regels": [
@@ -139,15 +148,6 @@
        "terug": {"id": "k2t", "van": "romy", "t": "eerste beurs, gestopt per 1 november. in februari ga ik naar de uni, met beurs", "a": "weer", "w": "Weer een beurs in hetzelfde studiejaar: dan geldt de regel niet."}},
       {"id": "k3", "van": "esra", "t": "eerste beurs, en ik leende ook. gestopt per 1 oktober, ik werk nu", "a": "klopt", "w": "Op tijd, eerste beurs, geen nieuwe. De beurs is een gift. De lening niet.",
        "terug": {"id": "k3t", "van": "joep", "t": "eerste beurs en een lening. gestopt per 1 januari, ik ga reizen", "a": "klopt", "w": "Alles klopt: de beurs is een gift. De lening betaalt hij terug."}}]},
-    {"id": "a3-datum", "soort": "antwoord", "kern": "datum:mbo-nog-vier-dagen", "w": 10, "tag": "Uit ronde 2", "bron": ["roMboAanmelden"],
-     "sit": "28 maart. Thijs wil naar het mbo.", "van": "thijs", "app": "eerst examens. in mei regel ik de rest wel", "aan": "thijs", "vraag": "Wat app jij Thijs?",
-     "opties": [
-      {"id": "a", "t": "prima, je hebt tot 1 mei", "na": "mei|ze zeggen dat ik te laat ben???", "waarom": "In mei is hij te laat. Mbo is uiterlijk 1 april."},
-      {"id": "b", "t": "doe het nu, nog vier dagen", "goed": true, "na": "oh help. ik doe het nu"},
-      {"id": "c", "t": "je bent al te laat", "na": "serieus? oke dan niet", "waarom": "Het is 28 maart. 1 april is nog niet geweest."}],
-     "goed": "28 maart plus vier dagen is 1 april.",
-     "tweeling": {"id": "a3-datum-t", "soort": "antwoord", "kern": "datum:fixus-deze-week", "bron": ["roFixus"], "sit": "10 januari. Zoë wil een studie met een vast aantal plekken.", "van": "zoe", "app": "ik kijk nog ff rond tot de voorjaarsvakantie", "vraag": "Wat app jij Zoë?",
-      "opties": [{"id": "a", "t": "goed plan, het kan tot 1 mei", "waarom": "1 mei geldt niet bij een vast aantal plekken."}, {"id": "b", "t": "meld je deze week aan", "goed": true}, {"id": "c", "t": "je hebt tot 1 april", "waarom": "1 april is voor het mbo."}], "goed": "Vast aantal plekken: uiterlijk 15 januari."}},
     {"id": "a3-ov", "soort": "antwoord", "kern": "stoppen:reisproduct", "w": 10, "bron": ["duoReisproduct", "duoStoppen"],
      "sit": "Fenna is gestopt met haar studie.", "van": "fenna", "app": "haha mijn ov doet het gewoon nog. gratis naar oma", "aan": "fenna", "vraag": "Wat app jij Fenna?",
      "opties": [
@@ -275,6 +275,15 @@
      "goed": "1 maart is na 1 februari. Zijn beurs wordt nu alleen nog een gift als hij binnen 10 jaar een diploma haalt.",
      "tweeling": {"id": "b3-jamal-t", "soort": "antwoord", "kern": "stoppen:te-laat-datums-door-elkaar", "bron": ["duoEerstejaars", "skFeb"], "sit": "Rik (havo) stopt per 1 april met het hbo. Het is zijn eerste beurs.", "van": "rik", "app": "vóór 1 mei dus netjes op tijd. beurs is een gift", "vraag": "Klopt dat?",
       "opties": [{"id": "a", "t": "ja, je bent op tijd", "waarom": "1 mei is voor aanmelden. Voor stoppen geldt 1 februari."}, {"id": "b", "t": "nee, het moest vóór 1 februari", "goed": true}, {"id": "c", "t": "nee, een beurs wordt nooit een gift", "waarom": "Soms wel: als je op tijd stopt, of binnen 10 jaar een diploma haalt."}], "goed": "Aanmelden en stoppen hebben elk hun eigen dag."}},
+    {"id": "b3-datum", "soort": "antwoord", "kern": "datum:fixus-nog-drie-dagen", "w": 10, "tag": "Uit ronde 2", "bron": ["roFixus"],
+     "sit": "12 januari. Isa wil een studie met een vast aantal plekken.", "van": "isa", "app": "eerst mijn toetsweek. daarna regel ik het", "aan": "isa", "vraag": "Wat app jij Isa?",
+     "opties": [
+      {"id": "a", "t": "prima, je hebt tot 1 mei", "na": "februari|hij is dicht. al sinds januari", "waarom": "1 mei geldt niet bij een vast aantal plekken. Dan is het 15 januari."},
+      {"id": "b", "t": "doe het nu, nog drie dagen", "goed": true, "na": "oh help. ik doe het nu"},
+      {"id": "c", "t": "rustig, je hebt tot 1 april", "na": "maart|te laat dus. twee maanden", "waarom": "1 april is voor het mbo."}],
+     "goed": "12 januari plus drie dagen is 15 januari.",
+     "tweeling": {"id": "b3-datum-t", "soort": "antwoord", "kern": "datum:mbo-nog-een-week", "bron": ["roMboAanmelden"], "sit": "25 maart. Cas kiest voor het mbo.", "van": "cas", "app": "heb nog tot 1 mei. chill", "vraag": "Wat app jij Cas?",
+      "opties": [{"id": "a", "t": "klopt, chill", "waarom": "1 mei is voor hbo en uni. Mbo is 1 april."}, {"id": "b", "t": "je hebt nog een week", "goed": true}, {"id": "c", "t": "je bent al te laat", "waarom": "1 april is nog niet geweest."}], "goed": "25 maart plus een week is 1 april."}},
     {"id": "b3-mail", "soort": "mail", "kern": "nepmail", "w": 3, "n": 3, "bron": ["duoFraude", "fhEmail", "roPhishing"],
      "sit": "Jamal stuurt een screenshot: 'yes ik krijg geld'", "taak": "Omcirkel de 3 tekens van nep.", "stempel": "Oefening: dit is een nepmail. DUO heeft hem niet gestuurd.",
      "regels": [
@@ -293,15 +302,6 @@
        "terug": {"id": "k2t", "van": "roos", "t": "eerste beurs. ik stop per 1 maart", "a": "laat", "w": "1 maart is na 1 februari: te laat."}},
       {"id": "k3", "van": "cas", "t": "eerste beurs, en ik leende ook. gestopt per 1 januari, ik werk nu", "a": "klopt", "w": "Op tijd, eerste beurs, geen nieuwe. De beurs is een gift. De lening niet.",
        "terug": {"id": "k3t", "van": "isa", "t": "eerste beurs en een lening. gestopt per 1 oktober, ik ga reizen", "a": "klopt", "w": "Alles klopt: de beurs is een gift. De lening betaalt ze terug."}}]},
-    {"id": "b3-datum", "soort": "antwoord", "kern": "datum:fixus-nog-drie-dagen", "w": 10, "tag": "Uit ronde 2", "bron": ["roFixus"],
-     "sit": "12 januari. Isa wil een studie met een vast aantal plekken.", "van": "isa", "app": "eerst mijn toetsweek. daarna regel ik het", "aan": "isa", "vraag": "Wat app jij Isa?",
-     "opties": [
-      {"id": "a", "t": "prima, je hebt tot 1 mei", "na": "februari|hij is dicht. al sinds januari", "waarom": "1 mei geldt niet bij een vast aantal plekken. Dan is het 15 januari."},
-      {"id": "b", "t": "doe het nu, nog drie dagen", "goed": true, "na": "oh help. ik doe het nu"},
-      {"id": "c", "t": "rustig, je hebt tot 1 april", "na": "maart|te laat dus. twee maanden", "waarom": "1 april is voor het mbo."}],
-     "goed": "12 januari plus drie dagen is 15 januari.",
-     "tweeling": {"id": "b3-datum-t", "soort": "antwoord", "kern": "datum:mbo-nog-een-week", "bron": ["roMboAanmelden"], "sit": "25 maart. Cas kiest voor het mbo.", "van": "cas", "app": "heb nog tot 1 mei. chill", "vraag": "Wat app jij Cas?",
-      "opties": [{"id": "a", "t": "klopt, chill", "waarom": "1 mei is voor hbo en uni. Mbo is 1 april."}, {"id": "b", "t": "je hebt nog een week", "goed": true}, {"id": "c", "t": "je bent al te laat", "waarom": "1 april is nog niet geweest."}], "goed": "25 maart plus een week is 1 april."}},
     {"id": "b3-duo", "soort": "antwoord", "kern": "stoppen:studiefinanciering-zelf", "w": 10, "bron": ["duoStoppen", "duoEerstejaars"],
      "sit": "Jamal is gestopt met zijn studie.", "van": "jamal", "app": "er komt nog gewoon geld van duo binnen haha", "aan": "jamal", "vraag": "Wat app jij Jamal?",
      "opties": [
