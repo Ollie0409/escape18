@@ -8,7 +8,7 @@ import { REPO } from '../lib/servers.mjs';
 
 const SRC = () => JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'lesfabriek', 'src', 'lesdata', 'route-18.json'), 'utf8'));
 test.describe.configure({ timeout: 180000 });
-async function pupil(context, vp) { const p = await context.newPage(); if (vp) await p.setViewportSize(vp); await p.clock.install({ time: new Date('2027-01-12T09:00:00Z') }); await p.goto(SITE() + 'route-18/?speeltest=1'); return { p, L: await lessonData(p) }; }
+async function pupil(context, vp) { const p = await context.newPage(); await p.addInitScript(() => { window.E18_REST_MS = 0; }); /* also in a context made by hand: the clock stands still between two taps */ if (vp) await p.setViewportSize(vp); await p.clock.install({ time: new Date('2027-01-12T09:00:00Z') }); await p.goto(SITE() + 'route-18/?speeltest=1'); return { p, L: await lessonData(p) }; }
 async function until(p, L, sel) { for (let i = 0; i < 200 && !(await p.locator(sel).count()); i++) await playLesson(p, L, { maxSteps: 1 }).catch(() => {}); await expect(p.locator(sel).first()).toBeVisible(); }
 
 test('Papierberg: whatever the class opens, the last part waits for the hands with a date; then it is gone', async ({ page }) => {

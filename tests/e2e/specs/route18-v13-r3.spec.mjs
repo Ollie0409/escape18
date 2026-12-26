@@ -108,7 +108,7 @@ test('facts P1 to P3 (fact check of 23 Dec 2026): an open day may need a registr
 });
 
 // ---------- grade of 23 Dec 2026 (69,5): stop lines, the cabinet at 00:00, a boss for every pair, time left, plan date ----------
-async function pupil(context, vp) { const p = await context.newPage(); if (vp) await p.setViewportSize(vp); await p.clock.install({ time: new Date('2027-01-12T09:00:00Z') }); await p.goto(SITE() + 'route-18/?speeltest=1'); return { p, L: await lessonData(p) }; }
+async function pupil(context, vp) { const p = await context.newPage(); await p.addInitScript(() => { window.E18_REST_MS = 0; }); /* also in a context made by hand: the clock stands still between two taps */ if (vp) await p.setViewportSize(vp); await p.clock.install({ time: new Date('2027-01-12T09:00:00Z') }); await p.goto(SITE() + 'route-18/?speeltest=1'); return { p, L: await lessonData(p) }; }
 const leftS = async p => { const [m, s] = (await p.locator('#v13left').textContent()).trim().split(':').map(Number); return m * 60 + s; };
 
 test('the teacher screen and the board say that the pupil screens stop by themselves at 00:00 (typedNote, stopNote, accProjNote)', async ({ page }) => {
