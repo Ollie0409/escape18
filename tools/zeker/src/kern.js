@@ -32,7 +32,7 @@
   const totaal = plan => PLANNEN[plan].reduce((s, x) => s + x[1], 0);
   function begin(plan, k) { let t = 0; for (const [n, d] of PLANNEN[plan]) { if (n === k) return t; t += d; } return t; }
   function faseOp(plan, sec) { let t = 0; const P = PLANNEN[plan]; for (let i = 0; i < P.length; i++) { t += P[i][1]; if (sec < t) return { i, k: P[i][0], over: t - sec }; } return { i: P.length, k: 'slot', over: 0 }; }
-  const NA_WOORD = 15 * 60; // slot, eindcheck, mening, uit het hoofd, plan en strookje, met twee minuten speling
+  const NA_WOORD = 14 * 60; // slot, eindcheck, mening, uit het hoofd, plan en strookje, met twee minuten speling
   // Kies het plan dat voor de bel past: gebruikt = seconden sinds het begin van de les, les = lengte van de les in seconden.
   const kiesPlan = (gebruikt, les) => { for (let p = 0; p < 3; p++) if (gebruikt + totaal(p) + NA_WOORD <= les) return p; return 2; };
   const BEGINRONDE = { 1: 'r1', 2: 's2a', 3: 's3', 4: 'b4' };
