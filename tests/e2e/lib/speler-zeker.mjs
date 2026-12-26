@@ -11,16 +11,19 @@ export async function login(p, code) { if (await p.locator('#kl').count()) await
 // right: how many of the four scored questions are answered right
 export async function check(p, L, right = 4) {
   const form = p.locator('form[data-form="check"]'), f = await form.getAttribute('data-f'); let n = 0;
-  for (const Q of L.check[f]) { const good = Q.control || n++ < right; await form.locator(`input[name="c-${Q.id}"][value="${good ? Q.correct : Q.options.find(o => o[0] !== Q.correct)[0]}"]`).check({ force: true }); }
+  for (const Q of L.check[f]) { const good = Q.control || n++ < right; await form.locator(`input[name="c-${Q.id}"][value="${good ? Q.correct : Q.options.find(o => o[0] !== Q.correct)[0]}"]`).evaluate(e => e.closest('label').click()); }
   await form.locator('.knop').click(); return f;
 }
 
 const verder = async p => { const b = p.locator('.uitslag .knop'); await b.waitFor(); await p.waitForFunction(() => { const e = document.querySelector('.uitslag .knop'); return e && !e.disabled; }); await b.click(); };
 export const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
 
+// A vote takes a moment to go to the next screen: wait until there is something to tap.
+export const rust = p => p.waitForFunction(() => { const o = document.querySelector('#inh .optie'); return !o || !o.disabled || !!document.querySelector('.uitslag'); });
+
 // One case on the screen. o.goed: answer right. o.zeker: tap Zeker. Returns the id of the case, 'feed' or null when there is no case.
 export async function zaak(p, L, o = {}) {
-  const goed = o.goed !== false, z = o.zeker !== false ? '.zk.z' : '.zk.t', s = await st(p), set = L.zeker.sets[s.set], D = L.zeker;
+  await rust(p); const goed = o.goed !== false, z = o.zeker !== false ? '.zk.z' : '.zk.t', s = await st(p), set = L.zeker.sets[s.set], D = L.zeker;
   if (await p.locator('.uitslag').count()) { await verder(p); return 'verder'; }
   if (await p.locator('#dagv').count()) { await p.locator('[data-r="bach"]').click(); await p.locator(`.dagen3.groot .dg[data-d="${goed ? 'mei' : 'jan'}"]`).click(); await verder(p); return 'route'; }
   if (await p.locator('.stuurkaart').count()) {

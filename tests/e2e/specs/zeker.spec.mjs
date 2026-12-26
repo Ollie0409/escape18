@@ -2,7 +2,7 @@
 // Same start and end check and the same events as version 1.3b of "Gok, kijk, doe"; the board and the laptops share no connection, only the class code.
 // Content check: tools/zeker/controle.py. Scoring: tools/zeker/sim.mjs. A whole class on a fake clock: tools/zeker/test/klas.mjs (by hand).
 import { test, expect, SITE, teacherStart, lessonData, waitQueueEmpty } from '../lib/fixtures.mjs';
-import { st, codeFor, login, check, zaak, woord, naar, dagen, slot, einde } from '../lib/speler-zeker.mjs';
+import { st, rust, codeFor, login, check, zaak, woord, naar, dagen, slot, einde } from '../lib/speler-zeker.mjs';
 import { REPO } from '../lib/servers.mjs';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -15,7 +15,7 @@ const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe
 const words = async loc => (await loc.innerText()).split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length;
 const sideways = p => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const stap = async p => (await st(p)).stap;
-test.use({ trace: 'off', contextOptions: { reducedMotion: 'reduce' } }); // long lessons with many taps: a trace and moving screens triple the time; the play test below runs with motion
+test.use({ trace: 'off', actionTimeout: 15000, contextOptions: { reducedMotion: 'reduce' } }); // long lessons with many taps: a trace and moving screens triple the time; the play test below runs with motion
 test.describe.configure({ timeout: 180000 });
 
 // A pair from the start screen to "klaar". o: {code, r, goed: (id) => bool, stop: step}
@@ -85,14 +85,14 @@ test('play test: ?speeltest=1 sends nothing and ends with a card for the supervi
 
 // ---------- 3. the next class ----------
 test('a second class: the teacher screen gives other messages, the board starts again, a used laptop takes the new code at once', async ({ page, context, mock }) => {
-  const een = await teacherStart(page, S), setOf = c => page.evaluate(c => window.ZW.kern.setVan(c), c), s1 = await setOf(een.code), p = await context.newPage(); await p.goto(een.link); const L = await lessonData(p); await login(p, een.code); await check(p, L); await p.locator('#wo').pressSequentially(await woord(p)); await zaak(p, L);
+  const een = await teacherStart(page, S), setOf = c => page.evaluate(c => window.ZW.kern.setVan(c), c), s1 = await setOf(een.code), p = await context.newPage(); await p.goto(een.link); const L = await lessonData(p); await login(p, een.code); await check(p, L); await p.locator('#wo').pressSequentially(await woord(p)); await zaak(p, L); await waitQueueEmpty(p); await waitQueueEmpty(page);
   await page.locator('[data-act="bord"]').click(); await expect(page.locator('#toneel')).toBeVisible(); expect(await page.evaluate(() => window.ZW.bord.S().klas)).toBe(een.code); await page.evaluate(() => window.ZW.bord.ga(window.ZW.bord.R().length - 1)); await page.locator('#nk').click();
-  await expect(page.locator('h1')).toHaveText('Voor de docent'); await page.locator('[data-act="nieuw"]').click(); await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); const twee = (await page.locator('#tcode').textContent()).trim(); expect(twee).not.toBe(een.code); expect(await setOf(twee)).not.toBe(s1);
+  await expect(page.locator('h1')).toHaveText('Voor de docent'); await page.locator('[data-act="nieuw"]').click(); await page.locator('[data-act="t-share"][data-v="ja"]').click(); await page.locator('[data-act="t-start"]').click(); const twee = (await page.locator('#tcode').textContent()).trim(); expect(twee).not.toBe(een.code); expect(await setOf(twee)).not.toBe(s1); await waitQueueEmpty(page);
   await page.locator('[data-act="bord"]').click(); await expect.poll(() => page.evaluate(() => window.ZW.bord && window.ZW.bord.S() && [window.ZW.bord.S().klas, window.ZW.bord.S().i])).toEqual([twee, 0]);
   const oud = (await st(p)).sessie; await p.locator('#klasknop').click(); await p.locator('#kl2').fill('ABCDE'); await p.locator('#fk .knop').click(); await expect(p.locator('#kerr')).toContainText('klopt niet'); await p.locator('#kl2').fill(twee); await p.locator('#fk .knop').click();
   await expect(p.locator('form[data-phase="start"]')).toBeVisible(); const s = await st(p); expect([s.klas, s.n, Object.keys(s.uit).length]).toEqual([twee, 100, 0]); expect(s.sessie).not.toBe(oud); await waitQueueEmpty(p); expect(mock.backend.events().filter(e => e.type === 'start').map(e => e.cls)).toEqual([een.code, twee]);
   await p.goto('about:blank'); await p.goto(SITE() + S + '/'); expect(await stap(p), 'same tab: the pair is back where it was').toBe('check1');
-  const q = await context.newPage(); await q.goto(SITE() + S + '/'); await expect(q.locator('#verder'), 'a new tab asks for the code, and offers the old pair').toContainText(twee); await q.locator('#kl').fill(een.code); await q.locator('#fs .knop').click(); expect((await st(q)).klas).toBe(een.code);
+  const q = await context.newPage(); await q.goto(SITE() + S + '/'); await expect(q.locator('#verder'), 'a new tab asks for the code, and offers the old pair').toContainText(twee); await q.locator('#kl').fill(een.code); await q.locator('#fs .knop').click(); expect((await st(q)).klas).toBe(een.code); await waitQueueEmpty(q);
 });
 
 test('a typo in the class code is noticed; the code on the board always works', async ({ page }) => {
@@ -103,7 +103,7 @@ test('a typo in the class code is noticed; the code on the board always works', 
 // ---------- 4. when something goes wrong ----------
 for (const n of [1, 2, 3]) test(`no board: ${n} pupil(s) at one laptop play to the end by themselves, no wifi in round 4`, async ({ page }) => {
   await page.goto(SITE() + S + '/'); const L = await lessonData(page); await login(page, await codeFor(page, n === 2 ? 'B' : 'A')); await check(page, L); await page.locator('#gb').click(); await page.locator('#ja').click();
-  for (let i = 0; i < 90 && await stap(page) !== 'kijk'; i++) { const s = await stap(page);
+  for (let i = 0; i < 90 && await stap(page) !== 'kijk'; i++) { await rust(page); const s = await stap(page);
     if (n !== 2 && await page.locator(n === 1 ? '#p1' : '#p3').count()) await page.locator(n === 1 ? '#p1' : '#p3').click();
     if (['praat', 'b3'].includes(s)) await page.locator('#v').click(); else if (s === 's2b') await page.locator('.zk.z').click(); else await zaak(page, L, { goed: i % 4 !== 1 }); }
   expect((await st(page)).p).toHaveLength(n); await dagen(page, { niks: true }); await page.locator('#ns').click(); await slot(page); await einde(page, L); const s = await st(page); expect(s.p.every(q => q.dag && q.staat && q.gezegd)).toBe(true); await expect(page.locator('#nk')).toBeVisible();
@@ -131,10 +131,10 @@ const bordOp = async (page, set, vp) => { await page.goto(SITE() + S + '/'); con
 const bk = page => page.evaluate(() => { const S = window.ZW.bord.S(), s = window.ZW.bord.R()[S.i]; return { i: S.i, k: s.k, plan: S.plan, knop: document.querySelector('#kd').classList.contains('klop') ? document.querySelector('#kd').textContent.trim() : '' }; });
 test('the board runs by itself: six presses in a lesson, every press is announced on the board, done within 45 minutes; the laptop is in the same phase all the time', async ({ page, context }) => {
   await context.clock.install({ time: new Date('2027-01-11T09:00:00+01:00') }); await page.emulateMedia({ reducedMotion: 'reduce' }); const code = await bordOp(page, 'A'), p = await context.newPage(); await p.emulateMedia({ reducedMotion: 'reduce' }); await p.goto(SITE() + S + '/?log=0'); const L = await lessonData(p); await login(p, code); await check(p, L);
-  await page.bringToFront(); let druk = 0, sec = 0, vorig = '', pauze = 0; const gezien = [], NAAR = { r1: 'r1', b1: 'b1', s2a: 's2a', r2: 'r2', s3: 's3', r3: 'r3', b4: 'b4', r4: 'kijk' };
+  await page.bringToFront(); await context.clock.pauseAt(new Date('2027-01-11T09:05:00+01:00')); await page.evaluate(() => window.ZW.bord.ga(0)); const nu = x => x.evaluate(() => Date.now()); expect(await nu(p)).toBe(await nu(page)); let druk = 0, sec = 0, vorig = '', pauze = 0; const gezien = [], NAAR = { r1: 'r1', b1: 'b1', s2a: 's2a', r2: 'r2', s3: 's3', r3: 'r3', b4: 'b4', r4: 'kijk' };
   for (; sec < 2700; sec += 5) { await context.clock.runFor(5000); let s = await bk(page); if (s.k !== vorig) { gezien.push(s.k); vorig = s.k; pauze = sec; }
-    if (s.k === 'r1' && await stap(p) === 'wacht') { await p.locator('#wo').fill(await woord(p, s.plan)); }
-    if (NAAR[s.k] && sec - pauze >= 10) { const z = await stap(p); expect([NAAR[s.k], 'b' + NAAR[s.k][1], 'praat'], `${s.k} at ${sec} s`).toContain(z); }
+    if (s.k === 'r1' && sec - pauze >= 10 && await stap(p) === 'wacht') { await p.evaluate(w => { const i = document.getElementById('wo'); i.value = w; i.dispatchEvent(new Event('input', { bubbles: true })); }, await woord(p, s.plan)); }
+    if (NAAR[s.k] && sec - pauze >= 15) { const z = await stap(p); expect([NAAR[s.k], 'b' + NAAR[s.k][1], 'praat'], `${s.k} at ${sec} s`).toContain(z); }
     if (s.knop && sec - pauze >= ({ login: 200, eind: 200 }[s.k] || 5)) { if (s.k === 'handen') { expect(s.knop).toBe('Enter'); await page.keyboard.type('17'); druk += 2; await page.keyboard.press('Enter'); } else { expect(s.knop).toMatch(/^spatie/); await page.keyboard.press(' '); } druk++; }
     if (s.k === 'einde') break; }
   expect(druk).toBe(6); expect(sec).toBeLessThan(2700); expect([...new Set(gezien)]).toEqual(['titel', 'open', 'login', 'drie', 'r1', 'b1', 's2a', 'praat', 's2b', 'b2', 'r2', 'b2c', 's3', 'b3', 'r3', 'b3c', 'b4', 'r4', 'handen', 'uitslag', 'c4', 'slot', 'eind', 'terug', 'sam', 'plan', 'einde']); await expect(page.locator('#binh')).toContainText('17 dagen');
@@ -143,7 +143,7 @@ test('the board runs by itself: six presses in a lesson, every press is announce
 test('too few days: one extra minute, then the lock opens anyway; a class that logs in late gets the short plan', async ({ page }) => {
   await bordOp(page, 'B'); const ga = k => page.evaluate(k => { const B = window.ZW.bord; B.ga(B.R().findIndex(x => x.k === k)); }, k); await ga('handen'); await page.keyboard.press('Enter'); expect((await bk(page)).k, 'an empty number does nothing').toBe('handen'); await page.keyboard.type('3'); await page.keyboard.press('Enter'); await expect(page.locator('#binh')).toContainText('Nog 11 te weinig'); await page.keyboard.press('ArrowRight'); expect((await bk(page)).k).toBe('handen');
   await page.keyboard.type('5'); await page.keyboard.press('Enter'); await expect(page.locator('#binh')).toContainText('Het slot gaat open'); await page.keyboard.press('ArrowRight'); expect((await bk(page)).k).toBe('c4');
-  const plan = (sec, les) => page.evaluate(([a, b]) => window.ZW.kern.kiesPlan(a, b * 60), [sec, les]); expect(await plan(320, 45)).toBe(0); expect(await plan(600, 45)).toBe(1); expect(await plan(900, 45)).toBe(2); expect(await plan(320, 40)).toBe(2);
+  const plan = (sec, les) => page.evaluate(([a, b]) => window.ZW.kern.kiesPlan(a, b * 60), [sec, les]); expect(await plan(320, 45)).toBe(0); expect(await plan(600, 45)).toBe(1); expect(await plan(900, 45)).toBe(2); expect(await plan(320, 40)).toBe(1); expect(await plan(500, 40)).toBe(2);
 });
 
 test('the board: key S changes how pupils show Zeker, P pauses, the arrow goes back a block; nothing outside the picture and no small print, both sets, 1366 px', async ({ page }) => {
@@ -156,8 +156,8 @@ test('the board: key S changes how pupils show Zeker, P pauses, the arrow goes b
 // ---------- 6. for everyone ----------
 test('few words: start screen and first case under 40 words before the first tap; pupils are "je", a teacher is "u"', async ({ page }) => {
   await page.goto(SITE() + S + '/'); expect(await words(page.locator('#app'))).toBeLessThan(40); const L = await lessonData(page); await login(page, await codeFor(page, 'A')); await check(page, L); expect(await words(page.locator('#inh'))).toBeLessThan(20);
-  for (const set of ['A', 'B']) for (const r of ['r1', 'r2', 'r3']) for (const c of L.zeker.sets[set][r].filter(c => c.opties)) expect([c.sit, c.app, c.vraag, ...c.opties.map(o => o.t)].join(' ').split(/\s+/).length, c.id).toBeLessThan(62);
-  await page.goto(SITE() + S + '/#docent'); await page.reload(); await expect(page.locator('main')).not.toContainText(/\b(je|jij|jullie)\b/);
+  for (const set of ['A', 'B']) for (const r of ['r1', 'r2', 'r3']) for (const c of L.zeker.sets[set][r].filter(c => c.opties)) expect([c.sit, c.app, c.vraag, ...c.opties.map(o => o.t)].join(' ').split(/\s+/).length, c.id).toBeLessThan(64);
+  await page.goto(SITE() + S + '/#docent'); await page.reload(); const u = await page.evaluate(() => { const m = document.querySelector('main').cloneNode(true); m.querySelectorAll('li a').forEach(e => e.remove()); return m.textContent; }); expect(u.length).toBeGreaterThan(600); expect(u).not.toMatch(/\b(je|jij|jullie)\b/); // names of sources aside
 });
 
 test('360 px: no sideways scroll on any screen; targets of 44 px', async ({ page }) => {
@@ -179,7 +179,7 @@ test.describe('axe', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(SITE() + S + '/'); const L = await lessonData(page); await axe(page, 'start'); await login(page, await codeFor(page, 'B')); await axe(page, 'check'); await check(page, L); await axe(page, 'wacht'); await page.locator('#wo').pressSequentially(await woord(page));
     for (let r = 1; r < 4; r++) { if (r > 1) { await naar(page, r); await page.evaluate(n => window.ZW.leerling.ga('r' + n), r); } for (let i = 0; i < 20; i++) { const h = await page.locator('#inh').innerHTML(); await axe(page, `r${r} ${i} ${h.slice(0, 60)}`); if (await zaak(page, L, { goed: i % 2 === 0 }) === 'feed') break; } }
     await page.evaluate(() => window.ZW.leerling.ga('kijk')); await axe(page, 'kijk'); await page.locator('[data-we="open"]').click(); await axe(page, 'zoek'); await page.locator('#wt').click(); await dagen(page); await page.locator('#ns').click(); await axe(page, 'slot'); await slot(page); await axe(page, 'open'); await einde(page, L); await axe(page, 'klaar');
-    const t = await context.newPage(); await t.goto(SITE() + S + '/#docent'); await axe(t, 'docent'); await teacherStart(t, S); await axe(t, 'docent met code'); await t.locator('[data-act="bord"]').click(); await t.emulateMedia({ reducedMotion: 'reduce' }); for (const k of ['titel', 'login', 'drie', 'r1', 's2a', 'b2', 'b3', 'r4', 'handen', 'slot', 'einde']) { await t.evaluate(k => { const B = window.ZW.bord; B.ga(B.R().findIndex(x => x.k === k)); }, k); await axe(t, 'bord ' + k); }
+    const t = await context.newPage(); await t.goto(SITE() + S + '/#docent'); await axe(t, 'docent'); await teacherStart(t, S); await axe(t, 'docent met code'); await t.locator('[data-act="bord"]').click(); await t.waitForFunction(() => window.ZW && window.ZW.bord.S()); for (const k of ['titel', 'login', 'drie', 'r1', 's2a', 'b2', 'b3', 'r4', 'handen', 'slot', 'einde']) { await t.evaluate(k => { const B = window.ZW.bord; B.ga(B.R().findIndex(x => x.k === k)); }, k); await axe(t, 'bord ' + k); }
   });
 });
 

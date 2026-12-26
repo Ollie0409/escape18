@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-7FOd9PAmOCSnCbrkjtlV/VMFTjV2p7o1yZiAnYQmCu4=' 'sha256-O2PKARPTUrLf60OCpll0Bx/X2CKT08Atwj/Ln5MZO8Y=' 'sha256-dN6CkztyGDOR54tYRphj0W/kNp3jnEBcGNiPwdqzXy8=' 'sha256-yy5FjtAYvDuk2JMsqL6FsFEwLzaRwFuq5WV0c/dAIyo='; font-src data:; img-src data: blob:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-7FOd9PAmOCSnCbrkjtlV/VMFTjV2p7o1yZiAnYQmCu4=' 'sha256-O2PKARPTUrLf60OCpll0Bx/X2CKT08Atwj/Ln5MZO8Y=' 'sha256-AWtINgfBFokZ1yXLVCpBGsJCqRVI4bUvHHcpVUN5EBY=' 'sha256-yy5FjtAYvDuk2JMsqL6FsFEwLzaRwFuq5WV0c/dAIyo='; font-src data:; img-src data: blob:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -274,7 +274,7 @@ input[type=date]{border:3px solid var(--papier);border-radius:12px;background:va
 .toneel .doe{align-self:flex-start;background:var(--geel);color:#16232D;font-weight:700;font-size:50px;line-height:1.16;border-radius:22px;padding:18px 34px 20px}.toneel .midden .doe{align-self:center}
 .toneel .chat{display:flex;flex-direction:column;gap:18px}
 .toneel .b{font-size:42px;border-radius:8px 36px 36px 36px;padding:.5em .85em .6em}.toneel .b.ik{border-radius:36px 8px 36px 36px;margin-left:0}
-.toneel .b-n{font-size:.74em}.toneel .groep .b{font-size:38px}.toneel .chat .b:last-child{animation:bop .35s cubic-bezier(.2,1.3,.4,1)}
+.toneel .b-n{font-size:.74em}.toneel .groep{gap:14px}.toneel .groep .b{font-size:38px;padding:.34em .85em .44em}.toneel .chat .b:last-child{animation:bop .35s cubic-bezier(.2,1.3,.4,1)}
 .toneel .b-g{height:1.4em;max-width:13em;gap:6px}
 .toneel .pil{align-self:flex-start;font-size:32px;margin:0;padding:.2em .9em;animation:bop .3s}
 .repost{min-height:56px;display:flex;gap:16px;flex-wrap:nowrap;overflow:hidden}

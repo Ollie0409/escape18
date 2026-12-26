@@ -191,10 +191,10 @@
     {"id": "b1-milan", "soort": "antwoord", "kern": "omweg:mbo4-uni-bericht", "stem": true, "w": 8, "bron": ["roDiplomas", "skPropedeuse"],
      "sit": "Bilal doet mbo 4. Ooit wil hij Informatica doen aan de uni.", "van": "milan", "app": "fun fact: na mbo 4 kan je soms alsnog naar de uni. via het hbo", "aan": "bilal", "vraag": "Wat app jij Bilal?",
      "opties": [
-      {"id": "a", "t": "onzin, daar heb je vwo voor nodig", "na": "oke. dan niet", "waarom": "Niet altijd. Met jaar 1 van het hbo op zak kan het soms ook."},
-      {"id": "b", "t": "nog beter: met mbo 4 mag het meteen, zonder hbo", "na": "mei|ik kom er niet in. eerst jaar 1 van het hbo, zeggen ze", "waarom": "Met mbo 4 mag je naar het hbo, nog niet naar de uni."},
-      {"id": "c", "t": "klopt, na jaar 1 van het hbo kan het soms", "goed": true, "na": "wacht echt?? dan begin ik daar"},
-      {"id": "d", "t": "bijna: je moet eerst het hele hbo doen", "na": "vier jaar extra? laat maar", "waarom": "Het kan soms eerder: na jaar 1 van het hbo, je propedeuse."}],
+      {"id": "a", "t": "onzin, dan moet je vwo hebben", "na": "oke. dan niet", "waarom": "Niet altijd. Met jaar 1 van het hbo op zak kan het soms ook."},
+      {"id": "b", "t": "beter nog: mag meteen, zonder hbo", "na": "mei|ik kom er niet in. eerst jaar 1 van het hbo, zeggen ze", "waarom": "Met mbo 4 mag je naar het hbo, nog niet naar de uni."},
+      {"id": "c", "t": "klopt, soms, na jaar 1 van het hbo", "goed": true, "na": "wacht echt?? dan begin ik daar"},
+      {"id": "d", "t": "bijna: eerst het hele hbo afmaken", "na": "vier jaar extra? laat maar", "waarom": "Het kan soms eerder: na jaar 1 van het hbo, je propedeuse."}],
      "goed": "Milan heeft gelijk. Haal jaar 1 van het hbo, je propedeuse. Dan kan de uni soms, vaak met extra vakken.",
      "tweeling": {"id": "b1-milan-t", "soort": "antwoord", "kern": "omweg:havo-uni", "bron": ["roDiplomas", "skPropedeuse"], "sit": "Sem zit in havo 5.", "van": "sem", "app": "en ik dan? ooit naar de uni, kan dat", "vraag": "Wat app jij Sem?",
       "opties": [
@@ -228,12 +228,12 @@
    ],
    "r2": [
     {"id": "b2-dewi", "soort": "antwoord", "kern": "datum:fixus-te-laat-wat-nu", "stem": true, "w": 8, "bron": ["roFixus", "roDeadline"],
-     "sit": "20 januari. Noah wil fysio doen op het hbo. Er is een numerus fixus: een vast aantal plekken.", "van": "dewi", "app": "hbo is gewoon tot 1 mei. ook als er maar 200 plekken zijn", "aan": "noah", "vraag": "Wat app jij Noah?",
+     "sit": "20 januari. Noah wil fysio op het hbo. Numerus fixus: een vast aantal plekken.", "van": "dewi", "app": "hbo is gewoon tot 1 mei. ook als er maar 200 plekken zijn", "aan": "noah", "vraag": "Wat app jij Noah?",
      "opties": [
       {"id": "a", "t": "doe het vóór 1 mei, in Studielink", "na": "april|fysio is al sinds januari dicht??", "waarom": "1 mei geldt zonder numerus fixus. Hier was het 15 januari."},
       {"id": "b", "t": "te laat, maar een andere hbo-studie kan nog", "goed": true, "na": "oke balen. dan kijk ik naar iets met sport"},
       {"id": "c", "t": "te laat, het hele hbo is nu dicht", "na": "september|had ik gewoon nog iets anders kunnen kiezen. thanks", "waarom": "Alleen de studies met een numerus fixus zijn dicht. Voor de andere heeft hij tot 1 mei."},
-      {"id": "d", "t": "bel de school, dan kan het voor fysio vast nog", "na": "'nee, volgend jaar weer.' dat was het gesprek", "waarom": "Bij een numerus fixus kan het pas weer voor het jaar erna."}],
+      {"id": "d", "t": "bel de school, dan lukt fysio vast nog wel", "na": "'nee, volgend jaar weer.' dat was het gesprek", "waarom": "Bij een numerus fixus kan het pas weer voor het jaar erna."}],
      "goed": "Numerus fixus: uiterlijk 15 januari. Andere bachelor: uiterlijk 1 mei.",
      "tweeling": {"id": "b2-dewi-t", "soort": "antwoord", "kern": "datum:mbo-te-laat", "bron": ["roMboAanmelden", "kmAanmelden"], "sit": "5 april. Roos wil Sport en bewegen doen, mbo 4.", "van": "broer", "app": "morgen ff in studielink. ben je er nog lekker op tijd bij", "vraag": "Wat app jij Roos?",
       "opties": [

@@ -1714,25 +1714,25 @@
       "opties": [
        {
         "id": "a",
-        "t": "onzin, daar heb je vwo voor nodig",
+        "t": "onzin, dan moet je vwo hebben",
         "na": "oke. dan niet",
         "waarom": "Niet altijd. Met jaar 1 van het hbo op zak kan het soms ook."
        },
        {
         "id": "b",
-        "t": "nog beter: met mbo 4 mag het meteen, zonder hbo",
+        "t": "beter nog: mag meteen, zonder hbo",
         "na": "mei|ik kom er niet in. eerst jaar 1 van het hbo, zeggen ze",
         "waarom": "Met mbo 4 mag je naar het hbo, nog niet naar de uni."
        },
        {
         "id": "c",
-        "t": "klopt, na jaar 1 van het hbo kan het soms",
+        "t": "klopt, soms, na jaar 1 van het hbo",
         "goed": true,
         "na": "wacht echt?? dan begin ik daar"
        },
        {
         "id": "d",
-        "t": "bijna: je moet eerst het hele hbo doen",
+        "t": "bijna: eerst het hele hbo afmaken",
         "na": "vier jaar extra? laat maar",
         "waarom": "Het kan soms eerder: na jaar 1 van het hbo, je propedeuse."
        }
@@ -1958,7 +1958,7 @@
        "roFixus",
        "roDeadline"
       ],
-      "sit": "20 januari. Noah wil fysio doen op het hbo. Er is een numerus fixus: een vast aantal plekken.",
+      "sit": "20 januari. Noah wil fysio op het hbo. Numerus fixus: een vast aantal plekken.",
       "van": "dewi",
       "app": "hbo is gewoon tot 1 mei. ook als er maar 200 plekken zijn",
       "aan": "noah",
@@ -1984,7 +1984,7 @@
        },
        {
         "id": "d",
-        "t": "bel de school, dan kan het voor fysio vast nog",
+        "t": "bel de school, dan lukt fysio vast nog wel",
         "na": "'nee, volgend jaar weer.' dat was het gesprek",
         "waarom": "Bij een numerus fixus kan het pas weer voor het jaar erna."
        }

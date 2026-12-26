@@ -22,7 +22,7 @@ html,body{overflow:hidden;background:#0F1920}
 .toneel .doe{align-self:flex-start;background:var(--geel);color:#16232D;font-weight:700;font-size:50px;line-height:1.16;border-radius:22px;padding:18px 34px 20px}.toneel .midden .doe{align-self:center}
 .toneel .chat{display:flex;flex-direction:column;gap:18px}
 .toneel .b{font-size:42px;border-radius:8px 36px 36px 36px;padding:.5em .85em .6em}.toneel .b.ik{border-radius:36px 8px 36px 36px;margin-left:0}
-.toneel .b-n{font-size:.74em}.toneel .groep .b{font-size:38px}.toneel .chat .b:last-child{animation:bop .35s cubic-bezier(.2,1.3,.4,1)}
+.toneel .b-n{font-size:.74em}.toneel .groep{gap:14px}.toneel .groep .b{font-size:38px;padding:.34em .85em .44em}.toneel .chat .b:last-child{animation:bop .35s cubic-bezier(.2,1.3,.4,1)}
 .toneel .b-g{height:1.4em;max-width:13em;gap:6px}
 .toneel .pil{align-self:flex-start;font-size:32px;margin:0;padding:.2em .9em;animation:bop .3s}
 .repost{min-height:56px;display:flex;gap:16px;flex-wrap:nowrap;overflow:hidden}
