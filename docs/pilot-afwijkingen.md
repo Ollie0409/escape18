@@ -499,3 +499,36 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - **Wat:** de bron `skFeb` wees naar een algemene pagina en wijst nu naar Studiekeuze123, "Stoppen met je studie". De bron `skMboHbo` (nergens gebruikt) wijst nu naar "Welke leerroutes zijn er in het onderwijs?". In de docenttekst van zaak 3 is de zin "Voor instroom in februari is er geen landelijke datum." weg: daar is geen bron meer voor. De reserve `route-18-v11` blijft byte voor byte gelijk.
 - **Gelijk:** alle vragen, antwoorden, start- en eindcheck (byte voor byte), events, velden, slotcodes en startcodes.
 - **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.
+
+## 27. Route 18 "Opnieuw, Yara": de klas helpt iemand uit een tijdlus (concept, 26 december 2026; niet in een klas vóór een geslaagde speeltest)
+
+- **Status.** Concept op branch `claude/route-18-yara`, bovenop `claude/v13b-januari`. Niet gemerged, nergens gelinkt, `noindex`. Eerst een speeltest met een klein groepje. Pas daarna, met een besluit van Olivier en een regel hier, kan een klas deze les krijgen.
+- **Adres en versie:** `route-18-yara/` voor de leerlingen, met `#docent` voor het docentscherm, `#bord` voor het klasbord en `?stap=1` voor alleen de eigen dag op een telefoon. Slug `route-18`, dus hetzelfde product `escape18-route-18`, met een eigen versie: `route-18-vyara-1.0-` met datum en hash (sleutel `route-18-yara` in `tools/lesfabriek/src/pages.json`).
+- **Gebouwd als eigen les.** `tools/yara/maak.py` maakt de lesdata, het sjabloon `route-18-yara.html.tpl`, de docent-A4 en het stemscript uit `tools/yara/inhoud.py` en `tools/yara/motor/`. Start- en eindcheck, bronnen en strookje komen uit de lesdata van 1.3b. `route-18/`, `route-18-cycli/` en de andere lessen en hun sjablonen zijn niet aangeraakt.
+- **Waarom:** laten beleven wat een te late dag of een verkeerde deur doet, en meteen opnieuw mogen. Een fout kost een maandag en nooit een beurt, en de regel staat in het briefje dat Yara zichzelf na elke fout schrijft.
+
+### Wat anders is (alleen op `route-18-yara/`)
+
+1. **Het verhaal.** Yara, 17, wordt steeds wakker op maandag 5 oktober 2026. Ze komt eruit met drie hele jaren. De eerste anderhalve minuut gaat alleen over de lus, zonder een woord over studeren.
+2. **Drie delen op de laptop, tot minuut 24.** Aanmelden (mbo, numerus fixus, andere bachelor: welke dag en welke deur), het eerste studiejaar (een oefenmail, op tijd stoppen, wat je zelf moet stopzetten, de lening) en kiezen en kijken. Snelle tweetallen helpen daarna Sami en Lina en spelen een reeks.
+3. **Zeker of gok** in plaats van sterren en hints. Zeker en fout kost twee maandagen. Na een fout doet het tweetal meteen dezelfde droom opnieuw. Bij de derde poging staat de regel erbij (dan kan het jaar heel worden, maar niet goud, en het event krijgt `hint: true`). Op tijd met uitleg is een gouden jaar. De allerlaatste dag mag, maar is nooit de beste keuze.
+4. **Klasjaar op het bord, minuut 24 tot 31.** Zeven momenten voor de hele klas. De vraag staat alleen op het bord, de laptop toont alleen de stem (1, 2 of 3). Een fout van de klas is een oktober van de klas, met daarna een tweede vraag. De vier cijfers van het slot (4379) komen hier vrij.
+5. **Volgorde.** Klascode en startcheck staan na de opening. De eindcheck en de twee tikken (leuk, geleerd) staan vóór de eigen dag en vóór "Klopt? Klop!", zoals het bord de tijd geeft.
+6. **De eigen dag** heet "Jij hebt één oktober". Elke leerling kiest zelf de laatste dag uit drie, zoekt één echte dag op een officiële site en zet die in de eigen agenda. Teksten, datums en adressen zijn die van stap 3 van versie 1.3b. Er wordt niets van verstuurd.
+7. **Twee sets.** De klascode bepaalt welke dromen, data en vragen de klas krijgt. "Nieuwe klas" geeft altijd de andere set.
+8. **Stemmen.** De les werkt zonder stem. `route-18-yara/stemscript.pdf` geeft de zinnen, de bestandsnamen en de lengte voor als een jongere ze inspreekt.
+9. **Eén zin bij de startcheck is anders:** "voordat jullie Yara helpen". De vragen, de antwoorden en de volgorde zijn gelijk.
+
+### Wat gelijk blijft
+
+- Start- en eindcheck, vorm A en B (byte voor byte), de slotcode, de bronnen en de controledatum.
+- De soorten events en hun velden, `backend/Code.gs` en `tools/e18_analyse.py`. Zeker of gok, het klasjaar, de titel en de eigen dag blijven op het apparaat.
+- Geen casus is een vraag uit de start- of eindcheck: `tools/yara/controle.py` controleert dat, met `tools/lesfabriek/checkoverlap.py`.
+- De les noemt 1 februari nooit als dag om te stoppen. De bron zegt "vóór 1 februari", dus op tijd is per 1 januari of eerder.
+
+### Gevolg voor de meting
+
+- Klassen met `route-18-vyara-` zijn een eigen conditie. Voeg ze niet samen met 1.2, cycli-1.0 of 1.3b.
+- De vraagnamen zijn eigen (`y1-` tot en met `y3-`) in de bestaande kamers. Ze zijn niet te vergelijken met de puzzels van andere versies. De start- en eindcheck wel.
+- Per opdracht gaat er één `answer`, met de eerste keuze en het aantal pogingen. Een tweetal kan zo'n opdracht in een nieuwe oktober nog eens doen: dat telt als poging.
+- Tijden en scores komen uit een tijdmodel en een simulatie van de maker. Er is nog geen leerling bij geweest.
