@@ -20,6 +20,14 @@ export const PERSONAS = {
     gok: ['gg', 'fz', 'fz', 'gg'], check: { start: 1, end: 2 }, kast: 2, boss: { wrong: 3 } }
 };
 
+// The four pairs of the independent grade of 26 Dec 2026 (keur/scripts/speler13b.mjs), as they were: a common pair with one error in three of the eight tasks, a slow pair that is a
+// minute late, a pair that reads nothing and taps, and a strong pair without errors.
+Object.assign(PERSONAS, {
+  keurmidden: { name: 'midden van de keuring (170 wpm)', viewport: { width: 1366, height: 768 }, wpm: 170, think: 6, turbo: true, peek: [], fout: { 'm1-route': 1, 'm2-kaartjes': ['k2'], 'm3-lijst': 1 }, gok: ['gz', 'fg', 'gg', 'fz'], check: { start: 2, end: 3 }, kast: 1, boss: { wrong: 3 } },
+  keurtraag: { name: 'traag van de keuring (120 wpm, een minuut te laat)', viewport: { width: 360, height: 740 }, isMobile: true, wpm: 120, think: 8, turbo: false, laat: 60, peek: ['m2-kaartjes'], fout: { 'm1-veeg': ['i3'], 'm2-kaartjes': ['k2', 'k3'], 'm3-kalender': 1, 'm4-balie': ['i2'], rc2: 1 }, gok: ['gg', 'fz', 'fg', 'gg'], check: { start: 1, end: 2 }, kast: 2, boss: { wrong: 2 } },
+  gokker: { name: 'gokker (leest niets)', viewport: { width: 1366, height: 768 }, wpm: 1500, think: 1, turbo: true, peek: [], fout: { 'm1-veeg': ['i1', 'i3'], 'm1-route': 1, 'm2-kaartjes': ['k1', 'k2', 'k4'], 'm2-fenna': 1, 'm3-kalender': 1, 'm3-lijst': 1, 'm4-wensen': ['i2', 'i3'], 'm4-balie': ['i2', 'i4', 'i5'], rc2: 1, rc3: 1 }, gok: ['fz', 'gz', 'fz', 'fz'], check: { start: 1, end: 1 }, kast: 2, boss: { wrong: 2 } },
+  keursterk: { name: 'sterk van de keuring (230 wpm, alles goed)', viewport: { width: 1366, height: 768 }, wpm: 230, think: 4, turbo: true, peek: [], fout: {}, gok: ['gz', 'gz', 'gz', 'gg'], check: { start: 3, end: 4 }, kast: 1, boss: { wrong: 9 } } });
+
 // A pair in between (since the second round of 23 Dec 2026): not one of the four of the rubric, only to see what a change of the plan does to a common pair
 PERSONAS.midden = { name: 'gewoon tweetal, Chromebook', viewport: { width: 1366, height: 768 }, wpm: 160, think: 6, turbo: true, peek: ['m2-kaartjes'],
   fout: { 'm1-veeg': ['i3'], 'm2-kaartjes': ['k2'], 'm2-fenna': 1, 'm3-kalender': 1, 'm4-balie': ['i2'] }, check: { start: 2, end: 3 }, kast: 2, boss: { wrong: 4 } };
@@ -70,7 +78,7 @@ export async function playMission(page, i, P, C, opts = {}) {
     await shot(`m${i + 1}-weet-je-nog`); await C.adv(read(P, words(M.recall.fix) + 6), 'uitleg weet je nog'); await tap(page, '#cyrcnext'); }
   for (let k = short0 ? M.shortStep : 0; k < (short0 ? M.shortStep + 1 : M.steps.length); k++) {
     if (await timeUp()) { out.timeUp = true; break; }
-    const S = M.steps[k]; await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 1.0, `${S.id}: lezen`); // the task text (the cards are read one by one below)
+    const S = M.steps[k]; await C.adv(read(P, await kopWoorden(page)), `${S.id}: lezen`); // the task text; the cards, rows, lines and messages are read one by one below, and only there (26 Dec 2026: before, they counted twice)
     if (await timeUp()) { out.timeUp = true; break; }
     if (P.peek.includes(S.id) && await page.locator('#cypeek,#cykijk').count()) { await tap(page, await page.locator('#cykijk').isVisible() ? '#cykijk' : '#cypeek'); /* a slow reader may already have the free help */ out.peeks++; await shot(`m${i + 1}-terugkijken`); await C.adv(read(P, words(await txt(page, '.cy-dlgbox'))), 'terugkijken'); await tap(page, '#cypeekx'); }
     await playStep(page, S, P, C, kb, shot, i);
@@ -147,7 +155,7 @@ async function playStep(page, S, P, C, kb, shot, i) {
     const s = (await state(page)).cy && (await state(page)).cy.st[S.id];
     if (s && s.done && (await page.locator('#cyafter').count())) { await shot(`${tag}-${S.id}-klaar`); await C.adv(read(P, words(await txt(page, '.cy-doc')) / 2 + 20), 'waarom lezen'); await after(); }
   } else if (S.kind === 'chat') {
-    await C.adv(read(P, words(await txt(page, '.cy-chat')) + words(S.options.map(o => o[1]).join(' '))) + P.think * 2, `${S.id} lezen`); if (!(await alive())) return;
+    await C.adv(read(P, words(await txt(page, '.cy-chat')) + words(await txt(page, '.cy-mis .cy-opts'))) + P.think * 2, `${S.id} lezen`); if (!(await alive())) return;
     if (f) { const w = S.options.find(o => o[0] !== S.correct)[0]; await tap(page, `[data-cy="chat"][data-v="${w}"]`); await ga(page, 'chat-ok', true, false); await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, words(S.why[w]) + 4) + P.think, 'nog eens'); if (!(await alive())) return; }
     await tap(page, `[data-cy="chat"][data-v="${S.correct}"]`); if (!f && await page.locator('[data-cy="chat-ok"]').count()) { await C.adv(P.think / 2, 'zeker of gok'); if (!(await alive())) return; await ga(page, 'chat-ok', true, true); } await shot(`${tag}-${S.id}-klaar`);
     await C.adv(read(P, words((S.after || []).map(a => a[2]).join(' ')) + 4), 'chat lezen'); await after();
@@ -201,6 +209,8 @@ export async function playRonde(page, L, P, C, nu, shot = async () => {}) {
   await C.until(t0 + K.vragen.length * V + 1, 'saldo'); await shot('klasronde-saldo'); return out;
 }
 
+// The words of a task without what playStep reads itself: the card, the rows and dates of a time line, the document, the chat and its answers.
+export async function kopWoorden(page) { const n = async q => words(await txt(page, q)); return Math.max(0, await n('.cy-mis') - (await n('.cy-mis .vf-deck') + await n('.cy-mis .vl') + await n('.cy-mis .cy-doc') + await n('.cy-mis .cy-chat') + (await page.locator('.cy-mis .cy-chat').count() ? await n('.cy-mis .cy-opts') : 0))); }
 // Start or end check: `right` of the four questions right (the control question always right), the rest the first wrong option.
 export async function playCheck(page, L, right, P, C, phase) {
   const form = await page.locator('form[data-form="check"]').getAttribute('data-f'), qs = L.check[form];

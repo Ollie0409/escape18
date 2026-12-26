@@ -32,6 +32,7 @@
 .cy-mail{margin:0;padding:10px 14px;border-radius:12px;background:var(--sunk);border:1.5px solid var(--line);font-weight:600}
 .cy-whys{margin:0;padding:8px 12px 8px 30px;border-radius:12px;background:var(--stop-soft)}.cy-whys li{margin:3px 0}
 .cy-stick{position:sticky;bottom:0;z-index:6;padding:10px 0 8px;margin-top:-4px;background:linear-gradient(to bottom,transparent,var(--panel) 30%)}
+.cy-stick.los{position:static;background:none}
 .cy-stick{pointer-events:none}.cy-stick>*{pointer-events:auto} /* the see-through top of the bar never takes a tap (MUST 4, 20 Dec 2026) */
 .cy-code{display:grid;gap:8px;margin-top:4px}.cy-codel{font-weight:800;font-size:18px}.cy-code .row{flex-wrap:wrap;align-items:center}.cy-codein{width:6.2em;min-height:56px;padding:6px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font:800 30px/1 var(--mono);letter-spacing:.18em;text-align:center}
 .cy-codein:focus-visible{outline:3px solid var(--sun);outline-offset:2px}

@@ -34,52 +34,52 @@ window.E18_BORD = {
   ],
   [
    "reveal2",
-   662,
+   667,
    "Slot 1 open"
   ],
   [
    "brief2",
-   675,
+   680,
    "Briefing 2"
   ],
   [
    "mis2",
-   768,
+   773,
    "Missie 2"
   ],
   [
    "reveal3",
-   998,
+   1003,
    "Slot 2 open, nepmail"
   ],
   [
    "brief3",
-   1031,
+   1036,
    "Briefing 3"
   ],
   [
    "mis3",
-   1123,
+   1128,
    "Missie 3"
   ],
   [
    "reveal4",
-   1293,
+   1313,
    "Slot 3 open"
   ],
   [
    "brief4",
-   1306,
+   1326,
    "Briefing 4"
   ],
   [
    "mis4",
-   1393,
+   1413,
    "Missie 4"
   ],
   [
    "kast",
-   1558,
+   1588,
    "Slot 4 open, de archiefkast"
   ],
   [
@@ -133,7 +133,7 @@ window.E18_BORD = {
    "file": "briefing-zaak1-stem.mp4",
    "dur": 64.38,
    "pauseAt": 30.95,
-   "sec": 210,
+   "sec": 215,
    "guess": {
     "q": "Noor heeft straks havo. Kan ze ooit naar de universiteit?",
     "a": [
@@ -471,7 +471,7 @@ window.E18_BORD = {
    "file": "briefing-zaak3-stem.mp4",
    "dur": 61.82,
    "pauseAt": 15.87,
-   "sec": 170,
+   "sec": 185,
    "guess": {
     "q": "Yara wil naar het mbo. Ze meldt zich op 1 mei aan. Is ze dan te laat?",
     "a": [
@@ -622,7 +622,7 @@ window.E18_BORD = {
    "file": "briefing-zaak4-stem.mp4",
    "dur": 59.46,
    "pauseAt": 15.87,
-   "sec": 165,
+   "sec": 175,
    "guess": {
     "q": "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze?",
     "a": [
@@ -811,9 +811,9 @@ window.E18_BORD = {
   ]
  ],
  "after": {
-  "kastSec": 119,
-  "kastHalfSec": 119,
-  "bossEndSec": 448,
+  "kastSec": 89,
+  "kastHalfSec": 89,
+  "bossEndSec": 418,
   "kastGraceSec": 30,
   "caseSec": 310,
   "lateSec": 600,
@@ -1014,7 +1014,7 @@ window.E18_BORD = {
   "roep": "Roep jullie bod!",
   "grens": "tussen € 0 en € 5.000",
   "rail": "Op het spel",
-  "gered": "Gered voor wie het slot zelf opende",
+  "gered": "Op de laptop: in één keer goed telt alles, één fout de helft.",
   "zaken": [
    {
     "titel": "De routekaart",
@@ -1034,16 +1034,16 @@ window.E18_BORD = {
    },
    {
     "titel": "Het archief",
-    "vraag": "Fenna (van de havo, op kamers) stopt pas op 1 juli 2027. Hoeveel basisbeurs moet ze misschien terugbetalen?",
+    "vraag": "Daan gaat na de middelbare school studeren, op kamers. Per 1 juli 2027 haakt hij af. Welke rekening stuurt DUO misschien?",
     "bod": [
      0,
      5000
     ],
     "kaartje": "€ 3.309",
-    "uit": "Tien maanden basisbeurs. Pas met een diploma binnen tien jaar is het toch een gift.",
+    "uit": "Tien maanden beurs bij elkaar. Haalt hij binnen tien jaar een diploma, dan vervalt de rekening.",
     "stem": [
-     "Fenna stopt op 1 juli. Hoeveel basisbeurs moet ze misschien terugbetalen?",
-     "Tien maanden basisbeurs."
+     "Daan haakt af per 1 juli. Welke rekening stuurt DUO?",
+     "Tien maanden beurs."
     ]
    },
    {
@@ -1106,7 +1106,7 @@ window.E18_BORD = {
     "app": "chat",
     "tekst": "Stop je met je studie? Zet je ov dan ook zelf stop, bij een ophaalautomaat.",
     "a": 1,
-    "zin": "Reis je toch door? Dan betaal je bijna 100 euro per halve maand (2026)."
+    "zin": "Reis je toch door? Dan groeit je ov-schuld elke halve maand."
    },
    {
     "van": "Mentor, 20 maart",

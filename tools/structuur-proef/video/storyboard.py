@@ -162,7 +162,7 @@ ZAAK4 = dict(name='briefing-zaak4', title='Route 18 · briefing zaak 4 · concep
   seg('Dit neem je mee: eerst één dag kijken, dan pas een jaar kiezen.', MGS('summary', tr=('up', 0.26), sfx=[('0.2s', 'krijt'), ('0.9s', 'krijt'), ('1.6s', 'krijt'), ('-2s', 'krijt')], **_sum(3))),
   note='Samenvatting (remember van zaak 4). Ook de kaart Terugkijken'),
  block('Z8',
-  seg('Jullie missie: vier studenten hebben spijt. Welke dag had dat voorkomen?', MGS('tiles', tiles=[['Spijt', 'wat ging er mis?'], ['Welke dag?', 'draai de tijd terug'], ['Zes vragen', 'klopt het?']], at=['m0+0.8s', 'm0+1.6s', 'm0+2.4s'], sfx=[('m0+0.8s', 'klik'), ('m0+1.6s', 'klik'), ('m0+2.4s', 'klik')])),
+  seg('Jullie missie: vier studenten hebben spijt. Welke dag had dat voorkomen?', MGS('tiles', tiles=[['Spijt', 'wat ging er mis?'], ['Welke dag?', 'draai de tijd terug'], ['Vier vragen', 'klopt het?']], at=['m0+0.8s', 'm0+1.6s', 'm0+2.4s'], sfx=[('m0+0.8s', 'klik'), ('m0+1.6s', 'klik'), ('m0+2.4s', 'klik')])),
   tts='Jullie missie: vier studenten hebben spijt. Welke dag had dat voorkomen?',
   note='Overdracht naar de laptop'),
 ])

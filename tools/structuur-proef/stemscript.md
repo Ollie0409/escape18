@@ -69,10 +69,10 @@ Bestand `briefing-1` · 19 regels · 145 woorden · rustig gelezen ongeveer 74 s
 
 ## Briefing 2: Het archief
 
-Bestand `briefing-2` · 18 regels · 147 woorden · rustig gelezen ongeveer 75 seconden
+Bestand `briefing-2` · 18 regels · 146 woorden · rustig gelezen ongeveer 75 seconden
 
-1. Fenna stopt op 1 juli. Hoeveel basisbeurs moet ze misschien terugbetalen? *(het bord wacht: de klas roept een bod)*
-2. Tien maanden basisbeurs.
+1. Daan haakt af per 1 juli. Welke rekening stuurt DUO? *(het bord wacht: de klas roept een bod)*
+2. Tien maanden beurs.
 3. Prestatiebeurs: je basisbeurs, je aanvullende beurs en je reisproduct.
 4. Diploma binnen tien jaar? Dan wordt het een gift.
 5. Gok eerst. Fenna twijfelt in december. Maakt het voor haar geld uit wanneer ze stopt?

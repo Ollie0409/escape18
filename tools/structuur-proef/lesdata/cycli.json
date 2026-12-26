@@ -26,7 +26,7 @@
    {
     "v": "cycli-1.2",
     "date": "2026-12-26",
-    "text": "Concept, na de herstellingen van januari: elk tweetal tikt bij Gok eerst zijn eigen gok, zeker of gok, en ziet na de startcode of het klopte (seconden voor de eindbaas, niets verstuurd). Een letter per apparaat (a of b) bepaalt of de les in Kort of in Gewoon opent; hij staat achter de versie in de events en klein op het eindscherm. De briefings zijn korter en het klasbord kan een stem afspelen. Vragen, missies, startcodes, slot en start- en eindcheck zijn niet veranderd."
+    "text": "Concept, na de herstellingen van januari: elk tweetal tikt bij Gok eerst zijn eigen gok, zeker of gok, en ziet na de startcode of het klopte (seconden voor de eindbaas, niets verstuurd). Een letter per apparaat (a of b) bepaalt of de les in Kort of in Gewoon opent; hij staat achter de versie in de events en klein op het eindscherm. De briefings zijn korter en het klasbord kan een stem afspelen. De teller Gered telt nu wat in één keer goed is: bij één fout de helft, bij meer fouten niets. Missie 4 heeft vier in plaats van zes vragen aan de balie, en de missies duren samen een halve minuut langer; de archiefkast duurt anderhalve minuut. Startcodes, slot en start- en eindcheck zijn niet veranderd."
    }
   ],
   "startLine": "De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt.",
@@ -79,13 +79,13 @@
    "from": 6,
    "to": 26,
    "title": "Vier keer gok, kijk, doe",
-   "text": "Elke briefing op het bord begint met een prijskaartje: lees de vraag voor, de klas roept een bod, spatie toont het bedrag. Dan speelt het beeld per zin: u leest de zin voor en drukt op spatie voor de volgende. Bij Gok eerst tikt elk tweetal zijn gok op de laptop (1 of 2, dan Zeker of Gok) en steekt vingers op; spatie geeft het antwoord en legt uit waarom de foute keuze logisch leek. Zeker en goed geeft 5 seconden voor de eindbaas, zeker en fout kost er 5, een gok kost niets. De uitslag staat op de laptop zodra de missie begint. Dan toont het bord de startcode van de missie. Tweetallen typen die in en spelen de missie (3:30, 3:50, 2:50 en 2:45). De klok op de laptop loopt gelijk met het bord. Om 0:00 krijgt elk tweetal het cijfer toch; een tweetal dat het niet haalde, krijgt de volgende missie in een korte vorm. Bij elk open slot: tel de handen en typ het getal, dan krimpt de Papierberg (overslaan mag). Een missie eerder stoppen: twee keer spatie binnen 2 seconden. Na missie 2 toont het bord een nepmail; de klas roept wat er niet klopt."
+   "text": "Elke briefing op het bord begint met een prijskaartje: lees de vraag voor, de klas roept een bod, spatie toont het bedrag. Dan speelt het beeld per zin: u leest de zin voor en drukt op spatie voor de volgende. Bij Gok eerst tikt elk tweetal zijn gok op de laptop (1 of 2, dan Zeker of Gok) en steekt vingers op; spatie geeft het antwoord en legt uit waarom de foute keuze logisch leek. Zeker en goed geeft 5 seconden voor de eindbaas, zeker en fout kost er 5, een gok kost niets. De uitslag staat op de laptop zodra de missie begint. Dan toont het bord de startcode van de missie. Tweetallen typen die in en spelen de missie (3:35, 3:50, 3:05 en 2:55). De klok op de laptop loopt gelijk met het bord. Om 0:00 krijgt elk tweetal het cijfer toch; een tweetal dat het niet haalde, krijgt de volgende missie in een korte vorm. De teller Gered op de laptop telt wat in één keer goed is: bij één fout de helft, bij meer fouten niets. Bij elk open slot: tel de handen en typ het getal, dan krimpt de Papierberg (overslaan mag). Een missie eerder stoppen: twee keer spatie binnen 2 seconden. Na missie 2 toont het bord een nepmail; de klas roept wat er niet klopt."
   },
   {
    "from": 26,
    "to": 28,
    "title": "De archiefkast",
-   "text": "Elk tweetal heeft vier cijfers. De twist: de code is de volgorde van de jaarplanner, niet de volgorde van spelen. Lees de code niet voor. Na drie foute codes toont de laptop hem zelf. Is de kast open, dan gaat een tweetal meteen door naar de eindcheck. Na 2 minuten gaat iedereen: wie de kast niet open kreeg, ziet Tijd!"
+   "text": "Elk tweetal heeft vier cijfers. De twist: de code is de volgorde van de jaarplanner, niet de volgorde van spelen. Lees de code niet voor. Na drie foute codes toont de laptop hem zelf. Is de kast open, dan gaat een tweetal meteen door naar de eindcheck. Na anderhalve minuut gaat iedereen: wie de kast niet open kreeg, ziet Tijd!"
   },
   {
    "from": 28,
@@ -277,14 +277,14 @@
    }
   },
   "prijs": {
-   "_uitleg": "K2 op het bord (versie 1.2): het prijskaartje, de eerste twee beelden van elke briefing. De klas roept een bod, spatie toont het kaartje. keuzes met goed, of bod met de grenzen. bodSec en uitSec: gerekende tijd (vraag lezen en roepen; kaartje lezen). De bedragen zijn van 2026 tot 2028, de leerlingen zijn verzonnen (besluit K7 voor de stelligheid van de zinnen). Op de laptop staat de teller Gered. stem: wat de stem zegt bij de vraag en bij het kaartje, als dat korter is dan de tekst op het bord.",
+   "_uitleg": "K2 op het bord (versie 1.2): het prijskaartje, de eerste twee beelden van elke briefing. De klas roept een bod, spatie toont het kaartje. keuzes met goed, of bod met de grenzen. bodSec en uitSec: gerekende tijd (vraag lezen en roepen; kaartje lezen). De bedragen zijn van 2026 tot 2028, de leerlingen zijn verzonnen (besluit K7 voor de stelligheid van de zinnen). Op de laptop staat de teller Gered; gered: de regel van die teller, bij elk open slot op het bord. Zaak 2 gebruikt een andere persoon en andere woorden dan vraag C3 en B3 van de checks, met dezelfde regel (run-r4.mjs controleert de woorden). stem: wat de stem zegt bij de vraag en bij het kaartje, als dat korter is dan de tekst op het bord.",
    "bodSec": 12,
    "uitSec": 5,
    "voet": "De leerlingen zijn verzonnen. De bedragen zijn echt (2026 tot 2028).",
    "roep": "Roep jullie bod!",
    "grens": "tussen € 0 en € 5.000",
    "rail": "Op het spel",
-   "gered": "Gered voor wie het slot zelf opende",
+   "gered": "Op de laptop: in één keer goed telt alles, één fout de helft.",
    "zaken": [
     {
      "titel": "De routekaart",
@@ -304,16 +304,16 @@
     },
     {
      "titel": "Het archief",
-     "vraag": "Fenna (van de havo, op kamers) stopt pas op 1 juli 2027. Hoeveel basisbeurs moet ze misschien terugbetalen?",
+     "vraag": "Daan gaat na de middelbare school studeren, op kamers. Per 1 juli 2027 haakt hij af. Welke rekening stuurt DUO misschien?",
      "bod": [
       0,
       5000
      ],
      "kaartje": "€ 3.309",
-     "uit": "Tien maanden basisbeurs. Pas met een diploma binnen tien jaar is het toch een gift.",
+     "uit": "Tien maanden beurs bij elkaar. Haalt hij binnen tien jaar een diploma, dan vervalt de rekening.",
      "stem": [
-      "Fenna stopt op 1 juli. Hoeveel basisbeurs moet ze misschien terugbetalen?",
-      "Tien maanden basisbeurs."
+      "Daan haakt af per 1 juli. Welke rekening stuurt DUO?",
+      "Tien maanden beurs."
      ]
     },
     {
@@ -348,7 +348,7 @@
     }
    ],
    "_bron": {
-    "3309": "DUO, Bedragen (gelezen 23 december 2026): basisbeurs uitwonend € 324,52 per maand (september tot en met december 2026) en € 335,10 (januari tot en met augustus 2027). 4 x 324,52 + 6 x 335,10 = 3.308,68. Voorwaarde: DUO, Stoppen in uw 1e jaar; gift met diploma binnen 10 jaar: DUO, Omzetting prestatiebeurs (duoGift in de lesdata).",
+    "3309": "DUO, Bedragen (gelezen 23 december 2026): basisbeurs uitwonend € 324,52 per maand (september tot en met december 2026) en € 335,10 (januari tot en met augustus 2027). 4 x 324,52 + 6 x 335,10 = 3.308,68. Daan ging na havo of vwo naar het hbo of de universiteit en kreeg in jaar 1 alleen een beurs, geen lening. Voorwaarde: DUO, Stoppen in uw 1e jaar; gift met diploma binnen 10 jaar: DUO, Omzetting prestatiebeurs (duoGift in de lesdata).",
     "2771": "Studiekeuze123, Collegegeld (gelezen 23 december 2026): \"€ 2.771 Wettelijk collegegeld voor voltijdopleidingen in collegejaar 2027-2028\". Wie eerder stopt, betaalt soms minder; daarom staat er een heel jaar.",
     "fixus": "Rijksoverheid, aanmelden voor een fixusopleiding (roFixus in de lesdata). Weer aanmelden vanaf 1 oktober: besluit K7 (tweede lezer, 23 december 2026)."
    }
@@ -407,7 +407,7 @@
      "app": "chat",
      "tekst": "Stop je met je studie? Zet je ov dan ook zelf stop, bij een ophaalautomaat.",
      "a": 1,
-     "zin": "Reis je toch door? Dan betaal je bijna 100 euro per halve maand (2026)."
+     "zin": "Reis je toch door? Dan groeit je ov-schuld elke halve maand."
     },
     {
      "van": "Mentor, 20 maart",
@@ -438,7 +438,7 @@
    "laptopSlot": "Kai houdt € {saldo} over. {goed} van de 5 goed.",
    "_bron": {
     "1": "DUO, Fraude melden (gelezen 23 december 2026): \"Ook zet DUO geen link naar de inlogpagina in de e-mails.\"",
-    "2": "DUO, ov-schuld (gelezen 23 december 2026): \"is de ov-schuld € 96,09 per halve maand in 2026\", daarna € 192,21. nakijken: januari 2027 (bedrag van 2027).",
+    "2": "DUO, ov-schuld (gelezen 23 december 2026) en duoReisproduct: een schuld per halve maand voor wie het reisproduct niet op tijd stopzet. Er staat bewust geen bedrag: DUO kan het elk jaar veranderen (het bedrag van 2026 staat in de docenttekst van zaak 2).",
     "3": "Rijksoverheid, aanmelden mbo (roMboAanmelden in de lesdata).",
     "4": "DUO, Stoppen in uw 1e jaar (gelezen 23 december 2026): \"Uw studiefinanciering is vóór 1 februari gestopt.\" Alleen voor wie van havo of vwo komt; wie van het mbo komt, heeft langer (besluit K7).",
     "5": "Zie kai, bericht 2."
@@ -561,7 +561,7 @@
   "missions": [
    {
     "room": "z1-kiezen",
-    "sec": 210,
+    "sec": 215,
     "video": "briefing-zaak1",
     "guess": {
      "q": "Noor heeft straks havo. Kan ze ooit naar de universiteit?",
@@ -1216,7 +1216,7 @@
    },
    {
     "room": "z3-aanmelden",
-    "sec": 170,
+    "sec": 185,
     "video": "briefing-zaak3",
     "guess": {
      "q": "Yara wil naar het mbo. Ze meldt zich op 1 mei aan. Is ze dan te laat?",
@@ -1456,7 +1456,7 @@
    },
    {
     "room": "z4-kijken",
-    "sec": 165,
+    "sec": 175,
     "video": "briefing-zaak4",
     "guess": {
      "q": "Lina wil een gewone lesdag meemaken, in de echte lessen. Wat kiest ze?",
@@ -1532,9 +1532,9 @@
      {
       "id": "m4-balie",
       "kind": "veeg",
-      "title": "Zes vragen aan de balie",
+      "title": "Vier vragen aan de balie",
       "short": "Klopt het?",
-      "lead": "Uit zaak 1 tot en met 4. Klopt het wat ze zeggen?",
+      "lead": "Uit zaak 1, 2 en 3. Klopt het wat ze zeggen?",
       "left": [
        "nee",
        "Klopt niet"
@@ -1560,26 +1560,12 @@
         "why": "Mbo: bij de school zelf, uiterlijk 1 april."
        },
        {
-        "id": "i3",
-        "who": "Zoë",
-        "main": "'DUO mailt mij een link om in te loggen. Die mail is vast echt.'",
-        "good": "nee",
-        "why": "DUO zet geen inloglink in een mail."
-       },
-       {
         "id": "i4",
         "who": "Esra",
         "pre": "(van de havo, nu jaar 1)",
         "main": "'Ik stop per 1 maart. De 1-februariregel geldt dan nog.'",
         "good": "nee",
         "why": "1 maart is na 1 februari. De regel geldt niet meer."
-       },
-       {
-        "id": "i5",
-        "who": "Thijs",
-        "main": "'Ik wil een echte lesdag zien. Dus ik kies een meeloopdag.'",
-        "good": "ja",
-        "why": "Op een meeloopdag zit je in de echte lessen."
        },
        {
         "id": "i6",
@@ -1593,10 +1579,8 @@
        "roDiplomas",
        "kmHavoVwo",
        "roMboAanmelden",
-       "duoFraude",
        "duoEerstejaars",
-       "roFixus",
-       "skActiviteiten"
+       "roFixus"
       ]
      }
     ],
@@ -1659,7 +1643,7 @@
      "m4-aanmelden": "Uit de verzonnen site van het Golfbreker College in zaak 4 (mbo.f2: extra meeloopdag dinsdag 16 maart 2027; mbo.f3: aanmelden uiterlijk 1 week van tevoren). 16 maart 2027 en 9 maart 2027 zijn dinsdagen (nagerekend). Vooraf aanmelden: kieswijzer w4.",
      "guess": "Kieswijzer w2 (skActiviteiten: 'Wil je weten hoe een gewone studiedag voelt? Kies dan voor een meeloopdag.').",
      "sum": "Kieswijzer w1 tot w4 en remember van zaak 4.",
-     "balie": "z4d-balie van versie 1.3: zes uitspraken uit zaak 1 tot en met 4, door elkaar (roDiplomas, kmHavoVwo, roMboAanmelden, duoFraude, duoEerstejaars, roFixus, skActiviteiten). Geen nieuw feit.",
+     "balie": "z4d-balie van versie 1.3: vier van de zes uitspraken, uit zaak 1, 2 en 3, door elkaar (roDiplomas, kmHavoVwo, roMboAanmelden, duoEerstejaars, roFixus). Sinds 26 december 2026 weg, voor de tijd: i3 (inloglink van DUO; staat al in de nepmail en in de klasronde) en i5 (meeloopdag; is al de gok en de eerste opdracht van deze missie). Geen nieuw feit.",
      "collegegeld": "€ 2.771: wettelijk collegegeld voor voltijdopleidingen op hbo en universiteit in collegejaar 2027-2028. Staatscourant 2026-21984; https://www.studiekeuze123.nl/studiekeuzegids/collegegeld (\"Wettelijk collegegeld voor voltijdopleidingen in collegejaar 2027-2028\"); ook uva.nl en ru.nl. Gelezen 23 december 2026. Geldt niet voor het mbo. 'Een verkeerde keuze kan een jaar kosten' is een oordeel met kan, geen cijfer. Elk jaar nakijken.",
      "spijt": "Versie 1.2 (K2): dezelfde vier vragen als de wensen van versie 1.1, nu achteraf verteld door studenten in juni 2028. Open dag: breed rondkijken; meeloopdag: een gewone lesdag; proefstuderen: minicollege en opdracht (skActiviteiten, skProefstuderen; kieswijzer w1 tot w3). De studenten en de aantallen richtingen zijn verzonnen. Kaart 3 zegt niet getest, want proefstuderen zou dan in het woord zelf staan."
     },
@@ -1712,10 +1696,10 @@
    "after": "Geen feit: de tijden van het bordplan (maak_bord.py)."
   },
   "after": {
-   "_uitleg": "Het bord na missie 4 (bord-data.js): 2 minuten de archiefkast, dan de eindcheck. Een tweetal dat de kast open heeft, gaat meteen door. De laptop rekent vanaf het eind van missie 4 zoals de startcode dat geeft: na 119 s gaat een tweetal naar de eindcheck (Tijd!, het lock-event van We stoppen); staat het al bij de kast, dan krijgt het 30 s extra om de code te typen. De eindbaas maakt bossEndSec na het eind van missie 4 plaats voor de klasronde, ook bij de eerste keer (het spel zelf stopt iets eerder: plan.baasSlot); daarna heeft elk tweetal stepSec voor stap 1 van het eindscherm. Zonder startcode van missie 4 knipt de laptop niet: het tweetal wacht op het bord. Pas als het plan van de overgebleven zaken (caseSec per zaak) plus lateSec voorbij is, gaat het vanzelf naar de eindcheck.",
-   "kastSec": 119,
-   "kastHalfSec": 119,
-   "bossEndSec": 448,
+   "_uitleg": "Het bord na missie 4 (bord-data.js): anderhalve minuut de archiefkast, dan de eindcheck. Een tweetal dat de kast open heeft, gaat meteen door. De laptop rekent vanaf het eind van missie 4 zoals de startcode dat geeft: na 89 s gaat een tweetal naar de eindcheck (Tijd!, het lock-event van We stoppen); staat het al bij de kast, dan krijgt het 30 s extra om de code te typen. De eindbaas maakt bossEndSec na het eind van missie 4 plaats voor de klasronde, ook bij de eerste keer (het spel zelf stopt iets eerder: plan.baasSlot); daarna heeft elk tweetal stepSec voor stap 1 van het eindscherm. Zonder startcode van missie 4 knipt de laptop niet: het tweetal wacht op het bord. Pas als het plan van de overgebleven zaken (caseSec per zaak) plus lateSec voorbij is, gaat het vanzelf naar de eindcheck.",
+   "kastSec": 89,
+   "kastHalfSec": 89,
+   "bossEndSec": 418,
    "kastGraceSec": 30,
    "caseSec": 310,
    "lateSec": 600,
@@ -2108,17 +2092,13 @@
      "kaart": {
       "i1": "Kofi, vwo: 'Ik mag ook naar het mbo.'",
       "i2": "Kofi: 'Die mbo-opleiding? Via Studielink, uiterlijk 1 mei.'",
-      "i3": "Zoë: 'DUO mailt een link om in te loggen. Vast echt.'",
       "i4": "Esra, havo: 'Ik stop per 1 maart. De 1-februariregel geldt nog.'",
-      "i5": "Thijs: 'Een echte lesdag zien? Dan kies ik een meeloopdag.'",
       "i6": "Ayoub: 'Numerus fixus? Dan is vrijdag 15 januari mijn laatste dag.'"
      },
      "steunBij": {
       "i1": "vwo: universiteit, hbo en mbo",
       "i2": "mbo: bij de school zelf, 1 april",
-      "i3": "DUO: nooit een inloglink in een mail",
       "i4": "de regel: stoppen vóór 1 februari",
-      "i5": "meeloopdag: echte les",
       "i6": "numerus fixus: 15 januari"
      },
      "kijk": [
@@ -2139,25 +2119,11 @@
        "bij de mbo-school zelf"
       ],
       [
-       "DUO",
-       [
-        "nooit een inloglink"
-       ],
-       "Log zelf in via de homepage van DUO."
-      ],
-      [
        "1 FEBRUARI",
        [
         "ervoor stoppen"
        ],
        "Dan kan de regel gelden. Erna niet meer."
-      ],
-      [
-       "MEELOOP",
-       [
-        "een gewone lesdag"
-       ],
-       "met een student, in de echte lessen"
       ],
       [
        "15 JAN",
@@ -2170,10 +2136,8 @@
      "bij": {
       "i1": 0,
       "i2": 1,
-      "i3": 2,
-      "i4": 3,
-      "i5": 4,
-      "i6": 5
+      "i4": 2,
+      "i6": 3
      }
     },
     "m4-aanmelden": {
@@ -2382,14 +2346,8 @@
     "i2": {
      "ja": "Studielink en 1 mei horen bij een bachelor. Mbo: bij de school zelf, uiterlijk 1 april."
     },
-    "i3": {
-     "ja": "Juist die link is het teken van nep. DUO zet nooit een inloglink in een mail."
-    },
     "i4": {
      "ja": "1 maart is een maand te laat. Esra moest vóór 1 februari stoppen."
-    },
-    "i5": {
-     "nee": "Het klopt wel. Op een meeloopdag zit je in de echte lessen."
     },
     "i6": {
      "nee": "Het klopt wel. Vrijdag is het 15 januari: de laatste dag bij een numerus fixus."
@@ -2520,33 +2478,35 @@
    }
   },
   "gered": {
-   "_uitleg": "K2 (versie 1.2): de teller Gered in de kop. zaken[i]: wat een slot waard is dat het tweetal zelf opende (tijd over of niet); perKaart: missie 4 telt per student die het tweetal goed terugstuurde, ook in de tweede ronde. Een half open slot en een overgeslagen missie tellen niet. Dezelfde bedragen als het prijskaartje op het bord (cycli.prijs). Er wordt niets van verstuurd.",
+   "_uitleg": "K2 (versie 1.2, regel van 26 december 2026): de teller Gered in de kop. Hij telt wat in één keer goed ging, niet of het slot op tijd openging: wie zonder lezen tikt, krijgt elk slot open. Zaak 1 tot en met 3: elke opdracht is een gelijk deel van de zaak waard (in de korte vorm is er een opdracht, die telt voor alles). Meteen goed: het hele deel, een fout: de helft, meer fouten: niets; ook als het slot half openging. perKaart: missie 4 telt per student die het tweetal meteen goed terugstuurde, niet in de tweede ronde. Dezelfde bedragen als het prijskaartje op het bord (cycli.prijs). op, regel, regelKaart, alles, niets: de tekst op het slot; vooraf: de regel vóór missie 1, op Kijk naar het bord. Er wordt niets van verstuurd. Narekenen: test/sim-gered.mjs.",
    "teller": "Gered",
+   "op": "{wat} gered",
+   "vooraf": "Straks telt de teller Gered. In één keer goed: alles. Eén fout: de helft.",
+   "regel": "In één keer goed telt alles. Eén fout: de helft.",
+   "regelKaart": "Alleen in één keer goed telt.",
+   "alles": "Alles in één keer goed!",
+   "niets": "Het slot is open, maar er is nog niets gered. Eerst kijken, dan kiezen.",
    "zaken": [
     {
      "jaar": 1,
      "euro": 0,
-     "op": "1 jaar gered",
      "wie": "Lina kiest nu een route die past."
     },
     {
      "jaar": 0,
      "euro": 3309,
-     "op": "€ 3.309 gered",
-     "wie": "Fenna weet nu wanneer ze moet beslissen."
+     "wie": "Daan en Fenna weten nu wanneer ze moeten beslissen."
     },
     {
      "jaar": 1,
      "euro": 0,
-     "op": "1 jaar gered",
      "wie": "Ravi en Lina zijn nu op tijd."
     },
     {
      "perKaart": true,
      "jaar": 1,
      "euro": 2771,
-     "op": "{euro} en {jaar} jaar gered",
-     "wie": "{n} van de {m} studenten zijn terug."
+     "wie": "{n} van de {m} studenten meteen goed terug."
     }
    ],
    "eind": "Jullie hielden {wat} bij de leerlingen. Wat houd je bij jezelf?",
