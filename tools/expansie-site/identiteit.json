@@ -1,0 +1,10 @@
+{
+  "naam": "[naam stichting]",
+  "adres": "[vestigingsadres]",
+  "kvk": "[KvK-nummer]",
+  "bestuurder": "[bestuurder]",
+  "mail": "[projectmailadres]",
+  "datum_verwerkersovereenkomst": "[datum verwerkersovereenkomst, JJJJ-MM-DD]",
+  "logtermijn_dagen": "[aantal dagen logbestanden]",
+  "ai_zin_goedgekeurd": "[ja, na akkoord van de bestuurder]"
+}

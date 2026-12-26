@@ -239,5 +239,23 @@
   "build": "route-18-vcycli-1.0-20261220-5770c73",
   "data_sha1": "4afb9db4b33cd4a9410061d4b547b321f643478e",
   "engine_sha1": "a8a79597fa09ee2c7f0028998d4f6f7d534afa4d"
+ },
+ "vl-klaar-voor-18": {
+  "engine": "vl-klaar-voor-18.html.tpl",
+  "build": "vl-klaar-voor-18-v1.9-20261223-cffd7ff",
+  "data_sha1": "ea937b59667d3a1227a8dc5083862d24194130d1",
+  "engine_sha1": "dc3b7a1b45e5624ad49fe7b174bc53f9673d9bcf"
+ },
+ "vl-verzekerd": {
+  "engine": "vl-klaar-voor-18.html.tpl",
+  "build": "vl-verzekerd-v1.6-20261223-74b9b24",
+  "data_sha1": "8013410b9f4ca131169e0c4dbe149922922fb539",
+  "engine_sha1": "dc3b7a1b45e5624ad49fe7b174bc53f9673d9bcf"
+ },
+ "vl-studentenjob": {
+  "engine": "vl-klaar-voor-18.html.tpl",
+  "build": "vl-studentenjob-v1.6-20261223-abcc004",
+  "data_sha1": "4276d3a665d14bbcb38d1138a60e4f3c985022b9",
+  "engine_sha1": "dc3b7a1b45e5624ad49fe7b174bc53f9673d9bcf"
  }
 }

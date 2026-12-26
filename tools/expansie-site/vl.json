@@ -1,0 +1,76 @@
+{
+  "domein": "vlaanderen.escape18.nl",
+  "lang": "nl-BE",
+  "merk": "Vlaanderen",
+  "maanden": ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+  "datumvorm": "{d} {m} {j}",
+  "voorbeeldbalk": "Voorbeeld, nog niet gepubliceerd",
+  "naar_inhoud": "Naar de inhoud",
+  "menunaam": "Menu",
+  "home": "Escape 18 Vlaanderen, naar de startpagina",
+  "menu": [["./#lessen", "Lessen"], ["./#zo-werkt-het", "Zo werkt het"], ["over.html", "Over"], ["privacy.html", "Privacy"]],
+  "paginas": [
+    {"bestand": "index.html", "titel": "Escape 18 Vlaanderen: gratis escape-lessen over geld, werk en wonen", "beschrijving": "Gratis lessen van 45 minuten voor de derde graad secundair onderwijs over studentenjob, kot, mutualiteit en verzekeringen. Geen account, geen namen, de les stuurt niets."},
+    {"bestand": "over.html", "titel": "Over deze site · Escape 18 Vlaanderen", "beschrijving": "Wie Escape 18 Vlaanderen aanbiedt, hoe de lessen gemaakt zijn en wat u ermee mag doen."},
+    {"bestand": "privacy.html", "titel": "Privacy · Escape 18 Vlaanderen", "beschrijving": "Wat de site en de lessen van Escape 18 Vlaanderen wel en niet bewaren."},
+    {"bestand": "404.html", "titel": "Pagina niet gevonden · Escape 18 Vlaanderen", "beschrijving": "Deze pagina bestaat niet.", "buiten_sitemap": true}
+  ],
+  "voet": ["<a href=\"over.html\">Over deze site</a>", "<a href=\"privacy.html\">Privacy</a>", "<a href=\"./#fout\">Fout gevonden</a>"],
+  "voettekst": "{{naam}}, {{adres}}. KvK {{kvk}} (Nederland). E-mail: {{mail}}",
+  "voetlicentie": "Lessen onder licentie <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl\">CC BY-NC-SA 4.0</a>. Lesmateriaal, geen financieel of juridisch advies.",
+  "labels": {
+    "eindterm": "Eindterm", "duur": "Duur", "wie": "Voor wie", "nagekeken": "Nagekeken",
+    "nagekeken_tekst": "Op bronnen, laatst op {checked}. Geldig tot {valid}. Lesversie {versie}.",
+    "open": "Open de les", "scherm": "Leerkrachtenscherm", "blad": "Leerkrachtenblad (pdf)", "geen_blad": "Het leerkrachtenblad volgt nog."
+  },
+  "pdf": {
+    "bestand": "leerkrachtenblad.pdf",
+    "script": "vl_leerkrachtenblad.py",
+    "tekst": [
+      ["Vlaamse demo, niet gepubliceerd\\. ", ""],
+      ["\\[projectmailadres\\]", "{{mail}}"],
+      ["\\[naam stichting\\]", "{{naam}}"],
+      ["\\[eigen domein\\]", "{{domein}}"]
+    ],
+    "na_akkoord_ai": [["Concept, nog niet bevestigd: deze les is gemaakt", "Deze les is gemaakt"]]
+  },
+  "privacypagina": "privacy.html",
+  "eigen_paginas": ["privacy.html"],
+  "les_tekst": [
+    ["Dit is een Vlaamse demoversie\\. Ze is nog niet getest in een klas en niet openbaar\\.", "Deze les is nog niet in een Vlaamse klas gespeeld."],
+    ["· Vlaamse demo (\\d[\\d.]*)", "· versie \\1"],
+    ["· Vlaamse demo, les", "· les"],
+    ["\\b(Eerste|Tweede|Derde) Vlaamse demo\\b", "\\1 Vlaamse versie"],
+    ["Vlaamse demoles", "Vlaamse les"],
+    ["Deze demoles", "Deze les"],
+    ["Privacy \\(concept\\)", "Privacy"]
+  ],
+  "les_tekst_release": [],
+  "les_lang": ["nl", "nl-BE"],
+  "lessen": [
+    {
+      "map": ["vl-klaar-voor-18"],
+      "titel": "Klaar voor 18",
+      "doen": "Leerlingen nemen een namiddag de infobalie van een verzonnen jeugdhuis over. Ze tellen de uren van een jobstudent, rekenen na wat achteraf betalen kost, zoeken uit hoe iemand op kot bij de mutualiteit zit en berekenen een huurwaarborg.",
+      "eindterm": "Sleutelcompetentie 11: 11.01 (deels) en 11.03",
+      "wie": "Derde graad, alle finaliteiten",
+      "beeld": "Leerlingscherm van Klaar voor 18, zaak 1: links de vraag, rechts de documenten van Sam."
+    },
+    {
+      "map": ["vl-verzekerd"],
+      "titel": "Verzekerd voor Vlaanderen",
+      "doen": "Leerlingen zoeken uit wie aansprakelijk is bij schade, wat een familiale verzekering betaalt, hoe je een kot verzekert en wat er op een ziekenhuisfactuur staat. De verzekeraar en de polissen zijn verzonnen.",
+      "eindterm": "Sleutelcompetentie 11: 11.04",
+      "wie": "Derde graad, alle finaliteiten",
+      "beeld": "Leerlingscherm van Verzekerd voor Vlaanderen, zaak 1: links de vraag, rechts de documenten van Jonas."
+    },
+    {
+      "map": ["vl-studentenjob"],
+      "titel": "Je studentenjob",
+      "doen": "Leerlingen tellen hoeveel uur er nog in het pakket van 650 uur zit, zoeken fouten in een contract en een loonbrief, en ontdekken wie een belastingaangifte doet. Past goed voor de zomervakantie.",
+      "eindterm": "Sleutelcompetentie 11: 11.03",
+      "wie": "Derde graad, alle finaliteiten",
+      "beeld": "Leerlingscherm van Je studentenjob, zaak 1: links de vraag, rechts de documenten van Ines."
+    }
+  ]
+}
