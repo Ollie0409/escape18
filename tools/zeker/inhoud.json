@@ -34,7 +34,7 @@
     {"van": "papa", "app": "Maak je jaar nou maar af schat. Wie stopt betaalt álles terug. Kus papa", "klopt": false, "waar": "Op tijd gestopt? Dan kan je beurs een gift worden.", "bron": ["duoEerstejaars", "skFeb"], "spraak": 7}
    ],
    "r1": [
-    {"id": "a1-jesse", "soort": "antwoord", "kern": "omweg:havo-uni", "stem": true, "w": 10, "bron": ["roDiplomas", "skPropedeuse", "roToelating"],
+    {"id": "a1-jesse", "soort": "antwoord", "kern": "omweg:havo-uni", "stem": true, "w": 8, "bron": ["roDiplomas", "skPropedeuse", "roToelating"],
      "sit": "Lina zit in havo 5. Ooit wil ze Informatica doen aan de uni.", "van": "jesse", "app": "havo en dan uni?? bro vergeet het. kan echt nooit", "aan": "lina", "vraag": "Wat app jij Lina?",
      "opties": [
       {"id": "a", "t": "klopt, met havo kan dat nooit", "na": "oke. dan niet", "waarom": "Het kan soms wel, met een omweg: eerst het hbo."},
@@ -48,7 +48,7 @@
        {"id": "b", "t": "soms, eerst via het hbo", "goed": true},
        {"id": "c", "t": "nee, daar heb je vwo voor nodig", "waarom": "Niet altijd. Met jaar 1 van het hbo op zak kan het soms ook."}],
       "goed": "Ook voor Liv loopt de weg via het hbo."}},
-    {"id": "a1-stuur", "soort": "stuur", "kern": "diploma:bericht-klopt", "w": 4, "bron": ["roDiplomas", "kmHavoVwo", "roMboNiveaus", "skToelatingseisen"],
+    {"id": "a1-stuur", "soort": "stuur", "kern": "diploma:bericht-klopt", "w": 3, "bron": ["roDiplomas", "kmHavoVwo", "roMboNiveaus", "skToelatingseisen"],
      "sit": "Er komen er drie binnen. Stuur je het door of stop je het?",
      "kaarten": [
       {"id": "k1", "van": "tim", "t": "met havo mag je niet eens naar het mbo lol", "ja": false, "w": "Mag wel. Met havo kan je naar het hbo, en ook een niveau lager.",
@@ -57,7 +57,7 @@
        "terug": {"id": "k2t", "van": "zoe", "t": "niet alleen je diploma telt. soms ook je profiel", "ja": true, "w": "Sommige studies vragen een profiel."}},
       {"id": "k3", "van": "thijs", "t": "mijn neef heeft straks mbo 4, die gaat in september meteen naar de uni", "ja": false, "w": "Mbo 4 brengt je naar het hbo, niet meteen naar de uni.",
        "terug": {"id": "k3t", "van": "thijs", "t": "havo plus wiskunde B en je zit meteen op de uni", "ja": false, "w": "Met havo eerst naar het hbo. Pas daarna kan de uni soms."}}]},
-    {"id": "a1-fix", "soort": "fix", "kern": "omweg:mbo4-uni-stappen", "w": 10, "bron": ["roDiplomas", "skPropedeuse"],
+    {"id": "a1-fix", "soort": "fix", "kern": "omweg:mbo4-uni-stappen", "w": 8, "bron": ["roDiplomas", "skPropedeuse"],
      "sit": "Sami haalt dit jaar mbo 4.", "van": "sami", "app": "oke hoe kom ik dan wél op de uni", "taak": "Maak je bericht goed. Tik op de gele stukken.", "aan": "sami", "na": "top. ik ga ff bellen met de uni of het bij mij kan",
      "delen": [
       "begin op ", {"id": "p1", "goed": "c", "o": [["a", "de uni zelf"], ["b", "de havo"], ["c", "het hbo"]], "waarom": {"a": "Met mbo 4 mag je nog niet naar de uni.", "b": "Terug naar de havo hoeft niet. Met mbo 4 mag je al naar het hbo."}},
@@ -73,7 +73,7 @@
       "goed": "De uni beslist. Dus: vraag het vooraf na."}}
    ],
    "r2": [
-    {"id": "a2-noor", "soort": "antwoord", "kern": "datum:mbo-te-laat", "stem": true, "w": 10, "bron": ["roMboAanmelden", "kmAanmelden", "roDeadline"],
+    {"id": "a2-noor", "soort": "antwoord", "kern": "datum:mbo-te-laat", "stem": true, "w": 8, "bron": ["roMboAanmelden", "kmAanmelden", "roDeadline"],
      "sit": "20 april. Yara wil naar het mbo. Ze heeft nog niks geregeld.", "van": "noor", "app": "relax joh. aanmelden kan tot 1 mei. voor alles", "aan": "yara", "vraag": "Wat app jij Yara?",
      "opties": [
       {"id": "a", "t": "doe het vóór 1 mei, in Studielink", "na": "29 april|mijn opleiding staat niet eens in studielink??", "waarom": "Het mbo gaat niet via Studielink. En de laatste dag was 1 april."},
@@ -87,7 +87,7 @@
        {"id": "b", "t": "bel de opleiding, soms kan het nog", "goed": true},
        {"id": "c", "t": "je hebt mbo 4, ze moeten je nemen", "waarom": "Na 1 mei mag de opleiding je weigeren, ook met het juiste diploma."}],
       "goed": "Geen recht meer op een plek. Maar vragen kan."}},
-    {"id": "a2-vier", "soort": "vier", "kern": "datum:vier-tegelijk", "w": 10, "bron": ["roFixus", "roMboAanmelden", "roDeadline", "skAanmelden"],
+    {"id": "a2-vier", "soort": "vier", "kern": "datum:vier-tegelijk", "w": 8, "bron": ["roFixus", "roMboAanmelden", "roDeadline", "skAanmelden"],
      "sit": "Vier mensen tegelijk: 'wanneer is mijn laatste dag?'",
      "kaarten": [
       {"id": "k1", "van": "daan", "t": "software developer, mbo 4", "d": "apr", "waarom": "Software developer is mbo: 1 april, bij de school zelf."},
@@ -99,7 +99,7 @@
       "jan": {"id": "a2-vier-t1", "soort": "antwoord", "kern": "datum:fixus-dag-te-laat", "bron": ["roFixus"], "sit": "16 januari. Er is een numerus fixus.", "van": "priya", "app": "ga me vanavond aanmelden voor fysio", "vraag": "Is Priya op tijd?", "opties": [{"id": "a", "t": "ja, tot 1 mei", "waarom": "1 mei is voor bachelors zonder numerus fixus."}, {"id": "b", "t": "nee, gisteren was de laatste dag", "goed": true}, {"id": "c", "t": "ja, dat kan nog tot en met 1 april", "waarom": "1 april is voor het mbo."}], "goed": "Een vast aantal plekken? Dan is het 15 januari."},
       "apr": {"id": "a2-vier-t2", "soort": "antwoord", "kern": "datum:mbo-dag-te-laat", "bron": ["roMboAanmelden"], "sit": "2 april. Het gaat om mbo 4.", "van": "priya", "app": "sport en bewegen wordt het. zo ff aanmelden", "vraag": "Is Priya op tijd?", "opties": [{"id": "a", "t": "ja, tot 1 mei", "waarom": "1 mei is voor hbo en uni. Dit is mbo."}, {"id": "b", "t": "nee, gisteren was de laatste dag", "goed": true}, {"id": "c", "t": "nee, het was voor iedereen 15 januari", "waarom": "15 januari is voor een numerus fixus."}], "goed": "Mbo is 1 april. Bellen kan nog wel."},
       "mei": {"id": "a2-vier-t3", "soort": "antwoord", "kern": "datum:bachelor-op-tijd", "bron": ["roDeadline", "skAanmelden"], "sit": "3 april. Geen numerus fixus.", "van": "priya", "app": "help ik wil bewegingswetenschappen doen op de uni", "vraag": "Is Priya op tijd?", "opties": [{"id": "a", "t": "nee, het was 1 april", "waarom": "1 april is voor het mbo."}, {"id": "b", "t": "ja, ze heeft tot 1 mei", "goed": true}, {"id": "c", "t": "nee, het was 15 januari", "waarom": "Dat geldt alleen met een numerus fixus."}], "goed": "Andere bachelor: 1 mei, via Studielink."}}},
-    {"id": "a2-bron", "soort": "bron", "kern": "aanmelden:plek-mbo-keten", "w": 10, "bron": ["roMboAanmelden", "kmAanmelden"],
+    {"id": "a2-bron", "soort": "bron", "kern": "aanmelden:plek-mbo-keten", "w": 8, "bron": ["roMboAanmelden", "kmAanmelden"],
      "sit": "Zo ging dit bericht rond. Bij wie werd het een gerucht?",
      "keten": [
       {"id": "s1", "van": "school", "t": "Aanmelden: uiterlijk 1 april, via onze eigen site.", "waarom": "Dit klopt. Zo staat het op de site van de school."},
@@ -111,7 +111,7 @@
       "opties": [{"id": "a", "t": "in Studielink, zoals bij het hbo", "waarom": "Studielink is voor hbo en uni. Niet voor het mbo."}, {"id": "b", "t": "bij de school zelf", "goed": true}, {"id": "c", "t": "bij DUO", "waarom": "DUO gaat over geld, niet over aanmelden."}], "goed": "Mbo: bij de school zelf."}}
    ],
    "r3": [
-    {"id": "a3-fenna", "soort": "antwoord", "kern": "stoppen:beurs-en-lening-op-tijd", "stem": true, "w": 10, "bron": ["duoEerstejaars", "skFeb", "wsf510"],
+    {"id": "a3-fenna", "soort": "antwoord", "kern": "stoppen:beurs-en-lening-op-tijd", "stem": true, "w": 8, "bron": ["duoEerstejaars", "skFeb", "wsf510"],
      "sit": "Fenna (havo) zit in jaar 1 van het hbo. Haar eerste beurs, plus een lening. Ze stopt per 1 januari en gaat werken.", "van": "papa", "app": "Maak je jaar nou maar af schat. Wie stopt betaalt álles terug. Kus papa", "aan": "fenna", "vraag": "Wat betaalt Fenna terug?",
      "opties": [
       {"id": "a", "t": "beurs en lening", "na": "juli|toch tot de zomer gewacht. nu is mijn beurs geen gift meer", "waarom": "Ze stopt vóór 1 februari en het is haar eerste beurs. Dan wordt de beurs een gift."},
@@ -121,7 +121,7 @@
      "goed": "De beurs wordt een gift, want ze stopt vóór 1 februari. De lening betaalt ze terug.",
      "tweeling": {"id": "a3-fenna-t", "soort": "antwoord", "kern": "stoppen:lening-geen-gift", "bron": ["duoEerstejaars"], "sit": "Milou stopte op tijd met het hbo. Eerste beurs, en elke maand een lening.", "van": "milou", "app": "lekker, overal vanaf!!", "vraag": "Klopt dat?",
       "opties": [{"id": "a", "t": "ja, alles wordt een gift", "waarom": "De beurs wel, de lening nooit. Die betaal je altijd terug."}, {"id": "b", "t": "je beurs wel, je lening niet", "goed": true}, {"id": "c", "t": "nee, je betaalt alles terug", "waarom": "Ze stopte op tijd. Haar beurs wordt een gift."}], "goed": "Alleen de beurs kan een gift worden."}},
-    {"id": "a3-datum", "soort": "antwoord", "kern": "datum:mbo-nog-vier-dagen", "w": 10, "tag": "Uit ronde 2", "bron": ["roMboAanmelden"],
+    {"id": "a3-datum", "soort": "antwoord", "kern": "datum:mbo-nog-vier-dagen", "w": 8, "tag": "Uit ronde 2", "bron": ["roMboAanmelden"],
      "sit": "28 maart. Thijs wil naar het mbo.", "van": "thijs", "app": "eerst examens. in mei regel ik de rest wel", "aan": "thijs", "vraag": "Wat app jij Thijs?",
      "opties": [
       {"id": "a", "t": "prima, je hebt tot 1 mei", "na": "mei|ze zeggen dat ik te laat ben???", "waarom": "In mei is hij te laat. Mbo is uiterlijk 1 april."},
@@ -130,7 +130,7 @@
      "goed": "28 maart plus vier dagen is 1 april.",
      "tweeling": {"id": "a3-datum-t", "soort": "antwoord", "kern": "datum:fixus-deze-week", "bron": ["roFixus"], "sit": "10 januari. Zoë wil een studie met een vast aantal plekken.", "van": "zoe", "app": "ik kijk nog ff rond tot de voorjaarsvakantie", "vraag": "Wat app jij Zoë?",
       "opties": [{"id": "a", "t": "goed plan, het kan tot 1 mei", "waarom": "1 mei geldt niet bij een vast aantal plekken."}, {"id": "b", "t": "meld je deze week aan", "goed": true}, {"id": "c", "t": "je hebt tot 1 april", "waarom": "1 april is voor het mbo."}], "goed": "Vast aantal plekken: uiterlijk 15 januari."}},
-    {"id": "a3-mail", "soort": "mail", "kern": "nepmail", "w": 3, "n": 3, "bron": ["duoFraude", "fhEmail", "roPhishing"],
+    {"id": "a3-mail", "soort": "mail", "kern": "nepmail", "w": 2, "n": 3, "bron": ["duoFraude", "fhEmail", "roPhishing"],
      "sit": "Fenna stuurt een screenshot: 'moet ik hier inloggen??'", "taak": "Omcirkel de 3 tekens van nep.", "stempel": "Oefening: dit is een nepmail. DUO heeft hem niet gestuurd.",
      "regels": [
       {"id": "van", "k": "van", "t": "Van: DUO Studiefinanciering <duo-studiefinanciering@gmail.com>", "nep": true, "waarom": "DUO mailt niet vanaf Gmail of Hotmail."},
@@ -139,7 +139,7 @@
       {"id": "knop", "k": "knop", "t": "Log hier in met DigiD", "nep": true, "waarom": "DUO zet geen inloglink in een mail."},
       {"id": "groet", "k": "", "t": "Met vriendelijke groet, DUO", "waarom": "Een groet kan iedereen typen."}],
      "goed": "Niet klikken. Log zelf in via de homepage van DUO. Meld de mail bij de Fraudehelpdesk."},
-    {"id": "a3-punt", "soort": "punt", "kern": "stoppen:waardoor-geen-gift", "w": 4, "bron": ["duoEerstejaars", "skFeb", "wsf510"],
+    {"id": "a3-punt", "soort": "punt", "kern": "stoppen:waardoor-geen-gift", "w": 3, "bron": ["duoEerstejaars", "skFeb", "wsf510"],
      "sit": "Drie eerstejaars, van havo of vwo: 'wordt mijn beurs een gift?'",
      "kaarten": [
       {"id": "k1", "van": "ilias", "t": "eerste beurs. ik stop per 1 april", "a": "laat", "w": "1 april is na 1 februari: te laat.",
@@ -148,7 +148,7 @@
        "terug": {"id": "k2t", "van": "romy", "t": "eerste beurs, gestopt per 1 november. in februari ga ik naar de uni, met beurs", "a": "weer", "w": "Weer een beurs in hetzelfde studiejaar: dan geldt de regel niet."}},
       {"id": "k3", "van": "esra", "t": "eerste beurs, en ik leende ook. gestopt per 1 oktober, ik werk nu", "a": "klopt", "w": "Op tijd, eerste beurs, geen nieuwe. De beurs is een gift. De lening niet.",
        "terug": {"id": "k3t", "van": "joep", "t": "eerste beurs en een lening. gestopt per 1 januari, ik ga reizen", "a": "klopt", "w": "Alles klopt: de beurs is een gift. De lening betaalt hij terug."}}]},
-    {"id": "a3-ov", "soort": "antwoord", "kern": "stoppen:reisproduct", "w": 10, "bron": ["duoReisproduct", "duoStoppen"],
+    {"id": "a3-ov", "soort": "antwoord", "kern": "stoppen:reisproduct", "w": 8, "bron": ["duoReisproduct", "duoStoppen"],
      "sit": "Fenna is gestopt met haar studie.", "van": "fenna", "app": "haha mijn ov doet het gewoon nog. gratis naar oma", "aan": "fenna", "vraag": "Wat app jij Fenna?",
      "opties": [
       {"id": "a", "t": "lekker, je mag er tot de zomer mee reizen", "na": "later|brief van duo. ik heb een schuld", "waarom": "Zonder studie heb je er geen recht meer op. Reis je toch, dan krijg je een schuld."},
@@ -159,9 +159,9 @@
       "opties": [{"id": "a", "t": "niks, dat regelt school", "waarom": "Dat gaat niet vanzelf. Zij zet het zelf stop in Mijn DUO."}, {"id": "b", "t": "zelf stopzetten in Mijn DUO", "goed": true}, {"id": "c", "t": "wachten op een mail van DUO", "waarom": "Niet wachten. Zelf inloggen en stopzetten."}], "goed": "Studiefinanciering: zelf stopzetten in Mijn DUO."}}
    ],
    "extra": [
-    {"id": "a2-zaterdag", "r": 2, "soort": "antwoord", "kern": "datum:weekend", "w": 5, "bron": ["roDeadline"], "sit": "1 mei 2027 is een zaterdag. Zoë wil naar het hbo.", "van": "zoe", "app": "dan telt maandag ook nog. is altijd zo", "vraag": "Wat app jij Zoë?",
+    {"id": "a2-zaterdag", "r": 2, "soort": "antwoord", "kern": "datum:weekend", "w": 4, "bron": ["roDeadline"], "sit": "1 mei 2027 is een zaterdag. Zoë wil naar het hbo.", "van": "zoe", "app": "dan telt maandag ook nog. is altijd zo", "vraag": "Wat app jij Zoë?",
      "opties": [{"id": "a", "t": "klopt, maandag mag ook", "waarom": "Dat staat nergens. Reken er niet op."}, {"id": "b", "t": "doe het vrijdag 30 april", "goed": true}, {"id": "c", "t": "dan schuift het naar 1 juni", "waarom": "Dat staat nergens. 1 mei blijft 1 mei."}], "goed": "Uiterlijk vrijdag 30 april, dan zit je goed."},
-    {"id": "a3-praten", "r": 3, "soort": "antwoord", "kern": "stoppen:vroeg-praten", "w": 5, "bron": ["duoEerstejaars", "skFeb"], "sit": "16 december. Kofi zit in jaar 1 en twijfelt.", "van": "tim", "app": "zeg maar niks. kijk in de zomer wel verder", "vraag": "Wat app jij Kofi?",
+    {"id": "a3-praten", "r": 3, "soort": "antwoord", "kern": "stoppen:vroeg-praten", "w": 4, "bron": ["duoEerstejaars", "skFeb"], "sit": "16 december. Kofi zit in jaar 1 en twijfelt.", "van": "tim", "app": "zeg maar niks. kijk in de zomer wel verder", "vraag": "Wat app jij Kofi?",
      "opties": [{"id": "a", "t": "goed idee, wacht eerst de tentamens af", "waarom": "Na 1 februari geldt de regel niet meer. Wachten kan geld kosten."}, {"id": "b", "t": "praat nu met je studieadviseur", "goed": true}, {"id": "c", "t": "stop vandaag nog", "waarom": "Hij twijfelt nog. Eerst praten: er is tijd tot 1 februari."}], "goed": "Vroeg praten. Dan kun je nog kiezen."}
    ],
    "bord": {
@@ -188,7 +188,7 @@
     {"van": "mama", "app": "Jaar 1 is om te proberen lieverd. Stop je dan betaal je niks terug. Kus mama", "klopt": false, "waar": "Alleen je beurs, en alleen als je op tijd stopt.", "bron": ["duoEerstejaars", "skFeb"], "spraak": 6}
    ],
    "r1": [
-    {"id": "b1-milan", "soort": "antwoord", "kern": "omweg:mbo4-uni-bericht", "stem": true, "w": 10, "bron": ["roDiplomas", "skPropedeuse"],
+    {"id": "b1-milan", "soort": "antwoord", "kern": "omweg:mbo4-uni-bericht", "stem": true, "w": 8, "bron": ["roDiplomas", "skPropedeuse"],
      "sit": "Bilal doet mbo 4. Ooit wil hij Informatica doen aan de uni.", "van": "milan", "app": "fun fact: na mbo 4 kan je soms alsnog naar de uni. via het hbo", "aan": "bilal", "vraag": "Wat app jij Bilal?",
      "opties": [
       {"id": "a", "t": "onzin, daar heb je vwo voor nodig", "na": "oke. dan niet", "waarom": "Niet altijd. Met jaar 1 van het hbo op zak kan het soms ook."},
@@ -202,7 +202,7 @@
        {"id": "b", "t": "soms, eerst via het hbo", "goed": true},
        {"id": "c", "t": "nee, met havo kan dat nooit", "waarom": "Soms wel: met jaar 1 van het hbo op zak."}],
       "goed": "Ook voor Sem loopt de weg via het hbo."}},
-    {"id": "b1-stuur", "soort": "stuur", "kern": "diploma:bericht-klopt", "w": 4, "bron": ["roDiplomas", "kmHavoVwo", "roMboNiveaus", "skToelatingseisen"],
+    {"id": "b1-stuur", "soort": "stuur", "kern": "diploma:bericht-klopt", "w": 3, "bron": ["roDiplomas", "kmHavoVwo", "roMboNiveaus", "skToelatingseisen"],
      "sit": "Er komen er drie binnen. Stuur je het door of stop je het?",
      "kaarten": [
       {"id": "k1", "van": "isa", "t": "ik haal straks havo en ga software developer worden op het mbo. mag gewoon", "ja": true, "w": "Met havo kan je naar het hbo, en ook een niveau lager.",
@@ -211,7 +211,7 @@
        "terug": {"id": "k2t", "van": "nadia", "t": "mbo 4 is hetzelfde als vwo dus je mag naar de uni", "ja": false, "w": "Mbo 4 brengt je naar het hbo, niet meteen naar de uni."}},
       {"id": "k3", "van": "finn", "t": "havo is havo. je profiel maakt nooit iets uit", "ja": false, "w": "Soms wel. Sommige studies vragen een profiel.",
        "terug": {"id": "k3t", "van": "finn", "t": "met havo kom je binnen bij elke hbo-studie. altijd", "ja": false, "w": "Sommige studies vragen ook een profiel."}}]},
-    {"id": "b1-fix", "soort": "fix", "kern": "omweg:havo-uni-stappen", "w": 10, "bron": ["roDiplomas", "skPropedeuse"],
+    {"id": "b1-fix", "soort": "fix", "kern": "omweg:havo-uni-stappen", "w": 8, "bron": ["roDiplomas", "skPropedeuse"],
      "sit": "Roos haalt dit jaar havo.", "van": "roos", "app": "oke hoe kom ik dan wél op de uni", "taak": "Maak je bericht goed. Tik op de gele stukken.", "aan": "roos", "na": "top. ik ga ff bellen met de uni of het bij mij kan",
      "delen": [
       "begin op ", {"id": "p1", "goed": "b", "o": [["a", "de uni zelf"], ["b", "het hbo"], ["c", "het mbo"]], "waarom": {"a": "Met havo mag je nog niet naar de uni.", "c": "Dat mag, maar de weg naar de uni loopt via het hbo."}},
@@ -227,7 +227,7 @@
       "goed": "De uni beslist. Dus: vraag het vooraf na."}}
    ],
    "r2": [
-    {"id": "b2-dewi", "soort": "antwoord", "kern": "datum:fixus-te-laat-wat-nu", "stem": true, "w": 10, "bron": ["roFixus", "roDeadline"],
+    {"id": "b2-dewi", "soort": "antwoord", "kern": "datum:fixus-te-laat-wat-nu", "stem": true, "w": 8, "bron": ["roFixus", "roDeadline"],
      "sit": "20 januari. Noah wil fysio doen op het hbo. Er is een numerus fixus: een vast aantal plekken.", "van": "dewi", "app": "hbo is gewoon tot 1 mei. ook als er maar 200 plekken zijn", "aan": "noah", "vraag": "Wat app jij Noah?",
      "opties": [
       {"id": "a", "t": "doe het vóór 1 mei, in Studielink", "na": "april|fysio is al sinds januari dicht??", "waarom": "1 mei geldt zonder numerus fixus. Hier was het 15 januari."},
@@ -241,7 +241,7 @@
        {"id": "b", "t": "bel de mbo-school, soms kan het nog", "goed": true},
        {"id": "c", "t": "te laat, dit jaar kan er echt niks meer", "waarom": "De school mag nee zeggen, maar soms lukt het nog."}],
       "goed": "Mbo is 1 april, bij de school zelf. Bellen kan altijd."}},
-    {"id": "b2-vier", "soort": "vier", "kern": "datum:vier-tegelijk", "w": 10, "bron": ["roFixus", "roMboAanmelden", "roDeadline", "skAanmelden"],
+    {"id": "b2-vier", "soort": "vier", "kern": "datum:vier-tegelijk", "w": 8, "bron": ["roFixus", "roMboAanmelden", "roDeadline", "skAanmelden"],
      "sit": "Vier mensen tegelijk: 'wanneer is mijn laatste dag?'",
      "kaarten": [
       {"id": "k1", "van": "nadia", "t": "bewegingswetenschappen op de uni", "d": "mei", "waarom": "Een bachelor zonder numerus fixus: 1 mei."},
@@ -253,7 +253,7 @@
       "jan": {"id": "b2-vier-t1", "soort": "antwoord", "kern": "datum:fixus-dag-te-laat", "bron": ["roFixus"], "sit": "17 januari. Een studie met een vast aantal plekken.", "van": "isa", "app": "ga me dit weekend aanmelden", "vraag": "Is Isa op tijd?", "opties": [{"id": "a", "t": "ja, tot 1 mei", "waarom": "1 mei is voor bachelors zonder numerus fixus."}, {"id": "b", "t": "nee, twee dagen te laat", "goed": true}, {"id": "c", "t": "ja, dat kan nog tot 1 april", "waarom": "1 april is voor het mbo."}], "goed": "Een vast aantal plekken? Dan is het 15 januari."},
       "apr": {"id": "b2-vier-t2", "soort": "antwoord", "kern": "datum:mbo-dag-te-laat", "bron": ["roMboAanmelden"], "sit": "3 april. Het gaat om mbo 4.", "van": "isa", "app": "toch software developer. ga het zo regelen", "vraag": "Is Isa op tijd?", "opties": [{"id": "a", "t": "ja, tot 1 mei", "waarom": "1 mei is voor hbo en uni. Dit is mbo."}, {"id": "b", "t": "nee, twee dagen te laat", "goed": true}, {"id": "c", "t": "nee, het was voor iedereen 15 januari", "waarom": "15 januari is voor een numerus fixus."}], "goed": "Mbo is 1 april. Bellen kan nog wel."},
       "mei": {"id": "b2-vier-t3", "soort": "antwoord", "kern": "datum:bachelor-op-tijd", "bron": ["roDeadline", "skAanmelden"], "sit": "20 april. Geen numerus fixus.", "van": "isa", "app": "help ik wil toch informatica doen op de uni", "vraag": "Is Isa op tijd?", "opties": [{"id": "a", "t": "nee, het was 1 april", "waarom": "1 april is voor het mbo."}, {"id": "b", "t": "ja, ze heeft tot 1 mei", "goed": true}, {"id": "c", "t": "nee, het was 15 januari", "waarom": "Dat geldt alleen met een numerus fixus."}], "goed": "Andere bachelor: 1 mei, via Studielink."}}},
-    {"id": "b2-bron", "soort": "bron", "kern": "aanmelden:plek-hbo-keten", "w": 10, "bron": ["roFixus", "roAanmelden"],
+    {"id": "b2-bron", "soort": "bron", "kern": "aanmelden:plek-hbo-keten", "w": 8, "bron": ["roFixus", "roAanmelden"],
      "sit": "Zo ging dit bericht rond. Bij wie werd het een gerucht?",
      "keten": [
       {"id": "s1", "van": "hogeschool", "t": "Fysiotherapie: vast aantal plekken. Uiterlijk 15 januari, in Studielink.", "waarom": "Dit klopt. Zo staat het op de site van de hogeschool."},
@@ -265,7 +265,7 @@
       "opties": [{"id": "a", "t": "bij de school zelf", "waarom": "Dat geldt voor het mbo. Hbo en uni gaan via Studielink."}, {"id": "b", "t": "in Studielink", "goed": true}, {"id": "c", "t": "in Mijn DUO", "waarom": "DUO gaat over geld, niet over aanmelden."}], "goed": "Hbo en uni: via Studielink."}}
    ],
    "r3": [
-    {"id": "b3-jamal", "soort": "antwoord", "kern": "stoppen:beurs-en-lening-te-laat", "stem": true, "w": 10, "bron": ["duoEerstejaars", "skFeb", "wsf510", "duoGift"],
+    {"id": "b3-jamal", "soort": "antwoord", "kern": "stoppen:beurs-en-lening-te-laat", "stem": true, "w": 8, "bron": ["duoEerstejaars", "skFeb", "wsf510", "duoGift"],
      "sit": "Jamal (vwo) zit in jaar 1 van de uni. Zijn eerste beurs, plus een lening. Hij stopt per 1 maart en gaat werken.", "van": "mama", "app": "Jaar 1 is om te proberen lieverd. Stop je dan betaal je niks terug. Kus mama", "aan": "jamal", "vraag": "Wat betaalt Jamal terug?",
      "opties": [
       {"id": "a", "t": "niks", "na": "later|mam. ik heb een schuld bij duo", "waarom": "De regel is: stoppen vóór 1 februari. En een lening betaal je altijd terug."},
@@ -275,7 +275,7 @@
      "goed": "1 maart is na 1 februari. Zijn beurs wordt nu alleen nog een gift als hij binnen 10 jaar een diploma haalt.",
      "tweeling": {"id": "b3-jamal-t", "soort": "antwoord", "kern": "stoppen:te-laat-datums-door-elkaar", "bron": ["duoEerstejaars", "skFeb"], "sit": "Rik (havo) stopt per 1 april met het hbo. Het is zijn eerste beurs.", "van": "rik", "app": "vóór 1 mei dus netjes op tijd. beurs is een gift", "vraag": "Klopt dat?",
       "opties": [{"id": "a", "t": "ja, je bent op tijd", "waarom": "1 mei is voor aanmelden. Voor stoppen geldt 1 februari."}, {"id": "b", "t": "nee, het moest vóór 1 februari", "goed": true}, {"id": "c", "t": "nee, een beurs wordt nooit een gift", "waarom": "Soms wel: als je op tijd stopt, of binnen 10 jaar een diploma haalt."}], "goed": "Aanmelden en stoppen hebben elk hun eigen dag."}},
-    {"id": "b3-datum", "soort": "antwoord", "kern": "datum:fixus-nog-drie-dagen", "w": 10, "tag": "Uit ronde 2", "bron": ["roFixus"],
+    {"id": "b3-datum", "soort": "antwoord", "kern": "datum:fixus-nog-drie-dagen", "w": 8, "tag": "Uit ronde 2", "bron": ["roFixus"],
      "sit": "12 januari. Isa wil een studie met een vast aantal plekken.", "van": "isa", "app": "eerst mijn toetsweek. daarna regel ik het", "aan": "isa", "vraag": "Wat app jij Isa?",
      "opties": [
       {"id": "a", "t": "prima, je hebt tot 1 mei", "na": "februari|hij is dicht. al sinds januari", "waarom": "1 mei geldt niet bij een vast aantal plekken. Dan is het 15 januari."},
@@ -284,7 +284,7 @@
      "goed": "12 januari plus drie dagen is 15 januari.",
      "tweeling": {"id": "b3-datum-t", "soort": "antwoord", "kern": "datum:mbo-nog-een-week", "bron": ["roMboAanmelden"], "sit": "25 maart. Cas kiest voor het mbo.", "van": "cas", "app": "heb nog tot 1 mei. chill", "vraag": "Wat app jij Cas?",
       "opties": [{"id": "a", "t": "klopt, chill", "waarom": "1 mei is voor hbo en uni. Mbo is 1 april."}, {"id": "b", "t": "je hebt nog een week", "goed": true}, {"id": "c", "t": "je bent al te laat", "waarom": "1 april is nog niet geweest."}], "goed": "25 maart plus een week is 1 april."}},
-    {"id": "b3-mail", "soort": "mail", "kern": "nepmail", "w": 3, "n": 3, "bron": ["duoFraude", "fhEmail", "roPhishing"],
+    {"id": "b3-mail", "soort": "mail", "kern": "nepmail", "w": 2, "n": 3, "bron": ["duoFraude", "fhEmail", "roPhishing"],
      "sit": "Jamal stuurt een screenshot: 'yes ik krijg geld'", "taak": "Omcirkel de 3 tekens van nep.", "stempel": "Oefening: dit is een nepmail. DUO heeft hem niet gestuurd.",
      "regels": [
       {"id": "kop", "k": "kop", "t": "Onderwerp: Je uitbetaling van maart", "waarom": "Kan in een echte mail ook staan."},
@@ -293,7 +293,7 @@
       {"id": "haast", "k": "", "t": "Reageer binnen 24 uur. Anders vervalt je geld.", "nep": true, "waarom": "Haast en dreigen. Zo krijgen ze je aan het klikken."},
       {"id": "bank", "k": "knop", "t": "Vul hier je bankgegevens in", "nep": true, "waarom": "Een echte organisatie vraagt je gegevens niet via een link in een mail."}],
      "goed": "Niet klikken. Log zelf in via de homepage van DUO. Meld de mail bij de Fraudehelpdesk."},
-    {"id": "b3-punt", "soort": "punt", "kern": "stoppen:waardoor-geen-gift", "w": 4, "bron": ["duoEerstejaars", "skFeb", "wsf510"],
+    {"id": "b3-punt", "soort": "punt", "kern": "stoppen:waardoor-geen-gift", "w": 3, "bron": ["duoEerstejaars", "skFeb", "wsf510"],
      "sit": "Drie studenten, van havo of vwo: 'wordt mijn beurs een gift?'",
      "kaarten": [
       {"id": "k1", "van": "nadia", "t": "had vorig jaar al een beurs op de uni. doe nu hbo. ik stop per 1 december", "a": "eerder", "w": "De regel is voor je eerste beurs. Nadia had er vorig jaar al een.",
@@ -302,7 +302,7 @@
        "terug": {"id": "k2t", "van": "roos", "t": "eerste beurs. ik stop per 1 maart", "a": "laat", "w": "1 maart is na 1 februari: te laat."}},
       {"id": "k3", "van": "cas", "t": "eerste beurs, en ik leende ook. gestopt per 1 januari, ik werk nu", "a": "klopt", "w": "Op tijd, eerste beurs, geen nieuwe. De beurs is een gift. De lening niet.",
        "terug": {"id": "k3t", "van": "isa", "t": "eerste beurs en een lening. gestopt per 1 oktober, ik ga reizen", "a": "klopt", "w": "Alles klopt: de beurs is een gift. De lening betaalt ze terug."}}]},
-    {"id": "b3-duo", "soort": "antwoord", "kern": "stoppen:studiefinanciering-zelf", "w": 10, "bron": ["duoStoppen", "duoEerstejaars"],
+    {"id": "b3-duo", "soort": "antwoord", "kern": "stoppen:studiefinanciering-zelf", "w": 8, "bron": ["duoStoppen", "duoEerstejaars"],
      "sit": "Jamal is gestopt met zijn studie.", "van": "jamal", "app": "er komt nog gewoon geld van duo binnen haha", "aan": "jamal", "vraag": "Wat app jij Jamal?",
      "opties": [
       {"id": "a", "t": "chill, dat stopt straks vanzelf", "na": "later|het stopte niet. nu heb ik gedoe met duo", "waarom": "Het gaat niet vanzelf. Hij zet het zelf stop in Mijn DUO."},
@@ -313,9 +313,9 @@
       "opties": [{"id": "a", "t": "mag gewoon, je hebt hem toch nog op zak", "waarom": "Zonder studie heb je er geen recht meer op."}, {"id": "b", "t": "niet doen, dan krijg je een schuld", "goed": true}, {"id": "c", "t": "kan niet, die stopt vanzelf", "waarom": "Het stopt niet vanzelf. Jij zet het stop bij een ophaalautomaat."}], "goed": "Reisproduct: zelf stopzetten bij een ophaalautomaat."}}
    ],
    "extra": [
-    {"id": "b2-april", "r": 2, "soort": "antwoord", "kern": "datum:twee-studies", "w": 5, "bron": ["roMboAanmelden", "roDeadline"], "sit": "Tess twijfelt: Sport en bewegen (mbo) of HBO-ICT.", "van": "tess", "app": "ik kies wel in de laatste week van april", "vraag": "Wat app jij Tess?",
+    {"id": "b2-april", "r": 2, "soort": "antwoord", "kern": "datum:twee-studies", "w": 4, "bron": ["roMboAanmelden", "roDeadline"], "sit": "Tess twijfelt: Sport en bewegen (mbo) of HBO-ICT.", "van": "tess", "app": "ik kies wel in de laatste week van april", "vraag": "Wat app jij Tess?",
      "opties": [{"id": "a", "t": "prima, voor allebei op tijd", "waarom": "Voor HBO-ICT wel. Maar het mbo sluit op 1 april."}, {"id": "b", "t": "dan is het mbo al dicht", "goed": true}, {"id": "c", "t": "dan is alles al dicht", "waarom": "HBO-ICT kan tot 1 mei. Alleen het mbo is dan voorbij."}], "goed": "Twijfel je? Houd de vroegste dag aan: 1 april."},
-    {"id": "b3-advies", "r": 3, "soort": "antwoord", "kern": "stoppen:vroeg-praten", "w": 5, "bron": ["duoEerstejaars", "skFeb"], "sit": "10 december. Finn zit in jaar 1 en twijfelt.", "van": "tim", "app": "eerst de tentamens in februari. dan zie je wel", "vraag": "Wat app jij Finn?",
+    {"id": "b3-advies", "r": 3, "soort": "antwoord", "kern": "stoppen:vroeg-praten", "w": 4, "bron": ["duoEerstejaars", "skFeb"], "sit": "10 december. Finn zit in jaar 1 en twijfelt.", "van": "tim", "app": "eerst de tentamens in februari. dan zie je wel", "vraag": "Wat app jij Finn?",
      "opties": [{"id": "a", "t": "ja, wacht de tentamens af", "waarom": "Dan is 1 februari al voorbij. Wachten kan geld kosten."}, {"id": "b", "t": "praat nu met je studieadviseur", "goed": true}, {"id": "c", "t": "stop vandaag nog", "waarom": "Hij twijfelt nog. Eerst praten: er is tijd tot 1 februari."}], "goed": "Vroeg praten. Dan kun je nog kiezen."}
    ],
    "bord": {

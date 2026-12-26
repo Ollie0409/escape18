@@ -575,6 +575,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   // Tweede kans na een fout: na Zeker pak je alles terug, na Twijfel win je de helft.
   const tweede = (goed, wasZeker, w) => goed ? (wasZeker ? -w : -Math.round(w / 2)) : 0;
 
+  // De feed: goed is 1 eraf, zeker en fout is 2 erbij. Klein, zodat een snel tweetal niet al voor ronde 4 klaar is.
+  const feed = (goed, zeker) => goed ? -1 : zeker ? 2 : 0;
+
   function hash(t) { let h = 2166136261; for (const c of String(t)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } h ^= h >>> 15; h = Math.imul(h, 2246822507) >>> 0; return (h ^ (h >>> 13)) >>> 0; }
   function trek(zaad) { let h = hash(zaad); return () => { h = (h + 0x6D2B79F5) >>> 0; let x = h; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
   function schud(lijst, zaad) { const r = trek(zaad), a = lijst.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -609,7 +612,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const klasMaat = (n, klas) => Math.round(klem(92 - (klas ? Math.min(1, n / klas) : 0) * 100));
 
   g.ZW = g.ZW || {};
-  g.ZW.kern = { START, KLEINST, GROOTST, klem, eerste, tweede, hash, trek, schud, setVan, WOORDEN, woorden, codeOk, PLANNEN, duur, totaal, begin, faseOp, kiesPlan, NA_WOORD, BEGINRONDE, CODE, half, klasMaat };
+  g.ZW.kern = { START, KLEINST, GROOTST, klem, eerste, tweede, feed, hash, trek, schud, setVan, WOORDEN, woorden, codeOk, PLANNEN, duur, totaal, begin, faseOp, kiesPlan, NA_WOORD, BEGINRONDE, CODE, half, klasMaat };
 })(typeof window !== 'undefined' ? window : globalThis);
 /* Het Gerucht: geen poppetje maar een hoop doorgestuurde screenshots, berichten en spraakberichten die samen iets worden.
    Elke telefoon waar het op staat, voegt iets toe. Vanaf een klas groot kijken er twee profielfoto's terug en beweegt er een spraakbericht als een mond.
@@ -902,9 +905,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     stuurkaart(k, { door: true, boven: (tw ? tag({ tag: `Tweede kans: ${terug} telefoons eraf` }) : tag(o)) + `<p class="sit">${esc(c.sit)}</p>` + stippen(c, u), cb: (a, z, sk) => { const goed = a === k.ja, d = tw ? K.tweede(goed, m.z, c.w) : K.eerste(goed, z, c.w);
       if (tw) { u.mis.shift(); meet(c.id, c.id + '-' + c.kaarten[m.i].id, m.a, false, 2, goed, t0 - (m.ms || 0)); } else { u.r.push(goed ? 1 : 0); telop(goed, z); if (goed) meet(c.id, c.id + '-' + k.id, a ? 'door' : 'stop', true, 1, true, t0); else u.mis.push({ i, z: z ? 1 : 0, a: a ? 'door' : 'stop', ms: nu() - t0 }); }
       sk.className = 'stuurkaart'; sk.innerHTML = bericht(k.van || 'tim', k.t, { fout: !k.ja, goed: k.ja }); H.verf(sk); telefoons(d, sk); bewaar(); uitslag($('onder'), { goed, kop: tw ? (goed ? `Klopt. ${terug} telefoons minder.` : 'Nog niet.') : kopzin(goed, z, c.w), tekst: k.w, knop: 'Verder', sec: goed ? 0 : leestijd(k.w), dan: () => speelStuur(c, o) }); } }); }
-  function feed(terug) { // blijft lopen tot het bord verder gaat: berichten uit alle rondes tot nu toe, telkens 2 telefoons
+  function feed(terug) { // blijft lopen tot het bord verder gaat: berichten uit alle rondes tot nu toe, telkens 1 of 2 telefoons
     const F = S.feed, lijst = K.schud(D.feed.map((x, i) => Object.assign({ nr: i }, x)).filter(x => x.r <= Math.max(1, S.ronde)), 'feed:' + S.sessie + S.ronde), k = lijst[F.i % lijst.length], van = ['tim', 'dani', 'zoe', 'thijs', 'liv', 'sam'][F.i % 6];
-    stuurkaart(Object.assign({ van }, k), { door: true, boven: `<p class="tag">Ongelezen: ${Math.max(9, 99 - F.i)}</p><p class="sit">De groep staat niet stil. Stuur door of stop?</p>`, voet: `<p class="reeks" id="reeks">${F.op > 1 ? `${F.op} goed op rij` : ''}</p>` + (terug ? `<div class="rij"><button type="button" class="link" id="fterug">${esc(terug[0])}</button></div>` : ''), cb: (a, z, sk) => { const goed = a === k.ja; F.i++; F.nr++; F.op = goed ? F.op + 1 : 0; if (goed) F.ok++; sk.className = 'stuurkaart'; sk.innerHTML = bericht(van, k.t, { fout: !k.ja, goed: k.ja }); H.verf(sk); telefoons(goed ? (z ? -2 : -1) : z ? 2 : 0, sk); bewaar();
+    stuurkaart(Object.assign({ van }, k), { door: true, boven: `<p class="tag">Ongelezen: ${Math.max(9, 99 - F.i)}</p><p class="sit">De groep staat niet stil. Stuur door of stop?</p>`, voet: `<p class="reeks" id="reeks">${F.op > 1 ? `${F.op} goed op rij` : ''}</p>` + (terug ? `<div class="rij"><button type="button" class="link" id="fterug">${esc(terug[0])}</button></div>` : ''), cb: (a, z, sk) => { const goed = a === k.ja; F.i++; F.nr++; F.op = goed ? F.op + 1 : 0; if (goed) F.ok++; sk.className = 'stuurkaart'; sk.innerHTML = bericht(van, k.t, { fout: !k.ja, goed: k.ja }); H.verf(sk); telefoons(K.feed(goed, z), sk); bewaar();
       uitslag($('onder'), { goed, kop: goed ? (F.op > 2 ? `Klopt. ${F.op} op rij.` : 'Klopt.') : 'Klopt niet.', tekst: k.w, knop: 'Volgende', sec: goed ? 0 : 2.5, dan: () => feed(terug) }); const ft = $('fterug'); if (ft) ft.onclick = terug[1]; } }); const ft = $('fterug'); if (ft) ft.addEventListener('click', terug[1]); }
 
   // ---------- een bericht repareren ----------

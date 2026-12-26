@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import http from 'node:http';
 import fs from 'node:fs';
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const mod = [REPO, '/home/claude/escape18'].map(r => r + '/tests/e2e/node_modules/playwright/index.mjs').find(fs.existsSync);
+const mod = [REPO, process.env.E18_REPO || REPO].map(r => r + '/tests/e2e/node_modules/playwright/index.mjs').find(fs.existsSync);
 export const { chromium, webkit, firefox } = await import(mod);
 const MIME = { html: 'text/html', js: 'text/javascript', css: 'text/css', pdf: 'application/pdf', m4a: 'audio/mp4', svg: 'image/svg+xml', woff2: 'font/woff2' };
 export function serve(port = 0) { return new Promise(ok => { const s = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split('?')[0]).replace(/^\/escape18/, ''); if (p.endsWith('/')) p += 'index.html'; const f = path.join(REPO, p); if (!f.startsWith(REPO) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': (MIME[f.split('.').pop()] || 'application/octet-stream') + '; charset=utf-8' }); r.end(fs.readFileSync(f)); }); s.listen(port, '127.0.0.1', () => ok({ url: `http://127.0.0.1:${s.address().port}/escape18/route-18-zeker/`, stop: () => s.close() })); }); }

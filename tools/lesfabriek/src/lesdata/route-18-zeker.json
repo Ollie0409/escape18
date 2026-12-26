@@ -666,7 +666,7 @@
       "soort": "antwoord",
       "kern": "omweg:havo-uni",
       "stem": true,
-      "w": 10,
+      "w": 8,
       "bron": [
        "roDiplomas",
        "skPropedeuse",
@@ -740,7 +740,7 @@
       "id": "a1-stuur",
       "soort": "stuur",
       "kern": "diploma:bericht-klopt",
-      "w": 4,
+      "w": 3,
       "bron": [
        "roDiplomas",
        "kmHavoVwo",
@@ -797,7 +797,7 @@
       "id": "a1-fix",
       "soort": "fix",
       "kern": "omweg:mbo4-uni-stappen",
-      "w": 10,
+      "w": 8,
       "bron": [
        "roDiplomas",
        "skPropedeuse"
@@ -919,7 +919,7 @@
       "soort": "antwoord",
       "kern": "datum:mbo-te-laat",
       "stem": true,
-      "w": 10,
+      "w": 8,
       "bron": [
        "roMboAanmelden",
        "kmAanmelden",
@@ -993,7 +993,7 @@
       "id": "a2-vier",
       "soort": "vier",
       "kern": "datum:vier-tegelijk",
-      "w": 10,
+      "w": 8,
       "bron": [
        "roFixus",
        "roMboAanmelden",
@@ -1130,7 +1130,7 @@
       "id": "a2-bron",
       "soort": "bron",
       "kern": "aanmelden:plek-mbo-keten",
-      "w": 10,
+      "w": 8,
       "bron": [
        "roMboAanmelden",
        "kmAanmelden"
@@ -1202,7 +1202,7 @@
       "soort": "antwoord",
       "kern": "stoppen:beurs-en-lening-op-tijd",
       "stem": true,
-      "w": 10,
+      "w": 8,
       "bron": [
        "duoEerstejaars",
        "skFeb",
@@ -1275,7 +1275,7 @@
       "id": "a3-datum",
       "soort": "antwoord",
       "kern": "datum:mbo-nog-vier-dagen",
-      "w": 10,
+      "w": 8,
       "tag": "Uit ronde 2",
       "bron": [
        "roMboAanmelden"
@@ -1341,7 +1341,7 @@
       "id": "a3-mail",
       "soort": "mail",
       "kern": "nepmail",
-      "w": 3,
+      "w": 2,
       "n": 3,
       "bron": [
        "duoFraude",
@@ -1392,7 +1392,7 @@
       "id": "a3-punt",
       "soort": "punt",
       "kern": "stoppen:waardoor-geen-gift",
-      "w": 4,
+      "w": 3,
       "bron": [
        "duoEerstejaars",
        "skFeb",
@@ -1448,7 +1448,7 @@
       "id": "a3-ov",
       "soort": "antwoord",
       "kern": "stoppen:reisproduct",
-      "w": 10,
+      "w": 8,
       "bron": [
        "duoReisproduct",
        "duoStoppen"
@@ -1518,7 +1518,7 @@
       "r": 2,
       "soort": "antwoord",
       "kern": "datum:weekend",
-      "w": 5,
+      "w": 4,
       "bron": [
        "roDeadline"
       ],
@@ -1550,7 +1550,7 @@
       "r": 3,
       "soort": "antwoord",
       "kern": "stoppen:vroeg-praten",
-      "w": 5,
+      "w": 4,
       "bron": [
        "duoEerstejaars",
        "skFeb"
@@ -1701,7 +1701,7 @@
       "soort": "antwoord",
       "kern": "omweg:mbo4-uni-bericht",
       "stem": true,
-      "w": 10,
+      "w": 8,
       "bron": [
        "roDiplomas",
        "skPropedeuse"
@@ -1774,7 +1774,7 @@
       "id": "b1-stuur",
       "soort": "stuur",
       "kern": "diploma:bericht-klopt",
-      "w": 4,
+      "w": 3,
       "bron": [
        "roDiplomas",
        "kmHavoVwo",
@@ -1831,7 +1831,7 @@
       "id": "b1-fix",
       "soort": "fix",
       "kern": "omweg:havo-uni-stappen",
-      "w": 10,
+      "w": 8,
       "bron": [
        "roDiplomas",
        "skPropedeuse"
@@ -1953,7 +1953,7 @@
       "soort": "antwoord",
       "kern": "datum:fixus-te-laat-wat-nu",
       "stem": true,
-      "w": 10,
+      "w": 8,
       "bron": [
        "roFixus",
        "roDeadline"
@@ -2026,7 +2026,7 @@
       "id": "b2-vier",
       "soort": "vier",
       "kern": "datum:vier-tegelijk",
-      "w": 10,
+      "w": 8,
       "bron": [
        "roFixus",
        "roMboAanmelden",
@@ -2163,7 +2163,7 @@
       "id": "b2-bron",
       "soort": "bron",
       "kern": "aanmelden:plek-hbo-keten",
-      "w": 10,
+      "w": 8,
       "bron": [
        "roFixus",
        "roAanmelden"
@@ -2236,7 +2236,7 @@
       "soort": "antwoord",
       "kern": "stoppen:beurs-en-lening-te-laat",
       "stem": true,
-      "w": 10,
+      "w": 8,
       "bron": [
        "duoEerstejaars",
        "skFeb",
@@ -2311,7 +2311,7 @@
       "id": "b3-datum",
       "soort": "antwoord",
       "kern": "datum:fixus-nog-drie-dagen",
-      "w": 10,
+      "w": 8,
       "tag": "Uit ronde 2",
       "bron": [
        "roFixus"
@@ -2377,7 +2377,7 @@
       "id": "b3-mail",
       "soort": "mail",
       "kern": "nepmail",
-      "w": 3,
+      "w": 2,
       "n": 3,
       "bron": [
        "duoFraude",
@@ -2428,7 +2428,7 @@
       "id": "b3-punt",
       "soort": "punt",
       "kern": "stoppen:waardoor-geen-gift",
-      "w": 4,
+      "w": 3,
       "bron": [
        "duoEerstejaars",
        "skFeb",
@@ -2484,7 +2484,7 @@
       "id": "b3-duo",
       "soort": "antwoord",
       "kern": "stoppen:studiefinanciering-zelf",
-      "w": 10,
+      "w": 8,
       "bron": [
        "duoStoppen",
        "duoEerstejaars"
@@ -2553,7 +2553,7 @@
       "r": 2,
       "soort": "antwoord",
       "kern": "datum:twee-studies",
-      "w": 5,
+      "w": 4,
       "bron": [
        "roMboAanmelden",
        "roDeadline"
@@ -2586,7 +2586,7 @@
       "r": 3,
       "soort": "antwoord",
       "kern": "stoppen:vroeg-praten",
-      "w": 5,
+      "w": 4,
       "bron": [
        "duoEerstejaars",
        "skFeb"

@@ -9,6 +9,9 @@
   // Tweede kans na een fout: na Zeker pak je alles terug, na Twijfel win je de helft.
   const tweede = (goed, wasZeker, w) => goed ? (wasZeker ? -w : -Math.round(w / 2)) : 0;
 
+  // De feed: goed is 1 eraf, zeker en fout is 2 erbij. Klein, zodat een snel tweetal niet al voor ronde 4 klaar is.
+  const feed = (goed, zeker) => goed ? -1 : zeker ? 2 : 0;
+
   function hash(t) { let h = 2166136261; for (const c of String(t)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } h ^= h >>> 15; h = Math.imul(h, 2246822507) >>> 0; return (h ^ (h >>> 13)) >>> 0; }
   function trek(zaad) { let h = hash(zaad); return () => { h = (h + 0x6D2B79F5) >>> 0; let x = h; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
   function schud(lijst, zaad) { const r = trek(zaad), a = lijst.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -43,5 +46,5 @@
   const klasMaat = (n, klas) => Math.round(klem(92 - (klas ? Math.min(1, n / klas) : 0) * 100));
 
   g.ZW = g.ZW || {};
-  g.ZW.kern = { START, KLEINST, GROOTST, klem, eerste, tweede, hash, trek, schud, setVan, WOORDEN, woorden, codeOk, PLANNEN, duur, totaal, begin, faseOp, kiesPlan, NA_WOORD, BEGINRONDE, CODE, half, klasMaat };
+  g.ZW.kern = { START, KLEINST, GROOTST, klem, eerste, tweede, feed, hash, trek, schud, setVan, WOORDEN, woorden, codeOk, PLANNEN, duur, totaal, begin, faseOp, kiesPlan, NA_WOORD, BEGINRONDE, CODE, half, klasMaat };
 })(typeof window !== 'undefined' ? window : globalThis);
