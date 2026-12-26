@@ -368,7 +368,7 @@ Getest met geautomatiseerde tests en het tijdmodel, niet met jongeren. Of vegen 
 - **Nummer.** Afwijking 9 en 10 (vmbo en mbo) en 11 (nieuwe vormen in de eindbaas) staan op andere branches; deze afwijking heeft daarom nummer 12.
 - **Samen met afwijking 11.** De branch `claude/boss-interactie` (afwijking 11) is op 20 december 2026 in deze branch gemerged, zodat versie 1.3 de nieuwe eindbaas al heeft. Gaat 11 eerder live dan 12, dan is dat de 1.2 die klassen spelen; het reserveadres `route-18-v12/` moet dan opnieuw gekopieerd worden uit main op dat moment (lesdata en sjabloon), zodat het gelijk blijft aan wat klassen speelden. Besluit Olivier 12 zonder 11, dan moet de merge eruit.
 - **Versies in de logs:** `route-18-v1.3-20261220-` met de hash van data en sjabloon (sleutel `route-18` in `tools/lesfabriek/src/pages.json`). Elk event draagt zijn versie in de kolom `version`.
-- **Reserveadres:** versie 1.2 blijft bereikbaar op `route-18-v12/`, met precies de lesdata en het sjabloon van 1.2 (bevroren kopie: `src/engine/route-18-v12.html.tpl`, `src/lesdata/route-18-v12.json`) en dezelfde versie in de events (`route-18-v1.2-20261218-41d0707`). `noindex`, niet in de sitemap. De spelleiderskaart noemt dit adres als terugval. Het klasrapport leest een klas van 1.2 uit dit adres.
+- **Reserveadres:** versie 1.2 blijft bereikbaar op `route-18-v12/`, met precies de lesdata en het sjabloon van 1.2 (bevroren kopie: `src/engine/route-18-v12.html.tpl`, `src/lesdata/route-18-v12.json`) en dezelfde versie in de events (eerst `route-18-v1.2-20261218-41d0707`; sinds de vijfde ronde die van januari). `noindex`, niet in de sitemap. De spelleiderskaart noemt dit adres als terugval. Het klasrapport leest een klas van 1.2 uit dit adres.
 - **Bron:** de beoordeling met rubric v1 van 20 december 2026 (`rubric-grade-route18-v12.md`, 63,6 van 100) en de prioriteiten van Olivier: ergens naartoe werken en weten wat er gebeurt, hoeveel je leert, of het ertoe doet.
 
 ### Wat verandert (alleen bij de lesdata met het veld `v13`)
@@ -472,6 +472,21 @@ Na de onafhankelijke beoordeling van de derde ronde (72,8 van 100). Gaat boven d
 - **Spelleiderskaart.** De voorkant is genoeg om de les te geven; de achterkant is naslag.
 - **Tijdmodel.** Snel (x 0,6): elk tweetal opent de kast; stap 1 klaar rond 15:20 tot 16:20 (sterk), 22:25 tot 23:05 (gemiddeld), 23:35 (traag), 24:00 tot 24:30 (heel traag). Stress (x 1): het heel trage tweetal opent de kast niet (ook niet in de derde ronde); het trage tweetal opende hem in 1 van 2 runs niet (derde ronde: wel). Oorzaak volgens het model: zaak 1 is korter, waardoor zo'n tweetal minder vaak de korte zaak 2 krijgt. Een model, geen meting.
 - **Gevolg voor de meting.** Minder tekst vóór de eindcheck verandert de oefening; per versie alleen beschrijven.
+
+### Vijfde ronde: de herstellingen van januari (26 december 2026, branch `claude/v13-januari`)
+
+Gaat boven de punten hierboven waar die iets anders zeggen. De herstellingen die de lessen van januari kregen (afwijking 16, 17, 21, 22 en 23) zitten nu ook in 1.3. Start- en eindcheck, de vorm van de events, `tools/e18_analyse.py` en 4379 zijn niet veranderd; er wordt niets nieuws verstuurd.
+
+- **Versies in de logs:** 1.3 heet nu `route-18-v1.3-20261226-` met de hash van data en sjabloon (sleutel `route-18` in `tools/lesfabriek/src/pages.json`).
+- **Reserveadres `route-18-v12/`:** dit is nu versie 1.2 zoals de januariklassen hem spelen, met dezelfde versie in de events (`route-18-v1.2-20261225-ed211f6`) en dezelfde pdf's. Verzekerd draait op hetzelfde bevroren sjabloon; pagina, lesdata en versie zijn byte voor byte die van januari.
+- **Zoals in 1.2:** de knop Nieuwe klascode bovenaan na Stop, de vraag dezelfde klas of een nieuwe klas (bij openen, op een scherm dat open blijft staan en bij Opnieuw), dezelfde `teacher_start` na 2 uur, de klascode op het leerlingscherm, de waarschuwing bij een leeg vak, 0,4 seconde rust na een nieuw scherm, de sorteerpuzzel zonder grid, de bron `skFeb` en de docentzin bij zaak 3.
+- **Eigen aan 1.3, omdat 1.2 deze delen niet heeft:**
+  - Ook de volgende veegkaart of tikkaart, en Zeker of Gok na de laatste kaart, krijgen 0,4 seconde rust. Zonder die rust beantwoordde een dubbeltik ook de kaart erna. Vegen en toetsen veranderen niet.
+  - Na Nieuwe klascode begint de volgende klas met een hele Papierberg en een klok van Doe het nu op 08:00.
+  - De vraag dezelfde klas of een nieuwe klas wacht zolang de klasintro speelt, en tot 3 minuten na de klok van Doe het nu (de laatste klap).
+  - De klascode staat ook bij de telefoontjes, de spoedzaken en Tijd!. Niet bij de open kast, de eindbaas en het eindscherm.
+  - Bij Probleem? houdt 1.3 de eigen tekst over de archiefkast.
+- **Bewijs:** `tests/e2e/specs/route18-v13-januari.spec.mjs` en `python3 tools/lesfabriek/vergelijk_meting.py --oud 8a52d88b` (alleen de bronnen en die ene docentzin zijn anders).
 
 ### Beperking
 
