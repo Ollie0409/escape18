@@ -158,8 +158,9 @@ def bord():
         uit['bram-' + f] = kop + lees(HERE, 'motor', f)
     uit['bram-poppen.css'] = kop + lees(HERE, 'motor', 'poppen.css')
     for f in ('bord.html', 'bord.css', 'bord.js', 'docent-a4.html', 'papier.css'):
-        if os.path.exists(os.path.join(HERE, 'bord', f)):
-            x = lees(HERE, 'bord', f); uit[f] = x if f.endswith('.html') else kop + x
+        bron = f + '.tpl' if f.endswith('.html') else f  # .tpl: een bron in tools/ is geen pagina van de site
+        if os.path.exists(os.path.join(HERE, 'bord', bron)):
+            x = lees(HERE, 'bord', bron); uit[f] = x if f.endswith('.html') else kop + x
     uit['kaarten.html'] = kaarten()
     return uit
 
