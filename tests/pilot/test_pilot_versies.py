@@ -173,6 +173,13 @@ class Husselen(unittest.TestCase):
 
 
 class Besluit(unittest.TestCase):
+    def test_grenzen_liggen_vast(self):
+        """The limits were fixed before the first lesson with two forms. A change needs a date and a reason in docs/pilot-vergelijking.md."""
+        self.assertEqual((V.G_PLEZIER, V.G_EIND, V.G_UIT, V.G_BEIDE, V.G_GROEP, V.GAT, V.VAST, V.G_VAST, V.MIN_VORM, V.MIN_VERDELINGEN, V.MIN_PAREN, V.MIN_BRIEFJES), (.4, .2, .3, .9, .5, 60, 120, .05, 2, 10, 3, 8))
+        self.assertEqual((V.L_KLASSEN, V.L_PER_LETTER, V.L_DEEL, V.L_GRENS), (5, 2, 2 / 3, {'missie': .5, 'plezier': .4, 'eind3': .15}))
+        self.assertEqual(V.regel_plezier([([3.5, 3.6, 3.7], [3.2, 3.4])]), 0); self.assertEqual(V.regel_plezier([([3.7, 3.8, 3.9], [3.2, 3.6])]), 1)      # 0,3 punt is te weinig; 0,4 of meer telt
+        self.assertEqual(V.regel_plezier([([3.5, 4.4, 4.6], [3.2, 3.6])]), 0); self.assertEqual(V.regel_plezier([([3.2, 3.4, 3.5], [3.9, 4.0])]), -1)    # een klas door elkaar: geen uitslag
+
     def test_kies(self):
         B, _ = oordeel(random.Random(11), gok=dict(plezier=4.3, slaag=.7, **RUSTIG), v13=dict(plezier=3.0, slaag=.6, **RUSTIG))
         self.assertEqual((B['uitkomst'], B['wie']), ('kies', 'Gok kijk doe'), B['reden']); self.assertIn('geen getal spreekt ertegen', B['reden'])
