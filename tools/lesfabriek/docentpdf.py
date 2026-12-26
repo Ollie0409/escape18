@@ -95,7 +95,8 @@ def render(L):
     parts.append('<div class="card"><h3>Differentiëren</h3><ul class="bul">'
                  '<li><b>Leeshulp:</b> de knop bovenaan de les maakt de tekst groter. Met een Nederlandse stem op het apparaat leest Lees voor de tekst voor; geef dan een koptelefoon of splitter. Geen stem? Gebruik de voorleesfunctie van het apparaat (op een Chromebook: Select-to-speak).</li>'
                  '<li><b>Tweetallen:</b> zet een zwakke lezer naast een sterke lezer en laat de zwakke lezer klikken. Wissel per ' + noun + ' wie voorleest en wie klikt.</li>'
-                 + (f'<li><b>Snel klaar?</b> Tweetallen die klaar zijn, doen de Snel klaar?-vraag op het eindscherm. Het antwoord staat hierboven.</li>' if L.get('fast') else '') + '</ul></div>')
+                 + ('<li><b>Snel klaar?</b> Vroege tweetallen krijgen vanzelf spoedzaken en De wachtrij. De vraag Snel klaar? staat bij de nabespreking; het antwoord staat hierboven.</li>' if L.get('v13')  # v1.3
+                    else f'<li><b>Snel klaar?</b> Tweetallen die klaar zijn, doen de Snel klaar?-vraag op het eindscherm. Het antwoord staat hierboven.</li>' if L.get('fast') else '') + '</ul></div>')
     # page 3
     parts.append('<div class="pb"></div><div class="eyebrow">Escape 18 · Docentblad · Blad ' + ('3' if an.get('rows') else '2') + '</div><h1 style="font-size:17pt">' + e(L['title']) + '</h1>')
     if t.get('goal'): parts.append('<div style="break-inside:avoid;page-break-inside:avoid"><h2>Leerdoelen</h2><p class="small">' + e(t['goal']) + '</p></div>')  # 4 Dec review G4: on blad 2, heading with its text
@@ -103,12 +104,12 @@ def render(L):
     for i, r in enumerate(rooms, 1):
         note = r.get('teacherNote', '')
         rr.append(f'<tr><td class="n"><b>{i}</b></td><td><b>{e(r["title"])} ({e(lc1(r.get("where", "")))}).</b> {e(note)}</td></tr>')
-    parts.append('<h2>De vier kamers</h2><table>' + ''.join(rr) + '</table>')
+    parts.append(('<h2>De vier zaken</h2>' if L.get('v13') else '<h2>De vier kamers</h2>') + '<table>' + ''.join(rr) + '</table>')
     if t.get('faq'): parts.append('<h2>Dit wordt vaak gevraagd</h2><table>' + ''.join(f'<tr><td style="width:32%"><b>{e(f["q"])}</b></td><td>{e(f["a"])}</td></tr>' for f in t['faq']) + '</table>')
     parts.append('<h2>Gespreksvragen voor het nabespreken <small>Kies er één of twee als de tijd kort is.</small></h2>')
     for q in L.get('debrief', []): parts.append(f'<p class="q"><b>Algemeen:</b> {e(q)}</p>')
     for i, r in enumerate(rooms, 1):
-        for q in r.get('discuss', []) or []: parts.append(f'<p class="q"><b>Kamer {i}:</b> {e(q)}</p>')
+        for q in r.get('discuss', []) or []: parts.append(f'<p class="q"><b>{"Zaak" if L.get("v13") else "Kamer"} {i}:</b> {e(q)}</p>')
     if t.get('closing'): parts.append(f'<div class="card"><h3>Slotvraag</h3><p>{e(t["closing"])}</p></div>')
     sl = L.get('slip')
     if sl:
@@ -121,7 +122,7 @@ def render(L):
                      + (f'<p class="q"><b>Vraag aan de klas:</b> {e(mb["ask"])}</p>' if mb.get('ask') else '') + (f'<p class="small">{e(mb["note"])}</p>' if mb.get('note') else ''))
     if more_aud: parts.append(f'<h2>Curriculum en Nibud</h2><p class="small">{e(more_aud)}</p>')
     foot = (f'<div class="foot"><div>Educatief materiaal, geen financieel of juridisch advies.<br>Gecontroleerd op {nl_date(L["checked"])}. Geldig tot {nl_date(L["validUntil"])}.</div>'
-            f'<b>https://ollie0409.github.io/escape18/{e(L["slug"])}/</b></div>')
+            f'<b>https://ollie0409.github.io/escape18/{e(L.get("adres") or L["slug"])}/</b></div>')
     return f'<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>{e(L["title"])} docentblad</title><style>{CSS}</style></head><body>{"".join(parts)}</body></html>'
 
 def make(slug, jpath=None, out=None):
@@ -137,7 +138,7 @@ def make(slug, jpath=None, out=None):
             NODIG1[0] = False; pg.set_content(render(L), wait_until='load')
         ft = ('<div style="width:100%;font:7.5pt Liberation Sans,Arial,sans-serif;color:#33474e;padding:0 15mm;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #9fb0b3">'
               f'<span>Educatief materiaal, geen financieel of juridisch advies.<br>' + (f'Lesversie {L["lessonVersion"]} · ' if L.get('lessonVersion') else '') + f'Gecontroleerd op {nl_date(L["checked"])}. Geldig tot {nl_date(L["validUntil"])}.</span>'
-              f'<span style="text-align:right"><b style="color:#036b66;font-size:9pt">https://ollie0409.github.io/escape18/{e(L["slug"])}/</b><br>Vragen of een fout gevonden? olivierrunge@gmail.com · Licentie CC BY-NC-SA 4.0</span></div>')  # 4 Dec review G1
+              f'<span style="text-align:right"><b style="color:#036b66;font-size:9pt">https://ollie0409.github.io/escape18/{e(L.get("adres") or L["slug"])}/</b><br>Vragen of een fout gevonden? olivierrunge@gmail.com · Licentie CC BY-NC-SA 4.0</span></div>')  # 4 Dec review G1
         pg.pdf(path=out, format='A4', print_background=True, tagged=True, outline=True, display_header_footer=True, header_template='<span></span>', footer_template=ft, margin={'top': '14mm', 'bottom': '20mm', 'left': '15mm', 'right': '15mm'})
         b.close()
     return out

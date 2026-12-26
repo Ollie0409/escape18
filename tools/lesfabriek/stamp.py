@@ -63,6 +63,6 @@ for slug in slugs:
     text = f'Les-build {version} · slotcode {code} · gecontroleerd {checked}'
     key = f'e18stamp={version}|{code}|{checked}'
     out = []
-    for p in (f'{repo}/{slug}/docent.pdf', f'{repo}/pilotpakket/{slug}.pdf', f'{repo}/docenten/checklist-dag-1-{slug}.pdf'):
+    for p in (f'{repo}/{slug}/docent.pdf', f'{repo}/pilotpakket/{slug}.pdf', f'{repo}/docenten/checklist-dag-1-{slug}.pdf', f'{repo}/{slug}/checklist-dag-1.pdf'):
         if os.path.exists(p): out.append(os.path.relpath(p, repo) + ':' + stamp(p, text, key))
     print(slug, version, code, checked, ' '.join(out))
