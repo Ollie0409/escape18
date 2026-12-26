@@ -686,7 +686,7 @@
        },
        {
         "id": "b",
-        "t": "kan meteen, met extra vakken",
+        "t": "kan meteen, met een paar extra vakken",
         "na": "mei|ik kom er niet in. eerst jaar 1 van het hbo, zeggen ze",
         "waarom": "Niet meteen. Eerst haal je jaar 1 van het hbo. Daarna vragen ze vaak ook nog extra vakken."
        },
@@ -752,29 +752,29 @@
        {
         "id": "k1",
         "van": "tim",
-        "t": "met vwo mag je niet eens naar het mbo lol",
+        "t": "met havo mag je niet eens naar het mbo lol",
         "ja": false,
-        "w": "Met vwo mag je ook naar het mbo.",
+        "w": "Mag wel. Met havo kan je naar het hbo, en ook een niveau lager.",
         "terug": {
          "id": "k1t",
          "van": "tim",
-         "t": "hbo is alleen voor mensen met havo",
+         "t": "met havo kan je alleen naar het hbo. nergens anders heen",
          "ja": false,
-         "w": "Ook met vwo of mbo 4 mag je naar het hbo."
+         "w": "Een niveau lager mag ook: het mbo."
         }
        },
        {
         "id": "k2",
         "van": "dani",
-        "t": "ik haal straks havo en kan dan ook gewoon naar het mbo",
+        "t": "sommige studies willen ook een bepaald profiel",
         "ja": true,
-        "w": "Met havo mag je naar het mbo en het hbo.",
+        "w": "Dus kijk op de site van je studie.",
         "terug": {
          "id": "k2t",
          "van": "zoe",
-         "t": "met mbo 4 mag je door naar het hbo",
+         "t": "niet alleen je diploma telt. soms ook je profiel",
          "ja": true,
-         "w": "Mbo 4 opent het hbo."
+         "w": "Sommige studies vragen een profiel."
         }
        },
        {
@@ -1057,7 +1057,7 @@
          },
          {
           "id": "c",
-          "t": "ja, tot 1 april",
+          "t": "ja, dat kan nog tot en met 1 april",
           "waarom": "1 april is voor het mbo."
          }
         ],
@@ -1087,7 +1087,7 @@
          },
          {
           "id": "c",
-          "t": "nee, het was 15 januari",
+          "t": "nee, het was voor iedereen 15 januari",
           "waarom": "15 januari is voor een numerus fixus."
          }
         ],
@@ -1178,7 +1178,7 @@
        "opties": [
         {
          "id": "a",
-         "t": "in Studielink",
+         "t": "in Studielink, zoals bij het hbo",
          "waarom": "Studielink is voor hbo en uni. Niet voor het mbo."
         },
         {
@@ -1461,7 +1461,7 @@
       "opties": [
        {
         "id": "a",
-        "t": "lekker, mag tot de zomer",
+        "t": "lekker, je mag er tot de zomer mee reizen",
         "na": "later|brief van duo. ik heb een schuld",
         "waarom": "Zonder studie heb je er geen recht meer op. Reis je toch, dan krijg je een schuld."
        },
@@ -1562,7 +1562,7 @@
       "opties": [
        {
         "id": "a",
-        "t": "goed idee, eerst afwachten",
+        "t": "goed idee, wacht eerst de tentamens af",
         "waarom": "Na 1 februari geldt de regel niet meer. Wachten kan geld kosten."
        },
        {
@@ -1720,7 +1720,7 @@
        },
        {
         "id": "b",
-        "t": "nog beter: met mbo 4 mag het meteen",
+        "t": "nog beter: met mbo 4 mag het meteen, zonder hbo",
         "na": "mei|ik kom er niet in. eerst jaar 1 van het hbo, zeggen ze",
         "waarom": "Met mbo 4 mag je naar het hbo, nog niet naar de uni."
        },
@@ -1786,15 +1786,15 @@
        {
         "id": "k1",
         "van": "isa",
-        "t": "ik heb straks vwo en ga software developer worden op het mbo. mag gewoon",
+        "t": "ik haal straks havo en ga software developer worden op het mbo. mag gewoon",
         "ja": true,
-        "w": "Met vwo mag je ook naar het mbo.",
+        "w": "Met havo kan je naar het hbo, en ook een niveau lager.",
         "terug": {
          "id": "k1t",
          "van": "luuk",
-         "t": "met vwo kan je ook fysio doen op het hbo",
+         "t": "met havo kan je ook sport en bewegen doen op het mbo",
          "ja": true,
-         "w": "Met vwo mag je ook naar het hbo."
+         "w": "Een niveau lager mag ook."
         }
        },
        {
@@ -1814,15 +1814,15 @@
        {
         "id": "k3",
         "van": "finn",
-        "t": "van havo naar het mbo? mag niet, is terug in niveau",
+        "t": "havo is havo. je profiel maakt nooit iets uit",
         "ja": false,
-        "w": "Met havo mag je naar het mbo en het hbo.",
+        "w": "Soms wel. Sommige studies vragen een profiel.",
         "terug": {
          "id": "k3t",
          "van": "finn",
-         "t": "met mbo 4 mag je niet naar het hbo. alleen met havo",
+         "t": "met havo kom je binnen bij elke hbo-studie. altijd",
          "ja": false,
-         "w": "Met mbo 4 mag je naar het hbo."
+         "w": "Sommige studies vragen ook een profiel."
         }
        }
       ]
@@ -1984,7 +1984,7 @@
        },
        {
         "id": "d",
-        "t": "bel de school, dan kan het vast nog",
+        "t": "bel de school, dan kan het voor fysio vast nog",
         "na": "'nee, volgend jaar weer.' dat was het gesprek",
         "waarom": "Bij een numerus fixus kan het pas weer voor het jaar erna."
        }
@@ -2015,7 +2015,7 @@
         },
         {
          "id": "c",
-         "t": "dit jaar kan er niks meer",
+         "t": "te laat, dit jaar kan er echt niks meer",
          "waarom": "De school mag nee zeggen, maar soms lukt het nog."
         }
        ],
@@ -2090,7 +2090,7 @@
          },
          {
           "id": "c",
-          "t": "ja, tot 1 april",
+          "t": "ja, dat kan nog tot 1 april",
           "waarom": "1 april is voor het mbo."
          }
         ],
@@ -2120,7 +2120,7 @@
          },
          {
           "id": "c",
-          "t": "nee, het was 15 januari",
+          "t": "nee, het was voor iedereen 15 januari",
           "waarom": "15 januari is voor een numerus fixus."
          }
         ],
@@ -2529,7 +2529,7 @@
        "opties": [
         {
          "id": "a",
-         "t": "mag, je hebt hem toch",
+         "t": "mag gewoon, je hebt hem toch nog op zak",
          "waarom": "Zonder studie heb je er geen recht meer op."
         },
         {
@@ -2824,11 +2824,10 @@
    },
    {
     "r": 1,
-    "t": "wie vwo heeft MOET naar de uni",
+    "t": "met havo MOET je naar het hbo",
     "ja": false,
-    "w": "Niks moet. Mbo en hbo mogen ook.",
+    "w": "Niks moet. Een niveau lager mag ook.",
     "bron": [
-     "roDiplomas",
      "kmHavoVwo"
     ]
    },
