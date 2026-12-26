@@ -1,0 +1,51 @@
+{
+  "feiten": [
+    {
+      "id": "digid-brief",
+      "thema": "digid",
+      "titel": "DigiD: wanneer komt de brief?",
+      "zin": "Na je aanvraag krijg je binnen 5 werkdagen een brief met een activeringscode.",
+      "waarde": 5,
+      "eenheid": "werkdagen",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen die DigiD aanvraagt en in Nederland staat ingeschreven.",
+      "bron": {"naam": "DigiD, DigiD aanvragen", "url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen"},
+      "citaat": "Binnen 5 werkdagen ontvangt u een brief met een activeringscode",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["binnen {getal} werkdagen", "{getal} werkdagen (?:duren|nog)", "within {getal} working days"], "context": "digid"},
+      "gebruikt": [
+        {"bestand": "gereedschap/nep-of-echt.js", "velden": ["regel 36", "regel 38", "regel 50"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/je-eerste-papieren.json", "velden": ["check.A[1].prompt", "check.B[1].prompt", "rooms[1].discuss[0]", "rooms[1].docs.stappen.rows[1][2]", "rooms[1].remember", "rooms[1].rules.lines[1][1]", "rooms[1].teacherDetail", "teacher.answers.rows[7][2]", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/route-18-cycli.json", "velden": ["rooms[2].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/route-18-v11.json", "velden": ["rooms[1].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/route-18.json", "velden": ["rooms[2].teacherDetail"]}
+      ]
+    },
+    {
+      "id": "digid-activeren",
+      "thema": "digid",
+      "titel": "DigiD: op tijd activeren",
+      "zin": "Activeer je DigiD binnen 21 dagen. Anders moet je opnieuw aanvragen.",
+      "waarde": 21,
+      "eenheid": "dagen",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen die DigiD aanvraagt.",
+      "bron": {"naam": "DigiD, DigiD activeren", "url": "https://www.digid.nl/aanvragen-en-activeren/digid-activeren"},
+      "citaat": "activeer uw DigiD binnen 21 dagen, anders moet u opnieuw een DigiD aanvragen",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["(?:DigiD|activeer|activeringscode){..}binnen {getal} dagen", "activat\\w+{..}within {getal} days"]},
+      "gebruikt": [
+        {"bestand": "18-check.html", "velden": ["regel 163", "regel 353"]},
+        {"bestand": "eerste-maand/index.html", "velden": ["regel 1101"]},
+        {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1102"]},
+        {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1101"]}
+      ]
+    }
+  ]
+}

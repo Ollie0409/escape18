@@ -17,6 +17,11 @@
     "v": "cycli-1.2",
     "date": "2026-12-23",
     "text": "Concept, versie 1.2 (afwijking 13): de opening Kai is net 18, een prijskaartje aan het begin van elke zaak, de spijtbalie als missie 4, een klasronde waarin iedereen tegelijk speelt, uitleg die past bij het foute antwoord, een korte leesstand, en de echte stap als slot: twee leerlingen tegelijk, ook op de eigen telefoon. Zelfde checks en code."
+   },
+   {
+    "v": "cycli-1.2",
+    "date": "2026-12-26",
+    "text": "De herstellingen van de januarilessen (versie 1.0) zitten nu ook in deze versie. Docentenscherm: de knop voor een nieuwe klas staat bovenaan, en opent u het scherm met een les die al klaar is, of een dag later, dan vraagt het: dezelfde klas of een nieuwe klas? Leerlingscherm: de klascode staat ook bij de startcheck en de eindcheck, en een dubbelklik kiest geen antwoord meer. Op iPad en Mac (Safari) staan regel en knoppen in de sorteerpuzzel weer goed. Twee bronnen van Studiekeuze123 wijzen naar de juiste pagina. Vragen, missies, startcodes, slot en start- en eindcheck zijn niet veranderd."
    }
   ],
   "startLine": "De eerste vier vragen laten zien wat je nu al weet. Aan het eind krijg je vergelijkbare vragen. Dan zie je wat je geleerd hebt.",

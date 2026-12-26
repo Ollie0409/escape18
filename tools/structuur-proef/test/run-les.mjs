@@ -29,7 +29,7 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   const ctx = await browser.newContext({ viewport: P.viewport, isMobile: !!P.isMobile, hasTouch: !!P.isMobile, deviceScaleFactor: P.isMobile ? 2 : 1, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam' });
   await ctx.route('**/*', async route => {
     const u = route.request().url();
-    if (u.endsWith('/config.js')) return route.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={endpoint:"https://script.google.com/macros/s/TEST-cycli/exec",contact:""};' });
+    if (u.endsWith('/config.js')) return route.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={endpoint:"https://script.google.com/macros/s/TEST-cycli/exec",contact:""};window.E18_REST_MS=0;/* afwijking 19: de nepklok staat stil tussen twee tikken */' });
     if (u.startsWith('https://script.google.com/macros/s/TEST-cycli/')) { try { JSON.parse(route.request().postData() || '[]').forEach(e => events.push(Object.assign({ received: new Date().toISOString() }, e))); } catch (e) { /* not json */ } return route.fulfill({ contentType: 'application/json', body: '{"ok":true}', headers: { 'access-control-allow-origin': '*' } }); }
     if (u.startsWith(BASE)) return route.continue();
     foreign.add(u); return route.abort();

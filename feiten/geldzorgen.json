@@ -1,0 +1,201 @@
+{
+  "feiten": [
+    {
+      "id": "aanmaning-termijn",
+      "thema": "geldzorgen",
+      "titel": "Eerst 14 dagen, dan pas kosten",
+      "zin": "Een bedrijf stuurt eerst een brief met 14 dagen om te betalen. Pas daarna mogen er incassokosten bij.",
+      "waarde": 14,
+      "eenheid": "dagen",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Consumenten die een rekening niet op tijd betalen.",
+      "bron": {"naam": "Rijksoverheid, Wanneer mag een schuldeiser een incassobureau inschakelen?", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/wanneer-incassobureau"},
+      "citaat": "U krijgt 14 dagen de tijd om de rekening alsnog te betalen.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["(?:die )?brief geeft je {getal} dagen", "je krijgt dan {getal} dagen om de rekening", "aanmaning met een termijn van {getal} dagen", "{getal}-dagenbrief", "{getal}-day letter", "letter gives you {getal} days"], "context": "aanmaning|14-dagenbrief|incassokosten|14-day letter|collection"},
+      "gebruikt": [
+        {"bestand": "docenten/leerdoelenkaart-rekening-blijft-liggen.html", "velden": ["regel 41"]},
+        {"bestand": "en/lessons.html", "velden": ["regel 54", "regel 55"]},
+        {"bestand": "gereedschap/begrippen.html", "velden": ["regel 55"]},
+        {"bestand": "index.html", "velden": ["regel 179", "regel 450"]},
+        {"bestand": "jongerenwerk.html", "velden": ["regel 68"]},
+        {"bestand": "les/rekening-blijft-liggen.html", "velden": ["regel 49", "regel 62", "regel 64", "regel 70"]},
+        {"bestand": "lessen.html", "velden": ["regel 63", "regel 156", "regel 157"]},
+        {"bestand": "ouders.html", "velden": ["regel 91"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["check.A[1].prompt", "check.B[1].prompt", "rooms[0].docs.voorw.articles[3][2]", "rooms[0].questions[2].explain", "rooms[0].questions[2].hint", "rooms[1].clue", "rooms[1].discuss[0]", "rooms[1].docs.brief14.plain", "rooms[1].questions[0].prompt", "rooms[1].remember", "rooms[1].rules.lines[0][1]", "rooms[1].rules.lines[1][1]", "rooms[1].teacherDetail", "rooms[1].title", "rooms[3].questions[0].options[2][1]", "teacher.closing", "teacher.faq[3].q", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["check.A[1].prompt", "check.B[1].prompt", "rooms[0].docs.voorw.articles[3][2]", "rooms[0].questions[2].explain", "rooms[0].questions[2].hint", "rooms[1].clue", "rooms[1].discuss[0]", "rooms[1].docs.brief14.plain", "rooms[1].questions[0].prompt", "rooms[1].remember", "rooms[1].rules.lines[0][1]", "rooms[1].rules.lines[1][1]", "rooms[1].teacherDetail", "rooms[1].title", "rooms[3].questions[0].options[2][1]", "teacher.closing", "teacher.faq[3].q", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/nu-kopen-later-betalen.json", "velden": ["check.A[2].prompt", "check.B[2].prompt", "rooms[2].clue", "rooms[2].docs.morgen.plain", "rooms[2].remember", "rooms[2].rules.lines[0][1]", "teacher.faq[5].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/rekening-blijft-liggen.json", "velden": ["check.A[1].prompt", "check.B[1].prompt", "rooms[0].docs.voorw.articles[3][2]", "rooms[0].questions[2].explain", "rooms[0].questions[2].hint", "rooms[1].clue", "rooms[1].discuss[0]", "rooms[1].docs.brief14.plain", "rooms[1].questions[0].prompt", "rooms[1].remember", "rooms[1].rules.lines[0][1]", "rooms[1].rules.lines[1][1]", "rooms[1].teacherDetail", "rooms[1].title", "rooms[3].questions[0].options[2][1]", "teacher.closing", "teacher.faq[3].q", "teacher.goal"]}
+      ]
+    },
+    {
+      "id": "incassokosten-deel",
+      "thema": "geldzorgen",
+      "titel": "Incassokosten: hoeveel procent?",
+      "zin": "Bij een schuld tot € 2.500 zijn de incassokosten hoogstens 15%.",
+      "waarde": 15,
+      "eenheid": "procent",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Consumenten.",
+      "bron": {"naam": "Rijksoverheid, Hoogte incassokosten", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-incassokosten"},
+      "citaat": "Over de eerste € 2.500 15%",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["incassokosten(?: hoogstens)? {procent}", "collection costs(?: are)?(?: at most)? {procent}"]},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/nu-kopen-later-betalen.json", "velden": ["rooms[2].rules.lines[1][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]}
+      ]
+    },
+    {
+      "id": "incassokosten-minimum",
+      "thema": "geldzorgen",
+      "titel": "Incassokosten: het laagste bedrag",
+      "zin": "Incassokosten zijn minstens € 40, ook bij een kleine rekening.",
+      "waarde": 40,
+      "eenheid": "euro",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Consumenten die na de brief van 14 dagen niet betaalden.",
+      "bron": {"naam": "Rijksoverheid, Hoogte incassokosten", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-incassokosten"},
+      "citaat": "Er geldt een minimumbedrag van € 40 voor incassokosten.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["incassokosten{..}(?:minimaal|minstens) {euro}", "collection costs{..}(?:minimum|at least) {euro}"]},
+      "gebruikt": [
+        {"bestand": "blijf-aan-de-lijn/index.html", "velden": ["regel 144"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/nu-kopen-later-betalen.json", "velden": ["rooms[2].rules.lines[1][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/rekening-blijft-liggen.json", "velden": ["rooms[1].rules.lines[3][1]"]}
+      ]
+    },
+    {
+      "id": "hoogste-rente-lenen",
+      "thema": "geldzorgen",
+      "titel": "Hoogste rente op een lening",
+      "zin": "Op een lening of rood staan mag de rente in 2027 hoogstens 13% per jaar zijn.",
+      "waarde": 13,
+      "eenheid": "procent",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
+      "voor_wie": "Consumenten die geld lenen, rood staan of op afbetaling kopen.",
+      "bron": {"naam": "Rijksoverheid, Hoogte wettelijke rente", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-wettelijke-rente"},
+      "citaat": "En wordt per 1 januari 2027 13%.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["(?:wettelijke? )?maximum(?: is| van)?(?: sinds 1 januari 2026)? (?:dat )?{procent}", "sinds 1 januari 2026 is dat {procent}", "wettelijke maximum \\({procent}"]},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/lenen-en-rood-staan.json", "velden": ["rooms[0].teacherDetail", "rooms[1].teacherDetail", "teacher.faq[1].a", "teacher.faq[2].a"]}
+      ],
+      "eerder": [
+        {"waarde": 12, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "De maximale kredietvergoeding is nu 12%", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-wettelijke-rente"}
+      ],
+      "letop": "Dit is de wettelijke rente (5% vanaf 1 januari 2027, was 4%) plus 8 procentpunt. Kan ook op 1 juli veranderen."
+    },
+    {
+      "id": "bkr-grens",
+      "thema": "geldzorgen",
+      "titel": "BKR: vanaf welk bedrag?",
+      "zin": "Een lening van meer dan € 250 staat bij BKR. Dat geldt ook voor een toestel op afbetaling of rood staan.",
+      "waarde": 250,
+      "eenheid": "euro",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Wie geld leent of op afbetaling koopt, langer dan een maand.",
+      "bron": {"naam": "BKR, Uw kredietregistratie", "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/uw-kredietregistratie-bij-bkr"},
+      "citaat": "een krediet van meer dan € 250 dat langer dan één maand loopt",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["(?:krediet|lening|toestelkrediet|rood staan|roodstand){..}(?:meer dan|boven(?: de)?) {euro}{..}BKR", "BKR{..}(?:meer dan|boven(?: de)?) {euro}", "BKR{..}(?:more than|above|over) {euro}", "(?:more than|above|over) {euro}{..}BKR"]},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["rooms[2].remember", "rooms[2].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[2].remember", "rooms[2].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/lenen-en-rood-staan.json", "velden": ["rooms[2].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/rekening-blijft-liggen.json", "velden": ["rooms[2].remember", "rooms[2].teacherDetail"]}
+      ]
+    },
+    {
+      "id": "bkr-bewaartermijn",
+      "thema": "geldzorgen",
+      "titel": "BKR: hoe lang blijft het staan?",
+      "zin": "Na het aflossen blijft een lening nog 5 jaar zichtbaar bij BKR.",
+      "waarde": 5,
+      "eenheid": "jaar",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Wie een lening bij BKR had staan.",
+      "bron": {"naam": "BKR, Uw kredietregistratie", "url": "https://www.mijnkredietregistratie.nl/nl/veelgestelde-vragen/uw-kredietregistratie-bij-bkr"},
+      "citaat": "een krediet heeft afgelost blijven uw gegevens nog 5 jaar staan",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["(?:afgelost|aflossen|afbetaald|BKR|registratie|terugbetaald|terugbetalen){..}{getal} jaar (?:staan|zichtbaar|bij BKR|bewaard)", "nog {getal} jaar (?:staan|zichtbaar|bij BKR|te zien)", "(?:stay|remain|visible){..}{getal} years"], "context": "BKR"},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["rooms[2].rules.lines[3][1]", "rooms[2].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["fast.a", "rooms[2].rules.lines[3][1]", "rooms[2].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/lenen-en-rood-staan.json", "velden": ["rooms[2].clue", "rooms[2].questions[2].explain", "rooms[2].rules.lines[4][1]", "rooms[2].teacherDetail", "teacher.faq[4].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/rekening-blijft-liggen.json", "velden": ["fast.a", "rooms[2].rules.lines[3][1]", "rooms[2].teacherDetail"]}
+      ]
+    },
+    {
+      "id": "bedenktijd",
+      "thema": "geldzorgen",
+      "titel": "Bedenktijd bij online kopen",
+      "zin": "Koop je online? Dan mag je meestal tot en met 14 dagen na de levering van de koop af.",
+      "waarde": 14,
+      "eenheid": "dagen",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Consumenten die online, per telefoon of aan de deur kopen. Niet in een winkel.",
+      "bron": {"naam": "ACM, Bedenktijd", "url": "https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/bedenktijd"},
+      "citaat": "tot en met 14 dagen nadat het product is geleverd",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["{getal} dagen bedenktijd", "bedenktijd van {getal} dagen", "bedenktijd:? {getal} dagen", "{getal}[- ]days? (?:cooling-off|withdrawal|reflection)"]},
+      "gebruikt": [
+        {"bestand": "docenten/leerdoelenkaart-kopen-onder-druk.html", "velden": ["regel 41"]},
+        {"bestand": "eerste-maand/index.html", "velden": ["regel 1099", "regel 1100"]},
+        {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1100", "regel 1101"]},
+        {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1099", "regel 1100"]},
+        {"bestand": "les/kopen-onder-druk.html", "velden": ["regel 63"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/je-eerste-contract.json", "velden": ["check.A[1].options[0][1]", "rooms[1].clue", "rooms[1].questions[0].explain", "rooms[1].remember", "rooms[1].rules.lines[0][1]", "rooms[1].teacherDetail", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/kopen-onder-druk.json", "velden": ["rooms[1].remember", "rooms[1].rules.lines[1][1]", "rooms[1].teacherDetail", "teacher.goal"]}
+      ]
+    },
+    {
+      "id": "abonnement-opzeggen",
+      "thema": "geldzorgen",
+      "titel": "Abonnement opzeggen",
+      "zin": "Na de vaste looptijd mag je een abonnement altijd opzeggen, met hoogstens 1 maand opzegtermijn.",
+      "waarde": 1,
+      "eenheid": "maanden",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Consumenten met een abonnement, zoals telefoon of sportschool.",
+      "bron": {"naam": "ACM ConsuWijzer, Wanneer kan ik mijn abonnement opzeggen?", "url": "https://consument.acm.nl/telefoon-internet-en-televisie/abonnementen/wanneer-abonnement-opzeggen"},
+      "citaat": "U hebt een opzegtermijn van maximaal 1 maand.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["(?:hooguit|hoogstens|maximaal) {getal} maand(?:en)? opzegtermijn", "opzegtermijn(?: van meer dan| is| mag)?(?: hooguit| hoogstens| maximaal) {getal} maand", "opzegtermijn van meer dan {getal} maand", "notice period{..}(?:at most |maximum )?{getal} month"]},
+      "gebruikt": [
+        {"bestand": "eerste-maand/index.html", "velden": ["regel 1101"]},
+        {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1102"]},
+        {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1101"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/je-eerste-contract.json", "velden": ["fast.a", "rooms[2].questions[2].explain", "rooms[2].remember", "rooms[2].rules.lines[1][1]", "rooms[2].teacherDetail", "teacher.goal"]}
+      ]
+    }
+  ]
+}

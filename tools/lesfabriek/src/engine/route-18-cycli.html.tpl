@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-qPSbl6rkBBs3uYwujOdJnNvabt+uKRsMi3FJFA1Mg1A=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-g0oBs/0ld4LWQHuQhIZQFH5m9wjoYj2uAMA9ZLA9w84=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -807,9 +807,9 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .v12-task{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:var(--teal-soft);font-weight:600}.v12-task b{margin-right:4px}
 .v12-roles{margin:0;font-weight:600}
 .v12-sort,.v12-spot{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0}
-.v12-item{margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.v12-item{display:flow-root;margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
 .v12-item legend{float:left;width:100%;padding:4px 0 6px;font-weight:700;line-height:1.35}
-.v12-item .opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.v12-item .opts{clear:both;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
 .v12-item .opt{flex:1 1 8.5em;min-height:46px;padding:8px 12px}
 .v12-item .opt.on{border-color:var(--teal);background:var(--teal-soft)}
 .v12-item.ok{border-color:var(--ok)}.v12-item.no{border-color:var(--stop)}
@@ -819,10 +819,10 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .v12-kal .opt input{align-self:center}
 .v12-cards .v12-item legend{font-weight:600}.v12-cards .v12-item legend b{display:inline-block;min-width:1.6em;margin-right:4px;padding:1px 6px;border-radius:7px;background:var(--ink);color:var(--panel);text-align:center}
 /* Review 18 Dec 2026 (MOET 1): from 861 px a sort puzzle with short rows (v12-rows: every row 40 characters or less) puts each row on one line, the
-   name left and the buckets right, so six rows, the rules above them and Controleer fit on a Chromebook screen. The fieldset is a grid; its legend is
-   floated, so it is an ordinary grid item and not drawn in the border. Long rows (cards, wishes) keep the stacked layout, a little tighter. */
-@media (min-width:861px){.v12-rows{gap:5px}.v12-rows .v12-item{display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);align-items:center;column-gap:10px;padding:3px 8px 3px 12px}
-.v12-rows .v12-item legend{float:left;width:auto;padding:4px 0;hyphens:auto;overflow-wrap:anywhere}.v12-rows.v12-kal .v12-item{grid-template-columns:minmax(0,28%) minmax(0,1fr)}.v12-rows .v12-item .opts{clear:none;gap:6px}.v12-rows .v12-item .opt{flex:1 1 4em;min-height:44px;gap:6px;padding:4px 6px;font-size:16px}
+   name left and the buckets right, so six rows, the rules above them and Controleer fit on a Chromebook screen. No grid or flex on the fieldset: Safari then draws
+   the legend in the border and squeezes the buttons into the first column. The legend floats left, the buttons keep a margin next to it. Long rows (cards, wishes) keep the stacked layout, a little tighter. */
+@media (min-width:861px){.v12-rows{gap:5px}.v12-rows .v12-item{display:flow-root;padding:3px 8px 3px 12px}
+.v12-rows .v12-item legend{float:left;box-sizing:border-box;width:31%;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:2px 0;hyphens:auto;overflow-wrap:anywhere}.v12-rows.v12-kal .v12-item legend{width:28%}.v12-rows .v12-item .opts{clear:none;margin-top:0;margin-left:calc(31% + 10px);gap:6px}.v12-rows.v12-kal .v12-item .opts{margin-left:calc(28% + 10px)}.v12-rows .v12-item .opt{flex:1 1 4em;min-height:44px;gap:6px;padding:4px 6px;font-size:16px}
 .v12-rows.v12-kal .opt{flex-direction:row;align-items:center;gap:6px;padding:2px 8px;border-top:5px solid var(--stop)}.v12-rows.v12-kal .opt::before{display:none}.v12-rows.v12-kal .opt>span{padding:0;white-space:nowrap;font-size:15px}.v12-sort:not(.v12-rows) .v12-item{padding:6px 12px 8px}.v12-sort:not(.v12-rows) .v12-item .opt{min-height:44px;padding:6px 12px}}
 .v12-locks li{min-width:34px;padding:0 4px}.v12-locks svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .v12-locks li.set svg rect{fill:currentColor;fill-opacity:.18}.v12-lockbox{display:flex;flex-direction:column;align-items:center;gap:2px}.v12-slotn{font:600 12px/1.2 var(--body);white-space:nowrap;opacity:.85}
@@ -936,9 +936,9 @@ body[data-view="teacher"] .v13-snd,body[data-view="proj"] .v13-snd{display:none}
 .v13-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%}.v13-col{display:flex;flex-direction:column;gap:14px;min-width:0}
 @media (min-width:1000px){.v13-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .v13-win .v13-hero{width:100%}.v13-win .v13-hero .esc-won{font-size:clamp(26px,3.4vw,38px)}
-html.v13 .v12-rows .v12-item{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
+@media (min-width:861px){html.v13 .v12-rows .v12-item legend{width:44%}html.v13 .v12-rows .v12-item .opts{margin-left:calc(44% + 10px)}}
 /* MUST 1 (grade 20 Dec 2026): the date rows of case 3 keep the narrow label column of v1.2, and a date option never shrinks below its text (it wraps to a new line instead of "15 janu") */
-html.v13 .v12-rows.v12-kal .v12-item{grid-template-columns:minmax(0,30%) minmax(0,1fr)}html.v13 .v12-kal .opt{min-width:max-content}
+@media (min-width:861px){html.v13 .v12-rows.v12-kal .v12-item legend{width:30%}html.v13 .v12-rows.v12-kal .v12-item .opts{margin-left:calc(30% + 10px)}}html.v13 .v12-kal .opt{min-width:max-content}
 .v13-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .v13-tk{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer}
 .v13-tk input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--ok)}.v13-tk span{display:flex;flex-direction:column}.v13-tk small{color:var(--muted)}.v13-tk small.ok{color:var(--ok);font-weight:700}
@@ -1113,6 +1113,10 @@ html.v13 .esc-qv .vl-pin{font-size:15px}
 .cy-waitn b{font:800 1.2em/1 var(--mono)}.cy-tk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.cy-tk input{width:7em;text-transform:uppercase;text-align:center;font:700 18px/1 var(--mono);letter-spacing:.12em}
 /* On a phone the bar with Zeker and Gok would cover the cards: there it stands under the task */
 @media (max-width:640px){.cy-stick:has(.v13-confq){position:static;background:none}}
+/* afwijking 18 (24 Dec 2026): the next class on the teacher screen, the class code on the checks */
+.cy-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 14px;padding:10px 14px;border:3px solid var(--teal);border-radius:14px}.cy-next p{margin:0;flex:1 1 260px;font-weight:700;line-height:1.35}.cy-next .btn{min-height:56px;margin:0}
+.cy-ask p{margin:0;font-size:20px}.cy-ask h2{font:800 clamp(24px,2.6vw,36px)/1.15 var(--display);margin:0}.cy-ask .btn{font-size:20px;min-height:62px}
+.cy-klastag{margin:0;font:600 14px/1.3 var(--body);color:var(--muted);white-space:nowrap}.cy-klastag b{font-family:var(--mono);letter-spacing:.08em}
 /* ===== Route 18 cycli v1.1 (concept-afwijking 13, versie 1.1) ===== */
 .cy-doewho{margin:0;font-weight:700}.cy-doewho b{display:inline-block;margin-right:6px;padding:4px 12px;border-radius:99px;background:var(--sun);color:var(--sun-ink)}
 .cy-doebox.esc-wide{width:100%;max-width:none}.cy-doebox{display:flex;flex-direction:column;gap:14px;align-items:stretch}.cy-doeq{margin:0;font-size:clamp(22px,3vw,30px)}
@@ -2240,6 +2244,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     try { const x = JSON.parse(raw || 'null'); if (x && x.v === 1 && x.d && typeof x.d === 'object' && !Array.isArray(x.d) && now() - x.at < TS_TTL && x.at <= now() + 60000) return x.d; } catch (e) { /* broken record */ }
     return {};
   }
+  const tsAt = () => { try { const x = JSON.parse(localStorage.getItem(TS_KEY) || 'null'); return x && Number.isFinite(x.at) ? x.at : 0; } catch (e) { return 0; } }; // cycli: time of the last change of the teacher state, 0 when unknown
   const tst = {
     get(k) { const d = teacherRoute() ? tsRead() : null; return d ? (typeof d[k] === 'string' ? d[k] : null) : ss.get(k); },
     set(k, v) { ss.set(k, v); if (!teacherRoute()) return; const d = tsRead(); if (!d) return; if (v == null) delete d[k]; else d[k] = String(v);
@@ -2277,6 +2282,10 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (o && Number.isInteger(o.dur) && o.dur > 0 && o.dur <= 90 && Number.isFinite(o.left) && Number.isFinite(o.endAt)) {
       Object.assign(T, { dur: o.dur, left: Math.max(0, Math.min(o.dur * 60, o.left)), endAt: o.endAt, running: o.running === true, stopped: o.stopped === true });
       if (T.running) { T.left = Math.max(0, Math.round((T.endAt - now()) / 1000)); if (T.left <= 0) T.running = false; } } } catch (e) { /* bad record: default timer */ }
+  // cycli, afwijking 18: the teacher screen opens with a class that is finished (stopped, timer at 00:00, or no change for a whole lesson): ask first
+  const cyOld = () => !!RAW.cycli && !!T.code && tsAt() > 0 && now() - tsAt() > 45 * 60000;
+  T.ask = !!RAW.cycli && !!T.code && (T.stopped || T.left <= 0 || cyOld()); T.askAt = tsAt();
+  T.startAt = Number(tst.get('startat')) || tsAt() || now(); // cycli, afwijking 21: the last teacher_start
   // A class started under Nee before codes carried the choice: give it a Nee code, so a pupil who types the code on the board sends nothing.
   if (T.code && T.share !== true && !LOG.noLogCode(T.code)) { T.code = LOG.newNoLogCode(); tst.set('code', T.code); }
   const jaCode = c => LOG.validCode(c) && !LOG.noLogCode(c);
@@ -3188,19 +3197,24 @@ window.E18_LESSON=@@E18_LESSON@@;
     lockSr: (k, n) => `Sloten van de archiefkast: ${k} van ${n} open`, lk: { open: 'open', half: 'half open', now: 'dicht, nu bezig', '': 'dicht' }, starsSr: ' sterren',
     tBoardH: 'Klasbord voor deze les (gok, kijk, doe)',
     tBoardText: 'Open het klasbord op de computer van het digibord. Het bord speelt het intro, de vier briefings met de gok, de klok van elke missie, de sloten, de kast en de nabespreking. Het bord en de laptops zijn los van elkaar: er gaat niets heen en weer.',
+    // afwijking 18 (24 Dec 2026): the next class, and the help that is right for this lesson (the class code is needed here: an empty box is refused)
+    nextWhy: 'Komt er een volgende klas? Tik eerst op deze knop, anders tellen twee klassen als één.',
+    askH: 'Dezelfde klas of een nieuwe klas?', askText: (c, time) => `Op deze computer staat nog een les${time ? ` van ${time} uur` : ''}, met klascode <b class="t-url">${c}</b>.`, askNew: 'Nieuwe klas: nieuwe klascode', askSame: 'Dezelfde klas: ga verder',
+    askWhy: 'Gebruikt een nieuwe klas de oude code? Dan tellen twee klassen als één.',
     tBoardBtn: 'Open het klasbord', tBoardEerst: 'Kan pas na Maak de klascode, hieronder.', tBoardA4: 'De A4 voor deze les (pdf)', tBoardScript: 'Voorleesscript van de vier briefings',
     tBoardNote: 'Geen geluid op het bord? De les werkt hetzelfde: u leest de zinnen voor. Valt het bord uit? Lees dan voor uit het voorleesscript en noem de startcodes hieronder.',
     tClockH: 'De klok staat op het klasbord', tClockText: ['U hoeft hier geen klok te starten. Het klasbord houdt de tijd bij, van 0:00 tot 45:00.', 'De laptops stoppen vanzelf: elke missie, de archiefkast en de eindbaas. Niemand hoeft op We stoppen te tikken.', 'Loopt de klas achter? Het klasbord haalt zelf in en zegt wat u kunt overslaan.'],
     tResBtn: 'Toon het klasresultaat (na de les)', tResUndo: 'Verberg het klasresultaat', tResNote: 'Alleen als u Ja koos bij delen.', tTyped: 'De laptops lopen gelijk met het klasbord en stoppen vanzelf.', tStopH: 'Het klasresultaat', tStopSteps: ['Klaar met de les? Dan staat hieronder wat de klas invulde.'],
     qsStrook: 'Open de strookjes (pdf)', probs: { join: ['Laat ze de QR-code op het bord scannen, of de link precies overtypen.', 'Wordt de klascode geweigerd? Vergelijk hem teken voor teken met het bord. Zonder klascode werken de startcodes niet.', 'Werkt de link op een laptop niet? Laat dat tweetal meedoen met een ander tweetal: met z\'n vieren op een scherm.'],
-      timer: ['De klok staat op het klasbord. Herladen kan: het bord onthoudt waar u was.', 'Is het bord helemaal weg? Lees voor uit het voorleesscript. De startcodes staan bovenaan dit scherm.'] },
+      timer: ['De klok staat op het klasbord. Herladen kan: het bord onthoudt waar u was.', 'Is het bord helemaal weg? Lees voor uit het voorleesscript. De startcodes staan bovenaan dit scherm.'],
+      typo: ['De laptop merkt een typefout meestal zelf en vraagt dan: kijk nog een keer op het bord. Tikt het tweetal weer op de knop, dan gaat het toch verder.', 'De klascode staat bovenaan bij de startcheck en de eindcheck, en op elk scherm Kijk naar het bord. Klopt hij niet? Laat het op het scherm Kijk naar het bord tikken op Verkeerd? Pas de klascode aan. De voortgang blijft staan.', 'Met een verkeerde klascode weigert de laptop de startcode van het bord bijna altijd. De antwoorden tellen dan niet mee in de klasresultaten.', 'De klascode heeft geen letter O en geen cijfer 0. Typ hem in hoofdletters zonder spaties.'] },
     qsPlan: ['plan', 'Lees de A4 Gok, kijk, doe', 'Eén A4: wat u per minuut doet en welke toets op het klasbord. Ongeveer 3 minuten.'],
     qsBoard: ['board', 'Maak de klascode en open het klasbord', 'Kies Ja of Nee bij de vraag over delen en tik op Maak de klascode. Open dan het klasbord: het toont de klascode en bij elke missie de startcode.'],
     qsPrint: ['print', 'Print de strookjes', 'Mijn volgende stap, 4 per A4: één per leerling. Leg ze vooraf bij de laptops.']
   };
   // the button of the teacher screen makes the class code, the button on the board starts the lesson: two names (grade 1.3b, bug 3)
   const CY_TNAAM = ['startLesson', 'startNote', 'lookRest', 'chooseFirst', 'projNoCode', 'teacherDev', 'qsSteps', 'probs'], cyNaam = x => typeof x === 'string' ? x.replace(/Start de les/g, 'Maak de klascode') : Array.isArray(x) ? x.map(cyNaam) : x;
-  const cyBordKnop = (cls, id) => T.code && LOG.validCode(T.code) ? `<a class="${cls}" href="${esc(cyBoardHref())}" target="_blank" rel="noopener"${id ? ` id="${id}"` : ''}>${esc(CYS.tBoardBtn)}</a>` : `<button type="button" class="${cls}" disabled${id ? ` id="${id}"` : ''} title="${esc(CYS.tBoardEerst)}">${esc(CYS.tBoardBtn)}</button>`;
+  const cyBordKnop = (cls, id) => T.code && !T.ask && LOG.validCode(T.code) ? `<a class="${cls}" href="${esc(cyBoardHref())}" target="_blank" rel="noopener"${id ? ` id="${id}"` : ''}>${esc(CYS.tBoardBtn)}</a>` : `<button type="button" class="${cls}" disabled${id ? ` id="${id}"` : ''} title="${esc(CYS.tBoardEerst)}">${esc(CYS.tBoardBtn)}</button>`;
   const cyT = t13 => (k, ...a) => { const x = k === 'klasHelp' ? CYS.klasHelp : k === 'klasErr' ? CYS.klasStartErr : k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'eyebrowStart' ? CYS.eyebrow : k === 'roomsDone' ? CYS.slotsDone(cyOpenN()) : k === 'v13TimeLead' ? CYS.slotsLead(cyOpenN()) : k === 'wonStopNote' ? CYS.stopNote : k === 'bxAgainNote' ? CYS.again : k === 'typedNote' ? CYS.tTyped : k === 'stopH' ? CYS.tStopH : k === 'stopBoard' ? CYS.tStopSteps : k === 'probs' ? t13(k, ...a).map(x => CYS.probs[x[0]] ? [x[0], x[1], CYS.probs[x[0]]] : x) : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); return CY_TNAAM.includes(k) ? cyNaam(x) : x; }; // also after setLang (a reload, the end screen): see the hook in maak_motor.py
   if (CY) { t = cyT(t); document.documentElement.classList.add('cy'); }
   const cyOpenN = () => ((S.run && S.run.cyLock) || []).filter(x => x === 'open').length; // the locks a pair opened itself (a half lock gave its digit when the time was up)
@@ -3244,7 +3258,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const grace = S.view === 'lock' && last === 'open' ? CY_AFTER.kastGraceSec : 0; // typing the code of the cabinet: a little longer
     return r.cyM4End ? r.cyM4End + (last === 'half' ? CY_AFTER.kastHalfSec : CY_AFTER.kastSec + grace) * 1000 : cyPlanEnd() + CY_AFTER.lateSec * 1000; };
   const cyS = id => { const c = run().cy; return c.st[id] || (c.st[id] = {}); };
-  const cyBoardHref = () => 'bord.html' + (T.code && LOG.validCode(T.code) ? '?klas=' + encodeURIComponent(T.code) : '');
+  const cyBoardHref = () => 'bord.html' + (T.code && !T.ask && LOG.validCode(T.code) ? '?klas=' + encodeURIComponent(T.code) : '');
   function cyLive(x) { let el = document.getElementById('cylive'); if (!el) { el = document.createElement('p'); el.id = 'cylive'; el.className = 'sr'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); } el.textContent = ''; setTimeout(() => { el.textContent = x; }, 60); }
   function cyTone(f, d) { if (!v13SndOn) return; const ac = v13Audio(); if (!ac) return; try { if (ac.state === 'suspended') ac.resume(); const t0 = ac.currentTime + .01, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.type = 'square';
     g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.05, t0 + .005); g.gain.exponentialRampToValueAtTime(.0001, t0 + d); o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + d + .02); } catch (e) { /* no sound here */ } }
@@ -3554,8 +3568,17 @@ window.E18_LESSON=@@E18_LESSON@@;
       : c.ph === 'turbo' ? cyExKop(c, CYS.turboK) + cyTask(cyStep()) : c.ph === 'free' ? cyExKop(c, CYS.freeK) + cyTask(cyStep()) : '';
     return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${['half', 'open', 'free', 'turbo', 'spoed', 'extra'].includes(c.ph) || cyKort() ? '' : cyStepper()}${body}${cyTools(c)}</section>${c.peek ? cyKijkHtml() : ''}`;
   }
+  // afwijking 18: one button for the next class, first on the teacher screen (the same t-new that stood far below), and the question when the screen
+  // opens, or comes back into view, with a class code that is finished. No code, link or start code to copy before the answer. Nothing is sent.
+  const cyNextBlock = () => !T.code ? '' : `<div class="cy-next" id="tnext"><p>${esc(CYS.nextWhy)}</p><button class="btn ${T.stopped ? 'esc-go' : 'ghost'}" data-act="t-new">${t('newCode')}</button></div>`;
+  const cyAskBlock = () => `<section class="t-stop cy-ask" id="task" aria-labelledby="taskh"><h2 id="taskh" tabindex="-1">${esc(CYS.askH)}</h2><p>${CYS.askText(esc(T.code), T.askAt ? hhmm(new Date(T.askAt)).replace(':', '.') : '')}</p>
+      <div class="row"><button class="btn esc-go big" data-act="t-new" id="tasknew">${esc(CYS.askNew)}</button><button class="btn ghost" data-act="t-same" id="tasksame">${esc(CYS.askSame)}</button></div><p class="note">${esc(CYS.askWhy)}</p></section>`;
+  document.addEventListener('visibilitychange', () => { if (CY && document.visibilityState === 'visible' && (S.view === 'teacher' || S.view === 'proj') && !T.ask && cyOld()) { T.ask = true; T.askAt = tsAt(); render('#taskh'); } });
+  // afwijking 21: a teacher screen that stays open and in view (no visibilitychange) asks too, but only on another day, so never within a lesson
+  if (CY) setInterval(() => { if ((S.view === 'teacher' || S.view === 'proj') && !T.ask && cyOld() && new Date(tsAt()).toDateString() !== new Date(now()).toDateString()) { T.ask = true; T.askAt = tsAt(); render('#taskh'); } }, 1000);
+  const cyKlasTag = () => cySeed() ? `<p class="cy-klastag">${t('klasLabel')} <b>${esc(cySeed())}</b></p>` : ''; // on the start check and the end check; the brief screens have cyKlasBlock
   function cyTeacherCard() {
-    return `<section class="t-card cy-tcard" id="cybord"><h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p>${T.code ? '' : `<p class="note" id="cybordeerst"><b>${esc(CYS.tBoardEerst)}</b></p>`}<div class="row">${cyBordKnop('btn esc-go', 'cybordlink')}
+    return `<section class="t-card cy-tcard" id="cybord">${cyNextBlock()}<h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p>${T.code ? '' : `<p class="note" id="cybordeerst"><b>${esc(CYS.tBoardEerst)}</b></p>`}<div class="row">${cyBordKnop('btn esc-go', 'cybordlink')}
       <a class="btn ghost" href="docent-a4.pdf" target="_blank" rel="noopener">${esc(CYS.tBoardA4)}</a><a class="btn ghost" href="voorleesscript.html" target="_blank" rel="noopener">${esc(CYS.tBoardScript)}</a></div><p class="note">${esc(CYS.tBoardNote)}</p>
       ${cyTeacherCodes()}</section>`;
   }
@@ -4112,7 +4135,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       + t('confs').map((x, i) => `<label class="opt conf-opt"><input type="radio" name="k-${esc(Q.id)}" value="${i + 1}" ${conf[Q.id] === i + 1 ? 'checked' : ''}><span>${esc(x)}</span></label>`).join('') + '</div></fieldset>';
     const body = qs.map((Q, i) => `<fieldset class="card"><legend>${i + 1}. ${esc(Q.prompt)}</legend><p class="opts-hint">${t('radioHint')}</p><div class="opts">`
       + ordered(Q).map(([id, x]) => `<label class="opt"><input type="radio" name="c-${esc(Q.id)}" value="${esc(id)}" ${mine[Q.id] === id ? 'checked' : ''}><span>${esc(x)}</span></label>`).join('') + `</div>${confRow(Q)}</fieldset>`).join('');
-    return `<header class="top">${brand()}</header>
+    return `<header class="top">${brand()}${CY ? cyKlasTag() : ''}</header>
       <section class="esc-a"><p class="eyebrow">${phase === 'start' ? t('checkStart') : t('checkEnd')}</p><h1 class="t2" tabindex="-1">${phase === 'start' ? t('checkStartH') : t('checkEndH')}</h1>
       <p class="lead">${phase === 'start' ? t('checkStartLead') : t(hasB() ? 'checkEndLeadB' : 'checkEndLead')}</p>${V13 && phase === 'end' && r.spoedLate ? `<p class="v13-pace v13-warn" id="spoedlate">${esc(t('v13SpLate'))}</p>` : ''}${V12 && phase === 'start' && L.startLine ? `<p class="v12-startline" id="startline">${esc(L.startLine)}</p>` : ''}</section>
       <form data-form="check" data-phase="${phase}" data-f="${form}" class="esc-b" novalidate>${body}${r.chkErr ? `<p class="err" role="alert" id="chkerr" tabindex="-1">${t('chkErr')}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${t('done')}</button></div></form>`;
@@ -5503,11 +5526,11 @@ window.E18_LESSON=@@E18_LESSON@@;
     const stopAt = T.dur === (RAW.minutes || 30) ? planStop() : null;
     return `<div class="p-view"><header class="p-head"><div><p class="eyebrow">${esc(t('projEyebrow', T.dur) + (stopAt != null ? ' · ' + t('projStopAt', stopAt) : ''))}</p><h1 class="p-h1" tabindex="-1">${esc(L.title)}</h1></div>
       <div class="row"><button class="btn ghost small" data-act="p-prob" aria-expanded="${T.pProb}" aria-controls="pprob">${t('probBtn')}</button><button class="btn ghost small" data-act="proj-back" id="pback">${t('projBack')}</button></div></header>
-      <div class="p-main"><section class="t-timer p-timer${T.left <= 0 ? ' over' : ''}" aria-label="${t('timer')}"><p class="t-clock" id="tclock" role="timer">${mmss(T.left)}</p>${overNote()}
+      ${T.ask ? cyAskBlock() : `<div class="p-main"><section class="t-timer p-timer${T.left <= 0 ? ' over' : ''}" aria-label="${t('timer')}"><p class="t-clock" id="tclock" role="timer">${mmss(T.left)}</p>${overNote()}
           <div class="row">${runBtn()}<button class="btn ghost" data-act="t-reset">${t('reset')}</button><button class="btn t-stopbtn" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${T.stopped ? t('stopUndo') : t('stopBtn')}</button></div>${stop}</section>
         <section class="p-join" aria-label="${t('startTitle')}">${join}</section>
         <section class="p-side"><ul class="p-rules">${(ACC ? t('accProjRules', READ_S) : t('projRules')).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-          <h2 class="p-rh">${t('projRoomsH')}</h2><ol class="p-rooms">${P.list.map((x, i) => `<li class="${i === P.k ? 'now' : ''}${i < P.k ? ' past' : ''}"${i === P.k ? ' aria-current="step"' : ''}><span class="p-rn" aria-hidden="true">${i + 1}</span><span class="p-rt"><span class="sr">${t('roomN', i + 1)}: </span>${esc(x.R.title)}</span><span class="p-ru">${esc(t('projUntil', x.until))}</span></li>`).join('')}${P.after ? `<li class="p-after${P.k === P.list.length ? ' now' : ''}${P.k > P.list.length ? ' past' : ''}"${P.k === P.list.length ? ' aria-current="step"' : ''}><span class="p-rn" aria-hidden="true">✓</span><span class="p-rt">${esc(t('accProjAfter'))}</span><span class="p-ru">${esc(t('projUntil', '00:00'))}</span></li>` : ''}</ol></section></div>
+          <h2 class="p-rh">${t('projRoomsH')}</h2><ol class="p-rooms">${P.list.map((x, i) => `<li class="${i === P.k ? 'now' : ''}${i < P.k ? ' past' : ''}"${i === P.k ? ' aria-current="step"' : ''}><span class="p-rn" aria-hidden="true">${i + 1}</span><span class="p-rt"><span class="sr">${t('roomN', i + 1)}: </span>${esc(x.R.title)}</span><span class="p-ru">${esc(t('projUntil', x.until))}</span></li>`).join('')}${P.after ? `<li class="p-after${P.k === P.list.length ? ' now' : ''}${P.k > P.list.length ? ' past' : ''}"${P.k === P.list.length ? ' aria-current="step"' : ''}><span class="p-rn" aria-hidden="true">✓</span><span class="p-rt">${esc(t('accProjAfter'))}</span><span class="p-ru">${esc(t('projUntil', '00:00'))}</span></li>` : ''}</ol></section></div>`}
       <div id="pprob" class="p-prob" ${T.pProb ? '' : 'hidden'}>${probList()}</div>
       <p class="p-note">${GUIDE ? esc(t('accProjNote', GUIDE)) : t(L.rooms.every(R => R.minutes > 0) ? 'projNoteW' : 'projNote')}</p></div>`;
   }
@@ -5526,7 +5549,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const TP = L.teacher || {}, plan = TP.plan || [], total = planTotal(plan);
     const canStart = !LOG.on() || T.share !== null;
     // Once the lesson has started, the class code, the short link and the QR come first in the card, above the fold at 1366 x 768 (persona QA m1).
-    const start = T.code ? (T.stopped ? joinBlock() : '') + choiceBlock() + `<div class="row"><button class="btn ghost small" data-act="t-new">${t('newCode')}</button></div>` : choiceBlock() + (LOG.on() ? '' : startRow()); // E18-P1 (R3 F-03): Start sits directly under Ja and Nee (startRow in choiceBlock)
+    const start = T.code ? (T.stopped ? joinBlock() : '') + choiceBlock() + (CY ? '' /* cyNextBlock has it */ : `<div class="row"><button class="btn ghost small" data-act="t-new">${t('newCode')}</button></div>`) : choiceBlock() + (LOG.on() ? '' : startRow()); // E18-P1 (R3 F-03): Start sits directly under Ja and Nee (startRow in choiceBlock)
     // Before Start the card is only the sharing choice and the button (the steps for the pupils name the link and code, which come after Start).
     const steps = T.stopped ? `<section class="t-stop" id="tstoph" tabindex="-1" aria-live="polite"><h2>${t('stopH')}</h2><ol class="t-steps">${t(L.check ? 'stopBoard' : 'stopBoardNoCheck').map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="note">${t('stopTeacher')}</p></section>`
       : `<h2>${t('startTitle')}</h2>${T.code ? `<ol class="t-steps">${(TP.start || t('steps')).map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}`;
@@ -5537,7 +5560,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const anyDiscuss = L.rooms.some(R => R.discuss && R.discuss.length);
     return `<div class="t-view"><header class="t-head"><div><p class="eyebrow">${t('forTeacher')}</p><h1 class="t2" tabindex="-1">${esc(L.title)}</h1><p class="t-sub">${esc(t('tSub', total || 45, TP.level))}</p></div>
       <div class="row">${langSwitch()}${CY ? cyBordKnop('btn', 'tproj') : `<button class="btn" data-act="proj" id="tproj">${t('projBtn')}</button>`}<button class="btn ghost" data-act="goto-prob">${t('probBtn')}</button><button class="btn ghost" data-act="pupil">${t('toPupil')}</button></div></header>
-      ${CY ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}<div class="t-top${T.code ? ' started' : ''}"><section class="t-card t-startc">${T.code && !T.stopped ? `<div class="t-joinfirst" id="tjoin">${joinBlock()}</div>` : ''}${steps}${start}</section>${CY ? cyTimerBlock() : timerBlock()}</div>
+      ${CY && !T.ask ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}${T.ask ? cyAskBlock() : `<div class="t-top${T.code ? ' started' : ''}"><section class="t-card t-startc">${T.code && !T.stopped ? `<div class="t-joinfirst" id="tjoin">${joinBlock()}</div>` : ''}${steps}${start}</section>${CY ? cyTimerBlock() : timerBlock()}</div>`}
       ${careTop(TP)}${T.code ? audienceBlock(TP) : ''}${pendLine()}${resBlock()}${qsBlock()}
       <section class="t-card"><h2>${t('planH')}</h2>${TP.goal ? `<p><b>${t('goal')}</b> ${esc(TP.goal)}</p>` : ''}<div class="esc-tscroll" role="region" tabindex="0" aria-label="${esc(t('planH'))}">${planTable(plan, 't-plan')}</div>
         ${planExtras(TP, true)}<div class="row"><button class="btn ghost" data-act="print">${t('print')}</button><button class="btn ghost" data-act="print-paper">${t('paperBtn')}</button><button class="btn ghost" data-act="print-paper-key">${t('paperKeyBtn')}</button>${BB() ? `<button class="btn ghost" data-act="print-bblad">${bbBtn()}</button>` : ''}${L.slip ? `<button class="btn ghost" data-act="print-slips">${esc(L.slip.button || t('slipBtn'))}</button>` : ''}</div><p class="note">${t('paperNote')}</p>${BB() ? `<p class="note" id="bbnote">${esc(BB().note || t('bbNote', BB().button || t('bbBtn')))}</p>` : ''}${L.slip ? `<p class="note" id="slipnote">${SLIPS_N() === 1 ? t('slipNote1', L.slip.button || t('slipBtn'), 30) : t('slipNote', SLIPS_N(), Math.ceil(30 / SLIPS_N()))}</p>` : ''}</section>
@@ -5588,7 +5611,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const el = (focus && app.querySelector(focus)) || app.querySelector('h1');
     if (el) el.focus({ preventScroll: !!keepScroll });
     saveRun(); if (v === 'boss') bossSave(); if (v === 'win') endSave();
-    resSync();
+    resSync(); if (!keepScroll) screenAt = performance.now(); // see REST_MS
   }
   // Feedback after Controleer (persona QA M2): on a phone the "Nog niet goed" nudge or the right-answer card can sit above or below the screen after
   // a tap far down (multi-select, number, digit). After the render it is focused (render) and, when not fully in view, scrolled into view.
@@ -5630,6 +5653,11 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
   const isRight = (Q, v) => Q.type === 'sort' ? same(v, sortWant(Q)) : Q.type === 'spot' ? same(v, Q.correct) : Q.type === 'number' ? Math.abs(v - Q.correct) <= (Q.tolerance || 0) + 1e-9 : Q.type === 'multi' ? same(v, Q.correct) : v === Q.correct;
+  // cycli, afwijking 19: the second tap of a double tap must not choose an answer on the screen that just came. An update of the same screen (render with
+  // keepScroll, e.g. the next card) starts no new rest. performance.now() never jumps with the clock of the laptop. E18_REST_MS is for the test suite.
+  const REST_MS = (typeof window.E18_REST_MS === 'number' && window.E18_REST_MS >= 0) ? window.E18_REST_MS : 400;
+  let screenAt = 0;
+  const resting = () => CY && !!S.run && !['start', 'teacher', 'proj'].includes(S.view) && performance.now() - screenAt < REST_MS;
   let fbAt = 0; // L-DOUBLETAP: time of the last answer; links in the feedback card ignore taps for 500 ms after it
   function answer(v) {
     fbAt = now();
@@ -5720,6 +5748,12 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
 
   // ----- teacher actions -----
+  // Pilotafwijking 21: the server keeps pupil events until 6 hours after teacher_start (Code.gs TS_SEC), later ones wait 2 hours for a new start and are then
+  // dropped while the laptops hear ok:true. So "same class" after a start of 2 hours ago or more sends the same teacher_start again, for the same Ja code.
+  function startAgain() {
+    if (T.share !== true || !T.code || now() - T.startAt < 2 * 3600000) return;
+    T.startAt = now(); tst.set('startat', T.startAt); tlog('teacher_start', { variant: L.variant || 'basis', rooms: L.rooms.length, lang }); LOG.flush();
+  }
   function teacherStart() {
     T.code = CY ? cyMakeKlas(T.share === true ? LOG.newClassCode : LOG.newNoLogCode) : T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session = LOG.newSession(); tst.set('code', T.code); tst.set('session', T.session);
     resReset();
@@ -5764,6 +5798,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     try { window.print(); } finally { printing = false; printAt = now(); printLast = cls; }
   }
   // ----- events -----
+  app.addEventListener('click', e => { if (resting()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); // cycli, see REST_MS
   app.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.esc-fb a[href]'); if (a && now() - fbAt < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
   app.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
@@ -5840,9 +5875,10 @@ window.E18_LESSON=@@E18_LESSON@@;
     else if (act === 'qs-reset') { T.qs = { on: false, run: false, fin: false, t0: 0, acc: 0, done: new Set() }; render('[data-act="qs-start"]', true); }
     else if (act === 'restart') { clearRun(); bossClear(); endClear(); S.run = null; S.view = 'start'; render(); }
     else if (act === 't-share') { T.share = b.dataset.v === 'ja'; tst.set('share', b.dataset.v); render(`[data-act="t-share"][data-v="${b.dataset.v}"]`, true); }
-    else if (act === 't-start') teacherStart();
-    else if (act === 't-new') { resReset(); T.code = ''; T.share = null; T.session = ''; T.fb = ''; T.draft = {}; ['code', 'share', 'session'].forEach(k => tst.set(k, null));
-      if (!T.running) { T.stopped = false; T.endAt = 0; T.left = T.dur * 60; } saveT(); render('#shareq', true); } // R10: a new class starts with a fresh timer; a running one keeps running
+    else if (act === 't-start') { teacherStart(); T.startAt = now(); tst.set('startat', T.startAt); }
+    else if (act === 't-same') { T.ask = false; startAgain(); saveT(); render(T.stopped ? '#tstoph' : 'h1'); }
+    else if (act === 't-new') { resReset(); T.ask = false; tst.set('startat', null); if (S.view === 'proj') S.view = 'teacher'; T.code = ''; T.share = null; T.session = ''; T.fb = ''; T.draft = {}; ['code', 'share', 'session'].forEach(k => tst.set(k, null));
+      if (!T.running) { T.stopped = false; T.endAt = 0; T.left = T.dur * 60; } saveT(); render('#shareq', true); if (CY) { const q = document.getElementById('tshare'); if (q) q.scrollIntoView({ block: 'center' }); } } // cycli: the question Ja or Nee stands below the board card; R10: a new class starts with a fresh timer; a running one keeps running
     else if (act === 't-dur') { T.dur = parseInt(b.dataset.v, 10); T.running = false; T.left = T.dur * 60; saveT(); render(`[data-act="t-dur"][data-v="${T.dur}"]`, true); }
     else if (act === 't-run') { if (T.running) T.running = false; else { if (T.left <= 0) T.left = T.dur * 60; T.running = true; T.endAt = now() + T.left * 1000; } saveT(); render('#trun', true); }
     else if (act === 't-reset') { T.running = false; T.left = T.dur * 60; saveT(); render('[data-act="t-reset"]', true); }
@@ -5953,7 +5989,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function set(n) { level = n; root.classList.toggle('e18-read', n > 0); root.classList.toggle('e18-read2', n > 1); try { sessionStorage.setItem('e18-read', String(n)); } catch (e) {} if (!n) stop(); upd(); }
   function pick() { try { var v = synth ? synth.getVoices() : []; if (v.length) voicesKnown = true; voice = v.filter(function (x) { return /^nl/i.test(x.lang) && x.localService; })[0] || null; } catch (e) { voice = null; } upd(); }
   function seen(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
-  var SKIP = '.e18-ra,[aria-hidden="true"],.esc-slots,.esc-dial,.en-help,[lang="en"]';
+  var SKIP = '.e18-ra,.cy-klastag,[aria-hidden="true"],.esc-slots,.esc-dial,.en-help,[lang="en"]';
   function isOpt(el) { return el.matches('[data-act="pick"],[data-act="tog"],label.opt'); }
   function screenText() {
     var a = d.getElementById('app'); if (!a) return '';

@@ -64,19 +64,24 @@
     lockSr: (k, n) => `Sloten van de archiefkast: ${k} van ${n} open`, lk: { open: 'open', half: 'half open', now: 'dicht, nu bezig', '': 'dicht' }, starsSr: ' sterren',
     tBoardH: 'Klasbord voor deze les (gok, kijk, doe)',
     tBoardText: 'Open het klasbord op de computer van het digibord. Het bord speelt het intro, de vier briefings met de gok, de klok van elke missie, de sloten, de kast en de nabespreking. Het bord en de laptops zijn los van elkaar: er gaat niets heen en weer.',
+    // afwijking 18 (24 Dec 2026): the next class, and the help that is right for this lesson (the class code is needed here: an empty box is refused)
+    nextWhy: 'Komt er een volgende klas? Tik eerst op deze knop, anders tellen twee klassen als één.',
+    askH: 'Dezelfde klas of een nieuwe klas?', askText: (c, time) => `Op deze computer staat nog een les${time ? ` van ${time} uur` : ''}, met klascode <b class="t-url">${c}</b>.`, askNew: 'Nieuwe klas: nieuwe klascode', askSame: 'Dezelfde klas: ga verder',
+    askWhy: 'Gebruikt een nieuwe klas de oude code? Dan tellen twee klassen als één.',
     tBoardBtn: 'Open het klasbord', tBoardEerst: 'Kan pas na Maak de klascode, hieronder.', tBoardA4: 'De A4 voor deze les (pdf)', tBoardScript: 'Voorleesscript van de vier briefings',
     tBoardNote: 'Geen geluid op het bord? De les werkt hetzelfde: u leest de zinnen voor. Valt het bord uit? Lees dan voor uit het voorleesscript en noem de startcodes hieronder.',
     tClockH: 'De klok staat op het klasbord', tClockText: ['U hoeft hier geen klok te starten. Het klasbord houdt de tijd bij, van 0:00 tot 45:00.', 'De laptops stoppen vanzelf: elke missie, de archiefkast en de eindbaas. Niemand hoeft op We stoppen te tikken.', 'Loopt de klas achter? Het klasbord haalt zelf in en zegt wat u kunt overslaan.'],
     tResBtn: 'Toon het klasresultaat (na de les)', tResUndo: 'Verberg het klasresultaat', tResNote: 'Alleen als u Ja koos bij delen.', tTyped: 'De laptops lopen gelijk met het klasbord en stoppen vanzelf.', tStopH: 'Het klasresultaat', tStopSteps: ['Klaar met de les? Dan staat hieronder wat de klas invulde.'],
     qsStrook: 'Open de strookjes (pdf)', probs: { join: ['Laat ze de QR-code op het bord scannen, of de link precies overtypen.', 'Wordt de klascode geweigerd? Vergelijk hem teken voor teken met het bord. Zonder klascode werken de startcodes niet.', 'Werkt de link op een laptop niet? Laat dat tweetal meedoen met een ander tweetal: met z\'n vieren op een scherm.'],
-      timer: ['De klok staat op het klasbord. Herladen kan: het bord onthoudt waar u was.', 'Is het bord helemaal weg? Lees voor uit het voorleesscript. De startcodes staan bovenaan dit scherm.'] },
+      timer: ['De klok staat op het klasbord. Herladen kan: het bord onthoudt waar u was.', 'Is het bord helemaal weg? Lees voor uit het voorleesscript. De startcodes staan bovenaan dit scherm.'],
+      typo: ['De laptop merkt een typefout meestal zelf en vraagt dan: kijk nog een keer op het bord. Tikt het tweetal weer op de knop, dan gaat het toch verder.', 'De klascode staat bovenaan bij de startcheck en de eindcheck, en op elk scherm Kijk naar het bord. Klopt hij niet? Laat het op het scherm Kijk naar het bord tikken op Verkeerd? Pas de klascode aan. De voortgang blijft staan.', 'Met een verkeerde klascode weigert de laptop de startcode van het bord bijna altijd. De antwoorden tellen dan niet mee in de klasresultaten.', 'De klascode heeft geen letter O en geen cijfer 0. Typ hem in hoofdletters zonder spaties.'] },
     qsPlan: ['plan', 'Lees de A4 Gok, kijk, doe', 'Eén A4: wat u per minuut doet en welke toets op het klasbord. Ongeveer 3 minuten.'],
     qsBoard: ['board', 'Maak de klascode en open het klasbord', 'Kies Ja of Nee bij de vraag over delen en tik op Maak de klascode. Open dan het klasbord: het toont de klascode en bij elke missie de startcode.'],
     qsPrint: ['print', 'Print de strookjes', 'Mijn volgende stap, 4 per A4: één per leerling. Leg ze vooraf bij de laptops.']
   };
   // the button of the teacher screen makes the class code, the button on the board starts the lesson: two names (grade 1.3b, bug 3)
   const CY_TNAAM = ['startLesson', 'startNote', 'lookRest', 'chooseFirst', 'projNoCode', 'teacherDev', 'qsSteps', 'probs'], cyNaam = x => typeof x === 'string' ? x.replace(/Start de les/g, 'Maak de klascode') : Array.isArray(x) ? x.map(cyNaam) : x;
-  const cyBordKnop = (cls, id) => T.code && LOG.validCode(T.code) ? `<a class="${cls}" href="${esc(cyBoardHref())}" target="_blank" rel="noopener"${id ? ` id="${id}"` : ''}>${esc(CYS.tBoardBtn)}</a>` : `<button type="button" class="${cls}" disabled${id ? ` id="${id}"` : ''} title="${esc(CYS.tBoardEerst)}">${esc(CYS.tBoardBtn)}</button>`;
+  const cyBordKnop = (cls, id) => T.code && !T.ask && LOG.validCode(T.code) ? `<a class="${cls}" href="${esc(cyBoardHref())}" target="_blank" rel="noopener"${id ? ` id="${id}"` : ''}>${esc(CYS.tBoardBtn)}</a>` : `<button type="button" class="${cls}" disabled${id ? ` id="${id}"` : ''} title="${esc(CYS.tBoardEerst)}">${esc(CYS.tBoardBtn)}</button>`;
   const cyT = t13 => (k, ...a) => { const x = k === 'klasHelp' ? CYS.klasHelp : k === 'klasErr' ? CYS.klasStartErr : k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'eyebrowStart' ? CYS.eyebrow : k === 'roomsDone' ? CYS.slotsDone(cyOpenN()) : k === 'v13TimeLead' ? CYS.slotsLead(cyOpenN()) : k === 'wonStopNote' ? CYS.stopNote : k === 'bxAgainNote' ? CYS.again : k === 'typedNote' ? CYS.tTyped : k === 'stopH' ? CYS.tStopH : k === 'stopBoard' ? CYS.tStopSteps : k === 'probs' ? t13(k, ...a).map(x => CYS.probs[x[0]] ? [x[0], x[1], CYS.probs[x[0]]] : x) : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); return CY_TNAAM.includes(k) ? cyNaam(x) : x; }; // also after setLang (a reload, the end screen): see the hook in maak_motor.py
   if (CY) { t = cyT(t); document.documentElement.classList.add('cy'); }
   const cyOpenN = () => ((S.run && S.run.cyLock) || []).filter(x => x === 'open').length; // the locks a pair opened itself (a half lock gave its digit when the time was up)
@@ -120,7 +125,7 @@
     const grace = S.view === 'lock' && last === 'open' ? CY_AFTER.kastGraceSec : 0; // typing the code of the cabinet: a little longer
     return r.cyM4End ? r.cyM4End + (last === 'half' ? CY_AFTER.kastHalfSec : CY_AFTER.kastSec + grace) * 1000 : cyPlanEnd() + CY_AFTER.lateSec * 1000; };
   const cyS = id => { const c = run().cy; return c.st[id] || (c.st[id] = {}); };
-  const cyBoardHref = () => 'bord.html' + (T.code && LOG.validCode(T.code) ? '?klas=' + encodeURIComponent(T.code) : '');
+  const cyBoardHref = () => 'bord.html' + (T.code && !T.ask && LOG.validCode(T.code) ? '?klas=' + encodeURIComponent(T.code) : '');
   function cyLive(x) { let el = document.getElementById('cylive'); if (!el) { el = document.createElement('p'); el.id = 'cylive'; el.className = 'sr'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); } el.textContent = ''; setTimeout(() => { el.textContent = x; }, 60); }
   function cyTone(f, d) { if (!v13SndOn) return; const ac = v13Audio(); if (!ac) return; try { if (ac.state === 'suspended') ac.resume(); const t0 = ac.currentTime + .01, o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.type = 'square';
     g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.05, t0 + .005); g.gain.exponentialRampToValueAtTime(.0001, t0 + d); o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + d + .02); } catch (e) { /* no sound here */ } }
@@ -430,8 +435,17 @@
       : c.ph === 'turbo' ? cyExKop(c, CYS.turboK) + cyTask(cyStep()) : c.ph === 'free' ? cyExKop(c, CYS.freeK) + cyTask(cyStep()) : '';
     return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${['half', 'open', 'free', 'turbo', 'spoed', 'extra'].includes(c.ph) || cyKort() ? '' : cyStepper()}${body}${cyTools(c)}</section>${c.peek ? cyKijkHtml() : ''}`;
   }
+  // afwijking 18: one button for the next class, first on the teacher screen (the same t-new that stood far below), and the question when the screen
+  // opens, or comes back into view, with a class code that is finished. No code, link or start code to copy before the answer. Nothing is sent.
+  const cyNextBlock = () => !T.code ? '' : `<div class="cy-next" id="tnext"><p>${esc(CYS.nextWhy)}</p><button class="btn ${T.stopped ? 'esc-go' : 'ghost'}" data-act="t-new">${t('newCode')}</button></div>`;
+  const cyAskBlock = () => `<section class="t-stop cy-ask" id="task" aria-labelledby="taskh"><h2 id="taskh" tabindex="-1">${esc(CYS.askH)}</h2><p>${CYS.askText(esc(T.code), T.askAt ? hhmm(new Date(T.askAt)).replace(':', '.') : '')}</p>
+      <div class="row"><button class="btn esc-go big" data-act="t-new" id="tasknew">${esc(CYS.askNew)}</button><button class="btn ghost" data-act="t-same" id="tasksame">${esc(CYS.askSame)}</button></div><p class="note">${esc(CYS.askWhy)}</p></section>`;
+  document.addEventListener('visibilitychange', () => { if (CY && document.visibilityState === 'visible' && (S.view === 'teacher' || S.view === 'proj') && !T.ask && cyOld()) { T.ask = true; T.askAt = tsAt(); render('#taskh'); } });
+  // afwijking 21: a teacher screen that stays open and in view (no visibilitychange) asks too, but only on another day, so never within a lesson
+  if (CY) setInterval(() => { if ((S.view === 'teacher' || S.view === 'proj') && !T.ask && cyOld() && new Date(tsAt()).toDateString() !== new Date(now()).toDateString()) { T.ask = true; T.askAt = tsAt(); render('#taskh'); } }, 1000);
+  const cyKlasTag = () => cySeed() ? `<p class="cy-klastag">${t('klasLabel')} <b>${esc(cySeed())}</b></p>` : ''; // on the start check and the end check; the brief screens have cyKlasBlock
   function cyTeacherCard() {
-    return `<section class="t-card cy-tcard" id="cybord"><h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p>${T.code ? '' : `<p class="note" id="cybordeerst"><b>${esc(CYS.tBoardEerst)}</b></p>`}<div class="row">${cyBordKnop('btn esc-go', 'cybordlink')}
+    return `<section class="t-card cy-tcard" id="cybord">${cyNextBlock()}<h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p>${T.code ? '' : `<p class="note" id="cybordeerst"><b>${esc(CYS.tBoardEerst)}</b></p>`}<div class="row">${cyBordKnop('btn esc-go', 'cybordlink')}
       <a class="btn ghost" href="docent-a4.pdf" target="_blank" rel="noopener">${esc(CYS.tBoardA4)}</a><a class="btn ghost" href="voorleesscript.html" target="_blank" rel="noopener">${esc(CYS.tBoardScript)}</a></div><p class="note">${esc(CYS.tBoardNote)}</p>
       ${cyTeacherCodes()}</section>`;
   }

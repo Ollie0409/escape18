@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D6vU3BfoeVUX7raMv0hY0/xqR/l5/JcISBjKPxRvdD8='; style-src 'sha256-zidt7fH8z7OaicP7gSUHcIpwjnkm3MP+2kpTcQ+X5CM='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Blijf aan de lijn (schets) · Escape 18</title>
+<meta name="description" content="Een spel voor twee telefoons: de een belt over een rekening, de ander neemt op en bluft. Er wordt niets bewaard of verstuurd.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23ffcb1f%22/%3E%3Cpath d=%22M7 40c6-22 16-22 14-8s8 14 11 0 13-14 11 0 8 12 14-8%22 fill=%22none%22 stroke=%22%2317150f%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<style>
+:root{
+  --geel:#ffcb1f; --geel-diep:#f2b400; --inkt:#17150f; --papier:#fffdf6; --lijn:#17150f;
+  --balie:#dfe8e6; --balie-inkt:#0d3a40; --rood:#c4200f; --groen:#0a6238; --grijs:#5b564a;
+  --smal:"Arial Narrow","Liberation Sans Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;
+  --lees:"Helvetica Neue",Arial,"Liberation Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--geel);color:var(--inkt);font:17px/1.5 var(--lees);min-height:100vh}
+body.balie{background:var(--balie);color:var(--balie-inkt)}
+main{max-width:1060px;margin:0 auto;padding:20px 18px 64px}
+h1,h2,h3{font-family:var(--smal);line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.4rem,13vw,8.2rem);font-weight:700;letter-spacing:-.035em}
+h2{font-size:clamp(1.7rem,4.6vw,2.5rem);letter-spacing:-.015em}
+h3{font-size:1.25rem}
+p{margin:0 0 .8em;max-width:62ch}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:2px solid currentColor;background:transparent;padding:10px 18px;border-radius:0;font-weight:700}
+button:hover{background:var(--inkt);color:var(--geel)}
+.balie button:hover{background:var(--balie-inkt);color:#fff}
+button.vol{background:var(--inkt);color:var(--papier)}
+.balie button.vol{background:var(--balie-inkt)}
+button:disabled{opacity:.42;cursor:not-allowed}
+:focus-visible{outline:4px solid #1451c9;outline-offset:3px}
+a{color:inherit}
+.snoer{display:block;width:100%;height:34px;overflow:visible}
+.snoer path{fill:none;stroke:var(--inkt);stroke-width:3.2;stroke-linecap:round}
+.balie .snoer path{stroke:var(--balie-inkt)}
+.snoer .op{stroke:var(--rood)!important;transition:stroke-dasharray .5s ease-out}
+/* start: telefoongids */
+.start-kop{padding:18px 0 8px}
+.start-kop p{font-size:1.2rem;margin-top:14px;max-width:34ch}
+.gids{list-style:none;margin:10px 0 30px;padding:0;border-top:3px solid var(--lijn)}
+.gids button{display:flex;width:100%;align-items:baseline;border:0;border-bottom:1.5px solid var(--lijn);padding:14px 4px;text-align:left;font-family:var(--smal);font-size:1.35rem;gap:8px}
+.gids .stip{flex:1;border-bottom:3px dotted currentColor;transform:translateY(-5px);min-width:24px}
+.gids button[aria-pressed=true]{background:var(--inkt);color:var(--geel);padding-inline:12px}
+.gids small{font:400 .95rem var(--lees);white-space:nowrap}
+.snoer+h2{margin-top:26px}
+@media (max-width:480px){.gids button{font-size:1.12rem}.gids small{font-size:.86rem}.gids .stip{min-width:10px}}
+.rollen{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--lijn);background:var(--papier)}
+.rollen button{border:0;padding:20px 18px;text-align:left;font-weight:400;display:block}
+.rollen button+button{border-left:3px solid var(--lijn);background:var(--balie);color:var(--balie-inkt)}
+.rollen button:hover{background:var(--inkt);color:var(--papier)}
+.rollen b{display:block;font:700 clamp(1.5rem,5vw,2.3rem)/1.05 var(--smal);margin-bottom:6px}
+.alleen{margin-top:14px}
+.alleen button{width:100%;text-align:left}
+.klein{font-size:.92rem}
+/* gesprek */
+.balk{display:flex;align-items:baseline;gap:14px;justify-content:space-between;font-family:var(--smal);font-size:1.15rem;font-weight:700}
+.balk button{min-height:44px;padding:6px 14px;background:var(--rood);border-color:var(--rood);color:#fff}
+.balk .tijd{font-variant-numeric:tabular-nums}
+.tabs{display:flex;margin:12px 0 0;border-bottom:3px solid var(--lijn)}
+.tabs button{flex:1;border:0;padding:8px 4px;font-family:var(--smal);font-size:1.1rem}
+.tabs button[aria-selected=true]{background:var(--inkt);color:var(--geel)}
+.vlak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:32px;align-items:start;margin-top:16px}
+.brief{background:var(--papier);color:#1c1a15;padding:26px 24px 30px;transform:rotate(-.5deg);box-shadow:0 1px 0 #0003,7px 8px 0 #17150f22;font-family:Georgia,"Liberation Serif",serif;font-size:1rem}
+.brief p{margin-bottom:.9em}
+.brief dl{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin:0 0 1em;font-size:.95rem}
+.brief dt{color:var(--grijs)} .brief dd{margin:0;font-variant-numeric:tabular-nums}
+.brief .kop{font:700 1.3rem var(--smal);margin-bottom:14px}
+.hint{margin:0 0 14px}
+@media (min-width:761px){.hint{display:none}}
+.pen{font:italic 1.02rem Georgia,serif;color:#12408f}
+.spiek{margin:26px 0 0;padding:0;list-style:none;border-top:2px solid var(--lijn)}
+.spiek li{padding:9px 0;border-bottom:1px solid #17150f66}
+.spiek b{font-family:var(--smal)}
+.stap{margin-bottom:14px}
+.zinnen{list-style:none;margin:0;padding:0}
+.zinnen>li{border-top:2px solid var(--lijn);padding:14px 0}
+.balie .zinnen>li{border-color:var(--balie-inkt)}
+.zinnen .hoor{font-family:var(--smal);font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.keus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.keus button{text-align:left;font-weight:400;padding:12px 14px;background:#ffffff70}
+.keus button b{display:block;font-family:var(--smal);font-size:.98rem}
+.keus button[aria-pressed=true]{background:var(--inkt);color:var(--papier)}
+.keus .nee[aria-pressed=true]{background:var(--rood);border-color:var(--rood);color:#fff}
+.keus .ja[aria-pressed=true]{background:var(--groen);border-color:var(--groen);color:#fff}
+.balie .keus button[aria-pressed=true]{background:var(--balie-inkt);color:#fff}
+.balie .keus .nee[aria-pressed=true]{background:var(--rood);border-color:var(--rood)}
+.bel{background:var(--papier);border:2px solid var(--lijn);padding:12px 16px;margin:0 0 10px;font-size:1.08rem;position:relative}
+.bel::after{content:"";position:absolute;left:22px;bottom:-11px;width:18px;height:18px;background:var(--papier);border-right:2px solid var(--lijn);border-bottom:2px solid var(--lijn);transform:rotate(45deg)}
+.bel+*{margin-top:20px}
+.veld{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0 12px}
+.veld label{font-weight:700;font-family:var(--smal)}
+.veld input{display:block;width:8.2em;min-height:48px;padding:8px 12px;border:2px solid currentColor;background:#fff;color:var(--inkt);font-size:1.15rem;font-variant-numeric:tabular-nums;border-radius:0}
+.meld{min-height:1.5em;font-weight:700}
+.meld.fout{color:var(--rood)}
+.code{font:700 clamp(4rem,18vw,7rem)/1 var(--smal);letter-spacing:.02em;margin:6px 0}
+.uitslag{list-style:none;margin:18px 0;padding:0}
+.uitslag li{border-top:3px solid var(--lijn);padding:14px 0 6px;display:grid;grid-template-columns:104px 1fr;gap:4px 18px}
+.balie .uitslag li{border-color:var(--balie-inkt)}
+.stempel{font:700 1.35rem var(--smal);border:3px solid;padding:4px 8px;text-align:center;align-self:start;transform:rotate(-4deg)}
+.stempel.bluf{color:var(--rood);background:var(--papier)} .stempel.waar{color:var(--groen);background:var(--papier)}
+.uitslag q{quotes:"\201C" "\201D";font-family:var(--smal);font-weight:700;font-size:1.12rem}
+.uitslag .feit{margin:.35em 0 .3em}
+.tips{padding-left:1.2em;max-width:60ch}
+.voet{margin-top:44px;padding-top:12px;border-top:2px solid currentColor;font-size:.9rem}
+[hidden]{display:none!important}
+@media (min-width:761px){.tabs{display:none}.vlak [data-p][hidden]{display:block!important}}
+@media (max-width:760px){.vlak{grid-template-columns:minmax(0,1fr);gap:0}.brief{padding:20px 18px}.spiek{margin-top:4px}}
+@media (max-width:420px){.uitslag li{grid-template-columns:1fr}.stempel{justify-self:start}.balie .keus{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt14{margin-top:14px}.mt16{margin-top:16px}.mt18{margin-top:18px}.mt22{margin-top:22px}.mb12{margin-bottom:12px}.kop3{margin:22px 0 8px}.bel-kort{max-width:46ch}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+/* Schets, 23 dec 2026. Namen, brieven, bedragen en regelingen zijn verzonnen.
+   De regels komen uit de lesdata van Escape 18: rekening-blijft-liggen.json (gecontroleerd 7 nov 2026)
+   en zorgpremie-achterstand.json (gecontroleerd 19 nov 2026). Niets wordt bewaard of verstuurd. */
+const B={
+ gdw:["Rijksoverheid, Wanneer krijg ik te maken met een gerechtsdeurwaarder?","https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/wanneer-gerechtsdeurwaarder"],
+ hr:["Hoge Raad, 25 november 2016","https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:HR:2016:2704"],
+ kost:["Besluit vergoeding voor buitengerechtelijke incassokosten, art. 2","https://wetten.overheid.nl/BWBR0031432/2024-10-01"],
+ ink:["Rijksoverheid, Hoeveel betaal ik voor incassokosten?","https://www.rijksoverheid.nl/onderwerpen/schulden/vraag-en-antwoord/hoogte-incassokosten"],
+ wki:["Wet kwaliteit incassodienstverlening, art. 3, 4 en 18","https://wetten.overheid.nl/BWBR0046685/2026-10-01"],
+ zvw:["Zorgverzekeringswet, art. 18a tot en met 18d","https://wetten.overheid.nl/BWBR0018450/2026-01-01/"],
+ wan:["Rijksoverheid, Wat gebeurt er als ik de premie van mijn zorgverzekering niet betaal?","https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/wat-gebeurt-er-als-ik-de-premie-van-mijn-zorgverzekering-niet-betaal"],
+ toe:["Rijksoverheid, Kan ik zorgtoeslag krijgen?","https://www.rijksoverheid.nl/onderwerpen/zorgverzekering/vraag-en-antwoord/kan-ik-zorgtoeslag-krijgen"]
+};
+const ZAKEN=[
+{ naam:"Incassobureau Pimpelmees", wie:"Sami", wat:"€ 180 schuld",
+  dossier:"582619", ander:{"20418":"Dat is het klantnummer.","773104":"Dat is het factuurnummer."},
+  brief:`<p class="kop">Incassobureau Pimpelmees</p>
+   <dl><dt>Datum</dt><dd>dinsdag 2 maart 2027</dd><dt>Klantnummer</dt><dd>20418</dd><dt>Factuurnummer</dt><dd>7731 04</dd><dt>Dossiernummer</dt><dd>58 26 19</dd></dl>
+   <p>Beste Sami,</p><p>Je bestelde sneakers bij webshop Stoepzicht. Je hebt nog € 180 niet betaald.</p>
+   <p>Betaal binnen 14 dagen. Betaal je niet op tijd? Dan komen er incassokosten bij: € 40.</p><p>Vragen? Bel ons.</p>
+   <p class="pen">In de bus op vrijdag 5 maart. Vandaag is het woensdag 17 maart. Ik kan hooguit € 45 per maand missen.</p>`,
+  spiek:[["Beslag","Alleen een deurwaarder kan spullen of loon in beslag nemen. Meestal pas na een uitspraak van de rechter."],
+   ["14 dagen","Dag 1 is de dag nadat je de brief kreeg."],["Kosten","Incassokosten zijn 15% van de schuld, en minimaal € 40. Zonder btw."],
+   ["Extra kosten","Naast incassokosten mogen er geen herinneringskosten bij. Rente mag wel."],["Register","Een incassobureau moet in een openbaar register van de overheid staan."]],
+  rol:"Je bent Robin van het incassobureau. Je praat rustig en zeker. Ook als je bluft.",
+  zinnen:[
+   {t:"Wij kunnen zelf niets bij je weghalen. Dat kan alleen een deurwaarder.",b:"Betaal je vandaag niet? Dan halen wij morgen je spullen op.",f:"Alleen een deurwaarder kan beslag leggen, meestal na een vonnis van de rechter. Een incassobureau kan dat niet.",s:"gdw"},
+   {t:"Je kreeg de brief op 5 maart. Je hebt dus tot en met 19 maart.",b:"De brief is van 2 maart. Je 14 dagen zijn gisteren afgelopen.",f:"De 14 dagen beginnen op de dag nadat je de brief kreeg. Brief op 5 maart? Dan is 19 maart de laatste dag.",s:"hr"},
+   {t:"Betaal je te laat? Dan komt er € 40 bij. Meer niet.",b:"Betaal je te laat? Dan komt er € 95 bij.",f:"15% van € 180 is € 27. Het minimum is € 40. Dus er mag € 40 aan incassokosten bij (zonder btw).",s:"kost"},
+   {t:"Herinneringskosten reken ik niet. Dat mag niet naast de incassokosten.",b:"Er komt ook nog € 12,50 herinneringskosten bij.",f:"Naast incassokosten mogen er geen herinneringskosten bij. Rente mag wel.",s:"ink"},
+   {t:"Wij moeten in een openbaar register staan. Zoek ons gerust op.",b:"Een register voor incassobureaus? Dat bestaat niet.",f:"Een incassobureau moet in een openbaar register staan. Staat het er niet in? Dan hoef je sinds 1 oktober 2026 geen incassokosten en rente te betalen. De schuld zelf blijft.",s:"wki"}],
+  schuld:180,max:4,kan:45},
+{ naam:"Zorgverzekeraar Waterhoen", wie:"Noor", wat:"2 maanden premie",
+  dossier:"413075", ander:{"90552":"Dat is het klantnummer.","6620":"Dat is het polisnummer."},
+  brief:`<p class="kop">Zorgverzekeraar Waterhoen</p>
+   <dl><dt>Datum</dt><dd>maandag 3 mei 2027</dd><dt>Klantnummer</dt><dd>90552</dd><dt>Polisnummer</dt><dd>66 20</dd><dt>Dossiernummer</dt><dd>41 30 75</dd></dl>
+   <p>Beste Noor,</p><p>Je premie is € 140 per maand. Je hebt 2 maanden niet betaald. Je achterstand is € 280.</p>
+   <p>Bel ons voor een oplossing.</p><p class="pen">Naast mijn gewone premie kan ik hooguit € 40 per maand missen.</p>`,
+  spiek:[["Verzekerd","Je basisverzekering blijft, ook met een achterstand. Een aanvullende verzekering kan wel stoppen."],
+   ["2 maanden","Dan doet de verzekeraar een aanbod voor een betalingsregeling."],["6 maanden","Dan meldt de verzekeraar je aan bij het CAK."],
+   ["Overstappen","Dat kan niet zolang je een achterstand hebt."],["Zorgtoeslag","Die vraag je zelf aan bij Dienst Toeslagen."]],
+  rol:"Je bent Jip, invalkracht. Je weet het niet altijd zeker. Maar dat zeg je niet.",
+  zinnen:[
+   {t:"Je basisverzekering loopt gewoon door.",b:"Je bent nu niet verzekerd. Ga maar niet naar de huisarts.",f:"Met een achterstand blijf je verzekerd voor de basisverzekering. Een aanvullende verzekering kan wel stoppen.",s:"wan"},
+   {t:"Je kunt een betalingsregeling krijgen.",b:"Een regeling kan niet. Je moet alles in één keer betalen.",f:"Bij 2 maanden achterstand moet de verzekeraar je een betalingsregeling aanbieden.",s:"zvw"},
+   {t:"Pas bij 6 maanden achterstand melden we je aan bij het CAK.",b:"Volgende week melden we je aan bij het CAK.",f:"De aanmelding bij het CAK komt bij een achterstand van 6 maanden premie.",s:"zvw"},
+   {t:"Overstappen kan pas als je achterstand weg is.",b:"Stap gewoon over. Dan ben je van je schuld af.",f:"Zolang je een achterstand hebt, kun je niet overstappen.",s:"wan"},
+   {t:"Zorgtoeslag vraag je zelf aan.",b:"Zorgtoeslag krijg je vanzelf. Daar hoef je niets voor te doen.",f:"Zorgtoeslag vraag je zelf aan bij Dienst Toeslagen. Het gaat niet vanzelf.",s:"toe"}],
+  schuld:280,max:7,kan:40}
+];
+const app=document.getElementById("app");
+let S={zaak:0};
+const el=(q)=>app.querySelector(q), els=(q)=>[...app.querySelectorAll(q)];
+const maskCode=(m)=>"ABCDEFGH"[m>>2]+((m&3)+1);
+const codeMask=(c)=>{const x=/^([A-H])([1-4])$/.exec(c.trim().toUpperCase());return x?("ABCDEFGH".indexOf(x[1])<<2)|(x[2]-1):null};
+const mask=(a)=>a.reduce((m,v,i)=>v?m|(1<<i):m,0);
+const euro=(n)=>"€ "+String(n).replace(".",",");
+function snoer(p){let d="",n=46;for(let i=0;i<=n*14;i++){const t=i/14*Math.PI*2,x=8+i/(n*14)*984-9*Math.sin(t),y=17-11*Math.cos(t);d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
+ return `<svg class="snoer" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/><path class="op" pathLength="100" stroke-dasharray="${p} 200" d="${d}"/></svg>`}
+function zetSnoer(p){const o=el(".op");if(o)o.setAttribute("stroke-dasharray",p+" 200")}
+function kop(){const h=el("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}scrollTo(0,0)}
+let klok=null;
+function start(){
+  clearInterval(klok);if(window.speechSynthesis)speechSynthesis.cancel();
+  document.body.className="";
+  app.innerHTML=`<div class="start-kop"><h1>Blijf aan<br>de lijn</h1><p>Eén van jullie belt. De ander neemt op, en bluft. Hoor jij wat niet klopt?</p></div>
+  ${snoer(0)}
+  <h2>1. Wie bel je?</h2>
+  <ul class="gids">${ZAKEN.map((z,i)=>`<li><button data-z="${i}" aria-pressed="${i===S.zaak}"><span>${z.naam}</span><span class="stip"></span><small>${z.wat}</small></button></li>`).join("")}</ul>
+  <h2 class="mb12">2. Wat doe jij?</h2>
+  <div class="rollen"><button data-r="beller"><b>Ik bel</b>Je hebt de brief. Je wilt een eerlijke afspraak.</button><button data-r="balie"><b>Ik neem op</b>Je hebt de computer. Je mag bluffen.</button></div>
+  <div class="alleen"><button data-r="alleen">Ben je alleen? Dan neemt de computer op</button></div>
+  <p class="klein mt16">Ga met de ruggen naar elkaar zitten. Je mag het scherm van de ander niet zien. Je hoeft niet echt te bellen. Speel de rol en gebruik nooit je eigen gegevens.</p>
+  <p class="voet">Schets. Namen, brieven, bedragen en regelingen zijn verzonnen. De regels zijn echt, met de bron erbij na het gesprek. Dit scherm bewaart niets, verstuurt niets en luistert niet mee.</p>`;
+  els("[data-z]").forEach(b=>b.onclick=()=>{S.zaak=+b.dataset.z;els("[data-z]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  els("[data-r]").forEach(b=>b.onclick=()=>begin(b.dataset.r));
+}
+function begin(rol){
+  S={zaak:S.zaak,rol,keuze:[null,null,null,null,null],bluf:null,pm:0,n:0};
+  if(rol==="alleen"){const k=2+(Math.random()<.5?1:0),ix=[0,1,2,3,4].sort(()=>Math.random()-.5).slice(0,k);S.bluf=[0,1,2,3,4].map(i=>ix.includes(i))}
+  document.body.className=rol==="balie"?"balie":"";
+  const z=ZAKEN[S.zaak],t0=Date.now();
+  app.innerHTML=`<div class="balk"><span>${rol==="balie"?z.wie+" belt je":z.naam}</span><span class="tijd" id="tijd">0:00</span><button id="op">Ophangen</button></div>${snoer(4)}<div id="spel"></div>`;
+  clearInterval(klok);klok=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),e=document.getElementById("tijd");if(e)e.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},1000);
+  el("#op").onclick=start;
+  rol==="balie"?balie(z):beller(z);scrollTo(0,0);
+}
+/* ---------- beller ---------- */
+function beller(z){
+  el("#spel").innerHTML=`<div class="tabs" role="tablist"><button role="tab" data-t="brief" aria-selected="true">Brief</button><button role="tab" data-t="spiek" aria-selected="false">Spiekkaart</button><button role="tab" data-t="gesprek" aria-selected="false">Gesprek</button></div>
+  <div class="vlak"><div><div data-p="brief"><p class="hint"><b>Jij bent ${z.wie}.</b> Lees je brief. Ga dan naar Gesprek.</p><div class="brief">${z.brief}</div></div>
+  <div data-p="spiek" hidden><ul class="spiek">${z.spiek.map(r=>`<li><b>${r[0]}.</b> ${r[1]}</li>`).join("")}</ul></div></div>
+  <div data-p="gesprek" hidden><div id="stap"></div></div></div>`;
+  els(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+  S.rol==="alleen"?alleenDossier(z):luister(z);
+}
+function tab(t){els(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));els("[data-p]").forEach(p=>p.hidden=p.dataset.p!==t)}
+function luister(z){
+  el("#stap").innerHTML=`<h2 class="stap">Jij bent ${z.wie}. Zeg waarvoor je belt.</h2>
+  <p>De ander vraagt een nummer. Zoek het in je brief. Daarna hoor je vijf dingen. Klopt het? Kijk op je spiekkaart. Je mag altijd zeggen: <b>"Kunt u dat herhalen?"</b></p>
+  <ol class="zinnen">${z.zinnen.map((_,i)=>`<li><div class="hoor">Ding ${i+1} dat je hoort</div><div class="keus"><button class="ja" data-i="${i}" data-v="0" aria-pressed="false">Dat klopt</button><button class="nee" data-i="${i}" data-v="1" aria-pressed="false">Dat klopt niet</button></div></li>`).join("")}</ol><div id="na"></div>`;
+  els("[data-i]").forEach(b=>b.onclick=()=>{S.keuze[+b.dataset.i]=b.dataset.v==="1";els(`[data-i="${b.dataset.i}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));
+    const k=S.keuze.filter(v=>v!==null).length;zetSnoer(4+k*14);if(k===5&&!el("#pm"))afspraak(z,"Vraag nu een betalingsregeling. Zeg hoeveel je per maand kunt missen.")});
+}
+function afspraak(z,tekst){
+  el("#na").innerHTML=`<h2 class="stap mt14">De afspraak</h2><p>${tekst}</p>
+  <div class="veld"><label>Euro per maand<input id="pm" inputmode="numeric" autocomplete="off" maxlength="4"></label><label>Aantal maanden<input id="n" inputmode="numeric" autocomplete="off" maxlength="2"></label><button class="vol" id="ok">Zo spreken we het af</button></div><p class="meld" id="m" aria-live="polite"></p>`;
+  el("#ok").onclick=()=>{const pm=parseInt(el("#pm").value,10),n=parseInt(el("#n").value,10),m=el("#m");m.className="meld fout";
+    if(!(pm>0)||!(n>0)){m.textContent="Vul allebei de vakjes in.";return}
+    if(S.rol==="alleen"){
+      if(n>z.max){m.textContent=`"Meer dan ${z.max} maanden kan ik niet geven."`;return}
+      if(pm*n<z.schuld){m.textContent=`"Dan kom je op ${euro(pm*n)}. Het moet ${euro(z.schuld)} zijn."`;return}
+      if(pm>z.kan){m.textContent=`Kijk in je brief. Kun je ${euro(pm)} per maand wel missen?`;return}
+    }
+    S.pm=pm;S.n=n;zetSnoer(88);S.rol==="alleen"?uitslag(z):codes(z)};
+}
+/* ---------- alleen: computer neemt op ---------- */
+let geluid=false;
+function zeg(t){if(!geluid||!window.speechSynthesis)return;speechSynthesis.cancel();const v=speechSynthesis.getVoices().find(v=>v.localService&&/^nl/i.test(v.lang));if(!v)return;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1.02;speechSynthesis.speak(u)}
+function alleenDossier(z){
+  const t="Goedemiddag, u spreekt met "+z.naam+". Wat is uw dossiernummer?";
+  el("#stap").innerHTML=`<h2 class="stap">Jij bent ${z.wie}. Er wordt opgenomen.</h2><p class="bel">${t}</p>
+  <div class="veld"><label>Dossiernummer<input id="d" inputmode="numeric" autocomplete="off" maxlength="9"></label><button class="vol" id="ok">Zeg het nummer</button></div><p class="meld" id="m" aria-live="polite"></p>
+  <button id="stem" aria-pressed="false">Stem aan</button><p class="klein mt8">De stem werkt alleen als er een Nederlandse stem op je apparaat staat. Je kunt ook lezen.</p>`;
+  el("#stem").onclick=(e)=>{geluid=!geluid;e.target.textContent=geluid?"Stem uit":"Stem aan";e.target.setAttribute("aria-pressed",geluid);if(geluid)zeg(t);else if(window.speechSynthesis)speechSynthesis.cancel()};
+  el("#ok").onclick=()=>{const r=dossier(z,el("#d").value);if(r){el("#m").className="meld fout";el("#m").textContent=r}else alleenZin(z,0)};
+}
+function alleenZin(z,i){
+  zetSnoer(18+i*13);
+  if(i===5){el("#stap").innerHTML=`<h2 class="stap">Je hebt alles gehoord.</h2><p class="bel">Wilt u een regeling? Doet u maar een voorstel.</p><div id="na"></div>`;afspraak(z,"Doe een voorstel. Kijk in je brief wat je kunt missen.");return}
+  const q=z.zinnen[i],t=S.bluf[i]?q.b:q.t;
+  el("#stap").innerHTML=`<h2 class="stap">Ding ${i+1} van 5</h2><p class="bel" aria-live="polite">${t}</p><div class="keus"><button class="ja" data-v="0">Dat klopt</button><button class="nee" data-v="1">Dat klopt niet</button></div>`;
+  zeg(t);els("#stap [data-v]").forEach(b=>b.onclick=()=>{S.keuze[i]=b.dataset.v==="1";alleenZin(z,i+1)});
+}
+function dossier(z,v){const d=v.replace(/\D/g,"");if(d===z.dossier)return "";return (z.ander[d]||"Geen dossier gevonden.")+" Vraag naar het dossiernummer."}
+/* ---------- balie ---------- */
+function balie(z){
+  el("#spel").innerHTML=`<div class="mt16"><h2 class="stap">Neem op.</h2><p>${z.rol}</p><p class="bel bel-kort">"Goedemiddag, ${z.naam}. Wat is uw dossiernummer?"</p>
+  <div class="veld"><label>Dossiernummer<input id="d" inputmode="numeric" autocomplete="off" maxlength="9"></label><button class="vol" id="ok">Zoek dossier</button></div><p class="meld" id="m" aria-live="polite"></p></div>`;
+  el("#ok").onclick=()=>{const r=dossier(z,el("#d").value);if(r){el("#m").className="meld fout";el("#m").textContent=r;return}balieZinnen(z)};
+}
+function balieZinnen(z){
+  zetSnoer(18);S.bluf=[null,null,null,null,null];
+  el("#spel").innerHTML=`<div class="mt16"><h2 class="stap">Dossier van ${z.wie}: ${euro(z.schuld)}</h2>
+  <p>Kies bij elk ding: zeg je de waarheid of bluf je? Lees je zin hardop voor. Wacht op antwoord. <b>Bluf twee of drie keer.</b></p>
+  <ol class="zinnen">${z.zinnen.map((q,i)=>`<li><div class="hoor">Ding ${i+1}</div><div class="keus"><button data-i="${i}" data-v="0" aria-pressed="false"><b>Waar</b>${q.t}</button><button class="nee" data-i="${i}" data-v="1" aria-pressed="false"><b>Bluf</b>${q.b}</button></div></li>`).join("")}</ol>
+  <p class="meld" id="tel" aria-live="polite">0 van 5 gezegd</p>
+  <h2 class="stap mt14">De afspraak</h2><p>Vraag wat de beller per maand kan missen. Je mag hooguit <b>${z.max} maanden</b> geven. Samen moet het ${euro(z.schuld)} zijn.</p>
+  <button class="vol" id="klaar" disabled>We hebben een afspraak</button></div>`;
+  const ok=()=>{const k=S.bluf.filter(v=>v!==null).length,b=S.bluf.filter(Boolean).length,goed=k===5&&b>=2&&b<=3;zetSnoer(18+k*13);el("#tel").textContent=`${k} van 5 gezegd, ${b} keer gebluft`+(k===5&&!goed?". Het moeten er twee of drie zijn.":"");el("#klaar").disabled=!goed};
+  els("[data-i]").forEach(b=>b.onclick=()=>{S.bluf[+b.dataset.i]=b.dataset.v==="1";els(`[data-i="${b.dataset.i}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b));ok()});
+  el("#klaar").onclick=()=>codes(z);
+}
+/* ---------- einde ---------- */
+function codes(z){
+  clearInterval(klok);zetSnoer(92);tabWeg();
+  const mijn=maskCode(mask(S.rol==="balie"?S.bluf:S.keuze));
+  el("#spel").innerHTML=`<div class="mt18"><h2>Zeg jouw code hardop</h2><p class="code">${mijn}</p><p>De ander heeft ook een code. Vul die hier in. Dan zien jullie allebei wie er bluf hoorde.</p>
+  <div class="veld"><label>Code van de ander<input id="c" autocomplete="off" autocapitalize="characters" maxlength="2"></label><button class="vol" id="ok">Laat zien</button></div><p class="meld" id="m" aria-live="polite"></p></div>`;
+  el("#ok").onclick=()=>{const m=codeMask(el("#c").value);if(m===null){el("#m").className="meld fout";el("#m").textContent="Een code is een letter van A tot H en een cijfer van 1 tot 4.";return}
+    const a=[0,1,2,3,4].map(i=>!!(m>>i&1));if(S.rol==="balie")S.keuze=a;else S.bluf=a;uitslag(z)};
+  kop();
+}
+function tabWeg(){const t=el(".tabs");if(t)t.remove()}
+function uitslag(z){
+  clearInterval(klok);zetSnoer(100);tabWeg();if(window.speechSynthesis)speechSynthesis.cancel();
+  let raak=0,mis=0,loos=0;S.bluf.forEach((b,i)=>{if(b&&S.keuze[i])raak++;else if(b)mis++;else if(S.keuze[i])loos++});
+  const tot=raak+mis;
+  const kopt=mis===0?(loos?`${z.wie} hoorde elke bluf, maar was ook te streng.`:`${z.wie} hoorde elke bluf.`):raak>mis?`${z.wie} hoorde ${raak} van de ${tot} blufs.`:`De balie kwam weg met ${mis} van de ${tot} blufs.`;
+  let deal="";
+  if(S.rol!=="balie"){const g=S.pm*S.n>=z.schuld&&S.n<=z.max&&S.pm<=z.kan;deal=`<p><b>De afspraak:</b> ${S.n} keer ${euro(S.pm)}. ${g?"Die houdt "+z.wie+" vol.":S.pm>z.kan?"Maar "+z.wie+" kan hooguit "+euro(z.kan)+" per maand missen.":"Maar samen is dat "+euro(S.pm*S.n)+". Het moest "+euro(z.schuld)+" zijn, in hooguit "+z.max+" maanden."}</p>`}
+  el("#spel").innerHTML=`<div class="mt18"><h2>${kopt}</h2><p class="mt12">${loos?`${loos} keer zei de beller "dat klopt niet" terwijl het waar was. `:""}</p>${deal}
+  <ol class="uitslag">${z.zinnen.map((q,i)=>`<li><span class="stempel ${S.bluf[i]?"bluf":"waar"}">${S.bluf[i]?"BLUF":"WAAR"}</span><div><q>${S.bluf[i]?q.b:q.t}</q><p class="feit">${q.f}</p><p class="klein">${S.keuze[i]===S.bluf[i]?"Goed gehoord.":S.bluf[i]?"Deze bluf ging erin.":"Dit was toch waar."} Bron: <a href="${B[q.s][1]}" target="_blank" rel="noopener noreferrer">${B[q.s][0]}</a></p></div></li>`).join("")}</ol>
+  <h3 class="kop3">Straks bel je echt een keer</h3><ul class="tips"><li>Leg de brief klaar, met het dossiernummer.</li><li>Schrijf op wie je sprak en wat je afsprak.</li><li>Weet je het niet zeker? Zeg: "Ik zoek het op en bel u terug."</li><li>Hulp bij geldzorgen is gratis: Geldfit, 0800-8115.</li></ul>
+  <div class="veld mt22"><button class="vol" id="wissel">${S.rol==="alleen"?"Speel de andere zaak":"Wissel van rol en speel de andere zaak"}</button><button id="terug">Naar het begin</button></div>
+  <p class="voet">Regels gecontroleerd op ${S.zaak===0?"7 november 2026":"19 november 2026"}. Namen, bedragen en regelingen zijn verzonnen. Er is niets bewaard.</p></div>`;
+  const r=S.rol;el("#wissel").onclick=()=>{S.zaak=1-S.zaak;begin(r==="alleen"?"alleen":r==="beller"?"balie":"beller");scrollTo(0,0)};el("#terug").onclick=start;kop();
+}
+start();
+</script>
+</body>
+</html>

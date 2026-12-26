@@ -58,4 +58,6 @@ Serveer de root van de repo (`python3 -m http.server 8766 --bind 127.0.0.1`), da
 - `node tools/structuur-proef/test/run-v11.mjs <map> [Q R T]`: de nieuwe delen van 1.1: Doe het nu met agendabestand en QR-code, stap 1 van het eindscherm, de eindsprint en het geluid.
 - `node tools/structuur-proef/test/run-missie.mjs <map>`: het eerste prototype van missie 1 (`missie/`, los van de les).
 
+- `python3 tools/structuur-proef/vergelijk_meting.py`: bij een herstel tijdens de pilot. Laat zien dat de checks, events, startcodes, codes en netwerkaanroepen gelijk zijn aan main (pilotafwijking 18). In de browser: `tests/e2e/specs/gok-kijk-doe-herstel.spec.mjs`.
+
 Alles wat naar buiten wil, wordt in de tests tegengehouden en geteld; `config.js` krijgt een nepadres, dus er gaat niets naar de echte server.

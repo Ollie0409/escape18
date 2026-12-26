@@ -1,0 +1,207 @@
+{
+  "feiten": [
+    {
+      "id": "eigen-risico",
+      "thema": "zorg",
+      "titel": "Verplicht eigen risico",
+      "zin": "Het verplicht eigen risico is € 400 per jaar.",
+      "waarde": 400,
+      "eenheid": "euro per jaar",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
+      "voor_wie": "Iedereen van 18 jaar of ouder met een basisverzekering. Niet voor de huisarts.",
+      "bron": {"naam": "Rijksoverheid, Eigen risico zorgverzekering", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering"},
+      "citaat": "Vanaf 2027 is dat € 400.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["verplichte? eigen risico(?: \\([^)]*\\))?(?: (?:voor|in|is|van|hiervan|in 2027|2027))* {euro}", "compulsory eigen risico(?: \\([^)]*\\))?{..}{euro}", "eigen risico is(?: het)? {euro}", "een eigen risico: {euro}", "vanaf 2027 (?:is het |is dat )?{euro}", "eigen risico{..}en {euro} vanaf 2027", "{euro}, h(?:aar|et|is) (?:verplicht|compulsory)", "na een eigen risico van {euro}"]},
+      "gebruikt": [
+        {"bestand": "18-check.html", "velden": ["regel 159", "regel 374"]},
+        {"bestand": "gereedschap/begrippen.html", "velden": ["regel 60"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan-mbo.json", "velden": ["check.A[4].options[2][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__verzekerd.json", "velden": ["check.A[2].prompt", "check.B[2].prompt", "rooms[2].rules.lines[1][1]", "rooms[2].teacherNote", "teacher.audience[1]", "teacher.faq[0].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__eerste-bijbaan-mbo.json", "velden": ["check.A[4].options[2][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__verzekerd.json", "velden": ["check.A[2].prompt", "check.B[2].prompt", "rooms[2].questions[0].explain", "rooms[2].rules.lines[1][1]", "rooms[2].teacherNote", "teacher.audience[1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/verzekerd-v11.json", "velden": ["check.A[2].prompt", "check.B[2].prompt", "rooms[2].questions[0].explain", "rooms[2].rules.lines[1][1]", "rooms[2].teacherNote", "teacher.audience[1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/verzekerd.json", "velden": ["check.A[2].prompt", "check.B[2].prompt", "rooms[3].rules.lines[1][1]", "rooms[3].teacherNote", "teacher.audience[1]"]},
+        {"bestand": "tools/terugblik-verzekerd.html", "velden": ["regel 18"]}
+      ],
+      "eerder": [
+        {"waarde": 385, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "Het verplichte eigen risico voor 2026 is € 385.", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering"}
+      ],
+      "letop": "Rijksoverheid.nl noemt in de eerste zin nog het bedrag van 2026."
+    },
+    {
+      "id": "eigen-risico-deel",
+      "thema": "zorg",
+      "titel": "Eigen risico in het jaar dat je 18 wordt",
+      "zin": "Word je dit jaar 18? Dan betaal je maar een deel van het eigen risico, vanaf de maand na je verjaardag.",
+      "waarde": "een deel",
+      "eenheid": "",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Wie in de loop van het jaar 18 wordt.",
+      "bron": {"naam": "Zorginstituut Nederland, Eigen risico", "url": "https://www.zorginstituutnederland.nl/verzekerde-zorg/e/eigen-risico-zvw"},
+      "citaat": "U betaalt dan niet het hele eigen risico, maar een deel ervan.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["(?P<w>een deel) van (?:de € 400|het eigen risico)", "(?P<w>een deel) ervan"]},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__verzekerd.json", "velden": ["rooms[2].teacherDetail", "teacher.faq[4].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/verzekerd-v11.json", "velden": ["rooms[2].teacherDetail", "teacher.faq[4].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/verzekerd.json", "velden": ["rooms[3].teacherDetail", "teacher.faq[4].a"]}
+      ]
+    },
+    {
+      "id": "zorgpremie-start",
+      "thema": "zorg",
+      "titel": "Vanaf wanneer betaal je zorgpremie?",
+      "zin": "Je betaalt zorgpremie vanaf de 1e maand na je 18e verjaardag.",
+      "waarde": "maand na je 18e verjaardag",
+      "eenheid": "",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen die 18 wordt.",
+      "bron": {"naam": "Rijksoverheid, Ben ik verplicht een zorgverzekering af te sluiten?", "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/zorgverzekering/vraag-en-antwoord/zorgverzekering/ben-ik-verplicht-een-zorgverzekering-af-te-sluiten"},
+      "citaat": "premie vanaf de 1 e maand nadat uw kind 18 jaar is geworden",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["(?P<w>maand (?:na|nadat) je 18e? (?:verjaardag|bent geworden|wordt))", "(?P<w>month after your 18th birthday)"], "ook_goed": ["maand nadat je 18 bent geworden", "maand nadat je 18 wordt", "month after your 18th birthday", "maand na je 18 bent geworden"]},
+      "gebruikt": [
+        {"bestand": "18-check.html", "velden": ["regel 158", "regel 357"]},
+        {"bestand": "docenten/leerdoelenkaart-zorgpremie-achterstand.html", "velden": ["regel 41"]},
+        {"bestand": "eerste-maand/index.html", "velden": ["regel 1100", "regel 1101", "regel 1102", "regel 1104", "regel 1105", "regel 1108"]},
+        {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1101", "regel 1102", "regel 1103", "regel 1105", "regel 1106", "regel 1109", "regel 1887"]},
+        {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1100", "regel 1101", "regel 1102", "regel 1104", "regel 1105", "regel 1108"]},
+        {"bestand": "leerlijn.html", "velden": ["regel 71"]},
+        {"bestand": "les/zorgpremie-achterstand.html", "velden": ["regel 63"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__verzekerd.json", "velden": ["teacher.faq[4].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__studiefinanciering-mbo.json", "velden": ["check.A[1].options[3][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__verzekerd.json", "velden": ["teacher.faq[4].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["check.A[1].options[3][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/verzekerd-v11.json", "velden": ["teacher.faq[4].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/verzekerd.json", "velden": ["teacher.faq[4].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/zorgpremie-achterstand.json", "velden": ["rooms[0].remember", "rooms[0].rules.lines[1][1]", "teacher.faq[0].a", "teacher.goal"]}
+      ],
+      "letop": "Zorgtoeslag kan vanaf dezelfde dag. Die vraag je zelf aan."
+    },
+    {
+      "id": "zorgverzekering-regelen",
+      "thema": "zorg",
+      "titel": "Zelf een zorgverzekering regelen",
+      "zin": "Regel je eigen zorgverzekering binnen 1 maand na je 18e verjaardag.",
+      "waarde": 1,
+      "eenheid": "maanden",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen die 18 wordt en in Nederland woont of werkt.",
+      "bron": {"naam": "Rijksoverheid, 18 jaar: check wat je moet regelen", "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij"},
+      "citaat": "Regel dit binnen een maand na je verjaardag.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["(?:zorgverzekering|regel dit){..}binnen {getal} maand na je (?:18e )?verjaardag", "within {getal} month (?:of|after) your (?:18th )?birthday"]},
+      "gebruikt": [
+        {"bestand": "18-check.html", "velden": ["regel 172", "regel 357"]}
+      ]
+    },
+    {
+      "id": "zorgtoeslag-hoogste",
+      "thema": "zorg",
+      "titel": "Zorgtoeslag: hoogste bedrag",
+      "zin": "De zorgtoeslag is in 2027 hoogstens € 140 per maand als je geen toeslagpartner hebt.",
+      "waarde": 140,
+      "eenheid": "euro per maand",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
+      "voor_wie": "Wie 18 of ouder is, met een inkomen tot € 30.500 per jaar. Bij een hoger inkomen is het minder.",
+      "bron": {"naam": "Dienst Toeslagen, Hoeveel zorgtoeslag krijg ik?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"},
+      "citaat": "€ 30.500 € 140",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["zorgtoeslag{..}tot {euro} per maand", "zorgtoeslag{..}(?:hoogstens|maximaal) {euro} per maand"]},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/maandbudget.json", "velden": ["rooms[0].teacherNote"]}
+      ],
+      "eerder": [
+        {"waarde": 129, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "€ 29.500 € 129", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"}
+      ]
+    },
+    {
+      "id": "zorgtoeslag-inkomen",
+      "thema": "zorg",
+      "titel": "Zorgtoeslag: hoogste inkomen",
+      "zin": "Zorgtoeslag kan tot een inkomen van € 43.017 per jaar als je geen toeslagpartner hebt.",
+      "waarde": 43017,
+      "eenheid": "euro per jaar",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
+      "voor_wie": "Wie 18 of ouder is en geen toeslagpartner heeft. Samen is de grens € 54.290.",
+      "bron": {"naam": "Dienst Toeslagen, Hoeveel mag ik verdienen voor zorgtoeslag?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag"},
+      "citaat": "als uw jaarinkomen niet boven de grens van € 43.017 uitkomt",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["zorgtoeslag boven {euro}"], "context": "zorgtoeslag|zorgkosten|care allowance"},
+      "gebruikt": [
+        {"bestand": "jaarwissel-2027/index.html", "velden": ["regel 218", "regel 280"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/toeslag-terugbetalen.json", "velden": ["teacher.care[4]", "teacher.faq[0].a"]}
+      ],
+      "eerder": [
+        {"waarde": 40857, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "In 2026 was dat € 40.857.", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag"}
+      ]
+    },
+    {
+      "id": "cak-premie",
+      "thema": "zorg",
+      "titel": "Premie via het CAK bij een betalingsachterstand",
+      "zin": "Betaal je je premie via het CAK? Dan is dat € 186,82 per maand in 2027.",
+      "waarde": 186.82,
+      "eenheid": "euro per maand",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
+      "voor_wie": "Wie 6 maanden of langer geen zorgpremie betaalde.",
+      "bron": {"naam": "CAK, Nieuw bedrag zorgpremie 2027", "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/nieuwsberichten/nieuw-bedrag-zorgpremie-2027/"},
+      "citaat": "stijgt per 1 januari 2027 naar € 186,82 per maand",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["premie van het CAK {euro} per maand"], "context": "CAK"},
+      "gebruikt": [
+        {"bestand": "jaarwissel-2027/index.html", "velden": ["regel 245", "regel 280"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/zorgpremie-achterstand.json", "velden": ["rooms[2].docs.loon.rows[1][2]", "rooms[2].questions[1].prompt", "rooms[2].teacherDetail", "teacher.audience[1]", "teacher.faq[4].a"]}
+      ],
+      "eerder": [
+        {"waarde": 172.7, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "In 2026 was de zorgpremie € 172,70 per maand.", "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/nieuwsberichten/nieuw-bedrag-zorgpremie-2027/"}
+      ],
+      "letop": "Dit is 110% van de gemiddelde premie. Het kabinet wil de verhoging van 10% afschaffen. Wanneer is nog niet bekend."
+    },
+    {
+      "id": "cak-achterstand",
+      "thema": "zorg",
+      "titel": "Wanneer kom je bij het CAK?",
+      "zin": "Heb je 6 maanden geen zorgpremie betaald? Dan meldt je verzekeraar je aan bij het CAK.",
+      "waarde": 6,
+      "eenheid": "maanden",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen met een basisverzekering.",
+      "bron": {"naam": "CAK, Regeling betalingsachterstand zorgpremie", "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/"},
+      "citaat": "betalingsachterstand op uw zorgpremie van 6 maanden of langer",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["CAK{..}(?:als je|bij een achterstand van) {getal} maanden", "na {getal} maanden{..}CAK", "{getal} maanden{..}aan bij het CAK"]},
+      "gebruikt": [
+        {"bestand": "blijf-aan-de-lijn/index.html", "velden": ["regel 161", "regel 167"]},
+        {"bestand": "docenten/leerdoelenkaart-zorgpremie-achterstand.html", "velden": ["regel 41"]},
+        {"bestand": "les/zorgpremie-achterstand.html", "velden": ["regel 63"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/zorgpremie-achterstand.json", "velden": ["rooms[2].docs.brief6.plain", "rooms[2].remember", "teacher.goal"]}
+      ]
+    }
+  ]
+}
