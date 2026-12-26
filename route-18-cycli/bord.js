@@ -22,7 +22,7 @@
   const now = () => Date.now(), KEY = 'e18-bord-cycli-v12', MO = window.E18_MOTOR;
   const PH = ['setup'].concat(D.plan.map(p => p[0])), planAt = k => { const p = D.plan.find(x => x[0] === k); return p ? p[1] : 0; }, label = k => k === 'setup' ? 'Klaarzetten' : (D.plan.find(x => x[0] === k) || [, , k])[2];
   const B = n => D.brief[n - 1], numOf = k => Number((/\d$/.exec(k) || ['0'])[0]);
-  let S = { phase: 'setup', t0: 0, paused: false, pausedAt: 0, at: 0, mode: 'voorlees', snd: true, sub: 0, k: 0, slots: [null, null, null, null], hand: null, last: false, ronde: 0, handAt: 0, klapAt: 0, pairs: 0, won: false, bossEnd: 0, m4End: 0, misAt: {}, misOff: 0, deb: D.debrief.length, wisAt: 0, minuten: 45, lapSnd: false, skip: 0, kai: {}, pos: {}, klas: '', files: {}, vid: {}, draft: false };
+  let S = { phase: 'setup', t0: 0, paused: false, pausedAt: 0, at: 0, mode: 'voorlees', snd: true, sub: 0, k: 0, slots: [null, null, null, null], hand: null, last: false, ronde: 0, handAt: 0, klapAt: 0, pairs: 0, won: false, bossEnd: 0, m4End: 0, misAt: {}, misOff: 0, deb: D.debrief.length, wisAt: 0, minuten: 45, lapSnd: false, stem: true, skip: 0, kai: {}, pos: {}, klas: '', files: {}, vid: {}, draft: false };
   try { const x = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (x && x.v === 3 && PH.includes(x.s.phase)) S = Object.assign(S, x.s, { files: {}, draft: false }); } catch (e) { /* new lesson */ }
   if (S.mode === 'video' && !Object.keys(S.files).length && !D.brief.every(b => (S.vid[b.n] || {}).ok)) S.mode = 'voorlees'; // a reload: video only when the videos were there
   if (!KLAS) KLAS = okKlas(S.klas); else S.klas = KLAS;
@@ -65,13 +65,13 @@
   const TIMED = ['startcheck', 'eindcheck', 'eindbaas', 'eindscherm', 'nabespreken', 'strook', 'laatzien']; // these keep their clock when the teacher goes back and forth
   function go(k, how) {
     if (k === 'intro' && S.phase === 'setup' && !KLAS) { S.klasFout = true; render(); const e = $('klasin'); if (e) { e.focus(); e.setAttribute('aria-invalid', 'true'); e.setAttribute('aria-describedby', 'klasfout'); } return; } // no QR code, no start codes: the laptops could not play
-    const v = $('bv'); if (v) { try { v.pause(); } catch (e) { /* no video */ } }
+    const v = $('bv'); if (v) { try { v.pause(); } catch (e) { /* no video */ } } if (VO.aan || VO.deel >= 0) voStop(); /* a clip that is only loaded stays ready */ if (k === 'startcheck' || /^mis[123]$/.test(k)) voKlaarzetten('brief' + (k === 'startcheck' ? 1 : numOf(k) + 1));
     const from = S.phase, n0 = from.startsWith('mis') ? numOf(from) : 0, back = PH.indexOf(k) < PH.indexOf(from); armed = 0;
     if (n0 && back && inPhase() < 20) delete S.misAt[n0]; // started by mistake and back within 20 seconds: next time the clock starts again
     if (k === 'intro' && !S.t0) S.t0 = now() - (45 - S.minuten) * 60000; if (k === 'intro') { S.slots = [null, null, null, null]; S.hand = null; S.last = false; S.won = false; S.ronde = 0; krPerf = null; S.bossEnd = 0; S.m4End = 0; S.misAt = {}; S.misOff = 0; S.deb = D.debrief.length; if (!back) { S.kai = {}; S.pos = {}; } }
     if (!n0) S.pos[from] = { sub: S.sub, k: S.k, at: S.at }; const was = S.pos[k]; // a wrong arrow is undone with the other arrow: the phase goes on where it was
     S.phase = k; S.at = now(); S.sub = 0; S.k = 0; if (was && k !== 'setup' && k !== 'intro') { S.sub = was.sub; S.k = was.k; if (TIMED.includes(k)) S.at = was.at; }
-    if (k === 'intro') { S.skip = 0; if (back) S.skip = inAt[IN.length - 1]; else introStart(); inKey = ''; }
+    if (k === 'intro') { S.skip = 0; stemOk = false; if (back) S.skip = inAt[IN.length - 1]; else introStart(); inKey = ''; }
     if (k.startsWith('mis')) { const n = numOf(k), t = S.misAt[n]; if (t) { S.at = t.at; S.misOff = t.off; } else { S.misOff = n === 4 && lateAt(k) >= LA.kort4Vanaf ? LA.kort4Sec : 0; S.misAt[n] = { at: S.at, off: S.misOff }; } if (n === 4) { S.m4End = S.at + (B(4).sec - S.misOff) * 1000; S.bossEnd = S.m4End + D.after.bossEndSec * 1000; } }
     if (k === 'nabespreken' && !was) S.deb = Math.max(1, debN()); if (k === 'laatzien' && !was) lz = { h: null, t: null };
     save(); render(); $('stage').focus({ preventScroll: true }); say(label(k));
@@ -97,17 +97,50 @@
   const licht = (el, sec) => { if (!el) return; const n = RM() ? 999 : Math.floor(sec * 2.5); el.querySelectorAll('i').forEach((e, i) => { e.className = i < n ? 'aan' : i === n ? 'nu' : ''; }); };
   const rol = (el, van, naar) => { if (!el) return; el.closest('.kai-geld').classList.toggle('min', naar < 0); if (RM() || van === naar) { el.textContent = euro(naar); return; } const t0 = performance.now(); (function f() { const p = Math.min(1, (performance.now() - t0) / 900); el.textContent = euro(van + (naar - van) * (1 - (1 - p) ** 3)); if (p < 1 && el.isConnected) requestAnimationFrame(f); })(); };
 
+  // ----- the voice (26 Dec 2026): one sound file for the opening and one per briefing (D.stem.clips, filled in by tools/structuur-proef/stem.py: the file and the start time
+  // of every line of stemscript.md). While a voice sounds, the sentences follow it by themselves; the board stops the sound where the class calls a bid or raises fingers
+  // and goes on after D.stem.bodSec and gokSec, or on space. No file, a file that does not load, a browser that wants no sound, or Stem: uit on Klaarzetten: the same
+  // sentences as silent text, and space is the next one, as before. -----
+  const ST = Object.assign({ bodSec: 5, gokSec: 10, clips: {} }, D.stem), VO = { au: null, naam: '', deel: -1, aan: false, vraag: 0, wacht: 0, weg: {} };
+  const stemNaam = k => k === 'intro' ? 'opening' : 'briefing-' + numOf(k), clip = k => S.stem !== false && !VO.weg[stemNaam(k)] && ST.clips[stemNaam(k)] || null, clipLen = (c, d) => (d + 1 < c.at.length ? c.at[d + 1] : c.dur) - c.at[d];
+  function voStop() { const a = VO.au; Object.assign(VO, { au: null, naam: '', deel: -1, aan: false, vraag: 0, wacht: 0 }); if (a) { try { a.pause(); } catch (e) { /* no sound */ } } }
+  function voKlaarzetten(k) { // loads the file, so that it starts at once
+    const c = clip(k), naam = stemNaam(k); if (!c || VO.naam === naam) return VO.au; voStop(); const a = new Audio(c.file); a.preload = 'auto'; a.muted = !S.snd; Object.assign(VO, { au: a, naam });
+    a.addEventListener('error', () => { VO.weg[naam] = true; if (VO.au !== a) return; if (stemOk) introZelf(); voStop(); hint(); });
+    a.addEventListener('playing', () => { if (VO.au !== a || VO.aan) return; VO.aan = true; VO.vraag = 0; if (S.phase === 'intro' && !stemOk) { stemOk = true; S.skip = a.currentTime - inPhase(); inKey = ''; } hint(); }); return a;
+  }
+  function voSpeel(k, deel, x = 0) { // line `deel` of this clip, x seconds in; a line that follows by itself needs no jump
+    const c = clip(k), a = c && voKlaarzetten(k); if (!a) return; const t = c.at[deel] + x; VO.deel = deel; VO.wacht = 0; if (Math.abs(a.currentTime - t) > .25) a.currentTime = t; if (!VO.aan) VO.vraag = performance.now(); const p = a.play(); if (p && p.catch) p.catch(() => { /* the 2.5 seconds of voLaat decide */ }); }
+  const voStil = () => { VO.deel = -1; if (VO.au) VO.au.pause(); };
+  const voLaat = () => { if (VO.aan || !VO.vraag || performance.now() - VO.vraag < 2500) return; VO.vraag = 0; voStil(); hint(); }; // no sound within 2.5 seconds: silent text; the next press of space tries again
+  // the line of the clip that belongs to step `sub` of briefing n: the two of the price tag, then every sentence; the step Vingers op has none (null)
+  const deelVan = (n, sub) => { const X = zinnen(n), i = sub - PR; return i < 0 ? sub : (X[i] || {}).mark === 'gok' ? null : sub - X.slice(0, i).filter(x => x.mark === 'gok').length; };
+  function voZin(n) { const k = 'brief' + n; if (!clip(k)) return; const d = deelVan(n, S.sub); if (d == null) { voStil(); VO.wacht = VO.aan ? now() : 0; return; } voSpeel(k, d); }
+  function voTick() {
+    const k = S.phase; voLaat(); if (!k.startsWith('brief') || S.mode === 'video' || S.paused || !VO.aan) return; const n = numOf(k), c = clip(k); if (!c) return;
+    if (VO.wacht) { hint(); return now() - VO.wacht >= (S.sub ? ST.gokSec : ST.bodSec) * 1000 ? voVerder(n) : undefined; }
+    if (VO.deel < 0 || !(VO.au.ended || VO.au.currentTime >= c.at[VO.deel] + clipLen(c, VO.deel) - .05)) return;
+    if (S.sub === 0) { voStil(); VO.wacht = now(); return hint(); } voVerder(n);
+  }
+  const voVerder = n => { if (S.sub >= zinN - 1) return go('mis' + n); S.sub++; save(); zin(n); };
+  const voOver = () => Math.max(0, Math.ceil((S.sub ? ST.gokSec : ST.bodSec) - (now() - VO.wacht) / 1000));
+
   // ----- K1, version 1.2: the opening "Kai is net 18" (kai in lesdata/cycli.json), 0:00 to 1:54, before the start check: no date and no rule of the lesson.
   // Four messages: read, fingers up, result. The teacher may type 1 or 2 (what most of the class chose); then Kai pays for a wrong choice. Without a key it
-  // runs just as well. One clock: the clock of the phase plus S.skip, or the voice file when there is one (kai.stem: the sound file and the start of each scene).
+  // runs just as well. One clock: the clock of the phase plus S.skip. With a voice, reading and the result last as long as its lines, and the sound sets the clock.
   const KAI = D.kai, IN = KAI.scenes, inLen = s => s.sec || s.lees + s.stem + s.uit, inAt = IN.reduce((a, s) => a.concat(a.at(-1) + inLen(s)), [0]), MSG = IN.filter(s => s.k === 'msg');
-  let AU = null, stemOk = false, inKey = '', geld = KAI.saldo;
-  const inFrom = k => stemOk ? KAI.stem.at[k] : inAt[k], introT = () => stemOk ? AU.currentTime : inPhase() + S.skip;
-  function introNu() { const t = introT() + .001; let k = 0; while (k < IN.length - 1 && t >= inFrom(k + 1)) k++; const s = IN[k], x = Math.max(0, t - inFrom(k));
-    return { k, s, x, f: s.k !== 'msg' ? 'in' : x < s.lees ? 'lees' : x < s.lees + s.stem ? 'stem' : 'uit', klaar: k === IN.length - 1 && x >= inLen(s) }; }
-  function introStart() { // called by the click on Start, which is also what a browser wants before it plays sound; no sound within 2.5 seconds: the own clock goes on
-    stemOk = false; const V = KAI.stem || {}; if (!V.file || V.at.length !== IN.length) return; AU = new Audio(V.file); let weg = false; const own = () => { if (weg) return; weg = true; try { AU.pause(); } catch (e) { /* no sound */ } };
-    AU.onerror = own; AU.onplaying = () => { if (!weg && !stemOk) { weg = stemOk = true; inKey = ''; } }; const p = AU.play(); if (p && p.catch) p.catch(own); setTimeout(own, 2500); }
+  let stemOk = false, inKey = '', geld = KAI.saldo;
+  const inDeel = IN.reduce((a, s) => a.concat(a.at(-1) + (s.k === 'msg' ? 2 : 1)), [0]); // the first line of every picture in the clip; a message has two: the message, and the result
+  const inMaat = k => { const s = IN[k], c = ST.clips.opening, d = inDeel[k]; if (!stemOk) return s; return s.k === 'msg' ? { lees: clipLen(c, d), stem: s.stem, uit: clipLen(c, d + 1) } : { sec: clipLen(c, d) }; };
+  const inFrom = k => { if (!stemOk) return inAt[k]; let t = 0; for (let j = 0; j < k; j++) t += inLen(inMaat(j)); return t; }, introT = () => inPhase() + S.skip;
+  function introNu() { const t = introT() + .001; let k = 0; while (k < IN.length - 1 && t >= inFrom(k + 1)) k++; const s = IN[k], m = inMaat(k), x = Math.max(0, t - inFrom(k));
+    return { k, s, m, x, f: s.k !== 'msg' ? 'in' : x < m.lees ? 'lees' : x < m.lees + m.stem ? 'stem' : 'uit', klaar: k === IN.length - 1 && x >= inLen(m) }; }
+  const introStart = () => voSpeel('intro', 0); // called by the click on Start, which is also what a browser wants before it plays sound; no sound within 2.5 seconds: the own clock goes on
+  function introZelf() { // the sound stopped: the same picture goes on with its own times
+    const { k, s, m, x, f } = introNu(); stemOk = false; S.skip = inAt[k] + (f === 'stem' ? s.lees + x - m.lees : f === 'uit' ? s.lees + s.stem + x - m.lees - m.stem : x) - inPhase(); inKey = ''; }
+  function introStem({ k, f, x, m }) { // the sound leads within a line; while the class raises fingers it waits and the clock leads
+    const d = f === 'stem' ? null : inDeel[k] + (f === 'uit' ? 1 : 0), x0 = f === 'uit' ? x - m.lees - m.stem : x; if (d == null) return VO.deel < 0 ? undefined : voStil();
+    if (VO.deel !== d) return voSpeel('intro', d, x0); S.skip += VO.au.currentTime - ST.clips.opening.at[d] - x0; }
   const kaiFout = s => S.kai[s.n] != null && S.kai[s.n] !== s.goed, kaiKost = s => S.kai[s.n] == null ? 0 : kaiFout(s) ? s.weg : s.betaal || 0;
   const kaiSaldo = (k, f) => KAI.saldo - IN.reduce((x, s, i) => x + (s.k === 'msg' && (i < k || i === k && f === 'uit') ? kaiKost(s) : 0), 0);
   const APP = { sms: '<path d="M5 7h22v15H14l-6 5v-5H5z"/>', chat: '<path d="M4 6h17v12h-9l-5 4v-4H4zM24 12h4v11h-3v4l-5-4h-7v-2"/>', brief: '<path d="M4 8h24v17H4zM4 9l12 9 12-9"/>' };
@@ -129,13 +162,14 @@
     return `<div class="kai-sc k-${s.k} f-${f}">${h}</div><div class="kai-onder"><p class="kai-zin" id="kzin">${woorden(zin)}</p>${s.k === 'kai' ? `<p class="kai-voet">${esc(KAI.voet)}</p>` : ''}</div>`;
   }
   function introTick() {
-    const e = $('kai'); if (!e) return; const N = introNu(), { k, s, f, x } = N; if (N.klaar) return go('login'); const key = k + f;
+    const e = $('kai'); if (!e) return; voLaat(); let N = introNu(); if (stemOk && !N.klaar) { introStem(N); N = introNu(); } const { k, s, f, x, m } = N; if (N.klaar) return go('login'); const key = k + f;
     if (key !== inKey) { const nieuw = inKey !== ''; inKey = key; S.sub = k; save(); e.innerHTML = introHtml(N); const fout = f === 'uit' && kaiFout(s), v = kaiSaldo(k, f), c = document.body.classList; c.toggle('rood', fout); c.toggle('goed', f === 'uit' && !fout || s.k === 'open');
       if (f === 'uit') { rol($('geld'), geld, v); (fout ? SFX.bonk : SFX.ding)(); if (fout && s.weg) SFX.klap(); } else if (nieuw) (f === 'stem' ? SFX.soft : f === 'lees' ? SFX.ping : SFX.whoosh)(); geld = v; say(e.querySelector('h1,.kai-bericht').textContent + '. ' + $('kzin').textContent); hint(); }
-    licht($('kzin'), f === 'stem' ? x - s.lees : f === 'uit' ? x - s.lees - s.stem : x); const b = $('tik'); if (b && f === 'stem') b.style.transform = `scaleX(${Math.max(0, 1 - (x - s.lees) / s.stem).toFixed(3)})`;
+    let z = f === 'stem' ? x - m.lees : f === 'uit' ? x - m.lees - m.stem : x; if (stemOk && f !== 'stem') { const n = y => String(y || '').split(/\s+/).filter(Boolean).length, voor = n(f === 'lees' ? s.tekst : f === 'uit' ? s.kop : s.groot), al = voor + n(f === 'lees' ? s.vraag : s.zin); z = (z / Math.max(1, (f === 'lees' ? m.lees : f === 'uit' ? m.uit : m.sec) - .5) * al - voor) / 2.5; } // the words light up with the voice
+    licht($('kzin'), z); const b = $('tik'); if (b && f === 'stem') b.style.transform = `scaleX(${Math.max(0, 1 - (x - m.lees) / m.stem).toFixed(3)})`;
   }
-  const introNaar = t => { if (stemOk) AU.currentTime = Math.max(0, t); else S.skip = t - inPhase(); save(); introTick(); };
-  function introSkip() { const { k, s, f } = introNu(), naar = f === 'lees' ? s.lees : f === 'stem' ? s.lees + s.stem : null; if (naar != null) return introNaar(inFrom(k) + naar); if (k === IN.length - 1) return go('login', 'key'); introNaar(inFrom(k + 1)); }
+  const introNaar = t => { S.skip = Math.max(0, t) - inPhase(); VO.deel = -1; save(); introTick(); };
+  function introSkip() { const { k, m, f } = introNu(), naar = f === 'lees' ? m.lees : f === 'stem' ? m.lees + m.stem : null; if (naar != null) return introNaar(inFrom(k) + naar); if (k === IN.length - 1) return go('login', 'key'); introNaar(inFrom(k + 1)); }
   function introTerug() { const { k, x } = introNu(); if (!k && x < 1.5) return step(-1); introNaar(inFrom(x < 1.5 ? k - 1 : k)); } // the start of this picture, or the one before
   function kaiKies(c) { // typed a moment too late, when the next message is already there: it still counts for the message before
     const { k, s, x, f } = introNu(), vorig = IN[k - 1], m = vorig && vorig.k === 'msg' && S.kai[vorig.n] == null && x < 3 && f !== 'stem' ? vorig : s.k === 'msg' ? s : null; if (!m) return;
@@ -149,9 +183,9 @@
   function playVideo() { const v = $('bv'); if (!v) return; const p = v.play(); if (p && p.catch) p.catch(() => { $('hint').textContent = 'Druk op spatie om de video te starten.'; }); }
   // Voorlezen (version 1.1): the picture of the videos plays per sentence (briefing.html, the stage of tools/structuur-proef/video). The teacher reads the
   // sentence under the picture and presses space for the next one. The guess stops the picture; space shows the answer.
-  // When the picture cannot load, the sentences of the script (bord-data.js) stand on the board without it, so the lesson never stops.
+  // When the picture cannot load, the sentences (bord-data.js, the same list) stand on the board without it, so the lesson never stops.
   const podium = () => { const f = $('podium'); try { return (f && f.contentWindow && f.contentWindow.E18_PODIUM) || null; } catch (e) { return null; } };
-  const zinnen = n => { const P = podium(); return P ? P.steps(n) : B(n).script.map(x => ({ say: x.say, mark: x.mark })); };
+  const zinnen = n => B(n).zinnen;
   // K2, version 1.2: each briefing starts with a price tag (prijs in lesdata/cycli.json): step 0 the question, the class calls a bid; step 1 the tag; then the
   // sentences (S.sub - PR). The picture loads behind it. The tags of the earlier cases hang on a rail: what was at stake today.
   const PR = 2, kaartje = (x, c) => `<b class="pr-kaart ${c || ''}">${esc(x)}</b>`;
@@ -164,9 +198,9 @@
   const SND = n => (({ klap: SFX.klap, stempel: SFX.klap, zwiep: SFX.whoosh, ping: SFX.ding, ding: SFX.ding, slot: SFX.unlock, bonk: SFX.bonk, tiktak: SFX.drum })[n] || SFX.soft)();
   function zin(n, first) { // show sentence S.sub of briefing n
     const P = podium(), X = zinnen(n), pr = $('prijs'), e = $('zin'), i = Math.min(S.sub - PR, X.length - 1), x = X[Math.max(0, i)]; zinN = X.length + PR; if (P && first) P.load(n); if (!e) return; document.body.classList.toggle('in-prijs', i < 0); hint();
-    if (i < 0) { pr.innerHTML = prijsHtml(n); e.textContent = ''; if (S.sub) SFX.klap(); return; } pr.textContent = '';
+    if (i < 0) { pr.innerHTML = prijsHtml(n); e.textContent = ''; if (S.sub) SFX.klap(); voZin(n); return; } pr.textContent = '';
     const m = x.mark === 'waarom' && /^(Koos je \d\?) (.*)$/.exec(x.say); if (m) e.innerHTML = `<b>${esc(m[1])}</b> ${esc(m[2])}`; else e.textContent = x.say; // K8: why the wrong guess looks right
-    e.classList.toggle('gok', x.mark === 'gok'); e.classList.toggle('waarom', !!m); if (P) P.play(i, SND);
+    e.classList.toggle('gok', x.mark === 'gok'); e.classList.toggle('waarom', !!m); if (P) P.play(i, SND); voZin(n);
   }
   let zinN = 99;
   function wirePodium(n) { let k = 0; const go = () => { if (S.phase !== 'brief' + n || !$('podium')) return; if (podium() || ++k > 30) { if (S.sub >= PR) zin(n, true); else { const P = podium(); if (P) P.load(n); zinN = zinnen(n).length + PR; } } else setTimeout(go, 100); }; if (S.sub < PR) zin(n); go(); }
@@ -326,6 +360,9 @@
   function lastBlow() { S.last = true; S.won = rest() === 0; S.sub = 4; save(); krTick(true); bam(); SFX.klap(); if (S.won) setTimeout(SFX.fanfare, 250); }
   function setMin(d) { const n = Math.min(45, Math.max(35, S.minuten + d)); if (n === S.minuten) return; S.minuten = n; save(); render(); const e = document.querySelector(`[data-min="${d < 0 ? '-1' : '1'}"]`); if (e) e.focus(); }
   function setPairs(d) { const n = Math.min(20, Math.max(2, pairs() + d)); if (n === pairs()) return; S.pairs = n; save(); const id = d < 0 ? '-1' : '1'; render(); const e = document.querySelector(`[data-pairs="${id}"]`); if (e) e.focus(); }
+  // Klaarzetten: which sound files are really there
+  const stemKlaar = {}; const stemTekst = () => { const N = Object.keys(ST.clips), mis = N.filter(x => VO.weg[x]); return S.stem === false ? 'Het bord toont de zinnen. U leest voor en drukt op spatie.' : mis.length ? `Speelt niet: ${mis.join(', ')}. Daar leest u voor.` : `${N.filter(x => stemKlaar[x]).length} van de ${N.length} bestanden klaar. Het bord leest voor en gaat vanzelf verder.`; };
+  function stemProef() { if (S.stem === false) return; const zet = () => { const e = $('stemst'); if (e) e.textContent = stemTekst(); }; Object.entries(ST.clips).forEach(([n, c]) => { if (stemKlaar[n] || VO.weg[n]) return; const a = new Audio(); a.preload = 'metadata'; a.addEventListener('loadedmetadata', () => { stemKlaar[n] = true; zet(); }); a.addEventListener('error', () => { VO.weg[n] = true; zet(); }); a.src = c.file; }); }
   function setupHtml() {
     const vids = D.brief.map(b => { const v = S.vid[b.n] || {}; return `<li>Briefing ${b.n} · ${esc(b.title)}: <b class="${v.ok ? 'ok' : ''}" id="vs${b.n}">${v.ok ? 'video klaar' : v.err ? 'geen video: Voorlezen werkt zonder' : 'video zoeken...'}</b></li>`; }).join('');
     const allOk = D.brief.every(b => (S.vid[b.n] || {}).ok);
@@ -336,7 +373,8 @@
       <li><b>Tweetallen:</b> <span class="b-seg"><button type="button" class="b-btn" data-pairs="-1" aria-label="Eén tweetal minder">−</button> <b id="fpairs">${pairs()}</b> <button type="button" class="b-btn" data-pairs="1" aria-label="Eén tweetal meer">+</button></span> <span>Hoeveel laptops spelen mee?</span></li>
       <li><b>Tijd:</b> <span class="b-seg"><button type="button" class="b-btn" data-min="-1" aria-label="Eén minuut minder">−</button> <b id="fmin">${S.minuten}</b> <button type="button" class="b-btn" data-min="1" aria-label="Eén minuut meer">+</button></span> <span>minuten tot de bel. Begint u later? Zet hem lager: het bord haalt zelf in.</span></li>
       <li><b>Laptops:</b> <button type="button" class="b-btn" data-b="lapsnd" id="lapsnd" aria-pressed="${S.lapSnd}">Geluid op de laptops: ${S.lapSnd ? 'aan' : 'uit'}</button> <span>Klaarzetten kan nu al: ${esc(D.url)}${esc(linkQ())}</span></li>
-      <li><b>De briefings:</b> <span>het bord toont bewegend beeld met een zin eronder. U leest de zin voor en drukt op spatie.</span> <a href="voorleesscript.html" target="_blank" rel="noopener">Eerst doorlezen</a></li></ol>
+      ${Object.keys(ST.clips).length ? `<li><b>De stem:</b> <button type="button" class="b-btn" data-b="stem" id="stem" aria-pressed="${S.stem !== false}">Stem: ${S.stem !== false ? 'aan' : 'uit'}</button> <span id="stemst">${stemTekst()}</span></li>` : ''}
+      <li><b>De briefings:</b> <span>het bord toont bewegend beeld met een zin eronder. ${Object.keys(ST.clips).length ? 'Zonder stem leest u' : 'U leest'} de zin voor en drukt op spatie.</span> <a href="voorleesscript.html" target="_blank" rel="noopener">Eerst doorlezen</a></li></ol>
       <details class="b-vid"${any ? ' open' : ''}><summary>Video's in plaats van voorlezen (niet nodig)</summary><p><span class="b-seg" role="group" aria-label="Briefings"><button type="button" class="b-btn${S.mode === 'voorlees' ? ' on' : ''}" data-b="mode" data-v="voorlees" aria-pressed="${S.mode === 'voorlees'}">Voorlezen</button><button type="button" class="b-btn${S.mode === 'video' ? ' on' : ''}" data-b="mode" data-v="video" aria-pressed="${S.mode === 'video'}"${allOk ? '' : ' disabled'}>Video</button></span> Video kan pas als alle vier de video's er zijn.</p><ul>${vids}</ul><label class="b-file">Video's van deze computer of een USB-stick laden <input type="file" id="files" accept="video/mp4" multiple></label>${S.draft ? '<p class="b-warn" role="alert" id="draftwarn"><b>Conceptvideo geladen.</b> In beeld staat CONCEPT en er is nog geen stem. Alleen om te proberen, niet voor een klas.</p>' : ''}</details>
       <button type="button" class="b-btn big y" data-b="start" id="bstart">Start het bord (0:00)</button></section>`;
   }
@@ -344,7 +382,7 @@
     const k = S.phase, n = numOf(k); let h = '';
     if (k === 'setup') h = setupHtml();
     else if (k === 'intro') h = '<section class="b-kai" id="kai"></section>';
-    else if (k === 'login') h = `<section class="b-scene"><p class="b-kick">Inloggen</p><h1>Pak de laptop</h1><div class="b-login">${qrHtml()}<div>${KLAS ? big(KLAS, 'klascode') : ''}<p class="b-lead">${esc(D.url)}</p><p class="b-lead">Eén scherm per tweetal. Kies Kort of Gewoon. Links tikt, rechts vraagt: waarom?${S.lapSnd ? ' Geluid mag aan.' : ''}</p></div></div></section>`;
+    else if (k === 'login') h = `<section class="b-scene"><p class="b-kick">Inloggen</p><h1>Pak de laptop</h1><div class="b-login">${qrHtml()}<div>${KLAS ? big(KLAS, 'klascode') : ''}<p class="b-lead">${esc(D.url)}</p><p class="b-lead">Eén scherm per tweetal. Tik op Start. Links tikt, rechts vraagt: waarom?${S.lapSnd ? ' Geluid mag aan.' : ''}</p></div></div></section>`;
     else if (k === 'startcheck') h = timedHtml('Startcheck', 'Vier vragen en een extra vraag', 'Op je laptop. Je hoeft nog niets te weten. Geen hulp. Klaar? Kijk naar het bord.', 120);
     else if (k.startsWith('brief')) h = S.mode === 'video' ? (S.sub < PR ? `<section class="b-scene b-brief"><div class="b-prijs">${prijsHtml(n)}</div></section>` : videoHtml(n)) : readHtml(n);
     else if (k.startsWith('mis')) h = misHtml(n);
@@ -357,7 +395,7 @@
     else if (k === 'nabespreken') h = debriefHtml();
     else if (k === 'strook') h = '<section class="b-kai" id="vk"></section>'; else if (k === 'laatzien') h = '<section class="b-kai" id="lz"></section>';
     else h = `<section class="b-scene"><p class="b-kick">Einde</p><h1>Dank jullie wel!</h1>${S.won ? '<p class="b-lead">De Papierberg is weg. Dat deed de hele klas samen.</p>' : ''}<p class="b-lead">Laat je kaart thuis zien.</p></section>`;
-    $('stage').innerHTML = h; top(); hint(); hpShow(); if (k.startsWith('brief') && S.mode !== 'video') wirePodium(n); if (k.startsWith('brief') && S.mode === 'video' && S.sub >= PR) wireVideo(n); document.body.classList.toggle('in-prijs', k.startsWith('brief') && S.sub < PR); document.body.classList.toggle('in-brief', k.startsWith('brief')); if (k === 'setup') probe(); document.body.classList.toggle('in-kai', ['intro', 'klasronde', 'strook', 'laatzien'].includes(k)); document.body.classList.remove('rood', 'goed'); if (k === 'intro') { inKey = ''; introTick(); } if (k === 'klasronde') { krKey = ''; krTick(true); } if (k === 'strook') { vkKey = ''; vkTick(true); } if (k === 'laatzien') { lzKey = ''; lzTick(true); } if (k === 'eindbaas') { bbVol = -1; bbTekst = ''; lastSec = -1; bossTick(); }
+    $('stage').innerHTML = h; top(); hint(); hpShow(); if (k.startsWith('brief') && S.mode !== 'video') wirePodium(n); if (k.startsWith('brief') && S.mode === 'video' && S.sub >= PR) wireVideo(n); document.body.classList.toggle('in-prijs', k.startsWith('brief') && S.sub < PR); document.body.classList.toggle('in-brief', k.startsWith('brief')); if (k === 'setup') { probe(); stemProef(); } document.body.classList.toggle('in-kai', ['intro', 'klasronde', 'strook', 'laatzien'].includes(k)); document.body.classList.remove('rood', 'goed'); if (k === 'intro') { inKey = ''; introTick(); } if (k === 'klasronde') { krKey = ''; krTick(true); } if (k === 'strook') { vkKey = ''; vkTick(true); } if (k === 'laatzien') { lzKey = ''; lzTick(true); } if (k === 'eindbaas') { bbVol = -1; bbTekst = ''; lastSec = -1; bossTick(); }
     if (k === 'kast' || k.startsWith('reveal')) setTimeout(() => document.querySelectorAll('.b-lock.anim').forEach(l => l.classList.add('go')), RM() ? 0 : 400);
   }
   function top() {
@@ -374,9 +412,10 @@
     else if (k === 'intro') { const { s, f } = introNu(); x = f === 'lees' ? 'Laat de klas lezen.' : f === 'stem' ? 'Typ 1 of 2: wat kiest het grootste deel? Niets typen mag ook.' : f === 'uit' ? (S.kai[s.n] ? 'Lees de zin voor. Verkeerd getypt? Typ het andere cijfer.' : 'Lees de zin voor.') : s.k === 'open' ? 'Laptops open. Het bord gaat vanzelf verder.' : 'Lees de zin voor. Het bord loopt vanzelf.'; }
     else if (k === 'login') x = 'Een laptop per tweetal. Is iedereen binnen? Spatie: de startcheck.';
     else if (k === 'startcheck') x = 'Geef geen hulp. Is de klas klaar? Spatie: briefing 1.';
+    else if (k.startsWith('brief') && S.mode !== 'video' && VO.aan && !S.paused) x = VO.wacht ? (S.sub ? `Tweetallen tikken hun gok en steken vingers op. Het antwoord komt over ${voOver()} seconden. Spatie: meteen.` : `De klas roept een bod. Het kaartje komt over ${voOver()} seconden. Spatie: meteen.`) : 'De stem leest voor. Het bord gaat vanzelf verder. Spatie: de volgende zin.';
     else if (k.startsWith('brief') && S.sub < PR) x = S.sub ? 'Lees voor. Spatie: de briefing.' : 'Lees de vraag voor. De klas roept een bod. Spatie: het kaartje.';
     else if (k.startsWith('brief') && S.mode === 'video') x = (S.vid[numOf(k)] || {}).over ? 'De klas steekt vingers op. Spatie: het antwoord.' : 'Spatie: video starten of pauzeren. De video stopt vanzelf bij de gok.';
-    else if (k.startsWith('brief')) { const st = zinnen(numOf(k))[S.sub - PR]; x = !st ? 'Lees de zin voor.' : st.mark === 'gok' ? 'De klas steekt 1 of 2 vingers op. Spatie: het antwoord.' : st.mark === 'missie' ? 'Lees voor. Spatie: de missieklok start.' : `Lees de zin voor (${S.sub + 1 - PR} van ${zinN - PR}). Spatie: de volgende.`; }
+    else if (k.startsWith('brief')) { const st = zinnen(numOf(k))[S.sub - PR]; x = !st ? 'Lees de zin voor.' : st.mark === 'gok' ? 'Tweetallen tikken hun gok en steken 1 of 2 vingers op. Spatie: het antwoord.' : st.mark === 'missie' ? 'Lees voor. Spatie: de missieklok start.' : `Lees de zin voor (${S.sub + 1 - PR} van ${zinN - PR}). Spatie: de volgende.`; }
     else if (k === 'reveal3' && S.sub) x = S.sub === 1 ? 'De klas roept. Spatie: de drie tekens.' : 'Lees de laatste regel voor. Spatie: briefing 3.';
     else if (k.startsWith('reveal') && late() >= LA.telVanaf) x = wie + 'Sla het tellen over. Spatie: meteen verder.';
     else if (k.startsWith('reveal')) x = 'Tel de handen en typ het getal. Overslaan mag. Spatie: verder.';
@@ -445,12 +484,12 @@
     const se = $('stimer'); if (se) { se.textContent = mmss(stepLeft()); if (stepLeft() <= 0) go(naStap()); return; }
     const pt = $('ptimer'); if (pt) { const sec = k === 'startcheck' || k === 'eindcheck' ? 120 : 0, left = sec - el; pt.textContent = mmss(left); if (left <= 0 && lastSec !== -9) { lastSec = -9; SFX.gong(); if (k === 'eindcheck') go('eindbaas'); } else if (left > 0) lastSec = -1; }
   }
-  setInterval(tick, 250); setInterval(() => { if (S.phase === 'intro' && !S.paused) introTick(); else if (S.phase === 'klasronde') krTick(); }, 80);
+  setInterval(tick, 250); setInterval(() => { if (S.phase === 'intro' && !S.paused) introTick(); else if (S.phase === 'klasronde') krTick(); else voTick(); }, 80);
 
   // ----- input -----
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (!b) return;
     if (b.id === 'next') return S.phase === 'klasronde' ? krVerder(true) : step(1); if (b.id === 'prev') return S.phase === 'intro' ? introTerug() : S.phase === 'klasronde' ? krTerug() : step(-1);
-    if (b.id === 'snd') { S.snd = !S.snd; save(); top(); if (S.snd) SFX.ding(); return; }
+    if (b.id === 'snd') { S.snd = !S.snd; if (VO.au) VO.au.muted = !S.snd; save(); top(); if (S.snd) SFX.ding(); return; }
     if (b.id === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); return; }
     if (b.dataset.slot) { const i = slotI(); return setSlot((S.slots[i] == null ? Number(b.dataset.slot) < 0 ? pairs() + 1 : 0 : S.slots[i]) + Number(b.dataset.slot)); }
     if (b.dataset.boss) return setBoss((S.hand == null ? Number(b.dataset.boss) < 0 ? pairs() + 1 : 0 : S.hand) + Number(b.dataset.boss)); if (b.dataset.lz) return lzZetGetal('h', (lz.h == null ? Number(b.dataset.lz) < 0 ? lzTot() + 1 : 0 : lz.h) + Number(b.dataset.lz)); if (b.dataset.lt) return lzZetGetal('t', lzTot() + Number(b.dataset.lt)); if (b.dataset.pairs) return setPairs(Number(b.dataset.pairs)); if (b.dataset.min) return setMin(Number(b.dataset.min));
@@ -458,6 +497,7 @@
     const a = b.dataset.b;
     if (a === 'test') { S.snd = true; save(); top(); SFX.fanfare(); setTimeout(SFX.gong, 1200); b.textContent = 'Nog een keer'; }
     else if (a === 'mode' || a === 'voorlees') { const m = a === 'voorlees' ? 'voorlees' : b.dataset.v; if (m === 'video' && !D.brief.every(x => (S.vid[x.n] || {}).ok)) return; S.mode = m; S.sub = 0; save(); render(); }
+    else if (a === 'stem') { S.stem = S.stem === false; save(); render(); const e = $('stem'); if (e) e.focus(); }
     else if (a === 'lapsnd') { S.lapSnd = !S.lapSnd; save(); render(); const e = $('lapsnd'); if (e) e.focus(); }
     else if (a === 'stopmis' && S.phase.startsWith('mis')) step(1);
     else if (a === 'start') go('intro', 'key');
@@ -480,12 +520,13 @@
     if (e.repeat && /^( |Spacebar|Enter|Arrow|Page)/.test(e.key)) return e.preventDefault(); // a key that is held down is one press
     if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'PageDown' || e.key === 'Enter' && e.target === $('stage')) { e.preventDefault(); next(); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); if (stopMis()) step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-    else if (e.key === 'm' || e.key === 'M') { S.snd = !S.snd; save(); top(); } else if (e.key === 'f' || e.key === 'F') $('full').click();
-    else if (e.key === 'p' || e.key === 'P') { if (!S.t0 || S.phase === 'klasronde' && S.sub === 1) return; /* the round on the laptops cannot pause */ if (S.paused) { const d = now() - S.pausedAt, n = S.phase.startsWith('mis') ? numOf(S.phase) : 0; S.at += d; S.handAt += d; S.klapAt += d; if (n && S.misAt[n]) S.misAt[n].at += d; S.paused = false; /* the laptops do not pause: S.m4End and S.bossEnd stay */ } else { S.paused = true; S.pausedAt = now(); } save(); top(); }
+    else if (e.key === 'm' || e.key === 'M') { S.snd = !S.snd; if (VO.au) VO.au.muted = !S.snd; save(); top(); } else if (e.key === 'f' || e.key === 'F') $('full').click();
+    else if (e.key === 'p' || e.key === 'P') { if (!S.t0 || S.phase === 'klasronde' && S.sub === 1) return; /* the round on the laptops cannot pause */ if (S.paused) { const d = now() - S.pausedAt, n = S.phase.startsWith('mis') ? numOf(S.phase) : 0; S.at += d; S.handAt += d; S.klapAt += d; if (n && S.misAt[n]) S.misAt[n].at += d; S.paused = false; if (VO.wacht) VO.wacht += d; if (VO.au && VO.deel >= 0) VO.au.play().catch(() => {}); /* the laptops do not pause: S.m4End and S.bossEnd stay */ } else { S.paused = true; S.pausedAt = now(); if (VO.au) VO.au.pause(); } save(); top(); }
   });
-  window.E18_BORD_STATE = () => JSON.parse(JSON.stringify(Object.assign({}, S, { files: Object.keys(S.files), clock: clock(), inPhase: inPhase(), klas: KLAS, late: late(), rest: rest(), kr: krStand(krSec() == null ? -9 : krSec()), doeAll: S.phase === 'strook' ? doeAll() : 0, debN: S.t0 ? debN(clock()) : 0, code: S.phase.startsWith('mis') ? codeNow(numOf(S.phase)) : null })));
+  window.E18_BORD_STATE = () => JSON.parse(JSON.stringify(Object.assign({}, S, { files: Object.keys(S.files), clock: clock(), inPhase: inPhase(), klas: KLAS, late: late(), stemNu: { naam: VO.naam, deel: VO.deel, aan: VO.aan, wacht: !!VO.wacht, t: VO.au ? VO.au.currentTime : null }, rest: rest(), kr: krStand(krSec() == null ? -9 : krSec()), doeAll: S.phase === 'strook' ? doeAll() : 0, debN: S.t0 ? debN(clock()) : 0, code: S.phase.startsWith('mis') ? codeNow(numOf(S.phase)) : null })));
   window.E18_RONDE = { stand: krStand, sec: krSec, V: KRV, N: KRN }; // tests only: the class round of this screen
   window.E18_BORD_INTRO = () => { const { k, f } = introNu(); return { k, f, t: introT(), stem: stemOk }; }; // tests only
+  if (S.phase === 'intro' && ST.clips.opening) S.skip = inAt[S.sub] - inPhase(); // a reload in the opening: this picture from its start, without the sound (a browser wants a press first)
   window.E18_BORD_CODE = (seed, n, slot) => cyCode(seed, n, slot); // tests only: the same codes as the lesson page // tests only; nothing is sent
   render();
 })();

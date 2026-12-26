@@ -14,10 +14,10 @@ export const words = s => String(s || '').split(/\s+/).filter(w => /[A-Za-zÀ-ÿ
 export const PERSONAS = {
   // Since 20 Dec 2026 the personas of the grade (rubric-grade-route18-cycli.md: 220 and 105 words a minute, 4 and 8 s per decision, the same slips).
   sterk: { name: 'sterk tweetal, Chromebook', viewport: { width: 1366, height: 768 }, wpm: 220, think: 4, turbo: true, peek: [],
-    fout: { 'm2-kaartjes': ['k2'] }, check: { start: 2, end: 4 }, kast: 1, boss: { wrong: 7 } },
+    fout: { 'm2-kaartjes': ['k2'] }, gok: ['gz', 'gz', 'gg', 'gz'], check: { start: 2, end: 4 }, kast: 1, boss: { wrong: 7 } },
   zwak: { name: 'traag, zwak lezend tweetal, telefoon', viewport: { width: 360, height: 740 }, isMobile: true, wpm: 105, think: 8, turbo: false, lees: 'kort', peek: ['m1-route', 'm2-kaartjes'],
     fout: { 'm1-veeg': ['i3'], 'm1-route': 1, 'm2-kaartjes': ['k2', 'k3'], 'm2-fenna': 1, 'm3-lijst': 1, 'm4-balie': ['i2'], 'm4-wensen': ['i2'], rc2: 1 },
-    check: { start: 1, end: 2 }, kast: 2, boss: { wrong: 3 } }
+    gok: ['gg', 'fz', 'fz', 'gg'], check: { start: 1, end: 2 }, kast: 2, boss: { wrong: 3 } }
 };
 
 // A pair in between (since the second round of 23 Dec 2026): not one of the four of the rubric, only to see what a change of the plan does to a common pair
@@ -49,7 +49,12 @@ export async function startCode(page, i, slot = 0, kb = false) {
 export async function finishMission(page, i, P, C, shot = async () => {}) {
   await tap(page, '#cynext');
 }
-// The start of the lesson: Kort or Gewoon (version 1.2). The two buttons start.
+// Gok eerst (26 Dec 2026): the pair reads the question on Kijk naar het bord, picks 1 or 2 and then Zeker or Gok. P.gok[i]: g or f (right or wrong), then z or g (sure or a
+// guess). `dicht`: the moment the board shows the answer; a pair that is not there before it does not guess in this model. Returns the moment of the tap, or null.
+export async function playGok(page, i, P, C, dicht) {
+  const G = (await page.evaluate(i => window.E18_CYCLI.missions[i].guess, i)), k = (P.gok || [])[i]; if (!k || !(await page.locator('[data-cy="gok-a"]').count())) return null;
+  const sec = read(P, words(await txt(page, '#cygok'))) + P.think * 1.5; if (C.now() + sec > dicht) return null; await C.adv(sec - P.think / 2, `gok ${i + 1}`); await tap(page, `[data-cy="gok-a"][data-v="${k[0] === 'g' ? G.right : 1 - G.right}"]`); await C.adv(P.think / 2, 'zeker of gok'); await tap(page, `[data-cy="gok-z"][data-v="${k[1]}"]`); return C.now(); }
+// The start of the lesson: Kort or Gewoon (version 1.2). Both buttons start (the big one is the level of the letter).
 export const startLes = (page, P = {}) => tap(page, `[data-lees="${P.lees || 'gewoon'}"]`);
 // One mission, from "Start missie" to the open or half-open lock (and the Turbo when there is time). Returns a summary.
 export async function playMission(page, i, P, C, opts = {}) {
@@ -174,7 +179,7 @@ export async function playBoss(page, L, P, C, shot = async () => {}) {
   for (let step = 0; step < 240; step++) {
     const kind = await page.evaluate(() => { const e = document.querySelector('[data-boss]'); return e ? e.dataset.boss : document.querySelector('.bx-hud') ? 'hud' : 'none'; });
     if (kind === 'end' && P.turbo && (rondes += 1) < 3 && await page.locator('#bossagain').count()) { await C.adv(read(P, 30), 'eindbaas: nog een ronde'); if (await page.locator('#bossagain').count()) { await tap(page, '#bossagain'); continue; } }
-    if (kind === 'end' || kind === 'skip' || kind === 'none') { await shot('eindbaas-einde'); if (await page.locator('#bossdone').count()) { await C.adv(read(P, 40), 'eindbaas uitslag'); await tap(page, '#bossdone'); } return { items: af, begonnen: n, kind }; }
+    if (kind === 'end' || kind === 'skip' || kind === 'none') { await shot('eindbaas-einde'); if (await page.locator('#bossdone').count()) { await C.adv(read(P, 40), 'eindbaas uitslag'); if (await page.locator('#bossdone').count()) await tap(page, '#bossdone'); /* else the class round took over */ } return { items: af, begonnen: n, kind }; }
     if (kind === 'pause') { await tap(page, '#bossresume'); continue; }
     if (kind === 'mail-review') { await C.adv(read(P, 30), 'nepmail uitleg'); await tap(page, '#bossmailnext'); continue; }
     n++; const wrong = P.boss.wrong && n % P.boss.wrong === 0; if (n === 2) await shot('eindbaas-vraag');

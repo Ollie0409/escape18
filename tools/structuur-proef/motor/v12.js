@@ -6,13 +6,21 @@
   const cyDeck = St => St.kind === 'lijn' ? St.rows.map(([id, x]) => ({ id, who: '', main: x, good: St.correct[id], why: St.why[id] })) : St.cards || [];
   const cyBak = St => St.kind === 'veeg' ? [St.left, St.right] : St.buckets || [];
   const cyEen = (St, s) => St.kind === 'veeg' || St.kind === 'kies' || (St.kind === 'lijn' && !!s.km); // one card at a time
-  function cyKeuze() { // the two buttons start the lesson; Enter in the field of the class code asks for a choice first (the hidden first button)
-    const b = (k, X, x) => `<button type="submit" class="cy-kz${S.lees === k ? ' on' : ''}" data-lees="${k}" id="cy${k}"><b>${esc(X[0])}</b><span>${esc(X[1])}${x}</span></button>`;
-    return `<div class="cy-keuze" role="group" aria-labelledby="cykeuzeh"><button type="submit" class="sr" tabindex="-1" aria-hidden="true" data-lees=""></button><h2 class="h3" id="cykeuzeh" tabindex="-1">${esc(KZ.vraag)}</h2>
-      <div class="cy-kz2">${b('kort', KZ.kort, `<span class="cy-zegt">, ${esc(KZ.kort[2])}</span>`)}${b('gewoon', KZ.gewoon, '')}</div><p class="note">${esc(KZ.zin)}</p>${S.leesErr ? `<p class="err" role="alert" id="cykeuzeerr">${esc(KZ.fout)}</p>` : ''}</div>`;
+  // ----- the letter of this device (26 Dec 2026): a opens the lesson in Kort, b in Gewoon, nothing else is different. Drawn once by chance and kept in this tab, so a
+  // reload keeps it and nothing stays behind when the tab closes; a pair keeps the letter it started with (run().letter, also in a new tab within the hour). It is the last part of the version of every pupil event (plog: ...-81aa899-a), no new
+  // field. ?letter=a or ?letter=b sets it (a teacher or a test); then it is not drawn and not kept. Read by tools/structuur-proef/vergelijk_letters.py. -----
+  const CY_LETTER = (() => {
+    if (!CY || cySolo) return ''; const ok = x => x === 'a' || x === 'b', f = String(params.get('letter') || '').toLowerCase(); if (ok(f)) return f;
+    const v = ss.get('letter'); if (ok(v)) return v;
+    const u = new Uint8Array(1); crypto.getRandomValues(u); const n = u[0] & 1 ? 'b' : 'a'; ss.set('letter', n); return n;
+  })();
+  const cyLetter = () => (S.run && S.run.letter) || CY_LETTER, cyStand = () => CY_LETTER === 'a' ? 'kort' : 'gewoon';
+  function cyKeuze() { // Start opens the level of the letter; the small button under it starts in the other one. Enter in the field of the class code is Start.
+    const k = cyStand(), o = k === 'kort' ? 'gewoon' : 'kort', w = x => `${esc(KZ[x][1])}${KZ[x][2] ? `<span class="cy-zegt">, ${esc(KZ[x][2])}</span>` : ''}`;
+    return `<div class="cy-keuze"><button type="submit" class="cy-kz" data-lees="${k}" id="cy${k}"><b>${esc(KZ.start)}</b><span>${esc(KZ[k][0])}: ${w(k)}</span></button>
+      <p class="cy-kzo"><button type="submit" class="btn ghost" data-lees="${o}" id="cy${o}"><span>${esc(KZ.of)} <b>${esc(KZ[o][0])}</b>: ${w(o)}</span></button></p><p class="note">${esc(KZ.zin)}</p></div>`;
   }
-  document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-form="start"]'); if (!f || !CY) return; const v = (e.submitter && e.submitter.dataset.lees) || S.lees || '';
-    if (v) { S.lees = v; S.leesErr = false; return; } e.preventDefault(); e.stopPropagation(); const k = f.querySelector('#klas'); if (k) S.klasTyped = k.value; S.leesErr = true; render('#cykeuzeh', true); }, true);
+  document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-form="start"]'); if (f && CY) S.lees = (e.submitter && e.submitter.dataset.lees) || cyStand(); }, true);
   const cyKop = (St, K) => `<h2 class="cy-h2" id="cyq" tabindex="-1" data-w>${esc(K ? K.titel : St.title)}</h2>${K ? `<p class="cy-doe1" data-w>${esc(K.doe)}</p>` : St.lead ? `<p class="cy-lead">${esc(St.lead)}</p>` : ''}`;
   // A card in Kort: a diploma and a goal with an arrow, or one short line per sentence. The whole sentence is there for the voice and for a screen reader.
   function cyKortKaart(K, card) {
@@ -102,10 +110,36 @@
     return `${cyExKop(c, CYS.genK)}${w.last && w.last.ok ? fb : ''}<h2 class="cy-h2 cy-genq" id="cyq" tabindex="-1">${esc(it.q)}</h2>${genOpts(w, 'data-cy')}
       ${w.hold ? fb : ''}<div class="row">${w.hold ? `<button type="button" class="btn esc-go" data-cy="gen-next" id="cygennext">${esc(CYS.next)}</button>` : ''}<button type="button" class="btn ghost" data-cy="gen-stop" id="cygenstop">${esc(EX.stop)}</button></div>${it.kort ? '' : `<p class="note">${esc(GEN.note)}</p>`}`;
   }
+  // ----- Gok eerst per pair (cycli.gok, 26 Dec 2026): the question of the board stands on Kijk naar het bord. The pair picks 1 or 2, then Zeker or Gok, and then the guess
+  // stays. The start code comes after the answer on the board, so the result shows on the first screen of the mission: seconds more or less for the boss. Being
+  // sure pays from a chance of 5 in 8; together it never costs more than `bodem`. Nothing is sent: in `answer` a guess would count as an answer to a puzzle. -----
+  const GK = (CY && XC.gok) || null, cyGok = i => ((S.run && S.run.gok) || [])[i] || null, cyGokSom = r => ((r && r.gok) || []).reduce((x, g) => x + ((g && g.s) || 0), 0);
+  function cyGokHtml(i) {
+    const c = run().cy, Q = cyM().guess, g = cyGok(i); if (!GK || !Q || !c) return '';
+    if (g) return `<p class="cy-gokt" id="cygok" tabindex="-1">${esc(GK.ligt)} <b>${g.a + 1}, ${esc(Q.a[g.a])}</b> (${esc((g.z === 'z' ? GK.zeker : GK.gokt)[0].toLowerCase())}). <small>${esc(GK.straks)}</small></p>`;
+    return `<div class="cy-gok" id="cygok" role="group" aria-labelledby="cygokq"><p id="cygokq" tabindex="-1"><b>${esc(GK.kop)}</b> ${esc(cyKort() ? Q.kort : Q.q)}</p>
+      <div class="cy-gok2">${Q.a.map((x, j) => `<button type="button" class="cy-opt" data-cy="gok-a" data-v="${j}" aria-pressed="${c.ga === j}"><b class="cy-gn">${j + 1}</b> ${esc(x)}</button>`).join('')}</div>
+      <div class="cy-gok2 zg">${[['z', GK.zeker], ['g', GK.gokt]].map(([z, [b, x]]) => `<button type="button" class="btn esc-go${z === 'g' ? ' v13-gok' : ''}" data-cy="gok-z" data-v="${z}"${c.ga == null ? ' disabled' : ''}>${esc(b)} <small>${esc(x)}<span class="sr"> ${esc(GK.voet)}</span></small></button>`).join('')}</div></div>`;
+  }
+  function cyGokTik(a, v) {
+    const r = run(), c = r.cy; if (!GK || c.ph !== 'watch' || cyGok(r.ri)) return;
+    if (a === 'gok-a') { c.ga = Number(v) ? 1 : 0; return render(`[data-cy="gok-a"][data-v="${c.ga}"]`, true); }
+    if (c.ga == null) return; (r.gok = r.gok || [])[r.ri] = { a: c.ga, z: v === 'z' ? 'z' : 'g' }; cyTone(990, .06); render('#cygok', true); cyLive(GK.straks);
+  }
+  function cyGokUit() { // the mission starts (cyBegin): the board gave the answer
+    const r = run(), g = cyGok(r.ri); if (!GK || !g || g.s != null) return;
+    g.ok = g.a === cyM().guess.right; g.s = g.ok ? (g.z === 'z' ? GK.goed : GK.gok) : g.z === 'z' ? -Math.max(0, Math.min(GK.fout, GK.bodem + cyGokSom(r))) || 0 : 0; r.cy.gz = true;
+  }
+  function cyGokRegel(c) { // on the first screen of the mission, until the first answer
+    const g = c.gz && cyGok(run().ri); if (!g) return ''; const s = c.ph === 'step' && !c.rc && c.k === (c.short ? cyM().shortStep || 0 : 0) ? cyS(cyStep().id) : null;
+    if (!(c.ph === 'recall' && !c.rc) && !(s && !s.i && !s.tries && !s.redo && !s.done)) return '';
+    return `<p class="cy-gokuit ${g.ok ? 'ok' : 'no'}" id="cygokuit" role="status">${g.s ? `<b class="cy-gs">${g.s > 0 ? '+' : '−'}${Math.abs(g.s)} s</b> ` : ''}${esc(GK.uit[(g.z === 'z' ? 'z' : 'g') + (g.ok ? 'g' : 'f')])}</p>`;
+  }
   // ----- taps of this block (the others are in cycli.js) -----
   document.addEventListener('click', e => {
     if (!CY || !S.run || (S.view !== 'brief' && S.view !== 'mis')) return; const b = e.target.closest && e.target.closest('[data-cy]'), c = run().cy; if (!b || b.disabled || !c) return; const a = b.dataset.cy, v = b.dataset.v;
     if (a === 'lees') { const r = run(); r.lees = cyKort() ? 'gewoon' : 'kort'; S.lees = r.lees; Object.entries(c.st || {}).forEach(([id, s]) => { if ('km' in s && !s.done && !s.tries && !Object.keys(s.first).length && !Object.keys((s.line || {}).put || {}).length) s.km = cyKort(); }); return render('#cylees', true); }
+    if (S.view === 'brief' && (a === 'gok-a' || a === 'gok-z')) return cyGokTik(a, v);
     if (S.view !== 'mis') return;
     if (a === 'zeg') return cyStem.say(cyZegTekst());
     if (a === 'kijk') return cyPeek(true, true);
@@ -210,5 +244,5 @@
   // On the phone there is no class code, no pair and no log-in: this page makes a run of its own that never sends (klas GEEN) and that a reload finds back in this tab. -----
   function cySoloGo(back) { if (back && back.run && back.run.solo) return endRestore(back); S.klas = ''; S.resume = null; S.phase = 'end'; S.run = Object.assign(freshRun(), { klas: 'GEEN', solo: true, krKlaar: true, v13end: 3 }); S.view = 'win'; render('#v13endh'); }
   const cySoloView = r => `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st3 cy-solo">${cyDoeView(r)}</section>`;
-  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), ronde: () => S.run && S.run.kr ? Object.assign({ klaar: !!S.run.krKlaar }, S.run.kr, krTel(KRN)) : null, wacht: () => S.run && S.run.wg ? S.run.wg.it.a : null, planAt: k => cyPlanAt(k), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
+  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), letter: () => cyLetter(), gok: () => S.run && { nu: cyGok(S.run.ri), alle: JSON.parse(JSON.stringify(S.run.gok || [])), som: cyGokSom(S.run) }, stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), ronde: () => S.run && S.run.kr ? Object.assign({ klaar: !!S.run.krKlaar }, S.run.kr, krTel(KRN)) : null, wacht: () => S.run && S.run.wg ? S.run.wg.it.a : null, planAt: k => cyPlanAt(k), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
   // ===== Route 18 cycli v1.2 end =====

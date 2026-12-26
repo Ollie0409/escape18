@@ -26,7 +26,7 @@ START_OPNIEUW = """  // Pilotafwijking 21: the server keeps pupil events until 6
 """
 HAKEN = [
     ('<meta http-equiv="Content-Security-Policy"', '<meta name="robots" content="noindex, nofollow">\n<meta http-equiv="Content-Security-Policy"'),
-    ('<title>@@E18_TITLE@@ · Escape 18</title>', '<title>@@E18_TITLE@@ · Gok, kijk, doe · Escape 18</title>'),
+    ('<title>@@E18_TITLE@@ · Escape 18</title>', '<title>Gok, kijk, doe · @@E18_TITLE@@ · Escape 18</title>'),
     ("const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro', 'call'];", "const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro', 'call', 'brief', 'mis']; // cycli: brief and mis;"),
     ("const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'call'];", "const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'call', 'brief', 'mis'];"),
     ("+ (RAW.v13 ? '/v13' + (RAW.v13.build || '') : '');", "+ (RAW.v13 ? '/v13' + (RAW.v13.build || '') : '') + (RAW.cycli ? '/' + RAW.lessonVersion : '');"),
@@ -81,7 +81,7 @@ HAKEN = [
     ("<p class=\"err\" id=\"klaserr\" role=\"alert\">${t('klasErr')}</p>` : ''}`;", "<p class=\"err\" id=\"klaserr\" role=\"alert\">${t('klasErr')}</p>` : ''}${CY && S.klasAsk && !S.klasErr ? `<p class=\"err cy-twice\" id=\"klastwice\" role=\"alert\" tabindex=\"-1\">${esc(CYS.klasTwice(S.klasAsk))}</p>` : ''}`;"),
     # version 1.2, K4: Kort or Gewoon on the start screen (two buttons that start), and a start time of the boss that really counts every star and every extra (motor/v12.js)
     ("${klas}${consent}<div class=\"row\"><button class=\"btn esc-go big\" type=\"submit\">${t('start')}</button></div></form>", "${klas}${CY ? cyKeuze() : ''}${consent}${CY ? '' : `<div class=\"row\"><button class=\"btn esc-go big\" type=\"submit\">${t('start')}</button></div>`}</form>"),
-    ("(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0))); };", "(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0) + (CY && r ? r.cyX || 0 : 0))); };"),
+    ("(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0))); };", "(B.baseSec || 60) + (B.perStarSec || 5) * (p || 0) + (CY && r ? (r.cyX || 0) + cyGokSom(r) : 0))); };"),
     ("Math.min(BS.cap, bossSec('maxStartSec', 120) - d * (BS.i || 0)))", "Math.min(BS.cap, (CY ? BS.cap : bossSec('maxStartSec', 120)) - d * (BS.i || 0)))"),
     # version 1.2, K8: the line after a wrong answer in the boss belongs to the wrong answer that was chosen (motor/v12.js)
     ("if (ok) BS.helped++; else BS.fixes.push(it.fix);", "const fx = ok ? '' : CY ? cyBaasFix(it) : it.fix; if (ok) BS.helped++; else BS.fixes.push(fx);"),
@@ -100,7 +100,9 @@ HAKEN = [
     ("<span aria-hidden=\"true\">${i + 1}</span> ${esc(x)}</li>`).join('')}</ol>`;\n    const nav", "<span aria-hidden=\"true\">${i + 1}</span> ${CY && i + 1 !== st ? `<span class=\"sr\">${esc(x)}</span>` : esc(x)}</li>`).join('')}</ol>`;\n    const nav"),
     ("</div><small class=\"note\">1 = ${lo}, 5 = ${hi}</small></fieldset>`;\n    const wish = `<fieldset class=\"wish\"><legend>${t('wishQ')} <small>${t('wishOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${wishList()", "</div>${CY ? `<small class=\"note cy-scale\"><span>${lo}</span><span>${hi}</span></small>` : `<small class=\"note\">1 = ${lo}, 5 = ${hi}</small>`}</fieldset>`;\n    const wish = `<fieldset class=\"wish\"><legend>${t('wishQ')} <small>${t('wishOpt')}</small></legend><div class=\"wish-opts\" role=\"group\">${wishList()"),
     # version 1.1: how long the start check took (a slow pair starts with the short form of a mission), and the price of a wrong answer in the sprint (motor/v11.js)
-    ("    plog('start', { variant: L.variant || 'basis', lang });", "    plog('start', { variant: L.variant || 'basis', lang }); if (CY && S.run) { S.run.checkAt = now(); S.run.lees = S.lees || 'gewoon'; }"),
+    ("    plog('start', { variant: L.variant || 'basis', lang });", "    plog('start', { variant: L.variant || 'basis', lang }); if (CY && S.run) { S.run.checkAt = now(); S.run.lees = S.lees || 'gewoon'; S.run.letter = CY_LETTER; }"),
+    # 26 Dec 2026: the letter of this device is the last part of the version in every pupil event (motor/v12.js); no new field
+    ("LOG.send({ type, product: PRODUCT, version: B.version, cls: S.run.klas,", "LOG.send({ type, product: PRODUCT, version: B.version + (CY && cyLetter() ? '-' + cyLetter() : ''), cls: S.run.klas,"),
     ("BS.streak = 0; BS.wrong++; bossTime(", "if (CY) cyLose(); BS.streak = 0; BS.wrong++; bossTime("),
     ("BS.res = { k: ok ? 'ok' : 'no', p, w,", "BS.res = { k: ok ? 'ok' : 'no', lost: CY && !ok ? BS.lost || 0 : 0, p, w,"),
     ("t('bxResNear', R.p) : '−' + R.w + ' s'}</b>", "t('bxResNear', R.p) : '−' + R.w + ' s' + (R.lost ? ', −' + R.lost + ' punten' : '')}</b>"),

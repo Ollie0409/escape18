@@ -139,7 +139,7 @@ test('the same play sends the same events from 1.3b before and after these repai
   for (const which of ['old', 'new']) {
     old = which === 'old'; out[which] = []; mock.backend = newBackend();
     for (const [i, who] of ['goed', 'fout', 'zwak'].entries()) {
-      const t = await teacherStart(page, S), p = await context.newPage(); await p.addInitScript(SEED, i); await p.goto(t.link); versions.add(await p.evaluate(() => window.E18_BUILD.version));
+      const t = await teacherStart(page, S), p = await context.newPage(); await p.addInitScript(SEED, i); await p.goto(t.link + '&letter=b'); /* a letter from the link, so no chance is used for it and the session and the form of the check stay those of the old page */ versions.add(await p.evaluate(() => window.E18_BUILD.version));
       await speel(p, await lessonData(p), who); await waitQueueEmpty(p); await p.close();
       out[which].push(mock.backend.events().filter(e => e.cls === t.code && e.type !== 'reuse').map(strip)); await page.locator('[data-act="t-new"]').first().click();
     }

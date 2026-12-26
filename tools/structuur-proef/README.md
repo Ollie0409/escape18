@@ -13,9 +13,9 @@ Een andere lesstructuur voor Route 18: per zaak eerst een klasbriefing van ongev
 | `route-18-cycli/docent-a4.pdf` (en `.html`) | De docent-A4: klaarzetten in minder dan 10 minuten (met "geluid via het bord werkt"), minuut voor minuut, toetsen, als het anders loopt, de twee stellingen en twee als reserve |
 | `route-18-cycli/voorleesscript.html` (en `.pdf`) | Het script van de vier briefings om voor te lezen (zonder geluid of video) |
 
-Minuutplan van 1.2 (`cycli.plan` in de lesdata, `route-18-cycli/bord-data.js`): Kai is net 18 0:00, inloggen 2:00, startcheck 4:00, briefing 1 6:00, missie 1 7:32, briefing 2 11:15, missie 2 12:59, nepmail 16:49, briefing 3 17:22, missie 3 18:50, briefing 4 21:53, missie 4 23:13, archiefkast 25:58, eindcheck 27:57, eindbaas 29:57, klasronde 33:30, feedback 35:15, nabespreken (twee stellingen) 36:00, Van Kai naar jou 38:30, Laat zien 43:30, einde 45:00. Vanaf de archiefkast loopt het bord vanzelf, behalve de start van de klasronde en de stellingen.
+Minuutplan van 1.2 (`cycli.plan` in de lesdata, `route-18-cycli/bord-data.js`): Kai is net 18 0:00, inloggen 2:00, startcheck 4:00, briefing 1 6:00, missie 1 7:32, briefing 2 11:15, missie 2 12:48, nepmail 16:38, briefing 3 17:11, missie 3 18:43, briefing 4 21:46, missie 4 23:13, archiefkast 25:58, eindcheck 27:57, eindbaas 29:57, klasronde 33:30, feedback 35:15, nabespreken (twee stellingen) 36:00, Van Kai naar jou 38:30, Laat zien 43:30, einde 45:00. Vanaf de archiefkast loopt het bord vanzelf, behalve de start van de klasronde en de stellingen.
 
-Nieuwe blokken in `lesdata/cycli.json` voor het bord: `plan` (alle tijden), `kai` (opening), `prijs` (prijskaartje per zaak), `klasronde` (ook voor de laptop), `bordbaas` (het bord tijdens de eindbaas), `vankai` en `laatzien`. Een stem bij de opening: zet het geluidsbestand in `route-18-cycli/` en vul `kai.stem.file` en `kai.stem.at` (starttijd van de 9 beelden); zonder bestand loopt de eigen klok.
+Nieuwe blokken in `lesdata/cycli.json` voor het bord: `plan` (alle tijden), `kai` (opening), `prijs` (prijskaartje per zaak), `klasronde` (ook voor de laptop), `bordbaas` (het bord tijdens de eindbaas), `vankai` en `laatzien`. Voor de stem: zie Stem op het bord, hieronder.
 
 ## Bronnen en bouw
 
@@ -43,6 +43,24 @@ cd tools/structuur-proef/video && python3 bouw.py zaak2          # video (concep
 
 Het bord toont per zin bewegend beeld (`briefing.html`, gemaakt door `maak_bord.py`) met de zin eronder; de docent leest voor. `voorleesscript.html` is de reserve op papier. De les werkt zonder video. Video's staan niet in de repo. Video kan pas als alle vier de definitieve video's met stem er zijn (`assets/video/lessen/route-18-cycli/briefing-zaakN-stem.mp4`). Een concept zonder stem verschijnt alleen als een docent het zelf laadt.
 
+## Stem op het bord (26 december 2026)
+
+Vijf bestanden: de opening en vier briefings. `stemscript.md` is de exacte tekst per bestand, met de namen en hoe u opneemt. Zonder bestand toont het bord dezelfde zinnen als stille tekst.
+
+```
+python3 tools/structuur-proef/stem.py meet <map met opnames>     # mp3 naar route-18-cycli/stem/, begintijd per zin naar lesdata/stem.json
+python3 tools/structuur-proef/maak_bord.py                       # tijden naar bord-data.js
+python3 tools/structuur-proef/maak_a4.py && node tools/structuur-proef/test/a4-pdf.mjs   # de A4 zegt dan: de stem leest voor
+python3 tools/structuur-proef/stem.py controle                   # lengte (60 tot 75 seconden), tekst, minuutplan
+```
+
+Verandert een zin na de opname, dan gaat dat bestand niet mee en leest de docent dat deel voor. `stem.py weg` haalt alle tijden weg. `cycli.plan.briefSec` houdt de tijden op de A4 vast, met of zonder stem.
+
+## Letter en gok (26 december 2026)
+
+- Letter a opent in Kort, b in Gewoon (`motor/v12.js`, `CY_LETTER`). In de link: `?letter=a` of `?letter=b`. In de events: het laatste stuk van de versie. Vergelijken: `python3 tools/structuur-proef/vergelijk_letters.py events.csv`.
+- De gok per tweetal: `cycli.gok` in de lesdata, `cyGok...` in `motor/v12.js`. Er wordt niets verstuurd.
+
 ## Basis en merge
 
 `basis/` houdt een vaste kopie van de motor en de lesdata van v1.3 (`BRON.md`, `BRON.txt`). Een merge van deze branch voegt alleen `route-18-cycli/`, `tools/structuur-proef/`, de twee bronbestanden van deze les, de sleutel `route-18-cycli` in `pages.json` en afwijking 13 in `docs/pilot-afwijkingen.md` toe. `route-18/` (1.2) en zijn bronnen blijven byte voor byte gelijk aan main: `controle.py` stap 6 controleert dat tegen `origin/main`.
@@ -57,6 +75,10 @@ Serveer de root van de repo (`python3 -m http.server 8766 --bind 127.0.0.1`), da
 - `node tools/structuur-proef/test/run-klasronde.mjs <map>`: een bord en zeven laptops zonder verbinding: staat overal hetzelfde bericht?
 - `node tools/structuur-proef/test/run-v11.mjs <map> [Q R T]`: de nieuwe delen van 1.1: Doe het nu met agendabestand en QR-code, stap 1 van het eindscherm, de eindsprint en het geluid.
 - `node tools/structuur-proef/test/run-missie.mjs <map>`: het eerste prototype van missie 1 (`missie/`, los van de les).
+
+- `node tools/structuur-proef/test/run-gok.mjs <map> [LETTER GOK EIND CODES]`: de letter, de gok per tweetal, de letter op het eindscherm, en de vier startcodes van het docentscherm als het bord dood is.
+- `python3 tools/structuur-proef/test/maak_proefstem.py /tmp/snel 0.3`, hetzelfde met `/tmp/echt 1`, dan `node tools/structuur-proef/test/run-stem.mjs <map> /tmp/snel /tmp/echt`: het klasbord met verzonnen opnames (piepjes in het ritme van spraak), op de echte klok.
+- `python3 tools/structuur-proef/test/letters_proef.py`: `vergelijk_letters.py` op verzonnen events, en `tools/e18_analyse.py` met en zonder letter.
 
 - `python3 tools/structuur-proef/vergelijk_meting.py`: bij een herstel tijdens de pilot. Laat zien dat de checks, events, startcodes, codes en netwerkaanroepen gelijk zijn aan main (pilotafwijking 18). In de browser: `tests/e2e/specs/gok-kijk-doe-herstel.spec.mjs`.
 

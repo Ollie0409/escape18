@@ -7,7 +7,7 @@
 //   plan is the one that the board itself plays then (bordplan.mjs): it catches up, and the pairs type the codes of that board.
 import fs from 'node:fs';
 import { bordPlan } from './bordplan.mjs';
-import { PERSONAS, makeClock, playMission, playBoss, playCheck, playRonde, startLes, state, words, tap, finishMission, OVERLAP, txt } from './speler.mjs';
+import { PERSONAS, makeClock, playMission, playBoss, playCheck, playRonde, playGok, startLes, state, words, tap, finishMission, OVERLAP, txt } from './speler.mjs';
 const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
 const OUT = process.argv[2] || '/tmp/les-run'; fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
@@ -45,10 +45,10 @@ for (const key of (ONLY.length ? ONLY : ['sterk', 'zwak'])) {
   await shot('startcheck'); const f0 = await playCheck(page, L, P.check.start, P, C, 'start'); T.startcheckKlaar = C.now(); T.vormStart = f0;
   T.m = [];
   for (let i = 0; i < 4; i++) {
-    if (i === 0) await shot('kijk-naar-het-bord');
+    if (i === 0) await shot('kijk-naar-het-bord'); const dicht = plan.m[i].brief + L.cycli.prijs.bodSec + L.cycli.prijs.uitSec + BD.brief[i].pauseAt + L.cycli.plan.gokSec; await C.until(plan.m[i].brief, 'briefing'); const gok = await playGok(page, i, P, C, dicht); // on the board: the answer comes at `dicht`
     await C.until(plan.m[i].start - P.think, `briefing ${i + 1}`);
     let r; try { r = await playMission(page, i, P, C, { shot: async x => shot(x), slot: (k, t) => Math.max(0, Math.floor((t - plan.m[k].start + (k === 3 ? OFF : 0)) / 15)) }); } catch (e) { await shot('FOUT'); console.log('FOUT', e.message.split('\n')[0], JSON.stringify(await state(page)).slice(0, 1500)); throw e; }
-    r.klaar = r.timeUp ? null : r.end; T.m.push(r);
+    r.klaar = r.timeUp ? null : r.end; r.gok = gok; r.dicht = dicht; T.m.push(r); T.gok = await page.evaluate(() => window.E18_CYCLI12.gok().som);
     const s = await state(page); if (!r.timeUp) await shot(`m${i + 1}-${s.cy && s.cy.ph === 'open' ? 'klaar' : s.cy.ph}`);
     if (i < 3 || r.lock !== 'open') await C.until(plan.m[i].end + 1, `wacht op het bord (missie ${i + 1})`); // after mission 4 a pair with an open lock goes to the cabinet at once await shot(`m${i + 1}-tijd`);
     await finishMission(page, i, P, C, async x => shot(x));
@@ -99,7 +99,7 @@ const rows = [];
 for (const [k, R] of Object.entries(results)) {
   const T = R.T; rows.push(`\n${R.persona}: rang ${R.rank || '-'}, fouten in de console ${R.errors.length}, zijwaarts scrollen ${R.overflow ? 'JA' : 'nee'}`);
   rows.push(`  startcheck klaar ${mm(T.startcheckKlaar)} (plan klaar uiterlijk 6:00)`);
-  T.m.forEach((m, i) => rows.push(`  missie ${i + 1}: start ${mm(plan.m[i].start)}, klaar ${m.timeUp ? 'nee, tijd op (slot half open)' : mm(m.klaar)}, bordklok tot ${mm(plan.m[i].end)}; ${m.short ? 'kort; ' : ''}terugkijken ${m.peeks}; turbo ${m.turbo ? 'ja' : 'nee'}; spoedzaken ${m.spoed || 0}; slot ${m.lock}`));
+  T.m.forEach((m, i) => rows.push(`  missie ${i + 1}: start ${mm(plan.m[i].start)}, klaar ${m.timeUp ? 'nee, tijd op (slot half open)' : mm(m.klaar)}, bordklok tot ${mm(plan.m[i].end)}; ${m.short ? 'kort; ' : ''}terugkijken ${m.peeks}; turbo ${m.turbo ? 'ja' : 'nee'}; spoedzaken ${m.spoed || 0}; slot ${m.lock}; gok ${m.gok == null ? 'niet op tijd' : mm(m.gok)} (antwoord op het bord ${mm(m.dicht)})`)); rows.push(`  gokken samen ${T.gok >= 0 ? '+' : ''}${T.gok} seconden voor de eindbaas`);
   rows.push(`  kast ${T.kast != null ? 'open ' + mm(T.kast) : 'niet open, Tijd! ' + mm(T.tijd)} (afkap laptop ${mm(T.cutAt)}; bord ${mm(plan.kast)} tot ${mm(plan.eindcheck)}) · eindcheck ${mm(T.eindcheck)} tot ${mm(T.eindcheckKlaar)} (bord vanaf ${mm(plan.eindcheck)})`);
   rows.push(`  eindbaas klaar ${mm(T.bossKlaar)} (${T.boss.items} vragen; plan ${mm(plan.eindbaas)} tot ${mm(plan.eindscherm)}; geholpen ${T.punten}) · gered € ${T.gered.euro} en ${T.gered.jaar} jaar`); rows.push(`  klasronde ${mm(plan.klasronde)}: ${T.ronde.op} van de 5 berichten op tijd beantwoord, bij NU op het scherm ${T.ronde.klaar ? 'ja' : 'NEE'} · feedback vanaf ${mm(T.stap1)}, verstuurd ${mm(T.eindscherm)} (${Math.round(plan.nabespreken - T.eindscherm)} s voor nabespreken ${mm(plan.nabespreken)}) · eigen stap vanaf ${mm(plan.strook)}: leerling 1 klaar ${mm(T.doe[0])}, na wisselen leerling 2 klaar ${mm(T.doe[1])} (Laat zien ${mm(plan.laatzien)}, einde ${mm(plan.einde)})`);
 }

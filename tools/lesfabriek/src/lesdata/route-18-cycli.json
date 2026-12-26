@@ -1884,7 +1884,7 @@
     "from": 2,
     "to": 4,
     "title": "Inloggen",
-    "text": "Tweetallen scannen de QR-code op het bord (de klascode staat er dan al in) of openen de link en tikken de klascode in. Links tikt, rechts is de checker en vraagt: waarom? Ze wisselen per zaak. Elk tweetal kiest Kort (weinig tekst, met voorlezen als het apparaat een Nederlandse stem heeft) of Gewoon: die knop start de les. De vragen van de startcheck zijn hetzelfde, en wisselen kan altijd."
+    "text": "Tweetallen scannen de QR-code op het bord (de klascode staat er dan al in) of openen de link en tikken de klascode in. Links tikt, rechts is de checker en vraagt: waarom? Ze wisselen per zaak. De knop Start opent bij het ene tweetal Kort (weinig tekst, met voorlezen als het apparaat een Nederlandse stem heeft) en bij het andere Gewoon. Dat hoort zo: een letter (a of b) bepaalt het. Wisselen kan altijd, met een tik. De vragen van de startcheck zijn hetzelfde."
    },
    {
     "from": 4,
@@ -1896,7 +1896,7 @@
     "from": 6,
     "to": 26,
     "title": "Vier keer gok, kijk, doe",
-    "text": "Elke briefing op het bord begint met een prijskaartje: lees de vraag voor, de klas roept een bod, spatie toont het bedrag. Dan speelt het beeld per zin: u leest de zin voor en drukt op spatie voor de volgende. Bij Vingers op steekt de klas 1 of 2 vingers op, spatie geeft het antwoord en legt uit waarom de foute keuze logisch leek. Dan toont het bord de startcode van de missie. Tweetallen typen die in en spelen de missie (3:30, 3:50, 2:50 en 2:45). De klok op de laptop loopt gelijk met het bord. Om 0:00 krijgt elk tweetal het cijfer toch; een tweetal dat het niet haalde, krijgt de volgende missie in een korte vorm. Bij elk open slot: tel de handen en typ het getal, dan krimpt de Papierberg (overslaan mag). Een missie eerder stoppen: twee keer spatie binnen 2 seconden. Na missie 2 toont het bord een nepmail; de klas roept wat er niet klopt."
+    "text": "Elke briefing op het bord begint met een prijskaartje: lees de vraag voor, de klas roept een bod, spatie toont het bedrag. Dan speelt het beeld per zin: u leest de zin voor en drukt op spatie voor de volgende. Bij Gok eerst tikt elk tweetal zijn gok op de laptop (1 of 2, dan Zeker of Gok) en steekt vingers op; spatie geeft het antwoord en legt uit waarom de foute keuze logisch leek. Zeker en goed geeft 5 seconden voor de eindbaas, zeker en fout kost er 5, een gok kost niets. De uitslag staat op de laptop zodra de missie begint. Dan toont het bord de startcode van de missie. Tweetallen typen die in en spelen de missie (3:30, 3:50, 2:50 en 2:45). De klok op de laptop loopt gelijk met het bord. Om 0:00 krijgt elk tweetal het cijfer toch; een tweetal dat het niet haalde, krijgt de volgende missie in een korte vorm. Bij elk open slot: tel de handen en typ het getal, dan krimpt de Papierberg (overslaan mag). Een missie eerder stoppen: twee keer spatie binnen 2 seconden. Na missie 2 toont het bord een nepmail; de klas roept wat er niet klopt."
    },
    {
     "from": 26,
@@ -1938,7 +1938,7 @@
     "from": 38,
     "to": 43,
     "title": "Van Kai naar jou",
-    "text": "Vanaf 38:30. De laptops openen stap 3 vanzelf. Elke leerling zet één echte stap voor de eigen route, twee tegelijk: een op de laptop, een op de eigen telefoon (QR-code op het bord, zonder inlog) of op het papieren strookje. De leerling kiest de route, zoekt de eigen datum en zet die dag in de agenda (een agendabestand zonder naam). Weet een leerling het nog niet, dan is een open dag zoeken ook een echte stap. Halverwege zegt het bord: wissel. Wie een telefoon heeft, gaat door. Er wordt niets verstuurd."
+    "text": "Vanaf 38:30. De laptops openen stap 3 vanzelf. Elke leerling zet één echte stap voor de eigen route, twee tegelijk: een op de laptop, een op de eigen telefoon (QR-code op het bord, zonder inlog) of op het papieren strookje. De leerling kiest de route, zoekt de eigen datum en zet die dag in de agenda (een agendabestand zonder naam). Weet een leerling het nog niet, dan is een open dag zoeken ook een echte stap. Halverwege zegt het bord: wissel. Wie een telefoon heeft, gaat door. Er wordt niets verstuurd. Op het eindscherm staat een letter: Jullie letter: a (of b). Leerlingen zetten die op het uitgangskaartje. De letter zegt niets over de leerling."
    },
    {
     "from": 43,
@@ -2451,6 +2451,11 @@
    "v": "cycli-1.2",
    "date": "2026-12-26",
    "text": "De herstellingen van de januarilessen (versie 1.0) zitten nu ook in deze versie. Docentenscherm: de knop voor een nieuwe klas staat bovenaan, en opent u het scherm met een les die al klaar is, of een dag later, dan vraagt het: dezelfde klas of een nieuwe klas? Leerlingscherm: de klascode staat ook bij de startcheck en de eindcheck, en een dubbelklik kiest geen antwoord meer. Op iPad en Mac (Safari) staan regel en knoppen in de sorteerpuzzel weer goed. Twee bronnen van Studiekeuze123 wijzen naar de juiste pagina. Vragen, missies, startcodes, slot en start- en eindcheck zijn niet veranderd."
+  },
+  {
+   "v": "cycli-1.2",
+   "date": "2026-12-26",
+   "text": "Concept, na de herstellingen van januari: elk tweetal tikt bij Gok eerst zijn eigen gok, zeker of gok, en ziet na de startcode of het klopte (seconden voor de eindbaas, niets verstuurd). Een letter per apparaat (a of b) bepaalt of de les in Kort of in Gewoon opent; hij staat achter de versie in de events en klein op het eindscherm. De briefings zijn korter en het klasbord kan een stem afspelen. Vragen, missies, startcodes, slot en start- en eindcheck zijn niet veranderd."
   }
  ],
  "boss": {
@@ -3591,7 +3596,7 @@
   "board": "bord.html",
   "goalsNote": "De drie doelen staan op het startscherm (zonder datum of regel, zodat de startcheck schoon blijft) en met een vinkje op het eindscherm.",
   "plan": {
-   "_uitleg": "Het minuutplan (seconden vanaf minuut 0) van bord en laptops; de tijden van de briefings, missies, kast, eindcheck en eindbaas rekent maak_bord.py uit (duur van de briefing, missions[].sec, after). gokSec: extra wachttijd bij Vingers op. slotSec: een slot dat opengaat, handen tellen. mailSec: de nepmail na missie 2. De eindbaas stopt baasSlot seconden voor de klasronde (33:20): bord en laptop zeggen dan Tijd!, met hoeveel leerlingen het tweetal hielp. baasVoor seconden voor de klasronde gaat de laptop door naar het scherm van de klasronde (after.bossEndSec volgt daaruit; maak_bord.py controleert dat).",
+   "_uitleg": "Het minuutplan (seconden vanaf minuut 0) van bord en laptops; de tijden van de briefings, missies, kast, eindcheck en eindbaas rekent maak_bord.py uit (briefSec, missions[].sec, after). briefSec: de tijd voor elke briefing, van het prijskaartje tot de missie. Die ligt vast, zodat de tijden op de A4 niet veranderen als er een stem bij komt; maak_bord.py en stem.py controleren dat de tekst en het geluidsbestand erin passen. gokSec: extra wachttijd bij Vingers op, waarin het tweetal zijn gok ook op de laptop tikt. bodSec: zo lang wacht het bord met stem op het bod van de klas. slotSec: een slot dat opengaat, handen tellen. mailSec: de nepmail na missie 2. De eindbaas stopt baasSlot seconden voor de klasronde (33:20): bord en laptop zeggen dan Tijd!, met hoeveel leerlingen het tweetal hielp. baasVoor seconden voor de klasronde gaat de laptop door naar het scherm van de klasronde (after.bossEndSec volgt daaruit; maak_bord.py controleert dat).",
    "intro": 0,
    "login": 120,
    "startcheck": 240,
@@ -3602,26 +3607,29 @@
    "strook": 2310,
    "laatzien": 2610,
    "einde": 2700,
-   "gokSec": 3,
+   "briefSec": [
+    92,
+    93,
+    92,
+    87
+   ],
+   "gokSec": 5,
+   "bodSec": 5,
    "slotSec": 13,
    "mailSec": 20,
    "baasSlot": 10,
    "baasVoor": 4
   },
   "kai": {
-   "_uitleg": "K1 (versie 1.2): de opening op het bord, 0:00 tot 1:54, vóór de startcheck. Geen datum, geen regel uit de les, geen woord uit een checkvraag. goed: 1 = doen, 2 = niet doen. weg: wat Kai verliest als de klas verkeerd koos. betaal: wat Kai betaalt als de klas goed koos. lees, stem en uit: seconden lezen, vingers op en uitslag. stem.file en stem.at: een stembestand en de starttijd van elk beeld in dat bestand (9 getallen); leeg is zonder stem. De docent typt 1 of 2 (mag ook niet). Er wordt niets bewaard of verstuurd.",
+   "_uitleg": "K1 (versie 1.2): de opening op het bord, 0:00 tot 1:54, vóór de startcheck. Geen datum, geen regel uit de les, geen woord uit een checkvraag. goed: 1 = doen, 2 = niet doen. weg: wat Kai verliest als de klas verkeerd koos. betaal: wat Kai betaalt als de klas goed koos. lees, stem en uit: seconden lezen, vingers op en uitslag. Een stem erbij: stem.py en lesdata/stem.json; dan duren lezen en uitslag zo lang als de stem, en wacht het bord bij vingers op. De docent typt 1 of 2 (mag ook niet). Er wordt niets bewaard of verstuurd.",
    "saldo": 500,
    "voet": "Kai, de berichten en het saldo zijn verzonnen. De regels zijn echt.",
-   "stem": {
-    "file": "",
-    "at": []
-   },
    "scenes": [
     {
      "k": "kai",
      "sec": 8,
      "groot": "Kai is net 18.",
-     "zin": "Op de rekening staat 500 euro. Vandaag kiezen jullie voor Kai."
+     "zin": "Op de rekening staat 500 euro. Jullie kiezen voor Kai."
     },
     {
      "k": "msg",
@@ -3637,7 +3645,7 @@
      "goed": 2,
      "weg": 240,
      "kop": "Nep.",
-     "zin": "Wie hier betaalt, kan een oplichter toegang geven tot de rekening.",
+     "zin": "Wie betaalt, kan een oplichter toegang geven tot de rekening.",
      "kern": "nep"
     },
     {
@@ -3654,7 +3662,7 @@
      "goed": 2,
      "weg": 1000,
      "kop": "Dan ben je geldezel.",
-     "zin": "Dat is strafbaar. En ze kunnen het gestolen geld van jou terugeisen.",
+     "zin": "Dat is strafbaar, en ze kunnen het geld van jou terugeisen.",
      "kern": "strafbaar"
     },
     {
@@ -3666,7 +3674,7 @@
      "van": "Thuis",
      "app": "chat",
      "kort": "Je DigiD",
-     "tekst": "Geef me je DigiD. Dan regel ik alles even voor je.",
+     "tekst": "Geef me je DigiD. Dan regel ik alles.",
      "vraag": "Geven?",
      "goed": 2,
      "weg": 0,
@@ -3688,27 +3696,27 @@
      "goed": 1,
      "weg": 65,
      "betaal": 25,
-     "kop": "Ja. Deze is echt.",
-     "zin": "Je hebt 14 dagen. Daarna mag er 40 euro bij. Dan is 25 opeens 65.",
+     "kop": "Ja, deze is echt.",
+     "zin": "Je hebt 14 dagen. Daarna mag er 40 euro bij.",
      "kern": "betaal je"
     },
     {
      "k": "saldo",
      "sec": 8,
      "groot": "Dit waren er vier.",
-     "zin": "En op het bureau van de decaan ligt een hele berg."
+     "zin": "De decaan heeft een hele berg."
     },
     {
      "k": "berg",
      "sec": 13,
      "groot": "Vandaag krijgen jullie hem klein.",
-     "zin": "Jullie zijn vandaag de decaan. Vier zaken, vier sloten, één kast."
+     "zin": "Jullie zijn de decaan: vier zaken, vier sloten, één kast."
     },
     {
      "k": "doel",
      "sec": 13,
      "groot": "Let op drie dingen.",
-     "zin": "Straks krijgt Kai nieuwe berichten. Dan telt jullie keuze echt.",
+     "zin": "Je diploma, je datum en je eerste stap.",
      "doelen": [
       "Waar brengt|mijn diploma me?",
       "Wat is|mijn datum?",
@@ -3719,7 +3727,7 @@
      "k": "open",
      "sec": 8,
      "groot": "Schermen open!",
-     "zin": "Eerst een paar korte vragen. Wat weten jullie al?"
+     "zin": "Eerst een paar vragen."
     }
    ],
    "_bron": {
@@ -3730,7 +3738,7 @@
    }
   },
   "prijs": {
-   "_uitleg": "K2 op het bord (versie 1.2): het prijskaartje, de eerste twee beelden van elke briefing. De klas roept een bod, spatie toont het kaartje. keuzes met goed, of bod met de grenzen. bodSec en uitSec: gerekende tijd (vraag lezen en roepen; kaartje lezen). De bedragen zijn van 2026 tot 2028, de leerlingen zijn verzonnen (besluit K7 voor de stelligheid van de zinnen). Op de laptop staat de teller Gered.",
+   "_uitleg": "K2 op het bord (versie 1.2): het prijskaartje, de eerste twee beelden van elke briefing. De klas roept een bod, spatie toont het kaartje. keuzes met goed, of bod met de grenzen. bodSec en uitSec: gerekende tijd (vraag lezen en roepen; kaartje lezen). De bedragen zijn van 2026 tot 2028, de leerlingen zijn verzonnen (besluit K7 voor de stelligheid van de zinnen). Op de laptop staat de teller Gered. stem: wat de stem zegt bij de vraag en bij het kaartje, als dat korter is dan de tekst op het bord.",
    "bodSec": 12,
    "uitSec": 5,
    "voet": "De leerlingen zijn verzonnen. De bedragen zijn echt (2026 tot 2028).",
@@ -3749,7 +3757,11 @@
      ],
      "goed": 2,
      "kaartje": "1 jaar",
-     "uit": "Dat kan een jaar zijn. In september kan ze dan niet beginnen."
+     "uit": "Dat kan een jaar zijn. In september kan ze dan niet beginnen.",
+     "stem": [
+      "Lina kiest een route die niet kan. Hoeveel tijd kan dat kosten?",
+      "Dat kan een jaar zijn."
+     ]
     },
     {
      "titel": "Het archief",
@@ -3759,7 +3771,11 @@
       5000
      ],
      "kaartje": "€ 3.309",
-     "uit": "Tien maanden basisbeurs. Pas met een diploma binnen tien jaar is het toch een gift."
+     "uit": "Tien maanden basisbeurs. Pas met een diploma binnen tien jaar is het toch een gift.",
+     "stem": [
+      "Fenna stopt op 1 juli. Hoeveel basisbeurs moet ze misschien terugbetalen?",
+      "Tien maanden basisbeurs."
+     ]
     },
     {
      "titel": "De deadlines",
@@ -3771,7 +3787,11 @@
      ],
      "goed": 0,
      "kaartje": "1 jaar",
-     "uit": "Vanaf 1 oktober, voor het jaar daarna. Eén dag te laat kost hem een jaar."
+     "uit": "Vanaf 1 oktober, voor het jaar daarna. Eén dag te laat kost hem een jaar.",
+     "stem": [
+      "Ravi mist de laatste dag voor Fysiotherapie. Vanaf wanneer kan hij weer aanmelden?",
+      "1 oktober. Eén dag te laat kost hem een jaar."
+     ]
     },
     {
      "titel": "De spijtbalie",
@@ -3781,13 +3801,42 @@
       5000
      ],
      "kaartje": "€ 2.771 + 1 jaar",
-     "uit": "Per student (2027-2028). En een jaar van hun leven."
+     "uit": "Per student (2027-2028). En een jaar van hun leven.",
+     "stem": [
+      "Vier studenten kozen zonder te kijken. Wat kost één verkeerd jaar aan collegegeld?",
+      "Per student. En een jaar van hun leven."
+     ]
     }
    ],
    "_bron": {
     "3309": "DUO, Bedragen (gelezen 23 december 2026): basisbeurs uitwonend € 324,52 per maand (september tot en met december 2026) en € 335,10 (januari tot en met augustus 2027). 4 x 324,52 + 6 x 335,10 = 3.308,68. Voorwaarde: DUO, Stoppen in uw 1e jaar; gift met diploma binnen 10 jaar: DUO, Omzetting prestatiebeurs (duoGift in de lesdata).",
     "2771": "Studiekeuze123, Collegegeld (gelezen 23 december 2026): \"€ 2.771 Wettelijk collegegeld voor voltijdopleidingen in collegejaar 2027-2028\". Wie eerder stopt, betaalt soms minder; daarom staat er een heel jaar.",
     "fixus": "Rijksoverheid, aanmelden voor een fixusopleiding (roFixus in de lesdata). Weer aanmelden vanaf 1 oktober: besluit K7 (tweede lezer, 23 december 2026)."
+   }
+  },
+  "gok": {
+   "_uitleg": "De gok per tweetal (26 december 2026). Op het scherm Kijk naar het bord staat de vraag van Gok eerst al klaar. Het tweetal kiest 1 of 2 en dan Zeker of Gok; daarna ligt de gok vast. De uitslag komt pas met de startcode, dus na het antwoord op het bord. Seconden voor de eindbaas: zeker en goed `goed`, gegokt en goed `gok`, zeker en fout min `fout`, gegokt en fout niets. Zeker loont zo vanaf een kans van 5 op 8. Samen kost het nooit meer dan `bodem` seconden. Niets wordt verstuurd: een gok in het event answer zou in de tabellen meetellen als antwoord op een puzzel. guess.kort: de vraag in Kort.",
+   "goed": 5,
+   "gok": 2,
+   "fout": 5,
+   "bodem": 10,
+   "kop": "Gok eerst.",
+   "zeker": [
+    "Zeker",
+    "+5 of −5 seconden"
+   ],
+   "gokt": [
+    "Gok",
+    "+2 seconden of niets"
+   ],
+   "voet": "voor de eindbaas",
+   "ligt": "Jullie gok:",
+   "straks": "Straks zie je of het klopt.",
+   "uit": {
+    "zg": "Zeker en goed!",
+    "gg": "Goed gegokt!",
+    "gf": "Dit zat anders. Een gok kost niets.",
+    "zf": "Dit zat anders. Zo'n fout onthoud je juist goed."
    }
   },
   "klasronde": {
@@ -3981,7 +4030,8 @@
       "nee, nooit",
       "ja, via een omweg"
      ],
-     "right": 1
+     "right": 1,
+     "kort": "Noor doet havo. Ooit naar de uni?"
     },
     "watch": "Gok mee met je vingers. Let op: welk diploma opent welke deur?",
     "recall": null,
@@ -4278,7 +4328,8 @@
       "nee, maakt niet uit",
       "ja, dat maakt uit"
      ],
-     "right": 1
+     "right": 1,
+     "kort": "Fenna stopt. Maakt de datum uit?"
     },
     "watch": "Gok mee met je vingers. Let op: welke drie punten moeten kloppen?",
     "recall": {
@@ -4634,7 +4685,8 @@
       "ja, te laat",
       "nee, op tijd"
      ],
-     "right": 0
+     "right": 0,
+     "kort": "1 mei aanmelden voor het mbo. Te laat?"
     },
     "watch": "Gok mee met je vingers. Let op: welke datum hoort bij welke soort?",
     "steps": [
@@ -4873,7 +4925,8 @@
       "een meeloopdag",
       "een open dag"
      ],
-     "right": 0
+     "right": 0,
+     "kort": "Een gewone lesdag meemaken?"
     },
     "watch": "Gok mee met je vingers. Let op: welke dag laat wat zien?",
     "steps": [
@@ -5290,9 +5343,10 @@
    "_uitleg": "Een tweetal dat de startcheck later dan slowStartSec afheeft of dat een slot half open kreeg, speelt de volgende missie kort: geen Weet je nog?, alleen de opdracht met het cijfer (shortStep), met de kaarten van shortCards. Is er dan nog een minuut, dan kan de andere puzzel alsnog. De missie daarna is weer heel als het tweetal die tweede puzzel af kreeg, of als er na de korte missie meer dan backSec over was (versie 1.2: 120 seconden; met 60 liep het traagste tweetal in missie 3 weer vast).",
    "slowStartSec": 150,
    "backSec": 120,
-   "_kort": "K4 (versie 1.2, 23 december 2026): Kort of Gewoon, gekozen op het startscherm. taken: per opdracht de korte tekst (titel, doe, kaart, knop); hoogstens 20 woorden in beeld voor de eerste tik, zonder de antwoordknoppen (gemeten in run-v12.mjs). steun: woorden na de eerste fout, in Kort en Gewoon (steunGewoon: anders in Gewoon); steunBij: per kaart, pas als die kaart terugkomt. kijk: de kaarten van Even samen kijken, als rijnummers van sum of als eigen kaarten [woord, [uitleg], zin]; bij: met welke kaart het begint. na: wat er in Kort na het goede antwoord staat. De antwoorden, de id's en de events zijn die van de opdracht zelf. Geen nieuw feit; de zinnen volgen het tweede leesrapport (K7). ronde: de vijf berichten van de klasronde in Kort, hoogstens 9 woorden, zodat ook een trage lezer binnen 10 seconden kiest; dezelfde antwoorden als cycli.klasronde.",
+   "_kort": "K4 (versie 1.2, 23 december 2026): Kort of Gewoon. Sinds 26 december 2026 opent de knop Start de stand van de letter van dit apparaat (a: Kort, b: Gewoon; motor/v12.js); de knop eronder start in de andere stand, en wisselen kan op elk scherm. taken: per opdracht de korte tekst (titel, doe, kaart, knop); hoogstens 20 woorden in beeld voor de eerste tik, zonder de antwoordknoppen (gemeten in run-v12.mjs). steun: woorden na de eerste fout, in Kort en Gewoon (steunGewoon: anders in Gewoon); steunBij: per kaart, pas als die kaart terugkomt. kijk: de kaarten van Even samen kijken, als rijnummers van sum of als eigen kaarten [woord, [uitleg], zin]; bij: met welke kaart het begint. na: wat er in Kort na het goede antwoord staat. De antwoorden, de id's en de events zijn die van de opdracht zelf. Geen nieuw feit; de zinnen volgen het tweede leesrapport (K7). ronde: de vijf berichten van de klasronde in Kort, hoogstens 9 woorden, zodat ook een trage lezer binnen 10 seconden kiest; dezelfde antwoorden als cycli.klasronde.",
    "keuze": {
-    "vraag": "Hoe lees je het liefst?",
+    "start": "Start",
+    "of": "Of",
     "kort": [
      "Kort",
      "weinig tekst",
@@ -5302,8 +5356,7 @@
      "Gewoon",
      "met uitleg erbij"
     ],
-    "zin": "Zelfde zaken, zelfde sterren. Wisselen kan altijd.",
-    "fout": "Kies Kort of Gewoon."
+    "zin": "Zelfde zaken, zelfde sterren. Wisselen kan altijd."
    },
    "vast": {
     "sec": 40,
