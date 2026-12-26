@@ -30,7 +30,7 @@ test('@cross a second class on the same computer: after Stop the button is in th
   for (let i = 0; i < 3; i++) await page.locator('[data-v13b="s0"][data-d="1"]').click();
   expect((await berg(page)).s[0]).toBe(3);
   await page.locator('[data-v13m="timer"]').click(); await page.locator('#tstop').click();
-  await expect(page.locator('#pnext')).toContainText('Volgende klas?'); await expect(page.locator('#pnext')).toBeVisible();
+  await expect(page.locator('#pnext')).toContainText('Volgende klas?'); await inFirstScreen(page.locator('#pnext')); // also at 768 px high, where v1.3 hides its own note line
   await page.locator('#pback').click();
   for (const vp of [{ width: 1366, height: 768 }, { width: 1280, height: 720 }]) {
     await page.setViewportSize(vp); await page.evaluate(() => window.scrollTo(0, 0));
@@ -109,7 +109,7 @@ test('@cross the class code is in the pupil header from the start check to the e
   await playLesson(p, L, { stopAt: 'check-end' }); await expect(tag, 'check-end').toHaveText('Klascode ' + t.code);
   await playLesson(p, L, { stopAt: 'boss' }); await expect(tag).toHaveCount(0);
   await playLesson(p, L); await expect(tag).toHaveCount(0);
-  const q = await context.newPage(); await q.goto(t.link + '&log=0'); await playLesson(q, L, { stopAt: 'q' }); await q.locator('[data-act="stop"], [data-act="stop-ask"]').first().click(); const y = q.locator('[data-act="stop-yes"]'); if (await y.count()) await y.click();
+  const q = await context.newPage(); await q.goto(t.link + '&log=0'); await playLesson(q, L, { stopAt: 'q' }); await q.locator('#westop').click(); await q.locator('#westopyes').click();
   await expect(q.locator('#stoph')).toBeVisible(); await expect(q.locator('.v12-klas')).toHaveText('Klascode ' + t.code);
 });
 
@@ -155,7 +155,7 @@ test('@cross a double click on Start, on a swipe card, on the last card and on V
 test('at once after a new screen every choice is dead, also Zeker and Gok after the last card; the teacher screen has no rest', async ({ page, context }) => {
   const t = await teacherStart(page, S); await page.locator('#tproj').click(); await page.evaluate(() => document.querySelector('#pback').click()); await expect(page.locator('#tproj')).toBeVisible();
   const p = await context.newPage(); await p.addInitScript(REST); await p.goto(t.link + '&log=0'); const L = await lessonData(p), Q = L.rooms[0].questions[0];
-  await playLesson(p, L, { stopAt: 'pro' }); await rest(p); await p.locator('#progo').click(); await rest(p); await p.locator('[data-act="go-q"]').click(); await rest(p);
+  await playLesson(p, L, { stopAt: 'check-start' }); await rest(p); await playLesson(p, L, { stopAt: 'pro' }); await rest(p); await p.locator('#progo').click(); await rest(p); await p.locator('[data-act="go-q"]').click(); await rest(p);
   for (const [id] of Q.items) { await rest(p); await p.locator(`[data-act="veeg"][data-v="${Q.correct[id]}"]`).click(); }
   await p.evaluate(() => document.querySelectorAll('[data-act="sort-ok"]').forEach(b => b.click())); await expect(p.locator('[data-act="sort-ok"]')).toHaveCount(2); await rest(p);
   await p.locator('[data-act="sort-ok"][data-conf="g"]').click(); await expect(p.locator('[data-act="next-q"]')).toBeVisible();
