@@ -1,0 +1,28 @@
+/* Uitdrukkingen en houdingen van de figuren: les en klasbord gebruiken dit samen. Bron: tools/bram/motor/poppen.css. */
+svg.bram,svg.persoon,svg.ton{display:block;overflow:visible}
+.bram .m,.bram .arm,.bram .blos,.persoon .mm,.persoon .ooglach{display:none}
+.bram[data-mood=rust] .m-rust,.bram[data-mood=trots] .m-trots,.bram[data-mood=zeker] .m-zeker,.bram[data-mood=denkt] .m-denkt,.bram[data-mood=betrapt] .m-betrapt,.bram[data-mood=blij] .m-blij,.bram[data-mood=schrik] .m-schrik{display:inline}
+.bram[data-arm=bel] .a-bel,.bram[data-arm=mega] .a-mega,.bram[data-arm=map] .a-map,.bram[data-arm=mok] .a-mok,.bram[data-arm=schouders] .a-schouders{display:inline}
+.bram[data-mood=betrapt] .blos{display:inline}
+.bram *{transform-box:view-box}
+.bram .wbL,.bram .wbR,.bram .pupil,.bram .lid,.bram .hoofdgroep{transition:transform .2s ease-out}
+.bram .wbL{transform-origin:172px 184px}.bram .wbR{transform-origin:234px 184px}.bram .hoofdgroep{transform-origin:203px 340px}
+.bram[data-mood=rust] .lid{transform:translateY(-4px)}
+.bram[data-mood=trots] .lid{transform:translateY(3px)}.bram[data-mood=trots] .wbL{transform:translateY(-9px) rotate(-5deg)}.bram[data-mood=trots] .hoofdgroep{transform:rotate(-3deg)}
+.bram[data-mood=zeker] .lid{transform:translateY(-6px)}.bram[data-mood=zeker] .wbL,.bram[data-mood=zeker] .wbR{transform:translateY(-6px)}
+.bram[data-mood=denkt] .lid{transform:translateY(-7px)}.bram[data-mood=denkt] .pupil{transform:translate(6px,-6px)}.bram[data-mood=denkt] .wbR{transform:translateY(-9px)}.bram[data-mood=denkt] .hoofdgroep{transform:rotate(2deg)}
+.bram[data-mood=betrapt] .lid{transform:translateY(-40px)}.bram[data-mood=betrapt] .wbL{transform:translateY(-6px) rotate(-10deg)}.bram[data-mood=betrapt] .wbR{transform:translateY(-6px) rotate(10deg)}
+.bram[data-mood=blij] .lid{transform:translateY(-3px)}
+.bram[data-mood=schrik] .lid{transform:translateY(-40px)}.bram[data-mood=schrik] .wbL,.bram[data-mood=schrik] .wbR{transform:translateY(-13px)}
+.bram.praat .mond{animation:br-kwek .19s infinite alternate;transform-origin:203px 298px}
+@keyframes br-kwek{from{transform:scaleY(.55)}to{transform:scaleY(1.05)}}
+@keyframes br-knipper{0%,95%,100%{transform:translateY(-4px)}97.5%{transform:translateY(20px)}}
+.bram[data-mood=rust] .lid{animation:br-knipper 4.6s infinite}
+.persoon[data-mood=vraag] .mm-vraag,.persoon[data-mood=blij] .mm-blij,.persoon[data-mood=mis] .mm-mis,.persoon[data-mood=hm] .mm-hm{display:inline}
+.persoon[data-mood=blij] .ooglach{display:inline}.persoon[data-mood=blij] .oogjes{display:none}
+.persoon *{transform-box:view-box}
+.persoon[data-mood=mis] .wl{transform:translateY(-2px) rotate(-10deg);transform-origin:82px 78px}.persoon[data-mood=mis] .wr{transform:translateY(-2px) rotate(10deg);transform-origin:120px 78px}
+.persoon[data-mood=hm] .wr{transform:translateY(-6px)}
+.ton .tonmond{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.3)}
+.ton.praat .tonmond{animation:br-kwek .2s infinite alternate}
+@media (prefers-reduced-motion:reduce){.bram *,.ton *,.persoon *{animation:none!important;transition:none!important}}
