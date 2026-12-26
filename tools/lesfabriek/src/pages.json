@@ -239,5 +239,19 @@
   "build": "route-18-vcycli-1.0-20261220-5770c73",
   "data_sha1": "4afb9db4b33cd4a9410061d4b547b321f643478e",
   "engine_sha1": "a8a79597fa09ee2c7f0028998d4f6f7d534afa4d"
+ },
+ "je-eerste-maand-vmbo-v13": {
+  "engine": "doe.html.tpl",
+  "build": "je-eerste-maand-vmbo-v1.3-20261223-0ea3cf0",
+  "data_sha1": "f06c020734f2af7c9eb0cfa84c2a2ca1789aa518",
+  "engine_sha1": "f5e9f5be701dd3a76ddac05ed3093221b7a45510",
+  "hidden": true
+ },
+ "eerste-bijbaan-mbo-v13": {
+  "engine": "doe.html.tpl",
+  "build": "eerste-bijbaan-mbo-v1.3-20261223-1416c2a",
+  "data_sha1": "937a7490c8561df58a6a1444dcbcfda379c1a7e7",
+  "engine_sha1": "f5e9f5be701dd3a76ddac05ed3093221b7a45510",
+  "hidden": true
  }
 }

@@ -1,0 +1,24 @@
+/* Hulpkaart Rotterdam (concept, 23 december 2026). Scherm eerst, en als kaart af te drukken: twee kaarten van A5 op een A4 (tools/hulpkaart-rotterdam.html). */
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../../../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../../../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:100 900;src:url(../../../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
+:root{--ink:#10262f;--bg:#f3f7f6;--panel:#fff;--teal:#036b66;--sun:#f2b43c;--soft:#e1f1ee;--mut:#3d545c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 'Atkinson Hyperlegible',Arial,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.mark{flex:none;width:40px;height:40px;border-radius:10px;background:var(--sun);color:#2a1d00;font:800 20px/40px Archivo,Arial,sans-serif;text-align:center}
+h1{font:800 30px/1.1 Archivo,Arial,sans-serif;margin:0}
+.lead{margin:0 0 18px;color:var(--mut)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.k{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;padding:14px 16px;border-radius:16px;background:var(--panel);border:2px solid #cfdeda}
+.k.eerst{border:3px solid var(--teal)}
+.k svg{width:56px;height:56px;padding:12px;border-radius:14px;background:var(--soft);fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k h2{font:800 20px/1.15 Archivo,Arial,sans-serif;margin:0}
+.k p{margin:2px 0 0}.wie{font-weight:700;color:var(--teal)}
+.tel{display:inline-flex;align-items:center;min-height:44px;margin:6px 8px 0 0;padding:6px 14px;border-radius:12px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none}
+.tel.w{background:var(--panel);color:var(--teal);border:2px solid var(--teal)}
+@media (max-width:420px){.k{grid-template-columns:44px minmax(0,1fr);padding:12px}.k svg{width:44px;height:44px;padding:9px}.tel{padding:6px 11px;font-size:17px}}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.foot{margin:20px 0 0;font-size:15px;color:var(--mut)}
+@media print{body{background:#fff}.tel{color:var(--ink);background:none;padding:0;min-height:0}}

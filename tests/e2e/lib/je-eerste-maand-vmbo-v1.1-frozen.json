@@ -1,0 +1,505 @@
+{
+ "_note": "Start- en eindcheck van je-eerste-maand-vmbo zoals op main (3dffabf, 20 december 2026): motor E18-D40-C22, gelezen met window.E18.escaperun.checkOf('basis', 'start'|'eind', {forms:{start:f,eind:f}}) voor vorm A en B. Versie 1.2 (concept-afwijking 9) neemt deze vragen byte voor byte over in tools/lesfabriek/src/lesdata/je-eerste-maand-vmbo.json (veld check).",
+ "source": "main 3dffabf je-eerste-maand-vmbo/index.html",
+ "version": "E18-D40-C22",
+ "lock": "1724",
+ "check": {
+  "A": [
+   {
+    "id": "ca-brief",
+    "room": "brief",
+    "label": "Premie na je verjaardag",
+    "situ": "Je vriend Sem krijgt een brief van Zorgverzekeraar Vuurtoren. Sem vraagt jou om hulp.",
+    "prompt": "Vanaf welke datum moet er premie betaald worden voor Sem?",
+    "docs": {
+     "brief": {
+      "type": "letter",
+      "from": "Zorgverzekeraar Vuurtoren",
+      "place": "Zeestad, 9 april 2027",
+      "greeting": "Beste verzekerde,",
+      "sentences": [
+       [
+        "s1",
+        "Op 19 april 2027 word je 18. Gefeliciteerd alvast!"
+       ],
+       [
+        "s2",
+        "Je blijft bij ons verzekerd, tenzij je zelf een andere verzekeraar kiest."
+       ],
+       [
+        "s3",
+        "Geef uiterlijk 24 april 2027 in de app door hoe de premie wordt betaald."
+       ],
+       [
+        "s4",
+        "Met vriendelijke groet, Klantenservice Vuurtoren"
+       ]
+      ]
+     }
+    },
+    "options": [
+     [
+      "goed",
+      "1 mei 2027"
+     ],
+     [
+      "jarig",
+      "19 april 2027, de verjaardag"
+     ],
+     [
+      "doorgeven",
+      "24 april 2027"
+     ],
+     [
+      "later",
+      "1 juni 2027"
+     ]
+    ],
+    "correct": "goed",
+    "explain": "Er moet premie betaald worden vanaf de 1e van de maand na je 18e verjaardag. Sem wordt 18 op 19 april 2027, dus vanaf 1 mei 2027. Ouders mogen de premie betalen. Op 24 april 2027 geeft Sem alleen door hoe er betaald wordt.",
+    "rules": [
+     "premie"
+    ],
+    "sources": [
+     "dt18",
+     "cbZorg"
+    ],
+    "pair": null,
+    "set": "A1",
+    "kind": "pick"
+   },
+   {
+    "id": "ca-loon",
+    "room": "loon",
+    "label": "Brutoloon met een gemiste dienst",
+    "situ": "Je werkt bij Fietsenwinkel De Ketting voor € 12,90 per uur. Je werkte precies volgens je rooster.",
+    "prompt": "Hoeveel brutoloon had er op je loonstrook moeten staan?",
+    "docs": {
+     "rooster": {
+      "type": "rows",
+      "title": "Je rooster, januari 2027",
+      "rows": [
+       [
+        "za 2 jan",
+        "4 uur"
+       ],
+       [
+        "za 9 jan",
+        "5 uur"
+       ],
+       [
+        "wo 13 jan",
+        "3 uur"
+       ],
+       [
+        "za 23 jan",
+        "4 uur"
+       ]
+      ]
+     },
+     "loonstrook": {
+      "type": "slip",
+      "title": "Loonstrook januari 2027",
+      "from": "Fietsenwinkel De Ketting",
+      "rows": [
+       [
+        "Gewerkte uren",
+        "13"
+       ],
+       [
+        "Uurloon",
+        "€ 12,90"
+       ],
+       [
+        "Brutoloon",
+        "€ 167,70"
+       ]
+      ],
+      "note": "Een deel van de loonstrook. Belasting en vakantiegeld staan er hier niet op."
+     }
+    },
+    "options": [
+     [
+      "vakantie",
+      "€ 222,91"
+     ],
+     [
+      "strook",
+      "€ 167,70"
+     ],
+     [
+      "dienst",
+      "€ 38,70"
+     ],
+     [
+      "goed",
+      "€ 206,40"
+     ]
+    ],
+    "correct": "goed",
+    "explain": "Leg je loonstrook naast je rooster. Je werkte 16 uur, maar er staan er 13. Brutoloon is uren × uurloon: 16 × € 12,90 = € 206,40.",
+    "rules": [
+     "brutoloon"
+    ],
+    "sources": [
+     "fnvLoon",
+     "bdBruto"
+    ],
+    "pair": null,
+    "set": "A1",
+    "kind": "pick"
+   },
+   {
+    "id": "ca-sms",
+    "room": "sms",
+    "label": "Twijfel over een nieuw bericht",
+    "situ": "Je krijgt een sms over Bank Zeestad. Je bent klant bij Bank Zeestad.",
+    "prompt": "Je twijfelt of dit bericht echt van Bank Zeestad komt. Wat doe je?",
+    "docs": {
+     "sms": {
+      "type": "chat",
+      "from": "+44 7700 900247",
+      "sub": "onbekend nummer",
+      "time": "20:12",
+      "text": "Bank Zeestad: je betaalpas wordt vandaag geblokkeerd. Log binnen 1 uur in via zeestad-pas.example om dit te voorkomen.",
+      "note": "Het nummer en de link zijn verzonnen. De link werkt niet."
+     }
+    },
+    "options": [
+     [
+      "zelf",
+      "Zelf de site van Bank Zeestad opzoeken"
+     ],
+     [
+      "klik",
+      "Op de link tikken, maar niets invullen"
+     ],
+     [
+      "bel",
+      "Bellen naar het nummer dat het bericht stuurde"
+     ],
+     [
+      "vraag",
+      "Terug-sms'en met de vraag of het echt is"
+     ]
+    ],
+    "correct": "zelf",
+    "explain": "Tik niet op de link en antwoord niet. Check het via een weg die je zelf opzoekt, zoals de officiële site. Gebruik niets uit het bericht zelf.",
+    "rules": [
+     "zelf-checken"
+    ],
+    "sources": [
+     "viSmishing",
+     "rijkPhishing",
+     "viHelpdesk"
+    ],
+    "pair": "doen",
+    "set": "A1",
+    "kind": "pick"
+   },
+   {
+    "id": "ca-aanmeld",
+    "room": "aanmeld",
+    "label": "Aanmelden voor het mbo",
+    "situ": "Je wilt na de zomer naar het mbo: Verzorgende IG bij het Zeestad College.",
+    "prompt": "Uiterlijk wanneer meld je je aan voor Verzorgende IG?",
+    "docs": {
+     "lijst": {
+      "type": "list",
+      "title": "Je aanmeldlijstje",
+      "today": "Vandaag: donderdag 7 januari 2027",
+      "rows": [
+       [
+        "Verzorgende IG",
+        "Zeestad College",
+        "mbo-opleiding"
+       ]
+      ]
+     }
+    },
+    "options": [
+     [
+      "open",
+      "1 mei 2027"
+     ],
+     [
+      "sep",
+      "1 september 2027"
+     ],
+     [
+      "goed",
+      "1 april 2027"
+     ],
+     [
+      "fixus",
+      "15 januari 2027"
+     ]
+    ],
+    "correct": "goed",
+    "explain": "Voor het mbo meld je je uiterlijk 1 april aan, bij de school zelf. Voor hbo en universiteit gelden andere data.",
+    "rules": [
+     "mbo",
+     "numerus-fixus",
+     "zonder-selectie"
+    ],
+    "sources": [
+     "rijkMbo",
+     "skDeadline",
+     "rijkAanmeld"
+    ],
+    "pair": null,
+    "set": "A1",
+    "kind": "pick"
+   }
+  ],
+  "B": [
+   {
+    "id": "h9-brief",
+    "room": "brief",
+    "label": "Premie na je verjaardag",
+    "situ": "Je vriendin Yara krijgt een brief van Zorgverzekeraar Golfslag. Yara vraagt jou om hulp.",
+    "prompt": "Vanaf welke datum moet er premie betaald worden voor Yara?",
+    "docs": {
+     "brief": {
+      "type": "letter",
+      "from": "Zorgverzekeraar Golfslag",
+      "place": "Zeestad, 28 augustus 2027",
+      "greeting": "Beste verzekerde,",
+      "sentences": [
+       [
+        "s1",
+        "Op 7 september 2027 word je 18. Gefeliciteerd alvast!"
+       ],
+       [
+        "s2",
+        "Je blijft bij ons verzekerd, tenzij je zelf een andere verzekeraar kiest."
+       ],
+       [
+        "s3",
+        "Geef uiterlijk 12 september 2027 in de app door hoe de premie wordt betaald."
+       ],
+       [
+        "s4",
+        "Met vriendelijke groet, Klantenservice Golfslag"
+       ]
+      ]
+     }
+    },
+    "options": [
+     [
+      "goed",
+      "1 oktober 2027"
+     ],
+     [
+      "later",
+      "1 november 2027"
+     ],
+     [
+      "doorgeven",
+      "12 september 2027"
+     ],
+     [
+      "jarig",
+      "7 september 2027, de verjaardag"
+     ]
+    ],
+    "correct": "goed",
+    "explain": "Er moet premie betaald worden vanaf de 1e van de maand na je 18e verjaardag. Yara wordt 18 op 7 september 2027, dus vanaf 1 oktober 2027. Ouders mogen de premie betalen. Op 12 september 2027 geeft Yara alleen door hoe er betaald wordt.",
+    "rules": [
+     "premie"
+    ],
+    "sources": [
+     "dt18",
+     "cbZorg"
+    ],
+    "pair": null,
+    "set": "H1",
+    "kind": "pick"
+   },
+   {
+    "id": "h9-loon",
+    "room": "loon",
+    "label": "Brutoloon met een gemiste dienst",
+    "situ": "Je werkt bij Bakkerij Korrel voor € 12,60 per uur. Je werkte precies volgens je rooster.",
+    "prompt": "Hoeveel brutoloon had er op je loonstrook moeten staan?",
+    "docs": {
+     "rooster": {
+      "type": "rows",
+      "title": "Je rooster, januari 2027",
+      "rows": [
+       [
+        "wo 6 jan",
+        "3 uur"
+       ],
+       [
+        "za 16 jan",
+        "2 uur"
+       ],
+       [
+        "wo 20 jan",
+        "6 uur"
+       ],
+       [
+        "wo 27 jan",
+        "3 uur"
+       ]
+      ]
+     },
+     "loonstrook": {
+      "type": "slip",
+      "title": "Loonstrook januari 2027",
+      "from": "Bakkerij Korrel",
+      "rows": [
+       [
+        "Gewerkte uren",
+        "12"
+       ],
+       [
+        "Uurloon",
+        "€ 12,60"
+       ],
+       [
+        "Brutoloon",
+        "€ 151,20"
+       ]
+      ],
+      "note": "Een deel van de loonstrook. Belasting en vakantiegeld staan er hier niet op."
+     }
+    },
+    "options": [
+     [
+      "goed",
+      "€ 176,40"
+     ],
+     [
+      "dienst",
+      "€ 25,20"
+     ],
+     [
+      "strook",
+      "€ 151,20"
+     ],
+     [
+      "vakantie",
+      "€ 190,51"
+     ]
+    ],
+    "correct": "goed",
+    "explain": "Leg je loonstrook naast je rooster. Je werkte 14 uur, maar er staan er 12. Brutoloon is uren × uurloon: 14 × € 12,60 = € 176,40.",
+    "rules": [
+     "brutoloon"
+    ],
+    "sources": [
+     "fnvLoon",
+     "bdBruto"
+    ],
+    "pair": null,
+    "set": "H1",
+    "kind": "pick"
+   },
+   {
+    "id": "h9-sms",
+    "room": "sms",
+    "label": "Twijfel over een nieuw bericht",
+    "situ": "Je krijgt een sms over Webwinkel Bolder. Je bent klant bij Webwinkel Bolder.",
+    "prompt": "Je twijfelt of dit bericht echt van Webwinkel Bolder komt. Wat doe je?",
+    "docs": {
+     "sms": {
+      "type": "chat",
+      "from": "+44 7700 900158",
+      "sub": "onbekend nummer",
+      "time": "19:43",
+      "text": "Bolder: je pakket staat klaar, maar er staat nog € 1,95 open. Betaal binnen 2 uur via bolder-betaal.example, anders gaat het terug.",
+      "note": "Het nummer en de link zijn verzonnen. De link werkt niet."
+     }
+    },
+    "options": [
+     [
+      "bel",
+      "Bellen naar het nummer dat het bericht stuurde"
+     ],
+     [
+      "vraag",
+      "Terug-sms'en met de vraag of het echt is"
+     ],
+     [
+      "zelf",
+      "Zelf de site van Webwinkel Bolder opzoeken"
+     ],
+     [
+      "klik",
+      "Op de link tikken, maar niets invullen"
+     ]
+    ],
+    "correct": "zelf",
+    "explain": "Tik niet op de link en antwoord niet. Check het via een weg die je zelf opzoekt, zoals de officiële site. Gebruik niets uit het bericht zelf.",
+    "rules": [
+     "zelf-checken"
+    ],
+    "sources": [
+     "viSmishing",
+     "rijkPhishing",
+     "viHelpdesk"
+    ],
+    "pair": "doen",
+    "set": "H1",
+    "kind": "pick"
+   },
+   {
+    "id": "h9-aanmeld",
+    "room": "aanmeld",
+    "label": "Aanmelden voor het mbo",
+    "situ": "Je wilt na de zomer naar het mbo: Mediavormgever bij het Mediacollege Zeestad.",
+    "prompt": "Uiterlijk wanneer meld je je aan voor Mediavormgever?",
+    "docs": {
+     "lijst": {
+      "type": "list",
+      "title": "Je aanmeldlijstje",
+      "today": "Vandaag: maandag 11 januari 2027",
+      "rows": [
+       [
+        "Mediavormgever",
+        "Mediacollege Zeestad",
+        "mbo-opleiding"
+       ]
+      ]
+     }
+    },
+    "options": [
+     [
+      "sep",
+      "1 september 2027"
+     ],
+     [
+      "goed",
+      "1 april 2027"
+     ],
+     [
+      "open",
+      "1 mei 2027"
+     ],
+     [
+      "fixus",
+      "15 januari 2027"
+     ]
+    ],
+    "correct": "goed",
+    "explain": "Voor het mbo meld je je uiterlijk 1 april aan, bij de school zelf. Voor hbo en universiteit gelden andere data.",
+    "rules": [
+     "mbo",
+     "numerus-fixus",
+     "zonder-selectie"
+    ],
+    "sources": [
+     "rijkMbo",
+     "skDeadline",
+     "rijkAanmeld"
+    ],
+    "pair": null,
+    "set": "H1",
+    "kind": "pick"
+   }
+  ]
+ },
+ "checkSha256": "f9347375db393b7765b3eedca5a5a86f9a114f4e35b321d11e3a427ace40bfd5"
+}

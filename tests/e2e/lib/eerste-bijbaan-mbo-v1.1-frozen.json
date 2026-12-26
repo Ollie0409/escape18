@@ -1,0 +1,245 @@
+{
+ "_note": "Start- en eindcheck van eerste-bijbaan-mbo zoals op main (3dffabf, 20 december 2026), versie eerste-bijbaan-mbo-20261207-e5bff05-e221803. Versie 1.2 (concept-afwijking 10) houdt ze byte voor byte gelijk.",
+ "source": "main 3dffabf eerste-bijbaan-mbo/index.html",
+ "version": "eerste-bijbaan-mbo-20261207-e5bff05-e221803",
+ "lock": "5423",
+ "check": {
+  "A": [
+   {
+    "id": "A1",
+    "prompt": "Je doet bol en loopt stage bij een garage. Je hebt een begeleider en leerdoelen. Je hebt geen arbeidsovereenkomst. Moet de garage je loon betalen?",
+    "options": [
+     [
+      "a",
+      "Ja: je werkt er elke dag mee"
+     ],
+     [
+      "d",
+      "Nee: een stagiair mag geen geld krijgen"
+     ],
+     [
+      "c",
+      "Ja: na 3 maanden stage wel"
+     ],
+     [
+      "b",
+      "Nee: loon is bij stage niet verplicht"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A2",
+    "prompt": "Je bent 19 en doet bbl bij een bouwbedrijf. Je hebt een arbeidsovereenkomst. Het is februari 2027. Wat klopt?",
+    "options": [
+     [
+      "c",
+      "Je krijgt pas het minimumloon na je diploma"
+     ],
+     [
+      "a",
+      "Je krijgt minstens het minimumloon voor 19 jaar"
+     ],
+     [
+      "d",
+      "Je krijgt alleen een vergoeding, zoals bij stage"
+     ],
+     [
+      "b",
+      "Je krijgt minder, want je doet een bbl-opleiding"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "A3",
+    "prompt": "Je bent 17 en doet bbl in een ziekenhuis. Je baas wil je laten werken van 23:00 tot 07:00. Mag dat?",
+    "options": [
+     [
+      "b",
+      "Nee: onder de 18 mag dat ook in de zorg niet"
+     ],
+     [
+      "a",
+      "Ja: in de zorg gelden andere regels"
+     ],
+     [
+      "d",
+      "Nee: nachtwerk mag pas vanaf je 21e"
+     ],
+     [
+      "c",
+      "Ja: als je de volgende dag helemaal vrij bent"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "A4",
+    "prompt": "Je hebt een nulurencontract bij een supermarkt. Je contract zegt: je baas moet je minstens 4 dagen van tevoren vragen. Maandag om 18:00 vraagt je baas of je woensdag komt. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Ik moet komen, want ik heb een nulurencontract"
+     ],
+     [
+      "c",
+      "Dat beslist mijn baas, niet ik"
+     ],
+     [
+      "b",
+      "Ik mag nee zeggen: de vraag komt te laat"
+     ],
+     [
+      "d",
+      "Ik moet komen als ik 3 uur loon krijg"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XA",
+    "prompt": "Jesse rijdt tegen een paal. Zijn eigen scooter is kapot. Hij heeft een WA-verzekering. Betaalt die de schade?",
+    "options": [
+     [
+      "a",
+      "Ja, de WA betaalt elke schade aan je eigen scooter"
+     ],
+     [
+      "b",
+      "Nee, want de WA betaalt enkel bij diefstal"
+     ],
+     [
+      "c",
+      "Ja, maar pas na een eigen risico van € 400"
+     ],
+     [
+      "d",
+      "Nee, de WA betaalt niet voor je eigen voertuig"
+     ]
+    ],
+    "correct": "d",
+    "control": true
+   }
+  ],
+  "B": [
+   {
+    "id": "B1",
+    "prompt": "Je doet bol en loopt stage in een kapsalon. Je hebt een begeleider en leerdoelen. Je hebt geen arbeidsovereenkomst. Moet de kapsalon je loon betalen?",
+    "options": [
+     [
+      "c",
+      "Ja: als je 18 bent wel"
+     ],
+     [
+      "b",
+      "Nee: bij stage is loon niet verplicht"
+     ],
+     [
+      "a",
+      "Ja: je helpt er elke dag klanten"
+     ],
+     [
+      "d",
+      "Nee: een stagiair mag geen geld krijgen"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B2",
+    "prompt": "Je bent 20 en doet bbl bij een garage. Je hebt een arbeidsovereenkomst. Het is maart 2027. Wat klopt?",
+    "options": [
+     [
+      "b",
+      "Je krijgt minder, want je doet een bbl-opleiding"
+     ],
+     [
+      "d",
+      "Je krijgt alleen een vergoeding, zoals bij stage"
+     ],
+     [
+      "a",
+      "Je krijgt minstens het minimumloon voor 20 jaar"
+     ],
+     [
+      "c",
+      "Je krijgt pas het minimumloon na je diploma"
+     ]
+    ],
+    "correct": "a"
+   },
+   {
+    "id": "B3",
+    "prompt": "Je bent 16 en hebt een bijbaan in een hotel. Je baas vraagt of je van 22:00 tot 01:00 werkt. Mag dat?",
+    "options": [
+     [
+      "a",
+      "Ja: in een hotel gelden andere regels"
+     ],
+     [
+      "d",
+      "Nee: nachtwerk mag pas vanaf je 21e"
+     ],
+     [
+      "c",
+      "Ja: als je de volgende dag helemaal vrij bent"
+     ],
+     [
+      "b",
+      "Nee: onder de 18 mag dat ook in een hotel niet"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "B4",
+    "prompt": "Je hebt een nulurencontract bij een kledingwinkel. Je contract zegt: je baas moet je minstens 4 dagen van tevoren vragen. Zaterdag om 10:00 vraagt je baas of je maandag komt. Wat klopt?",
+    "options": [
+     [
+      "c",
+      "Dat beslist mijn baas, niet ik"
+     ],
+     [
+      "b",
+      "Ik mag nee zeggen: dit is te laat gevraagd"
+     ],
+     [
+      "a",
+      "Ik moet komen, want ik heb een nulurencontract"
+     ],
+     [
+      "d",
+      "Ik moet komen, maar krijg dan extra loon"
+     ]
+    ],
+    "correct": "b"
+   },
+   {
+    "id": "XB",
+    "prompt": "Dani is 18 en heeft een stempas gekregen. Hij heeft geen zin om te gaan. Wat klopt?",
+    "options": [
+     [
+      "a",
+      "Hij mag thuisblijven, stemmen is niet verplicht"
+     ],
+     [
+      "b",
+      "Hij mag thuisblijven, maar moet dat melden bij de gemeente"
+     ],
+     [
+      "c",
+      "Hij krijgt een boete als hij niet gaat"
+     ],
+     [
+      "d",
+      "Hij moet gaan als hij een stempas heeft"
+     ]
+    ],
+    "correct": "a",
+    "control": true
+   }
+  ]
+ },
+ "checkRawSha256": "f4c738e6e29d863ea5e77453044d4085c7d4a6ff2323ec41f13be2eca19db139"
+}

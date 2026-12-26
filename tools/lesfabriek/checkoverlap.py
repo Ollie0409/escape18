@@ -37,7 +37,32 @@ BLOCK_VERZEKERD = [
     ('fietstas', 'C4'), ('kleine leugen', 'C4/B4'), ('recht op geld verliezen', 'C4'), ('je kunt je geld verliezen', 'B4'),
     ('telefoon van een vriendin', 'B2'), ('van tafel', 'B2'), ('zegt dat hij gestolen is', 'B4'), ('dat hij gestolen is', 'B4'),
 ]
-BLOCKS = {'route-18': BLOCK, 'verzekerd': BLOCK_VERZEKERD}
+# Je eerste maand als 18-jarige (vmbo) v1.2 (concept-afwijking 9, 20 december 2026): de checks komen uit de oudere motor en hebben een eigen situatie en
+# documenten (brief, rooster en loonstrook, sms, lijstje); die tellen hier mee als delen van de vraag. Geen controlevraag. De gevallen van de checks
+# (namen, verzekeraars, bedrijven, opleidingen) en korte sleutels en afleiders horen niet in de les.
+BLOCK_VMBO = [
+    ('sem', 'ca-brief'), ('vuurtoren', 'ca-brief'), ('yara', 'h9-brief'), ('golfslag', 'h9-brief'), ('de verjaardag', 'ca-brief/h9-brief'), ('in de app door', 'ca-brief/h9-brief'),
+    ('ketting', 'ca-loon'), ('fietsenwinkel', 'ca-loon'), ('korrel', 'h9-loon'), ('bakkerij', 'h9-loon'), ('gemiste dienst', 'ca-loon/h9-loon'),
+    ('bank zeestad', 'ca-sms'), ('betaalpas', 'ca-sms'), ('bolder', 'h9-sms'), ('pakket', 'h9-sms'), ('terug sms', 'ca-sms/h9-sms'), ('niets invullen', 'ca-sms/h9-sms'),
+    ('zelf de site van', 'ca-sms/h9-sms'), ('het nummer dat het bericht', 'ca-sms/h9-sms'),
+    ('verzorgende ig', 'ca-aanmeld'), ('zeestad college', 'ca-aanmeld'), ('mediavormgever', 'h9-aanmeld'), ('mediacollege', 'h9-aanmeld'), ('1 september', 'ca-aanmeld/h9-aanmeld'),
+    # Review 20 december 2026 (B5): drie checkvragen waren dezelfde taak als een puzzel met andere getallen. Deze woordgroepen dragen die taak
+    # (een datum kiezen vanaf wanneer je premie betaalt, de gemiste dienst zoeken en het brutoloon kiezen dat er had moeten staan, kiezen tot wanneer
+    # je op tijd bent). Ze mogen nergens in de les staan; de puzzels oefenen dezelfde regels nu in een andere taak (tijdlijn, vegen, uren tellen).
+    ('vanaf welke datum', 'ca-brief/h9-brief'), ('voor het eerst premie', 'ca-brief/h9-brief'), ('premie betaald', 'ca-brief/h9-brief'), ('krijgt een brief van', 'ca-brief/h9-brief'),
+    ('hoeveel brutoloon', 'ca-loon/h9-loon'), ('had moeten', 'ca-loon/h9-loon'), ('welke dienst', 'ca-loon/h9-loon'), ('staat niet op de loonstrook', 'ca-loon/h9-loon'),
+    ('uiterlijk wanneer', 'ca-aanmeld/h9-aanmeld'), ('op tijd aan', 'ca-aanmeld/h9-aanmeld'), ('meld je je aan', 'ca-aanmeld/h9-aanmeld'),
+]
+# Je eerste baan (mbo) v1.2 (concept-afwijking 10): de woorden van de twee controlevragen (WA en scooter, stempas en stemmen), de gevallen van de checks
+# (garage, kapsalon, bouwbedrijf, ziekenhuis, hotel, supermarkt, kledingwinkel) en korte sleutels en afleiders.
+BLOCK_MBO = [
+    ('wa', 'XA'), ('scooter', 'XA'), ('paal', 'XA'), ('stempas', 'XB'), ('stemmen', 'XB'), ('gemeente', 'XB'),
+    ('garage', 'A1/B2'), ('kapsalon', 'B1'), ('bouwbedrijf', 'A2'), ('ziekenhuis', 'A3'), ('hotel', 'B3'), ('supermarkt', 'A4'), ('kledingwinkel', 'B4'),
+    ('een stagiair mag geen geld', 'A1/B1'), ('na 3 maanden', 'A1'), ('zoals bij stage', 'A2/B2'), ('na je diploma', 'A2/B2'), ('je doet een bbl', 'A2/B2'),
+    ('in de zorg gelden', 'A3'), ('nachtwerk mag pas', 'A3/B3'), ('de volgende dag helemaal vrij', 'A3/B3'),
+    ('nee zeggen', 'A4/B4'), ('te laat gevraagd', 'B4'), ('de vraag komt te laat', 'A4'), ('dat beslist mijn baas', 'A4/B4'), ('extra loon', 'B4'),
+]
+BLOCKS = {'route-18': BLOCK, 'verzekerd': BLOCK_VERZEKERD, 'je-eerste-maand-vmbo': BLOCK_VMBO, 'eerste-bijbaan-mbo': BLOCK_MBO}
 SKIP = {'check', 'sources', 'teacher', 'changes'}
 
 
@@ -73,6 +98,10 @@ def check_parts(L):
     qs = (forms.get('A') or []) + (forms.get('B') or []) + (forms.get('questions') or [])
     for Q in qs:
         parts = [('vraag', Q['prompt'])] + [(f'optie {o[0]}' + (' (sleutel)' if o[0] == Q.get('correct') else ''), o[1]) for o in Q.get('options', [])]
+        if Q.get('situ'):  # je-eerste-maand-vmbo: checkvragen met een eigen situatie en documenten (oudere motor)
+            parts.append(('situatie', Q['situ']))
+        for k, D in (Q.get('docs') or {}).items():
+            parts += [(f'document {k}', t) for _, t in texts(D)]
         yield Q['id'], bool(Q.get('control')), parts
 
 

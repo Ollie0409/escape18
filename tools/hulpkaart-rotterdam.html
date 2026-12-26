@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Sjabloon voor g/rotterdam/hulpkaart/hulpkaart-rotterdam.pdf: twee kaarten van A5 op een liggend A4, om te knippen. Zelfde tekst als g/rotterdam/hulpkaart/index.html (daar staan de bronnen).
+     Bouw vanaf de root: python3 tools/html2pdf.py tools/hulpkaart-rotterdam.html g/rotterdam/hulpkaart/hulpkaart-rotterdam.pdf -->
+<html lang="nl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><title>Hulpkaart Rotterdam (afdruk) | Escape 18</title><style>
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:100 900;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
+@page{size:A4 landscape;margin:7mm 7mm 11mm}*{box-sizing:border-box}
+body{margin:0;font:12pt/1.28 'Atkinson Hyperlegible',Arial,sans-serif;color:#10262f}
+main{display:grid;grid-template-columns:1fr 1fr;height:190mm}
+.kaart{padding:4mm 6mm 2mm;border:.4mm dashed #555;margin:-.2mm;overflow:hidden;display:flex;flex-direction:column;gap:2.8mm}
+.hd{display:flex;align-items:center;gap:3mm;border-bottom:.7mm solid #036b66;padding-bottom:2mm}
+.badge{width:9mm;height:9mm;border-radius:2.2mm;background:#f2b43c;color:#2a1d00;font:800 12pt/9mm Archivo,Arial,sans-serif;text-align:center}
+h1{font:800 18pt/1 Archivo,Arial,sans-serif;margin:0}.gr{margin-left:auto;font-weight:700;color:#036b66}
+.r{padding:2mm 3.4mm;border:.35mm solid #b9cdc8;border-radius:3mm}.eerst{border:.8mm solid #036b66}
+h2{font:800 13.5pt/1.1 Archivo,Arial,sans-serif;margin:0 0 .8mm}p{margin:0}.t{font-weight:700;color:#036b66;margin-top:.6mm}
+.ft{font-size:8.4pt;color:#333;margin-top:auto}
+</style></head><body><main>
+<section class="kaart"><div class="hd"><div class="badge">18</div><h1>Hulp in Rotterdam</h1><span class="gr">alles gratis</span></div>
+<div class="r eerst"><h2>Vraag over geld of schulden?</h2><p><b>JIP Rotterdam</b>, 12 tot 28 jaar. Gratis en anoniem. Binnenlopen van 13.00 tot 17.00 uur:</p><p><b>wo en vr:</b> Schuttersweg 76, Crooswijk &nbsp; <b>do:</b> Slinge 250, Huis van de Wijk het Middelpunt</p><p class="t">Bel of app 06 38 03 67 34 &nbsp; jiprotterdam.nl</p></div>
+<div class="r"><h2>Een brief die je niet snapt?</h2><p><b>Vraagwijzer</b>, gemeente Rotterdam. Op de meeste plekken binnenlopen op werkdagen, 9.00 tot 12.00 uur.</p><p class="t">Bel 14 010 &nbsp; rotterdam.nl/vraagwijzer</p></div>
+<div class="r"><h2>Geen werk, school of inkomen?</h2><p><b>Jongerenloket</b>, 18 tot en met 26 jaar. Stadhuis, Coolsingel 40, ma tot en met vr, 9.00 tot 17.00 uur.</p><p class="t">Bel 010 267 13 00 &nbsp; rotterdam.nl/jongerenloket</p></div>
+<div class="r"><h2>Lukt DigiD of een site niet?</h2><p><b>Bibliotheek Rotterdam.</b> Ze helpen met je DigiD aanvragen. Je hoeft geen lid te zijn.</p><p class="t">bibliotheek.rotterdam.nl/hulp-met-taal-en-digitaal</p></div>
+<div class="r"><h2>Liever eerst bellen of chatten?</h2><p><b>Geldfit</b>, heel Nederland. Het mag anoniem.</p><p class="t">Bel 0800 8115 &nbsp; geldfit.nl</p></div>
+<p class="ft">Gecontroleerd op 23 december 2026. Op feestdagen is veel dicht: kijk eerst op de site. Gemaakt door Escape 18. Dit is geen kaart van de gemeente of van het JIP.</p></section>
+<section class="kaart"><div class="hd"><div class="badge">18</div><h1>Hulp in Rotterdam</h1><span class="gr">alles gratis</span></div>
+<div class="r eerst"><h2>Vraag over geld of schulden?</h2><p><b>JIP Rotterdam</b>, 12 tot 28 jaar. Gratis en anoniem. Binnenlopen van 13.00 tot 17.00 uur:</p><p><b>wo en vr:</b> Schuttersweg 76, Crooswijk &nbsp; <b>do:</b> Slinge 250, Huis van de Wijk het Middelpunt</p><p class="t">Bel of app 06 38 03 67 34 &nbsp; jiprotterdam.nl</p></div>
+<div class="r"><h2>Een brief die je niet snapt?</h2><p><b>Vraagwijzer</b>, gemeente Rotterdam. Op de meeste plekken binnenlopen op werkdagen, 9.00 tot 12.00 uur.</p><p class="t">Bel 14 010 &nbsp; rotterdam.nl/vraagwijzer</p></div>
+<div class="r"><h2>Geen werk, school of inkomen?</h2><p><b>Jongerenloket</b>, 18 tot en met 26 jaar. Stadhuis, Coolsingel 40, ma tot en met vr, 9.00 tot 17.00 uur.</p><p class="t">Bel 010 267 13 00 &nbsp; rotterdam.nl/jongerenloket</p></div>
+<div class="r"><h2>Lukt DigiD of een site niet?</h2><p><b>Bibliotheek Rotterdam.</b> Ze helpen met je DigiD aanvragen. Je hoeft geen lid te zijn.</p><p class="t">bibliotheek.rotterdam.nl/hulp-met-taal-en-digitaal</p></div>
+<div class="r"><h2>Liever eerst bellen of chatten?</h2><p><b>Geldfit</b>, heel Nederland. Het mag anoniem.</p><p class="t">Bel 0800 8115 &nbsp; geldfit.nl</p></div>
+<p class="ft">Gecontroleerd op 23 december 2026. Op feestdagen is veel dicht: kijk eerst op de site. Gemaakt door Escape 18. Dit is geen kaart van de gemeente of van het JIP.</p></section>
+</main></body></html>

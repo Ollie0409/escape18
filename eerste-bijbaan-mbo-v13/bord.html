@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Klasbord · Je eerste baan (mbo) · Escape 18</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/doe/bord.css">
+<link rel="stylesheet" href="../assets/doe/objecten.css">
+</head>
+<body>
+<!-- Klasbord voor de computer van het digibord. Verstuurt niets en praat niet met de laptops. Gemaakt door tools/lesfabriek/doe_bord.py. -->
+<header class="b-top"><p class="b-brand"><span class="b-mark" aria-hidden="true">18</span><b>Je eerste baan</b></p><p id="phase" aria-live="polite"></p>
+<p class="b-meter" id="meter" hidden><span>De Stapel: <span id="metern">100</span></span><span class="sr"> brieven</span></p><div class="b-meter" aria-hidden="true"><div><i id="meterb"></i></div></div>
+<p class="b-clock" role="timer" aria-live="off"><span class="sr">Lesminuut </span><b id="clock">0:00</b> van 45:00</p>
+<div class="b-btns"><button type="button" class="b-btn" id="prev" aria-label="Vorige fase">◀</button><button type="button" class="b-btn" id="next" aria-label="Volgende fase">▶</button><button type="button" class="b-btn" id="voice" aria-pressed="false" hidden>Bord leest voor: uit</button><button type="button" class="b-btn" id="snd" aria-pressed="true">Geluid aan</button><button type="button" class="b-btn" id="full">Volledig scherm</button></div></header>
+<ol class="b-line" id="line" aria-label="Fasen van de les"></ol>
+<main id="stage" tabindex="-1"></main>
+<p class="b-hint" id="hint"></p>
+<script src="../assets/doe/objecten.js"></script>
+<script src="bord-data.js"></script>
+<script src="../assets/doe/bord.js"></script>
+</body>
+</html>

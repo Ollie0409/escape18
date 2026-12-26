@@ -8,8 +8,9 @@
                                                          the older lessons predate those rules and are listed, not failed);
                                                       3. every page with a CSP meta tag passes tools/csp.py, and every les/ page has one;
                                                       4. every relative href and src in the site resolves (linkcheck.py);
-                                                      5. Route 18 and Verzekerd: no room text takes over 5 or more words of a
-                                                         check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8).
+                                                      5. Route 18, Verzekerd and the vmbo and mbo lessons: no room text takes over 5 or more words of a
+                                                         check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8, 9 and 10);
+                                                      6. the class board of the vmbo and mbo lessons (doe_bord.py --check).
   python3 tools/lesfabriek/make.py build [page ...]   build topic-engine pages from src into the repository (all pages if none
                                                       given), then run the CSP check on them.
   python3 tools/lesfabriek/make.py pdf <slug> ...     rebuild docent.pdf, and for a listed lesson also the checklist dag 1 and the
@@ -72,9 +73,11 @@ def check():
     print(f'   {len(pages)} pages')
     print('4. relative links')
     bad += run([PY, f'{F}/linkcheck.py', REPO]) != 0
-    print('5. no lesson on the test (Route 18 and Verzekerd, pilotafwijking 4 and 8): no room text takes over 5 or more words of a check question')
-    for k in ('route-18', 'verzekerd'):
+    print('5. no lesson on the test (Route 18, Verzekerd, the vmbo and mbo lessons 1.3; afwijking 4, 8, 9 and 10): no room text takes over 5 or more words of a check question')
+    for k in ('route-18', 'verzekerd', 'je-eerste-maand-vmbo-v13', 'eerste-bijbaan-mbo-v13'):  # vmbo en mbo 1.3: concept-afwijking 14
         bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/{k}.json', '--quiet']) != 0
+    print('6. the class board of the vmbo and mbo lessons 1.3 (doe_bord.py): the files, 60 seconds per briefing, 45 minutes')
+    bad += run([PY, f'{F}/doe_bord.py', '--check']) != 0
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0
 
@@ -94,7 +97,9 @@ def pdf(slugs):
         if not os.path.exists(data):
             print(f'{s}: no lesson data in src (older engine? see the scripts named in the help)'); rc = 1; continue
         rc |= run([PY, f'{F}/docentpdf.py', s, data, f'{REPO}/{s}/docent.pdf'])
-        if s in listed:
+        if json.load(open(data, encoding='utf-8')).get('cycli'):  # gok, kijk, doe: checklist and pack still describe the class timer and the stop button
+            print(f'{s}: checklist dag 1 en pilotpakket NIET opnieuw gemaakt: checklist.py en pilotpack.py kennen de vorm met het klasbord nog niet')
+        elif s in listed:
             rc |= run([PY, f'{F}/checklist.py', s], env={'CL_REPO': REPO, 'CL_OUT': f'{REPO}/docenten'})
             rc |= run([PY, f'{F}/pilotpack.py', s, '--out', f'{REPO}/pilotpakket/{s}.pdf'], env={'PP_REPO': REPO})
         rc |= run([PY, f'{F}/stamp.py', REPO, s])

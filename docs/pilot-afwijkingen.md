@@ -310,6 +310,131 @@ Een onafhankelijke review gaf GO MET EISEN. Zo zijn de eisen opgelost, vóór de
 - Hoofdanalyse, ongewijzigd: `python3 -I tools/e18_analyse.py events.csv --us --lessen . --uit resultaten`.
 - Itemanalyse per versie: filter `events_iso.csv` op de kolom `version` (begint met `verzekerd-` zonder `-v1.`, met `verzekerd-v1.1-` of met `verzekerd-v1.2-`) en draai `tools/itemanalyse.py` met `--les` naar de pagina van die versie: v1.0 `git show aae3ecd:verzekerd/index.html`, v1.1 `verzekerd-v11/index.html`, v1.2 `verzekerd/index.html`.
 
+## 9. Je eerste maand als 18-jarige (vmbo) versie 1.2 "Het loket van de jongerencoach" (concept, voorbereid 20 december 2026)
+
+> Vervangen door versie 1.3 (afwijking 14) voordat 1.2 in een klas is gebruikt. De tekst hieronder blijft staan als verslag van 1.2; de test heet nu `vmbo-mbo-v13.spec.mjs` en het sjabloon `doe.html.tpl`. De reserveadressen `-v11/` hieronder bestaan niet (meer); zie afwijking 14.
+
+- **Status:** concept, niet gemerged, nergens in een klas gebruikt. Branch `claude/vmbo-mbo-v12`, concept-PR. Nummer 6 is de wedstrijdmodus, 7 en 4 horen bij Route 18, 8 bij Verzekerd; deze afwijking heeft nummer 9, die van de mbo-les nummer 10. Beide staan in dezelfde PR omdat ze hetzelfde nieuwe sjabloon gebruiken.
+- **Mergeregel,** gelijk aan die van afwijking 4 en 8: versie 1.2 gaat alleen live als ze op elk punt minstens gelijk is aan de huidige versie en duidelijk beter op plezier, leren en belang. `tools/lesfabriek/README.md` noemt een bevriezing van de lessjablonen van 2 tot en met 9 januari: merge dus vóór 2 januari, of pas daarna. Een merge na 2 januari alleen als de tests minstens 4 schooldagen vóór de eerste les van een school groen zijn, de speeltest met jongeren gedaan is en de docent het nieuwe materiaal minstens 3 schooldagen vóór de les heeft. Anders speelt die school de huidige versie op het reserveadres. Dit ligt vast vóór de data van januari.
+- **Versies in de logs:** tot nu `E18-D40-C22` (de oudere motor E18-D40, inhoud C22); vanaf deze afwijking `je-eerste-maand-vmbo-v1.2-20261220-` met de hash van data en sjabloon, nu `je-eerste-maand-vmbo-v1.2-20261220-2a26938` (de precieze waarde staat in `tools/lesfabriek/src/pages.json`, sleutel `je-eerste-maand-vmbo`, veld `build`). Het product blijft `escape18-je-eerste-maand-vmbo`, de slotcode 1724.
+- **Reserveadres:** de huidige versie blijft bereikbaar op `je-eerste-maand-vmbo-v11/`: de pagina van main, byte voor byte, met alleen een regel `noindex` en "reserve versie 1.1" in de titel erbij (`make_vmbo_eerste_maand.py` schrijft die pagina nu). Zelfde motor, versie `E18-D40-C22`, zelfde product en slotcode. Niet in de sitemap, niet in `lessons.json`, geen link op de site; het adres staat op de A4 voor de docent. De A2-versie (`je-eerste-maand-a2/`) wordt nog steeds uit deze pagina gemaakt en blijft byte voor byte gelijk.
+
+### Wat verandert
+
+**A. Een algemener lessjabloon.** `src/engine/zaken.html.tpl` is een kopie van `route-18.html.tpl` met velden die alleen werken als een les ze zet: `ui` (eigen schermteksten per les), `ui` per puzzel (bijvoorbeeld "Zoek 1 zin"), `useRules` (het regelvak toont alleen de regel van deze puzzel), `introIcon` en een tekening per vak bij sorteren, `situ` en `docs` in een checkvraag (de brief, de chat en de lijst van de checks van E18-D40), `checkOrder: 'fixed'` (opties in de volgorde van de data, zoals in E18-D40) en `boss.softStart` (de eerste vragen van de eindbaas zijn inspeelvragen). Zonder die velden doet het sjabloon hetzelfde als `route-18.html.tpl`; de lijst met toegestane velden per event en de aanroepen van de events zijn letterlijk dezelfde tekst (getest). `route-18.html.tpl`, Route 18 en Verzekerd blijven byte voor byte gelijk, met hun versies.
+
+**B. De les, versie 1.2.** Gemaakt voor vmbo 3 en 4 en mbo 2: taal op B1 of lager (zinnen van hoogstens 15 woorden, gemiddeld ongeveer 5), minder tekst per puzzel, één regel per scherm, tekeningen waar dat kan.
+
+1. Een proloog na de startcheck: het tweetal neemt het loket van jongerencoach Sanne over en moet haar archiefkast openen.
+2. Vier zaken met de onderwerpen van de huidige vier kamers: De brief (premie vanaf de 1e van de maand na je 18e; zorgtoeslag zelf aanvragen met DigiD), De loonstrook (een dienst die ontbreekt; brutoloon is uren keer uurloon), Een nepbericht (tekens van nep; wat je wel en niet doet) en Aanmelden bij het mbo (op de site van de mbo-school, uiterlijk 1 april). Nieuwe ids voor zaken en puzzels, zodat de tabellen per vraag van de versies nooit mengen.
+3. Per zaak twee puzzels voor iedereen en één bonuspuzzel. Elke puzzel voor iedereen heeft een uitgewerkt voorbeeld en toont één regel. Vormen: zinnen aantikken, één keuze, een getal en sorteren met een tekening per vak (vragen met meer antwoorden zijn sorteerpuzzels).
+4. Vaker een klein succes: een ster bij in één keer goed zonder hint, een halve bij de tweede poging; na een fout een tip, een gevolg en de knop Toon wat nog niet klopt. Bonus alleen voor wie 90 seconden voorligt op de richttijd.
+5. Weet je nog? vóór zaak 2, 3 en 4 (één vraag, geen documenten, geen ster, niets verstuurd), en per zaak een briefje met een cijfer. De kast gaat open met 1724 in de volgorde van spelen (de planner van Sanne).
+6. Eén klastimer van 24 minuten (was 28) en één stopmoment op minuut 30; richttijd per zaak 19:00, 14:00, 09:00 en 05:00.
+7. Eindbaas Het loket na de eindcheck, met de motor van Route 18 v1.2: starttijd 75 seconden plus 5 per ster (hoogstens 120), **de eerste 3 vragen zijn inspeelvragen** (fout kost dan geen tijd), daarna goed +15 en fout -5 (waar of niet waar -15), verslagen vanaf 12 van de 16, rangen Stagiair, Helper, Coach en Topcoach. Een nepmail van het verzonnen Belvonk met 5 tekens van nep, elk met een bron; adressen op `.example`, geen link, stempel Oefening. Er wordt niets van de eindbaas verstuurd.
+8. Nabespreking met vier stellingen (alleen stelling 4 klopt) en het papiertje "Mijn eerste maand" met een stap, een datum en met wie.
+9. Elk feit met een citaat uit een primaire bron in `_bron` (rijksoverheid.nl, belastingdienst.nl, duo.nl via rijksoverheid, fraudehelpdesk.nl), gelezen op 19 en 20 december 2026.
+
+**C. De docent.** Eén A4 (`pilotpakket/je-eerste-maand-vmbo-spelleiderskaart.pdf`, bron `tools/spelleiderskaart-je-eerste-maand-vmbo.html`): 45 minuten, voorleestekst zonder regel of datum vóór de startcheck, de eindbaas met de inspeelvragen, de vier stellingen met antwoorden, STAP MET DATUM, en op de achterkant het reserveadres. Docentblad, checklist dag 1, pilotpakket (nu het pakket van de lesfabriek, antwoordblad op bladzijde 9), `les/je-eerste-maand-vmbo.html`, `lessons.json`, het docentenscherm en de privacyteksten (het record van de eindbaas) zijn gelijk getrokken. Op `docenten/` staat de les niet meer als oudere motor.
+
+### Wat gelijk blijft
+
+- De start- en eindcheck, vorm A en B (ca-brief tot ca-aanmeld, h9-brief tot h9-aanmeld): situatie, documenten, vraag, opties, sleutels en volgorde, byte voor byte zoals E18-D40 ze geeft. sha256 van `JSON.stringify(check)`: `f9347375db393b7765b3eedca5a5a86f9a114f4e35b321d11e3a427ace40bfd5`. Bevroren kopie: `tests/e2e/lib/je-eerste-maand-vmbo-v1.1-frozen.json`; de test leest de vormen ook live uit het reserveadres.
+- De event-types en alleen bestaande velden van de lijst met toegestane velden; `tools/e18_analyse.py` ongewijzigd; slotcode 1724; het product. **Eén verschil met de oudere motor:** een check-event van v1.2 heeft per vraag ook het veld `choice` (de gekozen optie, een veld dat al op de lijst stond). E18-D40 stuurde per vraag alleen `q`, `right` en bij de eindcheck `conf`. Dat staat ook hieronder bij Gevolg voor de meting.
+- Bewijs: `tests/e2e/specs/vmbo-mbo-v12.spec.mjs` en de bijgewerkte tests van de oudere motor, die nu op het reserveadres draaien.
+
+### Gevolg voor de meting en hoe de analyse dit scheidt
+
+- **Andere motor.** De checks zijn gelijk, het scherm niet: E18-D40 toont één checkvraag per scherm, v1.2 alle vier onder elkaar, elk met zijn situatie en documenten. In beide kiest het toeval vorm A of B bij de start en krijgt de eindcheck de andere vorm. Een check-event van v1.2 heeft per vraag ook `choice` (de gekozen optie); E18-D40 stuurde alleen `q`, `right` en bij de eindcheck `conf`. Antwoorden en zaken hebben nieuwe ids (z1-brief en verder).
+- **Speeltijd.** 24 in plaats van 28 minuten escape; de tijd gaat naar de eindbaas en de stellingen, na de eindcheck. Per versie rapporteren we welke zaak of kamer tweetallen bereikten.
+- **Hoofduitkomst.** `tools/e18_analyse.py` draait ongewijzigd over alle klassen van deze les, alle versies samen; per versie alleen beschrijvend. Een uitspraak over v1.2 apart alleen bij minstens 3 meetellende klassen van minstens 2 scholen. Plezier, "geleerd" en kamercijfers alleen per versie, nooit als "voor en na de verbetering".
+- **Geen les op de toets.** `checkoverlap.py` heeft een eigen lijst voor deze les en kijkt nu ook naar de situatie en de documenten van een checkvraag. Uitkomst: 0 woordgroepen van 5 of meer woorden uit een checkvraag in de les en 0 treffers op de lijst (sinds de review van 20 december ook 0 van 4 of meer woorden). `antwoordlengte.py --strikt` (20 december): in de les (zaken, bonuspuzzels, Weet je nog?) is het goede antwoord nergens het langste en nergens het kortste. De checks zelf zijn byte voor byte gelijk gebleven en niet aangepast: in ca-brief en h9-brief is de sleutel de kortste optie. De eerste versie van deze tekst zei dat het goede antwoord nergens het langste was; dat klopte niet (vmbo zaak 3 Weet je nog? en z4c).
+- **Geen wissel op uitkomst.** Alleen bij een technische storing gaat een klas naar het reserveadres of naar papier; dat staat per klas in het pilotregister.
+
+## 10. Je eerste baan (mbo) versie 1.2 "Het spreekuur van de stagecoach" (concept, voorbereid 20 december 2026)
+
+> Vervangen door versie 1.3 (afwijking 14) voordat 1.2 in een klas is gebruikt. De tekst hieronder blijft staan als verslag van 1.2; de test heet nu `vmbo-mbo-v13.spec.mjs` en het sjabloon `doe.html.tpl`. De reserveadressen `-v11/` hieronder bestaan niet (meer); zie afwijking 14.
+
+- **Status, mergeregel en PR:** als afwijking 9.
+- **Versies in de logs:** tot nu `eerste-bijbaan-mbo-20261207-e5bff05-e221803`; vanaf deze afwijking `eerste-bijbaan-mbo-v1.2-20261220-` met de hash van data en sjabloon, nu `eerste-bijbaan-mbo-v1.2-20261220-ac32cff`. Het product blijft `escape18-eerste-bijbaan-mbo`, de slotcode 5423.
+- **Reserveadres:** de huidige versie op `eerste-bijbaan-mbo-v11/`, gebouwd uit een kopie van de lesdata (`eerste-bijbaan-mbo-v11.json`) met het ongewijzigde sjabloon `eerste-bijbaan-mbo.html.tpl`, met dezelfde versie in de events en hetzelfde product, plus `noindex` en "reserve versie 1.1" in de titel. Niet in de sitemap, niet in `lessons.json`, geen link op de site; het adres staat op de A4. De Rotterdamse versie (`g/rotterdam/eerste-bijbaan-mbo/`) heeft eigen lesdata en verandert niet.
+
+### Wat verandert
+
+Het sjabloon `zaken.html.tpl` van afwijking 9. Gemaakt voor mbo 2 en 3 (ook 4) en vmbo 3 en 4, met dezelfde regels voor taal, voorbeelden, succes en bonus als in afwijking 9.
+
+1. Proloog: het tweetal neemt het spreekuur van een stagecoach over en opent de archiefkast.
+2. Vier zaken: Stage of leerbaan? (met een arbeidsovereenkomst minstens het minimumloon, ook in de bbl; een stage zonder arbeidsovereenkomst hoeft geen loon; kosten voor de stage betaalt het bedrijf), Je loon (de echte tabel minimumloon per 1 januari 2027, met bron; een rij op de loonstrook die niet klopt), Je rooster (onder 18 niet tussen 23:00 en 06:00, hooguit 9 uur per dienst, schooltijd telt mee) en Oproep en tweede baan (minder dan 4 dagen van tevoren hoef je niet te komen, minstens 3 uur loon, loonheffingskorting bij één werkgever). Bonuspuzzels: een erkend leerbedrijf vinden, te weinig loon melden, wat vanaf 18 verandert, de loonheffingskorting.
+3. Kast met 5423 in de volgorde van spelen; klastimer 24 minuten (was 22), stop op minuut 30.
+4. Eindbaas Het spreekuur met dezelfde regels als in afwijking 9 (ook de 3 inspeelvragen), rangen Stagiair, Collega, Coach en Topcoach, en een nepmail van het verzonnen Loonplein.
+5. Vier stellingen (alleen stelling 4 klopt) en het papiertje "Mijn werkcheck".
+6. Eén A4 (`pilotpakket/eerste-bijbaan-mbo-spelleiderskaart.pdf`); `docenten/videos.html` zegt nu dat de drie video's bij versie 1.1 horen; `mbo.html` noemt de 24 minuten. Docentblad, checklist dag 1, pilotpakket, `les/eerste-bijbaan-mbo.html` en `lessons.json` zijn gelijk getrokken. Er is geen korte versie van 30 minuten meer.
+
+### Wat gelijk blijft en gevolg voor de meting
+
+- Start- en eindcheck van v1.1 (A1 tot A4, XA, B1 tot B4, XB) byte voor byte: sha256 van het deel `check` zoals het in de pagina staat `f4c738e6e29d863ea5e77453044d4085c7d4a6ff2323ec41f13be2eca19db139`, gelijk aan main en aan het reserveadres. Bevroren kopie: `tests/e2e/lib/eerste-bijbaan-mbo-v1.1-frozen.json`.
+- Events, `tools/e18_analyse.py`, slotcode en product: als afwijking 9. Het sjabloon van v1.1 stuurde al `choice` bij de checks; daar verandert niets. Nieuwe ids voor zaken en puzzels.
+- Speeltijd 24 in plaats van 22 minuten. Leerdoel 1 en 2 van v1.1 (loon bij stage en bbl, erkend leerbedrijf, te weinig loon) zijn deels bonus geworden; per versie rapporteren we welke zaak tweetallen bereikten. Analyse: als afwijking 9.
+- `checkoverlap.py` met een eigen lijst voor deze les: 0 overlap. `antwoordlengte.py --strikt` (20 december): in de les (zaken, bonuspuzzels, Weet je nog?) is het goede antwoord nergens het langste en nergens het kortste. De checks zijn niet aangepast; in B3 is de sleutel 1 teken langer dan de langste andere optie. De eerste versie van deze tekst zei dat geen goed antwoord het langste was; dat klopte niet (zaak 2 Weet je nog? en z2c).
+
+### Speltest (synthetisch) van afwijking 9 en 10
+
+Vooraf vastgelegd (rubriek met tijdstempel vóór de eerste run): het tijdmodel van de reviews van Route 18 en Verzekerd v1.2 (tijdfactor 0,9), een foutmodel als regel (meer tekst in beeld geeft meer fouten, een uitgewerkt voorbeeld minder; dezelfde regel voor oud en nieuw), vijf tweetallen: vmbo-t, vmbo 4 gemiddeld, mbo 2, zwakke lezer en snel. Doel: vmbo-t, mbo 2 en de zwakke lezer openen de kast vóór de klastimer op een Chromebook en hebben minstens 4 van de 8 puzzels in één keer goed; in de eindbaas starten ze met minstens 75 seconden en hebben ze minstens 3 goed. Nieuw en de oude mbo-les door de echte schermen (Playwright, nepklok); de oude vmbo-les (andere motor) met hetzelfde model, analytisch, gecontroleerd tegen de schermruns (verschil hoogstens 7 procent).
+
+| Chromebook, kast open (in één keer goed) | vmbo-t | vmbo 4 | mbo 2 | zwakke lezer | snel |
+|---|---|---|---|---|---|
+| vmbo oud, klastimer 28 | 20:34 (10 van 14) | 22:51 (8) | 20:51 (7) | niet open (10) | 6:23 (7) |
+| vmbo 1.2, klastimer 24 | 18:20 (7 van 8) | 20:04 (7) | 19:01 (6) | 21:34 (8) | 6:19 (6) |
+| mbo oud, klastimer 22 | 16:32 (10 van 12) | 17:33 (11) | 16:08 (9) | niet open (10) | 5:22 (9) |
+| mbo 1.2, klastimer 24 | 18:21 (6 van 8) | 19:19 (7) | 18:35 (5) | 21:28 (8) | 6:04 (5) |
+
+Op 360 px (telefoon, ronde 1, zonder inspeelvragen) opent 1.2 de kast bij alle vijf tweetallen, de zwakke lezer op 23:08 (vmbo) en 21:33 (mbo); in de oude mbo-les opent de zwakke lezer de kast niet. Daarna kreeg op een telefoon elk vak met een tekening een eigen regel, zodat een lang woord (Minimumloon) niet meer breekt; dat is niet opnieuw gesimuleerd. Eindbaas (1.2, Chromebook): start 118 tot 120 seconden voor iedereen; goed vmbo-t 5, mbo 2 3, zwakke lezer 3, vmbo 4 1 (een ongelukkige trekking), snel 15. De doelen zijn bij beide lessen gehaald. In ronde 1, zonder inspeelvragen, had mbo 2 maar 2 goed; daarom zijn de inspeelvragen erbij gekomen.
+
+Rubriek (0 tot 10, gemiddeld over de vijf tweetallen; telt kenmerken van de les die een tweetal tegenkomt, meet geen plezier of leren): vmbo oud haalbaar 8,4, plezier 7,7, leren 5,9, belang 9,0; vmbo 1.2 9,8, 9,3, 10, 10. mbo oud 8,4, 7,7, 7,0, 9,0; mbo 1.2 10, 9,3, 10, 10.
+
+### Beperking
+
+Niet in een klas gespeeld en niet met jongeren getest. De speltest is een model met aannames: er is geen echte data van vmbo of mbo, en het foutmodel beloont korte teksten en voorbeelden omdat de opdracht daarop stuurt. Het aandeel in één keer goed is in 1.2 niet hoger dan in de oude mbo-les (een sorteerpuzzel telt elke regel als een beslissing). Een speeltest met jongeren van vmbo-t, mbo 2 en een zwakke lezer is een voorwaarde voor de merge; noteer per tweetal de tijd bij de open kast. Er is nog geen klasvideo voor 1.2.
+
+### Opnieuw draaien, per versie
+
+- Hoofdanalyse, ongewijzigd: `python3 -I tools/e18_analyse.py events.csv --us --lessen . --uit resultaten`.
+- Itemanalyse per versie: filter op de kolom `version` (vmbo: `E18-D40-` of `je-eerste-maand-vmbo-v1.2-`; mbo: `eerste-bijbaan-mbo-2026` of `eerste-bijbaan-mbo-v1.2-`) en draai `tools/itemanalyse.py` met `--les` naar de pagina van die versie: het reserveadres voor de huidige versie, de lespagina voor 1.2.
+
+### Na de review van 20 december 2026 (afwijking 9 en 10 samen)
+
+Een onafhankelijke beoordeling met rubric v1 (`rubric-grade-vmbo-mbo-v12.md`, vmbo 64,9 en mbo 64,4 van 100) vond zes punten die vóór een klas opgelost moeten zijn. Wat er sindsdien veranderd is, in beide lessen tenzij anders vermeld. Nog steeds een concept, niet gemerged, nergens in een klas gebruikt.
+
+1. **Nepmail in de eindbaas.** De afzender staat nu op het domein van de site die de mail noemt (`klantenservice@belvonk.example` bij `www.belvonk.example`, `info@loonplein.example` bij `www.loonplein.example`). Een tik op de afzender is dus terecht geen teken; de uitleg is die van Verzekerd v1.2 ("de naam van een afzender kan iedereen typen"). Twee tekens herhaalden hun titel als uitleg; nu "Rare link: ..." en "Je gegevens: ...", met dezelfde bronnen plus het citaat van rijksoverheid.nl dat Verzekerd al gebruikt. Nog steeds 5 tekens.
+2. **Weet je nog?** komt nu bij elk tweetal, ook als het achterligt (lesveld `recallAll`). Wie meer dan een halve minuut achterligt op de richttijd van de vorige zaak, krijgt een korte versie: één uitspraak en Klopt of Klopt niet (zoals Route 18 v1.3, afwijking 12). De opties worden per tweetal geschud en het goede antwoord staat in de drie zaken op drie verschillende plekken. In de data staat het goede antwoord ook niet meer steeds eerst. De spelleiderskaart zegt het zo. Er wordt niets van verstuurd.
+3. **De eindbaas stopt nooit midden in de nabespreking van de nepmail.** De mail begint alleen als de mail en 30 seconden nabespreking nog vóór het einde van het eindbaasvenster passen (anders komt de volgende leerling); de klok van de mail is zo nodig korter. Is het venster om terwijl de nabespreking op het scherm staat, dan blijft die staan met "De les is bijna om. Lees de tekens nog even." en de knop Naar de uitslag. Het venster zelf (klastijd plus hoogstens 3 minuten) verandert niet.
+4. **Teksten.** Het eindscherm van de vmbo-les zegt "Eindbaas: het loket" (de naam komt nu uit de lesdata); "1 ster" in plaats van "1 sterren"; de vakken van de sorteervraag in de eindbaas breken op een telefoon geen woord meer af (werkgev-er); op het eindscherm van de eindbaas is Goed nu het aantal geholpen leerlingen in de rij: de nepmail telt als één leerling, een tik in de mail geeft punten en tijd maar telt niet als goed, fout of reeks.
+5. **Deze tekst.** Zie hierboven: de zin over het langste antwoord is gecorrigeerd (en nu waar gemaakt met `--strikt`), en bij afwijking 9 staat dat v1.2 per checkvraag `choice` stuurt en E18-D40 niet.
+6. **Bijna blokkerend.** mbo z2a: de tabel met het minimumloon is nu de puzzel zelf (tik de rij aan) en "Sara is 18 en doet bbl." staat boven de vraag, dus op een telefoon hoeft niemand een document te openen; z2b noemt haar minimumloon. De laagste rang heet nu **Starter** (was Stagiair) in beide lessen. vmbo: drie checkvragen waren dezelfde taak als een puzzel met andere getallen. De checks zijn niet veranderd; de puzzels wel: zaak 1 is nu een tijdlijn (drie jongeren bij de dag waarop hun premie begint, in plaats van een datum kiezen uit een brief), zaak 2 is vegen (klopt het brutoloon op vier strookjes?) en daarna tellen hoeveel uur er op de strook mist (geen bedrag kiezen), zaak 4 is een tijdlijn met mbo (1 april) en hbo (1 mei) in plaats van op tijd of te laat bij 1 april. `checkoverlap.py` heeft voor deze les nu ook woordgroepen die de taak van een check dragen ("vanaf welke datum", "hoeveel brutoloon", "welke dienst", "op tijd aan", "meld je je aan"); de les heeft er 0, de vorige versie van 1.2 had er 7. Ook op 4 woorden is er 0 overlap. Het cijfer van zaak 2 blijft 7 (de uren die missen), de slotcodes 1724 en 5423 blijven gelijk.
+7. **De geweigerde aanvraag in de tests** ("Trap proxy: 2 request(s) refused ... script.google.com:443"): nagespeurd met een test die het venster sluit terwijl er nog events in de wachtrij staan. Het is de gewone verzending van de wachtrij als de pagina verborgen raakt (`visibilitychange`, `fetch` met `keepalive`), alleen bij een klas die bij delen Ja koos en alleen met events die de les al stuurt. Bij Nee staat er niets in de wachtrij en gaat er niets weg (0 aanvragen). De testomgeving kan een aanvraag van een pagina die sluit niet onderscheppen, dus de valstrik weigert hem; er ging niets naar buiten. Geen fix in de les; de tests sluiten nu pas als de wachtrij leeg is of gebruiken Nee.
+
+**Extra's, met hergebruik.**
+
+- **Eindbaas** (van afwijking 11, branch `claude/boss-interactie`): na een fout één regel waarom boven de volgende vraag (geen stempel meer over de vraag), een feest bij winst met een zin die het verhaal afmaakt (lesveld `boss.won`), waar of niet waar als veegkaart (`boss.swipe`) en een klok die per leerling 5 seconden minder kan vasthouden (`boss.capDropSec`). De drie vormen staan in `tools/lesfabriek/src/vormen/` en zijn met `vormen.py sync` in `zaken.html.tpl` gezet, byte voor byte gelijk aan die branch. De inspeelvragen blijven ("Fout, geen tijd eraf").
+- **Vegen en tijdlijn in de puzzels** (nooit in de checks): vmbo zaak 1 en 4 tijdlijn, zaak 2, 3 en 4 vegen; mbo zaak 1 vegen, zaak 4 tijdlijn (tot wanneer mag Kevin Sara oproepen; dezelfde regel van 4 dagen, terug geteld). Een puzzel met `form: 'swipe'` of `form: 'line'` is in de data een sorteerpuzzel: zelfde beoordeling, zelfde event `answer` met dezelfde velden en dezelfde keuzes (item-vak).
+- **Klastijd en Tijd!** (van Route 18 v1.3, afwijking 12, branch `claude/route18-v13`, zelfde code en klassen, lesveld `classClock`): de klastijd en de richttijd van de zaak staan in de regel onder de kop, "Nog 1 minuut!" op 1 minuut, en om 00:00 stopt de escape vanzelf met het scherm Tijd!. De knop daar is die van We stoppen: hetzelfde event `lock` met `opened: false`. Zonder geluid.
+- **Eigen stap op het eindscherm** (lesveld `own`): vmbo "In welke maand word jij 18? Dan betaal jij premie vanaf 1 ...", mbo "Hoe oud ben jij? Jouw minimumloon in 2027: ..." (de echte tabel van zaak 2; onder 18 ook de nachtregel). De uitkomst komt op de plankaart. De keuze staat alleen in het geheugen van de pagina: niet in de opslag, niet in de link, nooit verstuurd.
+
+**Wat gelijk blijft.** Start- en eindcheck (vorm A en B) byte voor byte, de slotcodes 1724 en 5423, de vorm van de events en de lijst met toegestane velden, `tools/e18_analyse.py`. Route 18, Verzekerd, de A2-versie en de Rotterdamse les zijn byte voor byte gelijk aan main (`route-18.html.tpl` is niet aangeraakt). Puzzel-ids die een andere taak kregen, hebben een nieuw id (vmbo `z2a-klopt`, `z2b-uren`, `z4b-laatste`; mbo `z4a-uiterlijk`); `z1b-premie` (vmbo) en `z2a-minimum` (mbo) houden hun id maar zijn een andere vorm geworden: lees ze in de itemanalyse per build. De versie in de events krijgt een nieuwe hash (`tools/lesfabriek/src/pages.json`).
+
+**Speltest met het tijdmodel van de review** (20 december, dezelfde scripts en tweetallen als de review: leestijd per nieuw woord plus denktijd per keuze, nepklok, echte schermen; tijd vanaf de proloog; tussen haakjes de review van de vorige 1.2). Een model, geen meting.
+
+| tweetal | les | ruwe leessnelheid | decembertempo (x 0,375) |
+|---|---|---|---|
+| vmbo-t, Chromebook | vmbo | kast 22:10 (20:21), 3 van 3 Weet je nog? (kort), eindbaas 1 leerling: venster op | kast 10:30 (9:54), eindbaas 195 s, 10 van 16, Helper |
+| vmbo-t, Chromebook | mbo | kast 22:14 (20:38), 3 van 3 Weet je nog?, eindbaas 1 leerling: venster op | kast 10:24, eindbaas 193 s, 10 van 16, Collega |
+| zwakke lezer mbo 2, telefoon | vmbo | Tijd! op 00:00 in zaak 3 (was zaak 4), 2 van 2 Weet je nog? (kort), geen kast | kast 15:31 (14:27), eindbaas 215 s, 5 van 16, Starter |
+| zwakke lezer mbo 2, telefoon | mbo | Tijd! op 00:00 in zaak 3 (was zaak 4), 2 van 2 Weet je nog? (kort), geen kast | kast 14:58 (14:11), eindbaas 232 s, 6 van 16, Starter |
+
+Weet je nog? voor iedereen kost een traag tweetal in het model ongeveer anderhalve minuut; daardoor komt de zwakke lezer op ruwe leessnelheid een zaak minder ver. In geen enkele run werd de nepmail of de nabespreking ervan afgekapt. Toetsenbord alleen: beide lessen van begin tot eind, eindbaas 16 van 16 verslagen, elke focus zichtbaar en in beeld (262 en 205 keer Tab: de tijdlijn kost meer Tab dan de oude keuzerondjes). Beweging uit: 0 animaties na een antwoord.
+
+**Bewijs:** `tests/e2e/specs/vmbo-mbo-v12.spec.mjs` (een test per punt), `checkoverlap.py` (ook op 4 woorden), `antwoordlengte.py --strikt`. Een echte speeltest met tweetallen van vmbo-t, mbo 2 en een zwakke lezer blijft een voorwaarde voor de merge.
+
 ## 13. Route 18 "Gok, kijk, doe": briefing op het bord, missie op de laptop (voorbereid 20 december 2026; besloten voor drie groepen van één school, gemerged 23 december 2026)
 
 - **Status.** Besluit Olivier (20 december 2026): in één school krijgen drie van de vijf groepen deze les; de twee andere groepen (dezelfde docent, dezelfde week) en de andere school houden 1.2 op `route-18/`. Branch `claude/structuur-proef`, PR #152, gemerged op 23 december 2026 (squash-merge naar main). De les staat live, met `noindex` en nergens gelinkt. Het pilotregister noemt per groep de versie vóór de eerste les.
@@ -375,6 +500,60 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 ### Beperking
 
 Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel van de beoordeling (sterk tweetal op een Chromebook, traag tweetal met zwakke lezers op een telefoon). De video's zijn concepten zonder stem (ondertitels en piepjes); de stem wacht op het besluit over ElevenLabs. Tot die er is, rust de briefing op ondertitels of op de docent die voorleest, en dat brengt een deel van de leeslast terug. Een speeltest met jongeren buiten de pilot is een voorwaarde voor een klas, zoals bij 1.2.
+
+## 14. Je eerste maand (vmbo) en Je eerste baan (mbo) versie 1.3 "Gok, kijk, doe" (concept, voorbereid 23 december 2026)
+
+- **Status.** Concept op branch `claude/vmbo-mbo-v13-fix`, PR #154. Nergens in een klas gebruikt, niet live. **Voorwaarde voor de merge:** eerst een speeltest met echte leerlingen van het vmbo en studenten van mbo 2, ook met zwakke lezers, met de tijd per missie op papier. Versie 1.3 staat op eigen verborgen adressen, `je-eerste-maand-vmbo-v13/` en `eerste-bijbaan-mbo-v13/`: `noindex`, niet in de sitemap, niet in `lessons.json` en geen link op de site. De openbare lessen, hun kaarten, pagina's en papieren zijn die van main, byte voor byte. De slug, het product en de slotcode in de events blijven die van de openbare les. Versie 1.2 (afwijking 9 en 10) is nooit live geweest; de adressen `-v11/` uit die afwijkingen bestaan niet meer. Gaat 1.3 later op het openbare adres, dan horen de kaarten, de papieren en de privacytekst (de namen bij het record van de eindbaas) eerst bijgewerkt.
+- **Nummer.** Afwijking 11, 12 en 13 staan op andere branches.
+- **Versies in de logs:** `je-eerste-maand-vmbo-v1.3-20261223-` en `eerste-bijbaan-mbo-v1.3-20261223-` met de hash van data en sjabloon (`tools/lesfabriek/src/pages.json`). Producten en slotcodes (1724 en 5423) blijven gelijk.
+- **Aanleiding.** De beoordeling van 1.2 (64,9 en 64,4 van 100): te veel lezen, leerlingen die vastlopen of juist klaar zijn, geen gezamenlijk spel en geen echte stap.
+
+### Wat verandert
+
+1. **Opzet van Route 18 "Gok, kijk, doe" (afwijking 13), korter.** Per zaak hooguit 60 seconden uitleg op het klasbord (`bord.html`) met een gok, dan een missie van 190 tot 205 seconden op de laptop. De startcode van het bord zet de klok gelijk. Er gaat niets heen en weer.
+2. **Minder lezen.** Hooguit twee korte zinnen per scherm. Papieren die er echt uitzien (sms, loonstrook, rooster, tabel) in plaats van tekst. Nieuwe vormen: een rij aantikken op een loonstrook of rooster, een budget bouwen, spraakberichten met tekst. Zinnen zijn hooguit 16 woorden.
+3. **Voorlezen.** Bij elke tekst een luidspreker, en een knop om elk nieuw scherm vanzelf te laten voorlezen. Alleen met een Nederlandse stem die op het apparaat zelf staat (`localService`), nooit met een dienst op internet. Zonder zo'n stem zijn de knoppen weg.
+4. **Rollen en de klas samen.** Een leest, een tikt, per zaak gewisseld. De klas speelt tegen De Stapel (100 brieven): na elke missie telt de docent handen, en het bord haalt brieven weg. Die tellingen blijven op het bord.
+5. **Doe het nu, 8 minuten.** Een echte stap op de eigen telefoon. Vmbo: de 18-lijst van de Rijksoverheid, een DigiD aanvragen of de site van de mbo-school. Mbo: de eigen loonstrook naast de officiële tabel van het minimumloon (of een verzonnen strook), of de 18-lijst. Op onze pagina is geen veld om iets in te vullen. Daarna een kaart met een dag.
+6. **Andere volgorde van spelen.** De code volgt de planner in de kast, niet de volgorde van spelen. Vmbo: nep, loon, 18 jaar, mbo. Mbo: loon, rooster, stage, oproep. Zaak 1 van het vmbo gaat nu ook over een maandbudget; een brief lezen is eruit.
+7. **Hulp per stad.** Met `?stad=rotterdam` in de link staat JIP Rotterdam op het scherm van Doe het nu, met de Hulpkaart Rotterdam (`g/rotterdam/hulpkaart/`, een aparte commit).
+
+### Wat gelijk blijft
+
+- De start- en eindcheck (vorm A en B), byte voor byte. Er staat nu een vraag per scherm, zoals in de oudere motor E18-D40; de vragen, opties, volgorde en sleutels zijn dezelfde.
+- De event-types en velden, `tools/e18_analyse.py`, het product en de slotcodes. Een budget stuurt een `answer` in de vorm van een meerkeuzevraag met meer antwoorden. Van het bord, het voorlezen en Doe het nu wordt niets verstuurd.
+- Route 18, Verzekerd, de A2-versie en de Rotterdamse lessen zijn byte voor byte gelijk aan main.
+
+### Gevolg voor de meting
+
+De oefening tussen de checks is anders dan in 1.1 en 1.2 (eerst uitleg op het bord, dan een missie, en een budget erbij). Vergelijk versies alleen beschrijvend, per kolom `version`. Puzzel-ids zijn nieuw (`z3-sms` tot `z4-lijn`, `z2-mag` tot `z4-budget`). `checkoverlap.py`: 0 overlap met de checks. `antwoordlengte.py --strikt`: in de les is het goede antwoord nergens het langste of het kortste (Klopt of Klopt niet en de budgetkaartjes tellen niet mee).
+
+### Bronnen, gelezen op 23 december 2026
+
+rijksoverheid.nl (18 worden, minimumloon 2027, minimumloon bbl, loonstrook, wat telt mee, te weinig loon, WA-verzekering), digid.nl (aanvragen), cjib.nl (nepberichten), jiprotterdam.nl, rotterdam.nl (Vraagwijzer, Jongerenloket), bibliotheek.rotterdam.nl, geldfit.nl. De andere feiten komen uit 1.2 (gelezen op 19 en 20 december 2026). Een officiële rekenhulp voor het minimumloon is niet gevonden; daarom de officiële tabel en de rekenmachine van de telefoon.
+
+### Tijdmodel, 23 december 2026
+
+Een model, geen klas: leestijd per nieuw woord plus denktijd per keuze, op de klok van het bord (45 minuten). Gewoon tweetal: 140 woorden per minuut, 18% fout, Chromebook. Zwak tweetal: 90 woorden per minuut, 34% fout, telefoon. Het model leest elk woord op het scherm.
+
+| | Sloten zelf open | Kast open | Eindcheck klaar (eindbaas op het bord) | Doe het nu |
+|---|---|---|---|---|
+| vmbo, gewoon | 4 van 4 | 26:11 | 27:53 (29:30) | 4:02 van 7:40 |
+| vmbo, zwak | 3 van 4, bij zaak 2 geeft het bord het cijfer | 26:44 | 29:11 (29:30) | 4:54 van 7:40 |
+| mbo, gewoon | 4 van 4 | 25:55 | 27:40 (29:15) | 4:58 van 7:40 |
+| mbo, zwak | 4 van 4 | 26:42 | 29:14 (29:15) | 6:02 van 7:40 |
+
+- Met 60 seconden voor de kast kreeg geen van beide zwakke tweetallen de kast open. Daarom nu 90 seconden, en 2 minuten napraten in plaats van 2,5.
+- Zaak 1 is voor een zwak tweetal krap: het slot gaat 15 seconden na het eind van de missie open. Dat is het eerste om bij de speeltest te meten.
+- Een snel tweetal is per missie 1,5 tot 2 minuten eerder klaar, ook na de Turbo. Daar is nog niets extra's voor; het helpt een ander tweetal.
+
+### Nog open
+
+- `pilotpakket/<les>.pdf` en `docenten/checklist-dag-1-<les>.pdf` zijn nog van 1.2. `pilotpack.py` en `checklist.py` beschrijven een klastimer en de knop Stop de escape, en die zijn er in deze vorm niet. Niet uitdelen bij 1.3. Het docentblad (`docent.pdf`) en de docent-A4 zijn wel van 1.3.
+
+### Beperking
+
+Niet met jongeren gespeeld. Het tijdmodel is een model. Voorlezen is getest met een nagebootste stem, niet met de stemmen van echte schoollaptops.
 
 ## 15. Route 18 v1.2 en Verzekerd v1.2: sloten op de telefoon en drie zinnen rechtgezet (23 december 2026, ingaand bij de merge)
 
