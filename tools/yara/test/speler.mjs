@@ -3,7 +3,7 @@
 import { createRequire } from 'node:module';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const REPO = new URL('../../../', import.meta.url).pathname;
-const PW = [REPO + 'tests/e2e/node_modules/playwright/index.mjs', process.env.E18_PW || '', '/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs'].find(p => p && fs.existsSync(p));
+const PW = [REPO + 'tests/e2e/node_modules/playwright/index.mjs', process.env.E18_PW || ''].find(p => p && fs.existsSync(p));
 export const { chromium } = await import(PW);
 const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.pdf': 'application/pdf', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
 export function serveer() { return new Promise(r => { const s = http.createServer((q, a) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/^\/escape18\//, '/'); if (p.endsWith('/')) p += 'index.html'; const f = path.join(REPO, path.normalize(p)); if (!f.startsWith(REPO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { a.writeHead(404); return a.end(); } a.writeHead(200, { 'Content-Type': TYPE[path.extname(f)] || 'application/octet-stream' }); a.end(fs.readFileSync(f)); }).listen(0, '127.0.0.1', () => r({ url: `http://127.0.0.1:${s.address().port}/escape18/route-18-yara/`, stop: () => s.close() })); }); }
