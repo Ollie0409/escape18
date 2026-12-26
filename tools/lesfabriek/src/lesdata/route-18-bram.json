@@ -1221,8 +1221,8 @@
      "id": "l-proef",
      "type": "single",
      "docs": [],
-     "prompt": "Iemand wil testen of hij de stof aankan, samen met andere scholieren. Wat raad ik aan?",
-     "short": "Kan ik dit wel?: Iemand wil testen of hij de stof aankan, samen met andere scholieren. Wat raad ik aan?",
+     "prompt": "Iemand wil testen of de stof lukt, samen met andere scholieren. Wat raad ik aan?",
+     "short": "Kan ik dit wel?: Iemand wil testen of de stof lukt, samen met andere scholieren. Wat raad ik aan?",
      "options": [
       [
        "b0",
@@ -2427,7 +2427,7 @@
    "proef": {
     "soort": "kijk",
     "naam": "Kan ik dit wel?",
-    "vraag": "Iemand wil testen of hij de stof aankan, samen met andere scholieren. Wat raad ik aan?",
+    "vraag": "Iemand wil testen of de stof lukt, samen met andere scholieren. Wat raad ik aan?",
     "weer": "De stof testen, met andere scholieren. Hoe heette dat?",
     "regel": "Proefstuderen: een korte les en een opdracht, met andere scholieren. Meld je meestal vooraf aan.",
     "kort": [
@@ -3254,7 +3254,7 @@
       "Noor zit thuis. Het kon nog elf dagen."
      ]
     },
-    "tip": "Noor zei: geen numerus fixus. Dan kan het tot en met 1 mei.",
+    "tip": "Noor zei: geen numerus fixus. Dan is 1 mei de laatste dag.",
     "p": {
      "h": "hoofddoek",
      "hk": "#3b7ea1",
@@ -3282,7 +3282,7 @@
       "Lars gaf het op. Het kon nog zestien dagen."
      ]
     },
-    "tip": "Plek voor iedereen, dus geen numerus fixus. Hbo: tot en met 1 mei.",
+    "tip": "Plek voor iedereen, dus geen numerus fixus. Hbo: uiterlijk 1 mei.",
     "p": {
      "h": "kort",
      "hk": "#8c5a2e",
@@ -3311,7 +3311,7 @@
       "Imani gaf het op. Het kon nog zes dagen."
      ]
     },
-    "tip": "Universiteit zonder numerus fixus: tot en met 1 mei.",
+    "tip": "Universiteit, en geen numerus fixus: uiterlijk 1 mei.",
     "p": {
      "h": "afro",
      "hk": "#1b1410",
@@ -3339,7 +3339,7 @@
       "Casper gaf het op. Het kon nog 29 dagen."
      ]
     },
-    "tip": "Hbo zonder numerus fixus: tot en met 1 mei.",
+    "tip": "Hbo, en geen numerus fixus: uiterlijk 1 mei.",
     "p": {
      "h": "krul",
      "hk": "#b8743a",
@@ -4457,6 +4457,133 @@
     }
    },
    {
+    "id": "x7",
+    "set": "A",
+    "ls": [
+     "mbohbo",
+     "fixus"
+    ],
+    "naam": "Dylano",
+    "wie": "mbo 4",
+    "dat": [
+     9,
+     1
+    ],
+    "v": "Ik haal dit jaar mbo 4. Mag ik naar het hbo? Het is een studie met een vast aantal plekken: tot welke dag?",
+    "p": {
+     "h": "kort",
+     "hk": "#20140d",
+     "s": "#a8703f",
+     "t": "#5b8fc7"
+    }
+   },
+   {
+    "id": "x8",
+    "set": "A",
+    "ls": [
+     "teLaat",
+     "mboWaar"
+    ],
+    "naam": "Femke",
+    "wie": "havo 5",
+    "dat": [
+     6,
+     4
+    ],
+    "v": "Ik ben vijf dagen te laat voor het mbo. Heeft het nog zin? En bij wie moet ik zijn?",
+    "p": {
+     "h": "lang",
+     "hk": "#d9a441",
+     "s": "#f8d6ba",
+     "t": "#b85c4a",
+     "bril": 1
+    }
+   },
+   {
+    "id": "x9",
+    "set": "A",
+    "ls": [
+     "omweg",
+     "mboTot"
+    ],
+    "naam": "Yara",
+    "wie": "havo 5",
+    "dat": [
+     12,
+     2
+    ],
+    "v": "Kan ik met havo ooit naar de universiteit? En stel, het wordt toch mbo: tot welke dag?",
+    "p": {
+     "h": "krul",
+     "hk": "#2a1710",
+     "s": "#c88f62",
+     "t": "#4f9f8c"
+    }
+   },
+   {
+    "id": "x10",
+    "set": "A",
+    "ls": [
+     "bachelor",
+     "teLaat"
+    ],
+    "naam": "Bas",
+    "wie": "vwo 6",
+    "dat": [
+     3,
+     5
+    ],
+    "v": "Het is 3 mei. Ik wil een bachelor zonder numerus fixus. Tot welke dag kon dat? En wat nu?",
+    "p": {
+     "h": "pet",
+     "hk": "#8a5a2c",
+     "s": "#f2c6a2",
+     "t": "#7d6cc0"
+    }
+   },
+   {
+    "id": "x11",
+    "set": "A",
+    "ls": [
+     "open",
+     "fixus"
+    ],
+    "naam": "Marit",
+    "wie": "havo 5",
+    "dat": [
+     18,
+     11
+    ],
+    "v": "Ik weet nog niks. Waar kijk ik eerst rond? En kies ik iets met een vast aantal plekken: tot welke dag?",
+    "p": {
+     "h": "kort",
+     "hk": "#c9893a",
+     "s": "#f6cfae",
+     "t": "#3e7f9f"
+    }
+   },
+   {
+    "id": "x12",
+    "set": "A",
+    "ls": [
+     "mail",
+     "lening"
+    ],
+    "naam": "Imke",
+    "wie": "jaar 2 hbo",
+    "dat": [
+     3,
+     12
+    ],
+    "v": "DUO mailt een inloglink over mijn lening. Klikken? En moet ik die lening later terugbetalen?",
+    "p": {
+     "h": "knot",
+     "hk": "#7a3d20",
+     "s": "#f4cbaa",
+     "t": "#cf8a2e"
+    }
+   },
+   {
     "id": "y1",
     "set": "B",
     "ls": [
@@ -4581,6 +4708,133 @@
      "hk": "#e0b35a",
      "s": "#f9d9c0",
      "t": "#3c86a8"
+    }
+   },
+   {
+    "id": "y7",
+    "set": "B",
+    "ls": [
+     "mboWaar",
+     "teLaat"
+    ],
+    "naam": "Timo",
+    "wie": "havo 5",
+    "dat": [
+     9,
+     4
+    ],
+    "v": "Ik wil toch naar het mbo, maar het is al 9 april. Bij wie meld ik me? En maak ik nog kans?",
+    "p": {
+     "h": "krul",
+     "hk": "#5a3218",
+     "s": "#eec29c",
+     "t": "#c25d5d"
+    }
+   },
+   {
+    "id": "y8",
+    "set": "B",
+    "ls": [
+     "fixus",
+     "omweg"
+    ],
+    "naam": "Lina",
+    "wie": "havo 5",
+    "dat": [
+     7,
+     1
+    ],
+    "v": "Eerst een hbo-studie met numerus fixus. Tot welke dag? En kan ik daarna nog naar de universiteit?",
+    "p": {
+     "h": "hoofddoek",
+     "hk": "#3f7f78",
+     "s": "#d8a67c",
+     "t": "#28514d"
+    }
+   },
+   {
+    "id": "y9",
+    "set": "B",
+    "ls": [
+     "mbohbo",
+     "teLaat"
+    ],
+    "naam": "Sjoerd",
+    "wie": "mbo 4",
+    "dat": [
+     5,
+     5
+    ],
+    "v": "Ik haal mbo 4 en wil naar het hbo. Mag dat? En het is al 5 mei: wat nu?",
+    "p": {
+     "h": "pet",
+     "hk": "#d4a24c",
+     "s": "#f7d2b3",
+     "t": "#4a6fb0"
+    }
+   },
+   {
+    "id": "y10",
+    "set": "B",
+    "ls": [
+     "vwombo",
+     "bachelor"
+    ],
+    "naam": "Fenna",
+    "wie": "vwo 6",
+    "dat": [
+     15,
+     2
+    ],
+    "v": "Mbo of een bachelor zonder numerus fixus, ik twijfel. Mag mbo met vwo? En tot welke dag kan die bachelor?",
+    "p": {
+     "h": "staart",
+     "hk": "#a8562a",
+     "s": "#f9d8be",
+     "t": "#5aa07a",
+     "bril": 1
+    }
+   },
+   {
+    "id": "y11",
+    "set": "B",
+    "ls": [
+     "mee",
+     "mboTot"
+    ],
+    "naam": "Quin",
+    "wie": "havo 5",
+    "dat": [
+     1,
+     3
+    ],
+    "v": "Ik wil een gewone lesdag zien op het mbo. Hoe? En tot welke dag kan ik me aanmelden?",
+    "p": {
+     "h": "kort",
+     "hk": "#1a110c",
+     "s": "#8f5b37",
+     "t": "#e0a13a"
+    }
+   },
+   {
+    "id": "y12",
+    "set": "B",
+    "ls": [
+     "proef",
+     "fixus"
+    ],
+    "naam": "Nour",
+    "wie": "vwo 6",
+    "dat": [
+     9,
+     12
+    ],
+    "v": "Een studie met numerus fixus. Eerst testen of ik de stof aankan: hoe? En tot welke dag kan aanmelden?",
+    "p": {
+     "h": "lang",
+     "hk": "#24150f",
+     "s": "#cf9b70",
+     "t": "#9a5fb0"
     }
    }
   ],

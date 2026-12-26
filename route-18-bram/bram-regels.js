@@ -111,8 +111,8 @@ globalThis.BRAM = globalThis.BRAM || {};
     if (['s_bel', 'b_bel', 'b_nog'].includes(ronde)) ls = [...new Set(ls.concat(B.hussel(B.alle.filter(l => st.hoofd[l] !== undefined && !ls.includes(l)), r)))].slice(0, Math.max(8, ls.length));
     return B.hussel(ls.concat(TOETS), r);
   };
-  B.maakDubbel = st => { const A = Object.values(B.dubbel).filter(x => x.set === st.set), r = B.rng(st.seed + 911 + st.gebruikt.length), vrij = A.filter(x => !st.gebruikt.includes(x.id)), pot = vrij.length ? vrij : A.filter(x => x.id !== st.gebruikt.slice(-1)[0]); const x = pot[Math.floor(r() * pot.length)]; st.gebruikt.push(x.id); return x.id; };
-  B.laatjesDubbel = (st, x) => { const r = B.rng(st.seed + B.hash(x.id)); return B.hussel(x.ls.concat(B.hussel(B.alle.filter(l => !x.ls.includes(l)), r).slice(0, 6)), r); };
+  B.maakDubbel = st => { const S0 = Object.values(B.dubbel).filter(x => x.set === st.set), A1 = S0.filter(x => x.ls.every(l => st.hoofd[l] !== undefined)), A = A1.length ? A1 : S0 /* alleen over laatjes die al besproken zijn */, r = B.rng(st.seed + 911 + st.gebruikt.length), vrij = A.filter(x => !st.gebruikt.includes(x.id)), pot = vrij.length ? vrij : A.filter(x => x.id !== st.gebruikt.slice(-1)[0]); const x = pot[Math.floor(r() * pot.length)]; st.gebruikt.push(x.id); return x.id; };
+  B.laatjesDubbel = (st, x) => { const r = B.rng(st.seed + B.hash(x.id)); return B.hussel(x.ls.concat(B.hussel(B.alle.filter(l => !x.ls.includes(l) && (st.hoofd[l] !== undefined || Object.keys(st.hoofd).length < 6)), r).slice(0, 6)), r); };
 
   /* ----- het personeelsnummer: drie cijfers voor de finale op het bord -----
      Per finale-laatje een stand: G meteen goed, V eerst het foute briefje dat het vaakst komt (d.vaak) en nu goed, A eerst iets anders (of opgezocht) en nu goed, N nog niet goed.

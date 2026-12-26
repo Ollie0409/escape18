@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-j8iD5RxvnbG+aPLmvPCEd3FDzCsbM08IS4lDwaLqK14=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-N/ZtK/KGQF2plSEgIKpfUfDvcTUvDTu9W6q11AcdwOo=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -1259,6 +1259,8 @@ html.br-vol .e18-ra{display:none}
  .br-na{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr)}.br-nab{flex-direction:row-reverse;align-items:flex-end;justify-content:flex-end;padding:8px 8px 0;gap:14px}.br-nabram{width:92px;flex:none}.br-naballon{margin:0 0 16px;flex:1}.br-naballon::after{left:-10px;bottom:14px;width:14px;height:14px;border:3px solid var(--inkt);border-right:0;border-top:0}
  .br-paneel{margin:0 8px 8px;padding:14px;max-height:none;align-self:stretch;border-width:4px;border-radius:18px}.br-paneel p,.br-paneel li{font-size:17px}.br-beller{grid-template-columns:76px 1fr;gap:10px}.br .cy-opt{font-size:17px;padding:10px 14px}
 }
+
+.br .cy-doeopts .cy-opt[aria-pressed="true"]{background:var(--geel);border-color:var(--inkt);box-shadow:none}.br-paneel table *{font-size:16px}
 /* Uitdrukkingen en houdingen van de figuren: les en klasbord gebruiken dit samen. Bron: tools/bram/motor/poppen.css. */
 svg.bram,svg.persoon,svg.ton{display:block;overflow:visible}
 .bram .m,.bram .arm,.bram .blos,.persoon .mm,.persoon .ooglach{display:none}
@@ -2359,8 +2361,8 @@ globalThis.BRAM = globalThis.BRAM || {};
     if (['s_bel', 'b_bel', 'b_nog'].includes(ronde)) ls = [...new Set(ls.concat(B.hussel(B.alle.filter(l => st.hoofd[l] !== undefined && !ls.includes(l)), r)))].slice(0, Math.max(8, ls.length));
     return B.hussel(ls.concat(TOETS), r);
   };
-  B.maakDubbel = st => { const A = Object.values(B.dubbel).filter(x => x.set === st.set), r = B.rng(st.seed + 911 + st.gebruikt.length), vrij = A.filter(x => !st.gebruikt.includes(x.id)), pot = vrij.length ? vrij : A.filter(x => x.id !== st.gebruikt.slice(-1)[0]); const x = pot[Math.floor(r() * pot.length)]; st.gebruikt.push(x.id); return x.id; };
-  B.laatjesDubbel = (st, x) => { const r = B.rng(st.seed + B.hash(x.id)); return B.hussel(x.ls.concat(B.hussel(B.alle.filter(l => !x.ls.includes(l)), r).slice(0, 6)), r); };
+  B.maakDubbel = st => { const S0 = Object.values(B.dubbel).filter(x => x.set === st.set), A1 = S0.filter(x => x.ls.every(l => st.hoofd[l] !== undefined)), A = A1.length ? A1 : S0 /* alleen over laatjes die al besproken zijn */, r = B.rng(st.seed + 911 + st.gebruikt.length), vrij = A.filter(x => !st.gebruikt.includes(x.id)), pot = vrij.length ? vrij : A.filter(x => x.id !== st.gebruikt.slice(-1)[0]); const x = pot[Math.floor(r() * pot.length)]; st.gebruikt.push(x.id); return x.id; };
+  B.laatjesDubbel = (st, x) => { const r = B.rng(st.seed + B.hash(x.id)); return B.hussel(x.ls.concat(B.hussel(B.alle.filter(l => !x.ls.includes(l) && (st.hoofd[l] !== undefined || Object.keys(st.hoofd).length < 6)), r).slice(0, 6)), r); };
 
   /* ----- het personeelsnummer: drie cijfers voor de finale op het bord -----
      Per finale-laatje een stand: G meteen goed, V eerst het foute briefje dat het vaakst komt (d.vaak) en nu goed, A eerst iets anders (of opgezocht) en nu goed, N nog niet goed.
@@ -4819,8 +4821,11 @@ globalThis.BRAM = globalThis.BRAM || {};
     document.documentElement.classList.toggle('br-vol', v === 'bram' || v === 'start' || (!!na && na !== 'fb'));
     if (v === 'bram') brNu = BM.speel(document.getElementById('brhost'), r.br, brApi(false));
     if (na === 'spel') brNu = BM.speel(document.getElementById('brhost'), r.br.weer, brApi(true));
-    if (na && na !== 'fb' && na !== 'spel') { BM.dempKnop(document.getElementById('br-demp')); const li = app.querySelectorAll('#br-weg li'); li.forEach((x, i) => { x.className = i === 4 ? 'nu' : 'klaar'; }); brRing(na === 'jij' && !r.br.op); } else brRing(false);
+    if (na && na !== 'fb' && na !== 'spel') { BM.dempKnop(document.getElementById('br-demp')); const li = app.querySelectorAll('#br-weg li'); li.forEach((x, i) => { x.className = i === 4 ? 'nu' : 'klaar'; }); brRing(na === 'jij' && !r.br.op); brRol(r, na); } else brRing(false);
   }
+  // the panel keeps its scroll position within one screen; a freshly opened day picker scrolls into view
+  let brRolS = '', brRolY = 0; const brRol = (r, na) => { const P = app.querySelector('.br-paneel'); if (!P) return; const a = na === 'jij' ? doeA() : {}, sl = na + '|' + ((r.doe || {}).n || 0) + '|' + !!a.made + '|' + (na === 'jij' ? doeAsk(a) || '' : ''); if (sl === brRolS && brRolY) P.scrollTop = brRolY; else brRolY = 0; brRolS = sl; P.addEventListener('scroll', () => { brRolY = P.scrollTop; }, { passive: true });
+    if (na === 'jij' && a.state && !a.made) { const k = P.querySelector('.br-examenlink') || P.querySelector('#cydpick'); if (k && P.scrollHeight > P.clientHeight + 4) { P.scrollTop = P.scrollHeight; brRolY = P.scrollTop; } } };
   let brRingT = 0; const brRing = aan => { clearInterval(brRingT); brRingT = 0; if (aan) { BM.geluid.bel(); brRingT = setInterval(() => BM.geluid.bel(), 2600); } };
 
   // ----- after the end check -----
@@ -4856,14 +4861,14 @@ globalThis.BRAM = globalThis.BRAM || {};
     const d = doeSt(), a = doeA(), q = doeAsk(a), made = a.made && !q, wie = d.n === 0 ? 'Leerling 1' : 'Leerling 2', off = navigator.onLine === false;
     const chips = [a.route ? (DOE.routes.find(x => x[0] === a.route) || [, ''])[1] : '', a.fix && doeStudy(a) ? DOES.fix[a.fix] : '', a.year ? DOES.year(a.year) : ''].filter(Boolean);
     const f = made ? doeInfo(a) : null, dag = made ? doeZelf(a) : '', late = made && dag && f && f.kind === 'own' && !f.past && dag > v13Iso(f.when.dt), next = d.n === 0 && !(d.a[1] || {}).made;
-    const zegt = q ? BRJ[q] : made ? (late ? 'Die dag is na je laatste aanmelddag. Dat zou ik niet doen.' : `${dag ? doeIsoDay(dag).txt.replace(/ \d{4}$/, '') + '. ' : ''}Genoteerd. Zet jij het ook in je agenda?`) : b.bk ? 'Binnenkort is geen dag. Zelfs ik weet dat.' : a.state ? 'Welke dag? Ik schrijf mee.' : 'Zoek nu één echte dag op. Ik wacht wel.';
+    const zegt = q ? BRJ[q] : made ? (late ? 'Die dag is na je laatste aanmelddag. Dat zou ik niet doen.' : `${dag ? doeIsoDay(dag).txt.replace(/ \d{4}$/, '').replace(/^./, c => c.toUpperCase()) + '. ' : ''}Genoteerd. Zet jij het ook in je agenda?`) : b.bk ? 'Binnenkort is geen dag. Zelfs ik weet dat.' : a.state ? 'Welke dag? Ik schrijf mee.' : 'Zoek nu één echte dag op. Ik wacht wel.';
     const inh = made ? `${doeCard(a, d.n + 1)}<div class="br-knoppen">${doeEvents(a).length ? `<button type="button" class="br-knop${a.cal ? ' wit' : ''}" data-doe="cal" id="cydcal">${esc(a.cal ? DOES.calAgain : DOES.calBtn)}</button>` : ''}${next ? `<button type="button" class="br-knop${a.cal ? '' : ' wit'}" data-doe="next" id="cydnext">Nu je maatje</button>` : ''}<button type="button" class="br-knop${next ? ' wit' : ''}" data-br="examen">Examen voor Bram</button><button type="button" class="br-link" data-doe="edit">${esc(DOES.edit)}</button></div><p class="br-kleintje">${a.cal ? '✓ ' + esc(DOES.calDone) : esc(DOES.calHelp)}</p>${doeQr(a)}`
       : `${chips.length && !q ? `<p class="br-chips">${chips.map(x => `<span>${esc(x)}</span>`).join('')}<button type="button" class="br-link" data-doe="again">${esc(DOES.again)}</button></p>` : ''}${off && !q ? '<p class="br-offline" role="status">Geen internet? Kies Ik doe het later, en de dag waarop je het opzoekt. Schrijf het adres op je strookje.</p>' : ''}${doeBody(a)}${a.state === 'dag' ? '<p class="br-binnen"><button type="button" class="br-link" data-br="binnenkort">Binnenkort</button></p>' : ''}`;
     return brKader(q ? 'zeker' : made ? 'trots' : b.bk ? 'betrapt' : 'denkt', q ? 'bel' : made ? 'mok' : 'map', zegt, `<p class="br-wieis" id="cydwho">${wie}. ${d.n === 0 ? 'Je maatje kijkt mee. Of doet het op de eigen telefoon.' : 'Wissel van plek.'}</p><h1 id="brh" tabindex="-1" class="${q ? 'sr' : ''}">${q ? 'Bram belt jou' : made ? 'Jouw stap' : 'Jouw echte stap'}</h1>${inh}${made ? '' : '<p class="br-examenlink"><button type="button" class="br-link" data-br="examen">Zegt het bord examen? Ga door</button></p>'}`);
   }
   // Bram's exam: the three dates and the loan from memory, after the end check. One blank at a time, no answer in between; then all four, and one more try.
   function brExamen(r, b) {
-    const X = RAW.bram.examen, e = b.ex || (b.ex = { i: 0, a: {}, rond: 1 }), rij = (z, i) => { const v = e.a[z.l], ok = v === z.a; return `<li class="${e.klaar ? (ok ? 'ja' : 'nee') : i === e.i ? 'nu' : ''}"><span>${esc(z.z)}</span> <b>${v ? esc(v) : '........'}</b>${e.klaar && !ok ? ` <em>${esc(z.a)}. ${esc((BM.laatjes[z.l].b.find(y => y.t === v) || {}).w || '')}</em>` : ''}</li>`; };
+    const X = RAW.bram.examen, e = b.ex || (b.ex = { i: 0, a: {}, rond: 1 }), rij = (z, i) => { const v = e.a[z.l], ok = v === z.a; return `<li class="${e.klaar ? (ok ? 'ja' : 'nee') : i === e.i ? 'nu' : ''}"><span>${esc(z.z)}</span> <b>${v ? esc(v) : '........'}</b>${e.klaar && !ok ? ` <em>${esc((BM.laatjes[z.l].b.find(y => y.t === v) || {}).w || `Het is: ${z.a}.`)}</em>` : ''}</li>`; };
     const goed = X.zinnen.filter(z => e.a[z.l] === z.a).length, z = X.zinnen[e.i];
     return brKader(e.klaar ? (goed === 4 ? 'blij' : 'betrapt') : 'denkt', e.klaar ? (goed === 4 ? 'mok' : 'schouders') : 'rust', e.klaar ? (goed === 4 ? 'Vier van de vier. Ik ben er stil van.' : `${['Nul', 'Eén', 'Twee', 'Drie'][goed]} van de vier. Ik dacht dat jullie het wisten.`) : 'Ik mag niet afkijken. Jullie ook niet.', `<h1 id="brh" tabindex="-1">${esc(X.kop)}</h1><ol class="br-ex">${X.zinnen.map(rij).join('')}</ol>${e.klaar ? `<div class="br-knoppen">${goed < 4 ? '<button type="button" class="br-knop wit" data-br="ex-weer">Nog een keer</button>' : ''}<button type="button" class="br-knop" data-br="klaar" id="brexk">Geef Bram zijn pas</button></div>`
       : `<div class="br-keuzes" role="group" aria-label="${esc(z.z)}">${(z.l === 'lening' ? X.geld : X.dagen).map(x => `<button type="button" class="br-knop wit" data-br="ex" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}`);

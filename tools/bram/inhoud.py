@@ -161,7 +161,7 @@ LAATJES = {
               b('Proefstuderen', 'Proefstuderen. Klinkt ongeveer hetzelfde.', 'Dat heet proefstuderen.', 'Proefstuderen is geen gewone lesdag. Die zie je op een meeloopdag.')],
         'bron': ['skActiviteiten', 'skProefstuderen']},
     'proef': {'soort': 'kijk', 'naam': 'Kan ik dit wel?',
-        'vraag': 'Iemand wil testen of hij de stof aankan, samen met andere scholieren. Wat raad ik aan?',
+        'vraag': 'Iemand wil testen of de stof lukt, samen met andere scholieren. Wat raad ik aan?',
         'weer': 'De stof testen, met andere scholieren. Hoe heette dat?',
         'regel': 'Proefstuderen: een korte les en een opdracht, met andere scholieren. Meld je meestal vooraf aan.',
         'kort': ['Proefstuderen', 'Open dag', 'Meeloopdag'],
@@ -268,16 +268,16 @@ bel('B', 'm4', 'mboTot', 'Nina', 'vwo 6', [22, 3], 'Mbo, in september. Mijn vrie
     'Nina wil naar het mbo. Dan is 1 april de laatste dag.', P('afro', '#1c130e', '#8f5b36', '#49b0a4'), {'mboWaar': TOT})
 bel('A', 'b1', 'bachelor', 'Noor', 'vwo 6', [20, 4], 'Informatica, universiteit. Geen numerus fixus. Ben ik te laat?', 'Gelukkig. Ik doe het vandaag nog.',
     {'x': ['O nee. Dan maar een tussenjaar.', 'bank', 'Noor zit thuis. Het kon nog elf dagen.']},
-    'Noor zei: geen numerus fixus. Dan kan het tot en met 1 mei.', P('hoofddoek', '#3b7ea1', '#d8a477', '#274b5e'))
+    'Noor zei: geen numerus fixus. Dan is 1 mei de laatste dag.', P('hoofddoek', '#3b7ea1', '#d8a477', '#274b5e'))
 bel('A', 'b2', 'bachelor', 'Lars', 'havo 5', [15, 4], 'HBO-ICT. Daar is plek voor iedereen. Kan het nog?', 'Mooi. Vanavond Studielink.',
     {'x': ['Te laat? Dan ga ik wel gamen.', 'bank', 'Lars gaf het op. Het kon nog zestien dagen.']},
-    'Plek voor iedereen, dus geen numerus fixus. Hbo: tot en met 1 mei.', P('kort', '#8c5a2e', '#f1c39c', '#5a5fd0', 1))
+    'Plek voor iedereen, dus geen numerus fixus. Hbo: uiterlijk 1 mei.', P('kort', '#8c5a2e', '#f1c39c', '#5a5fd0', 1))
 bel('B', 'b3', 'bachelor', 'Imani', 'vwo 6', [25, 4], 'Bewegingswetenschappen, universiteit. Geen vaste plekken. Wat is mijn laatste dag?', '1 mei is een zaterdag. Ik doe het vrijdag.',
     {'x': ['Dan was ik dus al te laat.', 'bank', 'Imani gaf het op. Het kon nog zes dagen.']},
-    'Universiteit zonder numerus fixus: tot en met 1 mei.', P('afro', '#1b1410', '#7a4a2c', '#f2c230'))
+    'Universiteit, en geen numerus fixus: uiterlijk 1 mei.', P('afro', '#1b1410', '#7a4a2c', '#f2c230'))
 bel('B', 'b4', 'bachelor', 'Casper', 'havo 5', [2, 4], 'Hbo, geen vast aantal plekken. Het is 2 april. Is de deur al dicht?', 'Nog een kleine maand. Dat lukt.',
     {'x': ['Dicht dus. Volgend jaar dan maar.', 'bank', 'Casper gaf het op. Het kon nog 29 dagen.']},
-    'Hbo zonder numerus fixus: tot en met 1 mei.', P('krul', '#b8743a', '#f5cda9', '#56779e'))
+    'Hbo, en geen numerus fixus: uiterlijk 1 mei.', P('krul', '#b8743a', '#f5cda9', '#56779e'))
 bel('A', 't1', 'teLaat', 'Stijn', 'havo 5', [10, 5], 'HBO-ICT. Helemaal vergeten. Kan september nog?', 'Dan bel ik nu. Leuk gesprek wordt dat.',
     {'x': ['Oké. Dan bel ik niet.', 'bank', 'September. Stijn staat op geen enkele lijst.']},
     '10 mei is na 1 mei. Stijn is te laat. Dan helpt alleen bellen.', P('pet', '#4a2f1d', '#f0c5a2', '#3f8f6d'), {'bachelor': NU})
@@ -393,12 +393,24 @@ dub('A', 'x3', ['beurs', 'zelf'], 'Karim', 'jaar 1 hbo, na de havo', [10, 12], '
 dub('A', 'x4', ['mboWaar', 'mboTot'], 'Noa', 'havo 5', [5, 3], 'Software developer, mbo 4. Waar moet ik zijn? En tot welke dag?', P('knot', '#41261a', '#efc09a', '#4a72c2', 1))
 dub('A', 'x5', ['beurs', 'lening'], 'Stan', 'jaar 1 universiteit, na het vwo', [8, 1], 'Ik stop, met mijn eerste beurs. Voor welke dag? En mijn lening, mag ik die houden?', P('pet', '#75481f', '#f1c49e', '#8a5ac0'))
 dub('A', 'x6', ['fixus', 'proef'], 'Vera', 'vwo 6', [6, 1], 'Een vast aantal plekken. Tot welke dag? En eerst wil ik de stof testen. Hoe doe ik dat?', P('staart', '#6a2f1c', '#f7d0b1', '#3f9b7e'))
+dub('A', 'x7', ['mbohbo', 'fixus'], 'Dylano', 'mbo 4', [9, 1], 'Ik haal dit jaar mbo 4. Mag ik naar het hbo? Het is een studie met een vast aantal plekken: tot welke dag?', P('kort', '#20140d', '#a8703f', '#5b8fc7'))
+dub('A', 'x8', ['teLaat', 'mboWaar'], 'Femke', 'havo 5', [6, 4], 'Ik ben vijf dagen te laat voor het mbo. Heeft het nog zin? En bij wie moet ik zijn?', P('lang', '#d9a441', '#f8d6ba', '#b85c4a', 1))
+dub('A', 'x9', ['omweg', 'mboTot'], 'Yara', 'havo 5', [12, 2], 'Kan ik met havo ooit naar de universiteit? En stel, het wordt toch mbo: tot welke dag?', P('krul', '#2a1710', '#c88f62', '#4f9f8c'))
+dub('A', 'x10', ['bachelor', 'teLaat'], 'Bas', 'vwo 6', [3, 5], 'Het is 3 mei. Ik wil een bachelor zonder numerus fixus. Tot welke dag kon dat? En wat nu?', P('pet', '#8a5a2c', '#f2c6a2', '#7d6cc0'))
+dub('A', 'x11', ['open', 'fixus'], 'Marit', 'havo 5', [18, 11], 'Ik weet nog niks. Waar kijk ik eerst rond? En kies ik iets met een vast aantal plekken: tot welke dag?', P('kort', '#c9893a', '#f6cfae', '#3e7f9f'))
+dub('A', 'x12', ['mail', 'lening'], 'Imke', 'jaar 2 hbo', [3, 12], 'DUO mailt een inloglink over mijn lening. Klikken? En moet ik die lening later terugbetalen?', P('knot', '#7a3d20', '#f4cbaa', '#cf8a2e'))
 dub('B', 'y1', ['mbohbo', 'bachelor'], 'Nadir', 'mbo 4', [10, 4], 'Na mbo 4 meteen naar het hbo. Mag dat? En ben ik nog op tijd? Er is plek voor iedereen.', P('kort', '#160f0b', '#c08859', '#c9523f'))
 dub('B', 'y2', ['teLaat', 'omweg'], 'Jet', 'havo 5', [8, 5], 'Een week te laat voor het hbo. Wat nu? En kan ik ooit nog naar de universiteit?', P('lang', '#b4602a', '#f8d3b4', '#5670b8'))
 dub('B', 'y3', ['mail', 'zelf'], 'Luuk', 'gestopt in jaar 1', [14, 1], 'DUO mailt: zet je ov stop via deze knop. Klikken? En moet ik dat echt zelf doen?', P('krul', '#cf9a44', '#f6cdaa', '#4b9a6a', 1))
 dub('B', 'y4', ['vwombo', 'mboTot'], 'Aya', 'vwo 6', [2, 3], 'Ik wil naar het mbo. Mag dat met vwo? En tot welke dag kan dat?', P('hoofddoek', '#5c5ea8', '#d6a176', '#34356b'))
 dub('B', 'y5', ['open', 'bachelor'], 'Dex', 'havo 5', [4, 12], 'Geen idee nog. Waar kijk ik rond? En stel, het wordt hbo zonder numerus fixus: tot welke dag?', P('pet', '#3b2114', '#d99f71', '#e39a35'))
 dub('B', 'y6', ['beurs', 'lening'], 'Romy', 'jaar 1 hbo, na de havo', [12, 1], 'Ik leen bij DUO en ik wil stoppen. Eerste beurs. Voor welke dag? En is de lening dan ook weg?', P('staart', '#e0b35a', '#f9d9c0', '#3c86a8'))
+dub('B', 'y7', ['mboWaar', 'teLaat'], 'Timo', 'havo 5', [9, 4], 'Ik wil toch naar het mbo, maar het is al 9 april. Bij wie meld ik me? En maak ik nog kans?', P('krul', '#5a3218', '#eec29c', '#c25d5d'))
+dub('B', 'y8', ['fixus', 'omweg'], 'Lina', 'havo 5', [7, 1], 'Eerst een hbo-studie met numerus fixus. Tot welke dag? En kan ik daarna nog naar de universiteit?', P('hoofddoek', '#3f7f78', '#d8a67c', '#28514d'))
+dub('B', 'y9', ['mbohbo', 'teLaat'], 'Sjoerd', 'mbo 4', [5, 5], 'Ik haal mbo 4 en wil naar het hbo. Mag dat? En het is al 5 mei: wat nu?', P('pet', '#d4a24c', '#f7d2b3', '#4a6fb0'))
+dub('B', 'y10', ['vwombo', 'bachelor'], 'Fenna', 'vwo 6', [15, 2], 'Mbo of een bachelor zonder numerus fixus, ik twijfel. Mag mbo met vwo? En tot welke dag kan die bachelor?', P('staart', '#a8562a', '#f9d8be', '#5aa07a', 1))
+dub('B', 'y11', ['mee', 'mboTot'], 'Quin', 'havo 5', [1, 3], 'Ik wil een gewone lesdag zien op het mbo. Hoe? En tot welke dag kan ik me aanmelden?', P('kort', '#1a110c', '#8f5b37', '#e0a13a'))
+dub('B', 'y12', ['proef', 'fixus'], 'Nour', 'vwo 6', [9, 12], 'Een studie met numerus fixus. Eerst testen of ik de stof aankan: hoe? En tot welke dag kan aanmelden?', P('lang', '#24150f', '#cf9b70', '#9a5fb0'))
 
 # De proefbeller: iets van school, geen les over studeren. Dit laatje blijft de hele les in de kast staan, als fout antwoord.
 OEFEN = {'naam': 'Gaat de toets door?', 'vraag': 'Er bellen vast mensen over de toets van het derde uur. Gaat die door?',
