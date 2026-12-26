@@ -385,3 +385,12 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - **Route 18, docenttekst zaak 2:** de bedragen van de ov-schuld staan er nu als bedragen van 2026 (duo.nl, gelezen 23 december 2026). Te laat stopzetten: dat kan dan pas vanaf de volgende maand (duo.nl, gelezen 23 december 2026). Er stond dat DUO geld kan terugvragen.
 - **Gelijk:** start- en eindcheck, events, toegestane velden, `tools/e18_analyse.py`, slotcodes, puzzels in de zaken en de tijden.
 - **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie v1.2.
+
+## 16. Route 18 v1.2: de regel over aanmelden op de jaarplanner (24 december 2026, ingaand bij de merge)
+
+- **Wanneer:** 24 december 2026, vóór de eerste januariles. Branch `claude/route18-planner-regel`. Mergen vóór 2 januari.
+- **Versie in de logs:** `route-18-v1.2-20261223-8e70fca` wordt `route-18-v1.2-20261224-ded07ce`. De lesversie blijft 1.2.
+- **Wat:** op de jaarplanner van de archiefkast (scherm, docentblad en pilotpakket) stond "15 januari tot 1 mei: aanmelden". Daar staat nu "Uiterlijk 15 januari, 1 april of 1 mei: aanmelden".
+- **Waarom:** leerlingen konden lezen dat aanmelden op 15 januari begint. Het is juist de laatste dag bij een numerus fixus; 1 april is de laatste dag voor het mbo en 1 mei voor andere bachelors. De les noemt die data al zo.
+- **Gelijk:** start- en eindcheck, events, toegestane velden, `tools/e18_analyse.py`, slotcodes, antwoorden, de puzzels en de tijden.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie v1.2.
