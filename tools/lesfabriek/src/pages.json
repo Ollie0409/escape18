@@ -234,6 +234,24 @@
   "data_sha1": "98fa6f8e4af92027e6add42bc0a0b72ca38ec85d",
   "engine_sha1": "28afa1e787aea98d50acc0891aa587d935e18cd1"
  },
+ "de-akte-azubi": {
+  "engine": "de-lektionen.html.tpl",
+  "build": "de-akte-azubi-v2.3-20261223-65bcf16",
+  "data_sha1": "e8e310aff034fb6055eb3aa6813844cdc2e544c1",
+  "engine_sha1": "9c53e8b8126a03beefaf5f1ed9f38406ea94ecaf"
+ },
+ "de-erstes-gehalt": {
+  "engine": "de-lektionen.html.tpl",
+  "build": "de-erstes-gehalt-v1.3-20261223-c41644c",
+  "data_sha1": "7c0d4264778a21c3d2f6f9b9dc1560479f2ee821",
+  "engine_sha1": "9c53e8b8126a03beefaf5f1ed9f38406ea94ecaf"
+ },
+ "de-steuererklaerung": {
+  "engine": "de-lektionen.html.tpl",
+  "build": "de-steuererklaerung-v1.1-20261223-8117249",
+  "data_sha1": "39a9ac6ffa11ebe227f6aad4610912d816b609ef",
+  "engine_sha1": "9c53e8b8126a03beefaf5f1ed9f38406ea94ecaf"
+ },
  "route-18-cycli": {
   "engine": "route-18-cycli.html.tpl",
   "build": "route-18-vcycli-1.0-20261220-5770c73",
