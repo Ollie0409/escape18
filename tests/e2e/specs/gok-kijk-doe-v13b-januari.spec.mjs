@@ -144,6 +144,9 @@ test('the same play sends the same events from 1.3b before and after these repai
       out[which].push(mock.backend.events().filter(e => e.cls === t.code && e.type !== 'reuse').map(strip)); await page.locator('[data-act="t-new"]').first().click();
     }
   }
-  expect(versions.size).toBe(2); expect(out.old.every(x => x.length > 12)).toBe(true); expect(out.new).toEqual(out.old);
+  expect(versions.size).toBe(2); expect(out.old.every(x => x.length > 12)).toBe(true);
+  // since the grade of 26 Dec 2026 mission 4 asks four of the six questions at the counter: the same event with two answers less; all the rest is equal
+  const balie = out.old.flat().filter(e => e.data.q === 'm4-balie'); expect(balie.length).toBeGreaterThan(0); for (const e of balie) { expect(e.data.choice).toHaveLength(6); e.data.choice = e.data.choice.filter(x => !/^i[35]-/.test(x)); }
+  expect(out.new).toEqual(out.old);
   test.info().annotations.push({ type: 'result', description: `${out.new.map(x => x.length).join(' + ')} events, before and after equal` });
 });

@@ -411,6 +411,17 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 - **Gevolg voor de meting:** de starttijd van de eindbaas hangt nu ook van de gok af; van de eindbaas wordt niets verstuurd. `tools/e18_analyse.py` groepeert per klas en leest de letter niet: met en zonder letter geeft het hetzelfde rapport.
 - **Bewijs:** `tests/e2e/specs/gok-kijk-doe-v13b-letter.spec.mjs`, `tools/structuur-proef/test/run-gok.mjs`, `run-stem.mjs` en `letters_proef.py`.
 
+**Vijf herstellingen na een onafhankelijke keuring (26 december 2026, zelfde branch, ingaand bij de merge).** De keuring vond geen fout die de les tegenhoudt, wel vijf dingen die beter moesten. In de events krijgt de versie een nieuwe hash.
+
+- **Gered telt wat in één keer goed is.** De teller telde sloten die op tijd opengingen. Een tweetal dat zonder lezen tikte, eindigde daardoor met het hoogste bedrag (€ 14.393 en 6 jaar) en een zorgvuldig midden-tweetal met het laagste. Nu is elke opdracht van missie 1 tot en met 3 een gelijk deel van de zaak waard: meteen goed het hele deel, één fout de helft, meer fouten niets. In de korte vorm is er een opdracht, die telt voor alles. Wat af is, telt ook bij een half slot. Missie 4 telt alleen de studenten die in één keer goed teruggaan. De regel staat vóór missie 1 op de laptop, op elk slot dat opengaat en op het bord. Van deze teller wordt niets verstuurd.
+- **Nagerekend.** Dezelfde tweetallen als in de keuring: gokker € 6.369 en 2½ jaar, midden € 13.566 en 5½ jaar, sterk € 14.393 en 6 jaar. In 20.000 nagespeelde lessen (`sim-gered.mjs`, met aangenomen kansen) redt wie gokt gemiddeld € 4.501 en 1,6 jaar en een midden-tweetal € 11.978 en 4,8 jaar; de gokker haalt het midden-tweetal in 1,4% van de lessen in.
+- **Meer tijd per missie.** De missies duren nu 3:35, 3:50, 3:05 en 2:55 (eerst 3:30, 3:50, 2:50 en 2:45). De halve minuut komt uit de archiefkast: die duurt anderhalve minuut in plaats van twee. Missie 4 heeft vier in plaats van zes vragen aan de balie. Weg zijn de inloglink van DUO (staat al in de nepmail en in de klasronde) en de meeloopdag (is al de gok en de eerste opdracht van die missie). In het tijdmodel houdt een midden-tweetal met een fout in drie opdrachten 10 tot 18 seconden per missie over en ziet het alle acht de opdrachten. De eindcheck blijft op 27:57 en de klasronde op 33:30.
+- **Controleer.** De balk met de knop blijft alleen in beeld als er iets te controleren is. Eerst lag hij op 1366 x 768 na een fout antwoord op het eerste vak van de tijdlijn.
+- **Klasronde.** Bij de ov-schuld staat geen bedrag meer: DUO kan het elk jaar veranderen.
+- **Prijskaartje 2.** Gebruikte woorden van checkvraag C3 en B3, vóór de eindcheck. Nu gaat het over een andere persoon, in andere woorden, met dezelfde regel en hetzelfde bedrag.
+- **Gelijk:** start- en eindcheck (byte voor byte), soorten events en velden, startcodes en 4379. **Anders voor de meting:** `m4-balie` heeft vier in plaats van zes keuzes in `choice` (`i1`, `i2`, `i4` en `i6`). Vergelijk die vraag dus niet met een eerdere versie.
+- **Bewijs:** `tests/e2e/specs/gok-kijk-doe-v13b-keuring.spec.mjs`, `tools/structuur-proef/test/sim-gered.mjs`, `run-tijd.mjs`, `run-les.mjs` en blok GERED van `run-v12.mjs`.
+
 ### Wat gelijk blijft
 
 - De start- en eindcheck (vorm A en B), byte voor byte; sha256 van het deel `check` gelijk aan 1.0 tot en met 1.3 (`4a18515feed86707...`, gecontroleerd door `maak_lesdata.py`). Op dezelfde minuut: startcheck 4 tot 6, eindcheck vanaf 30.
