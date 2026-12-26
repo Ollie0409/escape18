@@ -245,5 +245,11 @@
   "build": "route-18-vcycli-1.0-20261225-4e21210",
   "data_sha1": "208885386dfebfe84a4c44609cee33a531f6b32e",
   "engine_sha1": "06ed835fba9ead89482b25bb1fd857f9152fc087"
+ },
+ "route-18-yara": {
+  "engine": "route-18-yara.html.tpl",
+  "build": "route-18-vyara-1.0-20261226-67de9d3",
+  "data_sha1": "b88c64cdcc9134e3faa769083dbf20b8f1865081",
+  "engine_sha1": "fd8b0c0134fc21ca7210f5f00f9588ee0a60b7d8"
  }
 }

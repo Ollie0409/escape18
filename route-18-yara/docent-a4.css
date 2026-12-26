@@ -1,0 +1,17 @@
+/* Docent-A4 en stemscript van "Opnieuw, Yara" (concept): één A4, staand. */
+@font-face{font-family:'Archivo';font-weight:100 900;font-stretch:62% 125%;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
+@page{size:A4;margin:9mm 11mm}
+*{box-sizing:border-box}
+body{max-width:188mm;margin:0 auto;color:#1b1646;font:400 10.5pt/1.28 'Atkinson Hyperlegible',Arial,sans-serif}
+h1{margin:0 0 1mm;font:900 19pt/1.05 Archivo,sans-serif}h2{margin:2.2mm 0 .8mm;font:800 12pt/1.1 Archivo,sans-serif}
+p{margin:0}ul,ol{margin:0;padding-left:5mm}li{margin:.4mm 0}
+.zin{padding:2mm 3mm;border-left:2mm solid #ff5470;background:#fff0f3;font-size:12pt;margin:1.5mm 0}
+.klaar{list-style:none;padding:1.5mm 3mm;border:.6mm solid #1b1646;border-radius:2mm}.klaar li{position:relative;padding-left:6mm}.klaar li::before{content:"";position:absolute;left:0;top:.6mm;width:3.2mm;height:3.2mm;border:.4mm solid #1b1646}
+table{width:100%;border-collapse:collapse}th{width:14mm;padding:.8mm 2mm .8mm 0;vertical-align:top;text-align:left;font-weight:700}td{padding:.8mm 0;border-bottom:.2mm solid #bdb7d6}
+.twee{display:grid;grid-template-columns:1.12fr 1fr;gap:0 6mm}
+.klein{margin-top:1.8mm;font-size:9.5pt;color:#4d4778}
+.stem table{margin:3mm 0}.stem th,.stem td{width:auto;padding:1mm 2mm 1mm 0}.stem td:first-child{white-space:nowrap}
+@media screen{body{padding:12px}}
+@media screen and (max-width:640px){.twee{grid-template-columns:1fr}.stem table{display:block;overflow-x:auto}}
