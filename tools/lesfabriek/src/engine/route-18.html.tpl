@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-Q8c/W1my+gBFjrZ8td8hSNTwelXEJ83Hk8w9qf+I1zQ=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-moxP84J0FsCLe6ZnRHIBY1vRtt/DWrNqKlVsC1UlFww=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -968,7 +968,7 @@ body[data-view="teacher"] .v13-snd,body[data-view="proj"] .v13-snd{display:none}
 /* the cards of case 2 on one row each from 861 px: the card left, the two choices right (less scrolling, review 20 Dec 2026) */
 @media (min-width:861px){html.v13 .esc-stage.v13-wide{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}html.v13 .esc-map{gap:6px}html.v13 .esc-map li{padding-top:6px;padding-bottom:6px}
 html.v13 .v12-cards .v12-item{position:relative;min-height:56px;padding:4px 262px 4px 12px}
-html.v13 .v12-cards .v12-item legend{padding:3px 0}html.v13 .v12-cards .v12-item .opts{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:246px;flex-wrap:nowrap;gap:6px}html.v13 .v12-cards .v12-item .opt{flex:1 1 auto;min-height:44px;padding:6px 10px;white-space:nowrap}}
+html.v13 .v12-cards .v12-item legend{padding:3px 0}html.v13 .v12-cards .v12-item .opts{position:absolute;margin-top:0;right:8px;top:50%;transform:translateY(-50%);width:246px;flex-wrap:nowrap;gap:6px}html.v13 .v12-cards .v12-item .opt{flex:1 1 auto;min-height:44px;padding:6px 10px;white-space:nowrap}}
 html.v13 .e18-ra{padding-top:4px}
 .v13-warn{background:var(--warn-soft);border-left-color:var(--warn)}
 .v13-goalgot.pop{animation:v13pop .5s .35s both}@keyframes v13pop{0%{transform:scale(.92)}60%{transform:scale(1.03)}100%{transform:none}}
