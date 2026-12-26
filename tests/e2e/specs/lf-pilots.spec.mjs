@@ -156,7 +156,7 @@ test('lesson data: plan puts only the link in Magister and starts in the classro
   expect(plans).toBeGreaterThanOrEqual(23);
   expect(gates).toBeGreaterThanOrEqual(25);
   // The text is only true while the engine does this: the gate of 8 s after the second wrong answer, in every template.
-  for (const f of TPL) {
+  for (const f of TPL.filter(f => !f.endsWith('route-18-yara.html.tpl'))) { // Opnieuw, Yara has its own engine: no gate, a note after every error
     const s = fs.readFileSync(f, 'utf8');
     expect(s, rel(f)).toContain(": 8000;\n  let gateT = 0;");
     expect(s, rel(f)).toContain("else { q.state = 'gate'; q.right = false;");
