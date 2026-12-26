@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-tK3BsgDKRHxievzJmzGnsYq6HA2UR3Dz5CgwJGiYWxE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-VSmzn5c9jQVJRRY35Lp7HBpf7e0rQFBC2iDlfNkoelk=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -905,7 +905,7 @@ body[data-view="teacher"] .v13-snd,body[data-view="proj"] .v13-snd{display:none}
 .v13-stick{position:sticky;bottom:0;z-index:6;padding:10px 0 12px;margin-top:-6px;background:linear-gradient(to bottom,transparent,var(--bg) 26%)}
 .v13-regel{margin:4px 0 0;padding:12px 16px;border:2px solid var(--teal);border-radius:14px;background:var(--teal-soft)}.v13-regel ul{margin:0;padding-left:1.1em}.v13-regel li{margin:3px 0;font-size:clamp(17px,1.5vw,19px);line-height:1.4}
 .v13-gl{all:unset;cursor:pointer;font:inherit;color:inherit;text-decoration:underline dotted 2px;text-underline-offset:3px;text-decoration-color:var(--teal)}.v13-gl:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:3px}.v13-glt{font-weight:600;color:var(--teal)}
-.v13-help small{font:600 14px/1 var(--body);opacity:.85;margin-left:4px}.v13-help .btn{min-height:44px}.v13-how>summary,.v13-bxall>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--teal)}
+.v13-help small{font:600 14px/1 var(--body);opacity:.85;margin-left:4px}.v13-help .btn{min-height:44px}.v13-how>summary,.v13-bxall>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--teal)}.v13-how>summary::before,.v13-bxall>summary::before{content:"+";width:22px;font:800 20px/1 var(--mono)}.v13-how[open]>summary::before,.v13-bxall[open]>summary::before{content:"-"}
 /* goals, stakes, worked example, level */
 .v13-goals{border-radius:14px;padding:10px 14px;background:var(--teal-soft);border-left:5px solid var(--teal)}
 .v13-goals-h{font-weight:700;margin:0 0 4px}.v13-goals ol{margin:0;padding-left:1.3em}.v13-goals li{margin:2px 0}
