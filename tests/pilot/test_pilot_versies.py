@@ -1,6 +1,6 @@
 """Tests voor tools/pilot_versies.py, op verzonnen gegevens. Geen echte klas, geen uitkomst van de pilot, geen internet.
 
-  python3 -m unittest discover -s tests/pilot          alle tests (ongeveer 15 seconden)
+  python3 -m unittest discover -s tests/pilot          alle tests (ongeveer 15 seconden; ook stap 6 van make.py check)
   python3 tests/pilot/test_pilot_versies.py --kracht    hoe vaak de regels een vorm of letter aanwijzen, bij een bekend verschil (3 minuten)
 
 De verzonnen klassen: 13 tweetallen (soms wat meer of minder), plezier rond het midden van de schaal, drie van de vier tweetallen geven een cijfer,
@@ -209,6 +209,16 @@ class Besluit(unittest.TestCase):
         B, _ = oordeel(random.Random(11), gok=dict(plezier=4.3, vast=1, **RUSTIG), v13=dict(plezier=2.5, **RUSTIG)); self.assertEqual((B['uitkomst'], B['wie']), ('combineer', 'Gok kijk doe'), B['reden'])
         self.assertIn('v1.3 de reserve', B['reden']); self.onbeslist('liep niet schoon', gok=dict(plezier=3.3, vast=1, **RUSTIG)); self.onbeslist('beide checks', gok=dict(plezier=3.2, stop=.3, **RUSTIG))
 
+    def test_een_op_de_twintig_vast(self):
+        """1 of 39 pairs stuck is allowed, 2 of 39 is not; and a lesson that stopped is never clean."""
+        k = dict(gok=dict(plezier=3.3, slaag=.7, **RUSTIG), v13=dict(plezier=3.0, slaag=.6, **RUSTIG))
+        for n, uitkomst in ((0, 'kies'), (1, 'kies'), (2, 'combineer')):
+            reg = register(OM_EN_OM, 'Gok kijk doe'); reg[2]['vast'] = n; B, _ = oordeel(random.Random(11), reg=reg, **k); self.assertEqual(B['uitkomst'], uitkomst, B['reden'])
+        self.assertIn('2 van de 39 tweetallen zaten langer dan 2 minuten vast, en hoogstens 1 op de 20 mag', B['reden'])
+        ev = week(random.Random(11), OM_EN_OM, **k); weg = {e['session'] for e in ev if e['cls'] == CODES[4]}; weg = set(sorted(weg)[:7])
+        K = V.klassen(V.tweetallen([e for e in ev if not (e['session'] in weg and e['type'] in ('check', 'end', 'pupil_feedback', 'lock') and e['data'].get('phase') != 'start')]), register(OM_EN_OM, 'Gok kijk doe'), [], [])
+        self.assertIn('B5 stopte voor de eindcheck', V.besluit(K, 'Gok kijk doe', 'v1.3')['reden'])
+
     def test_zonder_eerste_les(self):
         """Lesson 1 alone hides that the end check of the chosen form is low."""
         rng = random.Random(4); ev = []
@@ -332,6 +342,17 @@ def binnen(rng, keren, k, verschil=0.0):
     return [x / keren for x in n]
 
 
+def keuze(rng, keren, vormen, kiest, verschil=0.0):
+    """The teacher picks a form that ran clean: how often do the numbers block that pick, and which? verschil: true fun gap for the picked form."""
+    n = {'plezier': 0, 'eindcheck': 0, 'zonder de eerste les': 0}
+    for _ in range(keren):
+        ev = [e for i, v in enumerate(vormen) for e in les(rng, CODES[i], v, datetime(2027, 1, 11 + i), n=klasmaat(rng), plezier=3.0 + (verschil if V.versie_van(v) == kiest else 0), opdrachten=False)]
+        B = V.besluit(V.klassen(V.tweetallen(ev), register(vormen, kiest, vast=0), [], []), 'Gok kijk doe', 'v1.3')
+        if B['uitkomst'] != 'kies':
+            n['plezier' if 'plezier wijst naar' in B['reden'] else 'zonder de eerste les' if 'zonder de eerste les' in B['reden'] else 'eindcheck'] += 1
+    return {k: x / keren for k, x in n.items()}
+
+
 class ValseUitslag(unittest.TestCase):
     """The power sum made before January: 3 against 2 classes with no true gap calls a form 7% of the time each way, 70% at a gap of 1 point;
     5 against 4: 1%; a letter within 5 classes: 7%. The script has to land close to that."""
@@ -339,6 +360,9 @@ class ValseUitslag(unittest.TestCase):
         x, y, _ = tussen(random.Random(31), 700, 3, 2); self.assertTrue(.045 <= x <= .115 and .045 <= y <= .115, (x, y))
         x, y, _ = tussen(random.Random(32), 400, 3, 2, verschil=1.0); self.assertTrue(.60 <= x <= .80 and y <= .01, (x, y))
         x, y, _ = tussen(random.Random(33), 300, 5, 4); self.assertTrue(x <= .03 and y <= .03, (x, y))
+
+    def test_keuze_tegengehouden(self):
+        n = keuze(random.Random(35), 300, OM_EN_OM, 'Gok kijk doe'); self.assertTrue(.18 <= sum(n.values()) <= .42, n)
 
     def test_letter(self):
         x, y = binnen(random.Random(34), 500, 5); self.assertTrue(.03 <= x <= .115 and .03 <= y <= .115, (x, y))
@@ -349,6 +373,12 @@ def kracht(keren=2000):
     for nx, ny in ((3, 2), (5, 4)):
         for d in (0, .5, 1.0):
             x, y, stop = tussen(rng, keren, nx, ny, d); print(f'plezierregel, {nx} tegen {ny}, echt verschil {d}: goede vorm {x:.0%}, andere vorm {y:.0%}; een getal houdt een keuze voor de goede vorm tegen: {stop:.0%}')
+    print()
+    for vormen, naam in ((OM_EN_OM, '3 tegen 2'), (OM_EN_OM + [V13, GOK, V13, GOK], '5 tegen 4')):
+        for kiest in ('Gok kijk doe', 'v1.3'):
+            for d in (0, 1.0):
+                n = keuze(rng, keren, vormen, kiest, d); print(f'docent kiest de vorm met de {"meeste" if kiest == "Gok kijk doe" else "minste"} klassen, {naam}, echt verschil {d}: tegengehouden {sum(n.values()):.0%} (' + ', '.join(f'{k} {x:.0%}' for k, x in n.items()) + ')')
+    print()
     for k in (5, 9):
         for d in (0, .5, .8):
             x, y = binnen(rng, keren // 2, k, d); print(f'letterregel (plezier), {k} klassen, echt verschil {d}: goede letter {x:.0%}, andere letter {y:.0%}')

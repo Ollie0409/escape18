@@ -37,8 +37,8 @@ LETTERS = {'Gok kijk doe': ('opent in Kort', 'opent in Gewoon')}
 
 # ---------- de grenzen, vastgelegd op 26 december 2026, voor de eerste les met twee vormen ----------
 G_PLEZIER, G_EIND = 0.4, 0.20                          # plezier in punten; eindcheck: deel van de tweetallen met 3 of 4 goed
-G_UIT, G_BEIDE, G_GROEP = 0.30, 0.90, 0.50             # niet af; beide checks; een groep is klaar als de helft de eindcheck heeft
-GAT, VAST = 60, 120                                    # seconden zonder bericht binnen een opdracht
+G_UIT, G_BEIDE, G_GROEP = 0.30, 0.90, 0.50             # niet af; beide checks; een les is gestopt als minder dan de helft de eindcheck haalt
+GAT, VAST, G_VAST = 60, 120, 1 / 20                    # seconden zonder bericht binnen een opdracht; deel van de tweetallen dat langer dan VAST mag vastzitten
 MIN_VORM, MIN_VERDELINGEN = 2, 10                      # klassen per vorm; manieren om de klassen te verdelen (3 tegen 2 geeft er 10)
 MIN_PAREN, MIN_BRIEFJES = 3, 8                         # zoveel antwoorden heeft een klas nodig voor een cijfer
 L_KLASSEN, L_PER_LETTER, L_DEEL = 5, 2, 2 / 3          # letters: klassen, tweetallen per letter, deel van de klassen dezelfde kant op
@@ -399,10 +399,10 @@ def schoon(kl):
         fout.append(f'{getal(b, 0, True)} van de tweetallen heeft beide checks (nodig: {getal(G_BEIDE, 0, True)})')
     af = [k['label'] for k in kl if k['paren'] and gem(p['eindcheck'] for p in k['paren']) < G_GROEP]
     if af:
-        fout.append(f'{lijst(af)} haalde de eindcheck niet')
+        fout.append(f'{lijst(af)} stopte voor de eindcheck')
     vast = [max([k['vast'] or 0] + [sum(bool(p.get('vast')) for p in k['paren'])]) for k in kl]
-    if sum(vast):
-        fout.append(f'{sum(vast)} {"tweetal zat" if sum(vast) == 1 else "tweetallen zaten"} langer dan 2 minuten vast')
+    if P and sum(vast) > G_VAST * len(P) + 1e-9:
+        fout.append(f'{sum(vast)} van de {len(P)} tweetallen zaten langer dan 2 minuten vast, en hoogstens 1 op de 20 mag')
     blind = [k['label'] for k in kl if k['paren'] and k['vast'] is None and not any(p.get('vast') is not None for p in k['paren'])]
     if blind:
         weet_niet.append(f'of er een tweetal vastzat is in {lijst(blind)} niet gemeten (vul de kolom vast in)')

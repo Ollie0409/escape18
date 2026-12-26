@@ -9,7 +9,8 @@
                                                       3. every page with a CSP meta tag passes tools/csp.py, and every les/ page has one;
                                                       4. every relative href and src in the site resolves (linkcheck.py);
                                                       5. Route 18 and Verzekerd: no room text takes over 5 or more words of a
-                                                         check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8).
+                                                         check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8);
+                                                      6. the tests of tools/pilot_versies.py (tests/pilot, made-up classes, about 15 s).
   python3 tools/lesfabriek/make.py build [page ...]   build topic-engine pages from src into the repository (all pages if none
                                                       given), then run the CSP check on them.
   python3 tools/lesfabriek/make.py pdf <slug> ...     rebuild docent.pdf, and for a listed lesson also the checklist dag 1 and the
@@ -75,6 +76,8 @@ def check():
     print('5. no lesson on the test (Route 18 and Verzekerd, pilotafwijking 4 and 8): no room text takes over 5 or more words of a check question')
     for k in ('route-18', 'verzekerd'):
         bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/{k}.json', '--quiet']) != 0
+    print('6. tests/pilot: the comparison of the Route 18 versions (tools/pilot_versies.py) on made-up classes')
+    bad += run([PY, '-B', '-m', 'unittest', 'discover', '-s', f'{REPO}/tests/pilot'], quiet=True) != 0
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0
 

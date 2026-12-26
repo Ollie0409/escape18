@@ -42,7 +42,7 @@ X is de vorm die de meeste docenten kiezen van wie beide vormen in de klas waren
 | 1 | Minstens 2 klassen per vorm, en minstens 10 manieren om de klassen te verdelen (3 tegen 2 geeft er 10) | onbeslist |
 | 2 | Meer dan de helft van de docenten kiest X | onbeslist |
 | 3 | Plezier wijst niet naar de andere vorm. Plezier wijst een vorm aan bij 0,4 punt verschil of meer, als elke klas van die vorm boven elke klas van de andere ligt | onbeslist |
-| 4 | X liep schoon: 90% van de tweetallen heeft beide checks, geen tweetal zat langer dan 2 minuten vast, en in elke groep haalde de helft of meer de eindcheck | combineer als plezier ook naar X wijst, anders onbeslist |
+| 4 | X liep schoon: 90% van de tweetallen heeft beide checks, hoogstens 1 op de 20 tweetallen zat langer dan 2 minuten vast, en geen les is gestopt (in elke groep haalde de helft of meer de eindcheck) | combineer als plezier ook naar X wijst, anders onbeslist |
 | 5 | Geen getal spreekt tegen X: de eindcheck (deel met 3 of 4 goed) is minder dan 20 procentpunt lager, en hoogstens 30% van de tweetallen is niet af | onbeslist |
 | 6 | Stap 3 tot en met 5 gelden ook zonder de eerste les van elke docent | onbeslist |
 
@@ -67,14 +67,29 @@ Nagerekend met verzonnen klassen van ongeveer 13 tweetallen. "Vooraf" is de reke
 | | 1 punt | 70% | 72% |
 | 5 tegen 4 klassen | geen (dus fout) | 1% en 0% | 1% en 1% |
 | | 1 punt | 45% | 44% |
-| Letter, 5 klassen | geen (dus fout) | 7% | 8% en 7% |
-| | 0,5 punt | 49% | 50% |
-| Letter, 9 klassen | geen (dus fout) | 4% | 4% en 4% |
+| Letter, 5 klassen | geen (dus fout) | 7% | 7% en 8% |
+| | 0,5 punt | 49% | 53% |
+| Letter, 9 klassen | geen (dus fout) | 4% | 5% en 4% |
 
-Bij twee percentages staat elke kant apart. Drie dingen om te onthouden:
-- Met 3 tegen 2 klassen is de kleinste p die kan 0,20. De cijfers kunnen dan nooit alleen een winnaar aanwijzen. De docent kiest, de cijfers kunnen de keuze alleen tegenhouden.
-- Zijn twee vormen even goed, dan houdt een getal de keuze van de docent toch in ongeveer 1 op de 5 keer tegen, meestal de eindcheck. Dat is de prijs van voorzichtig zijn.
-- "Geen tweetal vast" is streng. Zit bij 39 tweetallen elk tweetal met een kans van 2% even vast, dan valt een goede vorm al in ruim de helft van de keren af.
+Bij twee percentages staat elke kant apart. Met 3 tegen 2 klassen is de kleinste p die kan 0,20. De cijfers kunnen dan nooit alleen een winnaar aanwijzen: de docent kiest, en de cijfers kunnen die keuze alleen tegenhouden.
+
+**Hoe vaak houdt een getal de keuze van de docent tegen?** Hieronder zijn de twee vormen precies even goed en liep de gekozen vorm schoon. Elke keer dat een getal de keuze dan tegenhoudt, is toeval. De uitkomst is dan onbeslist, nooit de andere vorm.
+
+| Klassen | Tegengehouden | door plezier (stap 3) | door de eindcheck (stap 5) | pas zonder de eerste les (stap 6) |
+| --- | --- | --- | --- | --- |
+| 3 tegen 2 | 3 op de 10 (30% tot 31%) | 8% tot 9% | 13% tot 14% | 8% tot 9% |
+| 5 tegen 4 | 1 op de 10 (10% tot 12%) | 0% tot 1% | 7% tot 8% | 3% |
+
+De twee getallen per vak horen bij een keuze voor de vorm met de meeste of met de minste klassen. Is de gekozen vorm echt 1 punt leuker, dan houdt een getal de keuze bij 3 tegen 2 klassen nog in 20% tot 22% van de keren tegen. "Onbeslist" betekent dus vaak: te weinig klassen, niet: een slechte vorm.
+
+**Waarom 1 op de 20 tweetallen vast mag zitten.** In elke klas gaat er weleens een laptop dicht. Drie klassen hebben samen ongeveer 39 tweetallen, dus dan mag er 1 vastzitten.
+
+| Kans dat een tweetal vastzit | Vorm liep schoon als niemand vast mag | Vorm liep schoon als 1 op de 20 mag |
+| --- | --- | --- |
+| 2% (een goede les) | 45% | 82% |
+| 10% (een les met een probleem) | 2% | 9% |
+
+De oude eis keurde een goede les in ruim de helft van de gevallen af. De nieuwe eis houdt een les met een probleem nog steeds in 9 van de 10 gevallen tegen.
 
 ## Let op bij het lezen
 
@@ -82,6 +97,6 @@ Bij twee percentages staat elke kant apart. Drie dingen om te onthouden:
 - Eén klascode voor twee groepen: het script splitst ze als het register twee regels met die code heeft. Anders telt de klas niet mee.
 - Een tweetal mag van stand wisselen. De letter zegt alleen hoe de les opende.
 
-## Wijzigingen na 26 december 2026
+## Wijzigingen na het vastleggen
 
-Geen.
+- **26 december 2026, later op de dag, voor de eerste les met twee vormen.** Stap 4 zei: geen tweetal zit langer dan 2 minuten vast, en elke groep komt tot het eind. Nu: hoogstens 1 op de 20 tweetallen, en geen les is gestopt. Reden: de berekening hierboven. Er waren nog geen gegevens van een les met twee vormen.
