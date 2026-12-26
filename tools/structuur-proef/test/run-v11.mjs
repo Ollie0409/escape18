@@ -22,7 +22,7 @@ let count = 0; const ok = (c, w) => { count++; if (!c) { fails.push(w); console.
 async function ctxOf(name, opts = {}, at = null) {
   const ctx = await browser.newContext(Object.assign({ viewport: { width: 1366, height: 768 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', acceptDownloads: true }, opts));
   await ctx.route('**/*', async route => { const u = route.request().url();
-    if (u.endsWith('/config.js')) return route.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={endpoint:"https://script.google.com/macros/s/TEST-cycli/exec",contact:""};' });
+    if (u.endsWith('/config.js')) return route.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={endpoint:"https://script.google.com/macros/s/TEST-cycli/exec",contact:""};window.E18_REST_MS=0;' });
     if (u.startsWith('https://script.google.com/macros/s/TEST-cycli/')) { try { JSON.parse(route.request().postData() || '[]').forEach(e => events.push(Object.assign({ test: name }, e))); } catch (e) { /* no json */ } return route.fulfill({ contentType: 'application/json', body: '{"ok":true}', headers: { 'access-control-allow-origin': '*' } }); }
     if (u.startsWith(BASE) || u.startsWith('blob:')) return route.continue(); foreign.add(u); return route.abort(); });
   if (at) await ctx.addInitScript(t => { const D = Date, off = new D(t).getTime() - D.now(); class E extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } } window.Date = E; }, at);

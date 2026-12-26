@@ -13,7 +13,7 @@ const same = (a, b, w) => ok(JSON.stringify(a) === JSON.stringify(b), `${w}: ${J
 // voices: [[lang, localService]]; the mock keeps what was said
 async function open(path = '?klas=KQ7MP&missie=600', opts = {}, voices = null) {
   const ctx = await browser.newContext(Object.assign({ viewport: { width: 1366, height: 768 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', acceptDownloads: true }, opts));
-  await ctx.route('**/*', r => { const u = r.request().url(); if (u.endsWith('/config.js')) return r.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={endpoint:"https://script.google.com/macros/s/TEST-cycli/exec",contact:""};' });
+  await ctx.route('**/*', r => { const u = r.request().url(); if (u.endsWith('/config.js')) return r.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={endpoint:"https://script.google.com/macros/s/TEST-cycli/exec",contact:""};window.E18_REST_MS=0;' });
     if (u.startsWith('https://script.google.com/macros/s/TEST-cycli/')) { try { events.push(...JSON.parse(r.request().postData() || '[]')); } catch (e) { /* no json */ } return r.fulfill({ contentType: 'application/json', body: '{"ok":true}', headers: { 'access-control-allow-origin': '*' } }); }
     if (u.startsWith(BASE) || u.startsWith('blob:')) return r.continue(); foreign.add(u); return r.abort(); });
   await ctx.addInitScript(vs => { window.__zegt = []; window.__stop = 0; const lis = []; let V = (vs || []).map(([lang, localService]) => ({ lang, localService, name: lang }));

@@ -11,7 +11,7 @@ const browser = await chromium.launch({ channel: 'chrome' }), res = {}, foreign 
 const ok = (c, w) => { count++; (res[cur] = res[cur] || { ok: 0, fout: [] })[c ? 'ok' : 'x'] = 1; if (c) res[cur].ok = (res[cur].n = (res[cur].n || 0) + 1); else { res[cur].fout.push(w); console.log('FOUT', cur, w); } return !!c; };
 async function open(path, opts = {}, fake = true) {
   const ctx = await browser.newContext(Object.assign({ viewport: { width: 1366, height: 768 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', acceptDownloads: true }, opts));
-  await ctx.route('**/*', r => { const u = r.request().url(); if (u.endsWith('/config.js')) return r.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={endpoint:"https://script.google.com/macros/s/TEST-cycli/exec",contact:""};' });
+  await ctx.route('**/*', r => { const u = r.request().url(); if (u.endsWith('/config.js')) return r.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={endpoint:"https://script.google.com/macros/s/TEST-cycli/exec",contact:""};window.E18_REST_MS=0;' });
     if (u.startsWith('https://script.google.com/macros/s/TEST-cycli/')) { try { events.push(...JSON.parse(r.request().postData() || '[]')); } catch (e) { /* no json */ } return r.fulfill({ contentType: 'application/json', body: '{"ok":true}', headers: { 'access-control-allow-origin': '*' } }); }
     if (u.startsWith(BASE) || u.startsWith('blob:')) return r.continue(); foreign.add(u); return r.abort(); });
   const page = await ctx.newPage(); page.setDefaultTimeout(6000); page.on('pageerror', e => ok(false, 'paginafout: ' + e.message)); if (fake) { await page.clock.install({ time: T0 }); await page.clock.pauseAt(T0); }

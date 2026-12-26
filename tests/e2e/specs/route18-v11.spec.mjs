@@ -75,8 +75,8 @@ test('v1.1: version route-18-v1.1-<date>-<sha>; the shared engine of the other l
   // Verzekerd v1.2 (concept-afwijking 8) moved to the zaken engine route-18.html.tpl; its v1.1 stays on this engine at the reserve address verzekerd-v11/
   expect(others.map(([k]) => k).sort()).toEqual(['belasting-terug', 'je-eerste-stem', 'rekening-blijft-liggen', 'studiefinanciering-mbo', 'verzekerd-v11']);
   for (const [k, v] of others) expect(v.engine_sha1, k + ' keeps its engine (and so its version)').toBe(shared);
-  for (const f of fs.readdirSync(path.join(LF, 'engine')).filter(f => !['route-18.html.tpl', 'route-18-v11.html.tpl', 'route-18-cycli.html.tpl'].includes(f))) expect(fs.readFileSync(path.join(LF, 'engine', f), 'utf8'), f).not.toContain('accRankKicker');
-  for (const f of fs.readdirSync(path.join(LF, 'lesdata')).filter(f => !['route-18.json', 'route-18-v11.json', 'route-18-cycli.json', 'verzekerd.json'].includes(f))) { // verzekerd.json: v1.2 on the zaken engine
+  for (const f of fs.readdirSync(path.join(LF, 'engine')).filter(f => !['route-18.html.tpl', 'route-18-v11.html.tpl', 'route-18-cycli.html.tpl', 'route-18-cycli-v10.html.tpl'].includes(f))) expect(fs.readFileSync(path.join(LF, 'engine', f), 'utf8'), f).not.toContain('accRankKicker');
+  for (const f of fs.readdirSync(path.join(LF, 'lesdata')).filter(f => !['route-18.json', 'route-18-v11.json', 'route-18-cycli.json', 'route-18-cycli-v10.json', 'verzekerd.json'].includes(f))) { // verzekerd.json: v1.2 on the zaken engine
     const d = JSON.parse(fs.readFileSync(path.join(LF, 'lesdata', f), 'utf8'));
     expect(d.accuracy, f).toBeUndefined(); expect(d.guideMin, f).toBeUndefined();
   }

@@ -61,8 +61,9 @@ test('a class without the timer asks after an hour with the time of the start; n
   await later(page, 5 * H); await page.locator('#tasksame').click(); await later(page, 2000); await expect(page.locator('#tcode')).toHaveText(c); expect(mock.posts()).toHaveLength(n);
 });
 
+// version 1.0 stands on route-18-cycli-v10/ since version 1.3b took route-18-cycli/ (that one: gok-kijk-doe-v13b-januari.spec.mjs)
 test('Gok, kijk, doe: back on the teacher screen the next day, "same class" sends the same start again', async ({ page, mock }) => {
-  const t = await start(page, 'route-18-cycli', '2027-01-05T16:00:00+01:00');
+  const t = await start(page, 'route-18-cycli-v10', '2027-01-05T16:00:00+01:00');
   await later(page, 17 * H); await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await page.locator('#tasksame').click(); await expect(page.locator('#tcode')).toHaveText(t.code);
   await expect.poll(() => starts(mock, t.code).length).toBe(2); const [a, b] = starts(mock, t.code); expect(b.data).toEqual(a.data); expect(b.session).toBe(a.session);

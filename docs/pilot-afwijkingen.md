@@ -358,7 +358,7 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 
 ### Versie 1.3b (concept, 23 december 2026)
 
-**Status.** Concept, niet gemerged. Olivier noemt deze versie 1.3b. In de data heet hij `cycli-1.2`, in de events `route-18-vcycli-1.2-20261223-` met de hash van data en sjabloon (de volledige string staat in `route-18-cycli/index.html`). Versie 1.1 is nooit naar een klas gegaan; alles wat daarvan over is, zit hierin. Groepen die 1.0 is beloofd, houden 1.0 op `route-18-cycli-v10/` (dezelfde bytes, `controle.py` stap 6e). Basis: `tools/structuur-proef/basis/BRON.md`.
+**Status.** Concept, niet gemerged. Olivier noemt deze versie 1.3b. In de data heet hij `cycli-1.2`, in de events `route-18-vcycli-1.2-20261223-` met de hash van data en sjabloon (de volledige string staat in `route-18-cycli/index.html`). Versie 1.1 is nooit naar een klas gegaan; alles wat daarvan over is, zit hierin. Groepen die 1.0 is beloofd, houden 1.0 op `route-18-cycli-v10/` (dezelfde bytes als in januari, `controle.py` stap 6e). Basis: `tools/structuur-proef/basis/BRON.md`.
 
 **Wat verandert vóór de eindcheck**
 
@@ -389,6 +389,14 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 - Vraag-id's: nieuw sinds 1.0 zijn `m2-mirthe` en `m4-balie`, weg zijn `m2-bsa` en `m4-flyer`. Kaarten zijn veranderd, dus vergelijk per versie.
 
 **Bekende grenzen.** Niet getest met leerlingen of een docent, en niet op Safari, Firefox, echte Chromebooks of met een schermlezer door een persoon. Een pauze op het bord pauzeert de laptops niet. De tijden komen uit een model met vier soorten tweetallen.
+
+**De herstellingen van januari (26 december 2026, branch `claude/v13b-januari`).** Wat versie 1.0 voor januari kreeg (afwijking 16, 18, 19, 21, 22 en 23) zit nu ook in 1.3b. In de events heet 1.3b nu `route-18-vcycli-1.2-20261226-` met de hash van data en sjabloon. Missies, startcodes, klasbord, A4, checks, events en 4379 zijn niet veranderd (`python3 tools/structuur-proef/vergelijk_meting.py --oud 706d9294`: alleen de bronnen en een docentzin zijn anders).
+
+- `route-18-cycli-v10/` is nu versie 1.0 zoals de januarigroepen hem spelen, met dezelfde versie in de events (`route-18-vcycli-1.0-20261225-4e21210`).
+- Zoals in 1.0: de knop Nieuwe klascode bovenaan het docentscherm, de vraag dezelfde klas of een nieuwe klas, dezelfde `teacher_start` na 2 uur, de klascode bij de start- en eindcheck, 0,4 seconde rust na een nieuw scherm (niet bij de volgende kaart in een missie, zie afwijking 19), de sorteerpuzzel zonder grid.
+- Alleen in 1.3b: blijft het docentscherm in beeld staan, dan vraagt het ook uit zichzelf, maar alleen op een andere dag. Zo komt de vraag nooit midden in een les. Zolang het vraagt, is de knop Open het klasbord uit.
+- Alleen in 1.3b: de hulp bij een verkeerde klascode zegt dat de laptop een typefout meestal zelf merkt.
+- Bewijs: `tests/e2e/specs/gok-kijk-doe-v13b-januari.spec.mjs`.
 
 ### Wat gelijk blijft
 

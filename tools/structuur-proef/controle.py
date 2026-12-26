@@ -53,9 +53,11 @@ d = [f for f in files if dash.search(open(f'{REPO}/{f}', encoding='utf-8').read(
 # 6. a merge adds only this lesson
 ref = 'origin/main' if run(['git', 'rev-parse', '--verify', '-q', 'origin/main'])[0] == 0 else 'main'
 mb = run(['git', 'merge-base', 'HEAD', ref]); ref = mb[1][0][:7] if mb[0] == 0 and mb[1] else ref  # what this branch adds, not what main got since
+V10 = '2afd09f8'  # the January package (PR #186): contained in this branch; as long as main does not have it, it is the stand to compare with
+if run(['git', 'merge-base', '--is-ancestor', V10, 'HEAD'])[0] == 0 and run(['git', 'merge-base', '--is-ancestor', V10, ref])[0] != 0: ref = V10
 rc, changed = run(['git', 'diff', '--name-status', ref, '--'])
 rc2, untracked = run(['git', 'ls-files', '--others', '--exclude-standard'])
-OWN = ('route-18-cycli/', 'route-18-cycli-v10/', 'tools/structuur-proef/'); OWNF = {'tools/lesfabriek/src/engine/route-18-cycli.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli.json',
+OWN = ('route-18-cycli/', 'route-18-cycli-v10/', 'tools/structuur-proef/', 'tests/e2e/'); OWNF = {'tools/lesfabriek/src/engine/route-18-cycli.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli.json',
                                                                                  'tools/lesfabriek/src/engine/route-18-cycli-v10.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli-v10.json', 'docs/pilot-afwijkingen.md', 'tools/lesfabriek/src/pages.json'}
 paths = [l.split('\t')[-1] for l in changed if l.strip()] + [u for u in untracked if u.strip() and '__pycache__' not in u and 'node_modules' not in u]
 other = [x for x in paths if not x.startswith(OWN) and x not in OWNF]
@@ -66,13 +68,13 @@ pm = json.loads(subprocess.run(['git', 'show', f'{ref}:tools/lesfabriek/src/page
 extra = sorted(set(ph) - set(pm)); diffk = sorted(k for k in pm if pm[k] != ph.get(k))
 okp = set(extra) <= {'route-18-cycli', 'route-18-cycli-v10'} and set(diffk) <= {'route-18-cycli'}
 print('6c. pages.json: nieuw', extra or 0, '· anders:', diffk or 0); bad += [] if okp else ['pages.json']
-# 6e. version 1.0 stays reachable as classes got it: a frozen copy of main at 94bbbc4 (PR #152) on route-18-cycli-v10/ (noindex, its own version in the events)
+# 6e. version 1.0 stays reachable as the January groups play it: a frozen copy of 2afd09f8 (January package, PR #186) on route-18-cycli-v10/ (noindex, its own version in the events)
 FROZEN = {'tools/lesfabriek/src/engine/route-18-cycli-v10.html.tpl': 'tools/lesfabriek/src/engine/route-18-cycli.html.tpl', 'tools/lesfabriek/src/lesdata/route-18-cycli-v10.json': 'tools/lesfabriek/src/lesdata/route-18-cycli.json',
           'route-18-cycli-v10/index.html': 'route-18-cycli/index.html', 'route-18-cycli-v10/bord.js': 'route-18-cycli/bord.js', 'route-18-cycli-v10/bord.css': 'route-18-cycli/bord.css', 'route-18-cycli-v10/bord.html': 'route-18-cycli/bord.html'}
 if any(f.startswith('route-18-cycli-v10') for f in os.listdir(REPO)):
-    df = [n for n, o in FROZEN.items() if open(f'{REPO}/{n}', 'rb').read() != subprocess.run(['git', 'show', f'94bbbc4:{o}'], cwd=REPO, capture_output=True).stdout]
+    df = [n for n, o in FROZEN.items() if open(f'{REPO}/{n}', 'rb').read() != subprocess.run(['git', 'show', f'{V10}:{o}'], cwd=REPO, capture_output=True).stdout]
     rc, out = run([PY, 'tools/lesfabriek/build_all.py', '--verify', 'route-18-cycli-v10'])
-    print('6e. route-18-cycli-v10/ gelijk aan versie 1.0 (94bbbc4):', 'ja' if not df and not rc else f'NEE {df} {out[-1:]}'); bad += df + (['route-18-cycli-v10 build'] if rc else [])
+    print('6e. route-18-cycli-v10/ gelijk aan versie 1.0 van januari (' + V10 + '):', 'ja' if not df and not rc else f'NEE {df} {out[-1:]}'); bad += df + (['route-18-cycli-v10 build'] if rc else [])
 rc, out = run([PY, 'tools/lesfabriek/build_all.py', '--verify', 'route-18']); print('6d. route-18/index.html gelijk aan een nieuwe build:', out[-1] if out else rc); bad += ['route-18 build'] if rc else []
 # 7. videos and the concept label
 vids = [x for x in subprocess.run(['git', 'ls-files'], cwd=REPO, capture_output=True, text=True).stdout.split() if x.lower().endswith(('.mp4', '.webm', '.mov')) and ('cycli' in x or 'briefing' in x)]

@@ -16,7 +16,7 @@ const WELK = process.argv.slice(3), wil = x => !WELK.length || WELK.includes(x),
 for (const [naam, f] of Object.entries(DELEN)) if (wil(naam)) { const n = N, m = fails.length; await f(M); console.log(`${naam}: ${N - n} controles, ${fails.length - m} fout`); }
 if (!wil('les')) { await browser.close(); console.log(`${N} controles, ${fails.length} fout; console ${errs.slice(0, 3).join(' | ') || 0}; naar buiten ${[...foreign].join(' ') || 0}`); process.exit(fails.length || errs.length || foreign.size ? 1 : 0); }
 const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const req = new Set();
-await ctx.route('**/*', r => { const u = r.request().url(); req.add(u.replace(BASE, '').replace(/\?.*$/, '')); if (u.endsWith('/config.js')) return r.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={};' }); if (u.startsWith(BASE) || u.startsWith('blob:') || u.startsWith('data:')) return r.continue(); foreign.add(u); return r.abort(); });
+await ctx.route('**/*', r => { const u = r.request().url(); req.add(u.replace(BASE, '').replace(/\?.*$/, '')); if (u.endsWith('/config.js')) return r.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={};window.E18_REST_MS=0;' }); if (u.startsWith(BASE) || u.startsWith('blob:') || u.startsWith('data:')) return r.continue(); foreign.add(u); return r.abort(); });
 const page = await ctx.newPage();
 page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
 await page.clock.install({ time: new Date('2027-01-12T14:00:00+01:00') }); await page.clock.pauseAt(new Date('2027-01-12T14:00:00+01:00'));
