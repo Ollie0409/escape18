@@ -1,0 +1,23 @@
+/* Gemaakt door tools/bram/maak.py; niet met de hand wijzigen. */
+/* Papier bij "Stuur Bram": de docent-A4 en de reserve op papier. A4 staand. */
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
+@font-face{font-family:Atkinson;font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
+@font-face{font-family:Atkinson;font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
+@page{size:A4;margin:8mm 11mm 10mm}
+*{box-sizing:border-box}
+body{max-width:188mm;margin:0 auto;color:#17161f;font:400 10.5pt/1.28 Atkinson,Arial,sans-serif}
+h1{margin:0;font:900 20pt/1 Archivo,sans-serif;font-stretch:84%}h2{margin:2.6mm 0 .8mm;font:900 12.5pt/1.1 Archivo,sans-serif;font-stretch:88%}h1 small{font:700 10.5pt/1.2 Atkinson,sans-serif;display:block;margin-top:1mm}
+p{margin:0}p+p{margin-top:1mm}ul,ol{margin:0;padding-left:5mm}li{margin:.35mm 0}
+.prep{border:.7mm solid #17161f;border-radius:3mm;background:#fff6d2;padding:0 3.5mm 2mm;margin-top:2.4mm}.prep h2{margin-top:1.8mm}
+.tick{list-style:none;padding:0}.tick li{position:relative;padding-left:6mm}.tick li::before,.vak{content:"";display:inline-block;width:3.5mm;height:3.5mm;border:.4mm solid #17161f;border-radius:.8mm}.tick li::before{position:absolute;left:0;top:.6mm}
+table{width:100%;border-collapse:collapse}td,th{vertical-align:top;text-align:left;padding:.85mm 1.6mm .85mm 0;border-bottom:.25mm solid #b9b3a4}
+.min th{width:14mm;font:800 11pt/1.2 Archivo,sans-serif}
+.kol2{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}
+.klein{font-size:9.5pt}
+.blad{break-after:page;font-size:10pt;line-height:1.24}.blad:last-of-type{break-after:auto}
+.las{table-layout:fixed}.las th{font:800 9.5pt/1.15 Archivo,sans-serif;border-bottom:.5mm solid #17161f}.las td{padding:.9mm 1.2mm .9mm 0}.las .q{width:70mm}.las .z{width:14mm;text-align:center}
+.las .o{white-space:nowrap}.vak{vertical-align:-.5mm;margin-right:1.3mm}
+.kop{background:#17161f;color:#ffd84d;font:800 10.5pt/1 Archivo,sans-serif;padding:1.4mm 2.5mm;border-radius:1.5mm;margin-top:2.6mm}
+.nakijk td:first-child{font-weight:700;width:36%}
+.code{font:900 30pt/1 Archivo,sans-serif;letter-spacing:.12em}
+@media screen{body{padding:14px}}
