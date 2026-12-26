@@ -134,7 +134,7 @@ ok('bedrag set B', P['B']['bord']['open']['bedrag'] == round(4 * m26 + 2 * m27),
 
 # ---------- 5. vorm ----------
 rauw = ''
-for p in [f'{Z}/inhoud.json', f'{Z}/docent-a4.html', f'{Z}/maak.py', f'{Z}/README.md'] + [f'{Z}/src/{f}' for f in sorted(os.listdir(f'{Z}/src'))] + [f'{REPO}/route-18-zeker/{f}' for f in ('docent-a4.html', 'stemmen.html')]:
+for p in [f'{Z}/inhoud.json', f'{Z}/docent-a4.tpl', f'{Z}/maak.py', f'{Z}/README.md'] + [f'{Z}/src/{f}' for f in sorted(os.listdir(f'{Z}/src'))] + [f'{REPO}/route-18-zeker/{f}' for f in ('docent-a4.html', 'stemmen.html')]:
     if os.path.exists(p):
         t = open(p, encoding='utf-8').read(); rauw += t
         ok(f'geen gedachtestreepje in {os.path.basename(p)}', not re.search('[\u2013\u2014]', t), [t[max(0, m.start() - 20):m.end() + 20] for m in re.finditer('[\u2013\u2014]', t)][:2])

@@ -7,7 +7,7 @@ Een les van 45 minuten op `route-18-zeker/`: leerlingen (`/`), bord (`#bord`), d
 | `inhoud.json` | alle tekst: twee sets (A en B), de losse berichten, de stemregels, de bronnen per zaak |
 | `src/kern.js` | regels zonder scherm: punten, set per klascode, startwoorden, tijdplan |
 | `src/leerling.js`, `bord.js`, `docent.js` | de drie schermen; `hoop.js` tekent de hoop, `geluid.js` maakt de geluiden |
-| `docent-a4.html` | de bladzijde voor de docent |
+| `docent-a4.tpl` | de bladzijde voor de docent |
 | `maak.py` | maakt lesdata, sjabloon, pagina, `stemmen.html` en `docent-a4.html`; `--check` vergelijkt alleen |
 | `controle.py` | geen zaak is een checkvraag, bronnen, data, bedragen, vorm |
 | `sim.mjs` | loont gokken? (duizenden gespeelde lessen) |

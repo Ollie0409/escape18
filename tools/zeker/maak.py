@@ -151,8 +151,8 @@ if __name__ == '__main__':
     bouw_les()
     schrijf(f'{REPO}/{SLUG}/print.css', lees(f'{Z}/src/print.css'))
     schrijf(f'{REPO}/{SLUG}/stemmen.html', stemmen(d))
-    if os.path.exists(f'{Z}/docent-a4.html'):
-        schrijf(f'{REPO}/{SLUG}/docent-a4.html', pagina('Docent-A4 · Zeker weten?', lees(f'{Z}/docent-a4.html').strip().replace('{{CHECKED}}', nl_datum(d['checked'])), 'print.css'))
+    if os.path.exists(f'{Z}/docent-a4.tpl'):
+        schrijf(f'{REPO}/{SLUG}/docent-a4.html', pagina('Docent-A4 · Zeker weten?', lees(f'{Z}/docent-a4.tpl').strip().replace('{{CHECKED}}', nl_datum(d['checked'])), 'print.css'))
     if CHECK:
         print('zeker: ' + ('OK' if not fout else 'niet gelijk aan de bron: ' + ', '.join(fout)))
         sys.exit(1 if fout else 0)

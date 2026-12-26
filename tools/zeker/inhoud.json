@@ -288,7 +288,7 @@
      "sit": "Jamal stuurt een screenshot: 'yes ik krijg geld'", "taak": "Omcirkel de 3 tekens van nep.", "stempel": "Oefening: dit is een nepmail. DUO heeft hem niet gestuurd.",
      "regels": [
       {"id": "kop", "k": "kop", "t": "Onderwerp: Je uitbetaling van maart", "waarom": "Kan in een echte mail ook staan."},
-      {"id": "van", "k": "van", "t": "Van: DUO Uitbetaling <duo-uitbetaling@gmail.com>", "nep": true, "waarom": "DUO mailt niet vanaf Gmail of Hotmail."},
+      {"id": "van", "k": "van", "t": "Van: DUO Studiefinanciering <duo-studiefinanciering@gmail.com>", "nep": true, "waarom": "DUO mailt niet vanaf Gmail of Hotmail."},
       {"id": "groet", "k": "", "t": "Beste student,", "waarom": "Een aanhef kan iedereen typen."},
       {"id": "haast", "k": "", "t": "Reageer binnen 24 uur. Anders vervalt je geld.", "nep": true, "waarom": "Haast en dreigen. Zo krijgen ze je aan het klikken."},
       {"id": "bank", "k": "knop", "t": "Vul hier je bankgegevens in", "nep": true, "waarom": "Een echte organisatie vraagt je gegevens niet via een link in een mail."}],
