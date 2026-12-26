@@ -499,3 +499,34 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - **Wat:** de bron `skFeb` wees naar een algemene pagina en wijst nu naar Studiekeuze123, "Stoppen met je studie". De bron `skMboHbo` (nergens gebruikt) wijst nu naar "Welke leerroutes zijn er in het onderwijs?". In de docenttekst van zaak 3 is de zin "Voor instroom in februari is er geen landelijke datum." weg: daar is geen bron meer voor. De reserve `route-18-v11` blijft byte voor byte gelijk.
 - **Gelijk:** alle vragen, antwoorden, start- en eindcheck (byte voor byte), events, velden, slotcodes en startcodes.
 - **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.
+
+## 26. Route 18 "Stuur Bram": de klas werkt een stagiair in (concept, 26 december 2026; niet in een klas vóór een geslaagde speeltest)
+
+- **Status.** Concept op branch `claude/route-18-bram`, bovenop `claude/v13b-januari`. Niet gemerged, nergens gelinkt, `noindex`. Eerst een speeltest met een klein groepje. Pas daarna, met een besluit van Olivier en een regel hier, kan één klas deze les krijgen. Nummer 25 staat op een andere branch.
+- **Adres en versie:** `route-18-bram/` (leerlingen, met `#docent` voor de docent) en `route-18-bram/bord.html` (het klasbord). Slug `route-18`, dus hetzelfde product `escape18-route-18`, met een eigen versie: `route-18-vbram-1.0-` met datum en hash (sleutel `route-18-bram` in `tools/lesfabriek/src/pages.json`).
+- **Gebouwd op versie 1.3b.** Het sjabloon `route-18-bram.html.tpl` maakt `tools/bram/maak.py` uit `route-18-cycli.html.tpl` plus het blok in `tools/bram/motor/`; de inhoud staat in `tools/bram/inhoud.py`. `route-18/`, `route-18-v13/`, `route-18-cycli/`, `route-18-zeker/` en hun sjablonen zijn niet aangeraakt.
+- **Waarom:** het spel zelf laten bestaan uit terughalen en uitleggen, in plaats van uitleg met een spel eromheen. Leerlingen geven een ander advies, zien wat dat advies aanricht en herstellen het.
+
+### Wat anders is (alleen op `route-18-bram/`)
+
+1. **Het verhaal.** Bram, 19, werkt voor het eerst aan de balie van een school. Hij gelooft alles en geeft het door. Een tweetal geeft hem per laatje (15 regels uit de vier zaken) een briefje. Daarna bellen er mensen: het tweetal kiest het laatje, Bram herhaalt wat er op het briefje staat.
+2. **Eerst antwoorden, dan de regel.** Er is geen uitleg vooraf. Weten ze het niet, dan zoekt Bram het op (0 punten) en lezen ze de regel. Na elke beller staat de regel of de reden er direct. Een fout briefje wordt daarna hersteld en komt terug bij een andere beller, ook in latere delen.
+3. **Zeker of twijfel** in plaats van sterren en hints: goed 2 punten en fout 1 eraf, met de megafoon goed 4 en fout 4 eraf. Een ronde telt nooit onder nul. De megafoon komt vier keer.
+4. **Op het bord:** een opening zonder studiekeuze, "Geloof je oom Ton?" (staan of een hand opsteken, 20 seconden praten, opnieuw kiezen), een woord dat deel 2 opent, en na de eindcheck een finale met vijf bellers. Daarin staan alle Brams van de klas met wat ze eerst zeiden en wat ze nu zeggen. De meest gemaakte fout is de nabespreking.
+5. **Het nummer van een Bram** (drie cijfers) brengt vijf antwoorden naar het bord. Een leerling typt het. Er zit geen naam, klas of school in, en het bord verstuurt niets (`connect-src 'none'`).
+6. **Volgorde.** De eindcheck en de twee tikken (leuk, geleerd) staan vóór de finale, de code van de kast en de eigen stap. Er staat dus geen antwoord op het bord vóór de eindcheck, behalve de drie datums van minuut 15 (oom Ton).
+7. **De eigen stap** heet "Bram belt jou" en is die van versie 1.3b, met de vraag om een echte dag. Daarna vullen leerlingen uit het hoofd de drie datums en de zin over de lening in.
+8. **Geen eindbaas en geen jaarplanner.** Het vel met de docent-A4 en de reserve op papier zijn nieuw.
+
+### Wat gelijk blijft
+
+- Start- en eindcheck, vorm A en B (byte voor byte), de slotcode, de bronnen en de controledatum.
+- De soorten events en hun velden, `backend/Code.gs` en `tools/e18_analyse.py`. Per laatje gaat er één `answer` met `q` `l-<laatje>`, per beller één met `q` `b-<beller>`. Punten, zekerheid, het nummer en de eigen stap blijven op het apparaat.
+- Geen beller is een geval uit de start- of eindcheck: `tests/e2e/specs/stuur-bram.spec.mjs` en `tools/lesfabriek/checkoverlap.py` controleren dat.
+
+### Gevolg voor de meting
+
+- Klassen met `route-18-vbram-` zijn een eigen conditie. Voeg ze niet samen met 1.2, cycli-1.0 of 1.3b.
+- `lock` komt hier na `end`, want de kast gaat pas na de finale open. De duur van de les volgt uit `end`, zoals bij de andere versies.
+- De eigen vragen (`l-`, `b-`) zijn niet te vergelijken met de puzzels van andere versies. De start- en eindcheck wel.
+- Tijden, woorden en scores zijn berekend met een tijdmodel en een simulatie van de maker. Er is nog geen leerling bij geweest.

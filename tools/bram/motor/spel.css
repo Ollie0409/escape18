@@ -152,3 +152,4 @@ html.br-vol .e18-ra{display:none}
 }
 
 .br .cy-doeopts .cy-opt[aria-pressed="true"]{background:var(--geel);border-color:var(--inkt);box-shadow:none}.br-paneel table *{font-size:16px}
+.br-tip{flex-basis:100%;text-align:center;font-size:17px;font-weight:700}

@@ -46,9 +46,9 @@ globalThis.BRAM = globalThis.BRAM || {};
   B.datum = d => d[0] + ' ' + B.maanden[d[1] - 1];
 
   /* Wat Bram zegt met dit laatje, tegen deze beller. */
-  B.zegt = (st, l, beller) => {
-    const k = st.hoofd[l], L = B.laatjes[l]; if (k === ZOEK || k === undefined) return null;
-    const n = L.b[k]; if (!n.d) return n.zegt;
+  B.zegt = (st, l, beller) => { const k = st.hoofd[l]; return k === ZOEK || k === undefined ? null : B.zegtK(l, k, beller); };
+  B.zegtK = (l, k, beller) => {
+    const n = B.laatjes[l].b[k]; if (!n.d) return n.zegt;
     const over = B.dagenTot(beller.dat, n.d);
     return over < 0 ? `Dat kon tot en met ${B.datum(n.d)}. Je bent te laat.` : over === 0 ? `Tot en met ${B.datum(n.d)}. Dat is vandaag.` : over <= 14 ? `Tot en met ${B.datum(n.d)}. Nog ${over} ${over === 1 ? 'dag' : 'dagen'}.` : `Tot en met ${B.datum(n.d)}. Tijd genoeg.`;
   };
@@ -112,6 +112,12 @@ globalThis.BRAM = globalThis.BRAM || {};
     return B.hussel(ls.concat(TOETS), r);
   };
   B.maakDubbel = st => { const S0 = Object.values(B.dubbel).filter(x => x.set === st.set), A1 = S0.filter(x => x.ls.every(l => st.hoofd[l] !== undefined)), A = A1.length ? A1 : S0 /* alleen over laatjes die al besproken zijn */, r = B.rng(st.seed + 911 + st.gebruikt.length), vrij = A.filter(x => !st.gebruikt.includes(x.id)), pot = vrij.length ? vrij : A.filter(x => x.id !== st.gebruikt.slice(-1)[0]); const x = pot[Math.floor(r() * pot.length)]; st.gebruikt.push(x.id); return x.id; };
+  /* Oom Ton neemt ook op: een beller van een laatje dat al besproken is, met een goed of een fout antwoord. Alles komt uit de bestaande briefjes. */
+  B.maakTon = st => {
+    const g = st.tonG || (st.tonG = []), r = B.rng(st.seed + 733 + g.length * 17), alle = Object.values(B.bellers).filter(b => b.set === st.set && st.hoofd[b.l] !== undefined), net = g.slice(-5).map(x => x.split(':')[0]);
+    if (!alle.length) return null; const paren = [].concat(...alle.map(b => [0, 1, 2].map(k => ({ b, k, id: b.id + ':' + k })))); let pot = paren.filter(x => !g.includes(x.id)); if (!pot.length) { g.length = 0; pot = paren; }
+    const goed = r() < .45, a = pot.filter(x => (x.k === 0) === goed), b = (a.length ? a : pot).filter(x => !net.includes(x.b.id)), c = b.length ? b : a.length ? a : pot, x = c[Math.floor(r() * c.length)]; g.push(x.id); return x;
+  };
   B.laatjesDubbel = (st, x) => { const r = B.rng(st.seed + B.hash(x.id)); return B.hussel(x.ls.concat(B.hussel(B.alle.filter(l => !x.ls.includes(l) && (st.hoofd[l] !== undefined || Object.keys(st.hoofd).length < 6)), r).slice(0, 6)), r); };
 
   /* ----- het personeelsnummer: drie cijfers voor de finale op het bord -----

@@ -5159,7 +5159,7 @@
    ],
    "zoek": [
     "Een moment. Ik zoek het op.",
-    "Ik zet u even in de wacht.",
+    "Ik zet je even in de wacht.",
     "Even kijken. Blijf hangen."
    ],
    "zoekEcho": [
@@ -5172,6 +5172,13 @@
     "Hebbes. Het stond gewoon op de site.",
     "Ja. Hier staat het."
    ],
+   "reeks": {
+    "5": "Vijf op rij. Ik hang mijn foto op.",
+    "10": "Tien op rij. Medewerker van de maand. Er is geen prijs.",
+    "15": "Vijftien. De decaan heeft naar mij gevraagd.",
+    "20": "Twintig. Oom Ton belt nu mij voor advies.",
+    "30": "Dertig. Jullie mogen ook gewoon koffie halen."
+   },
    "weerfout": [
     "Dat is weer fout.",
     "Ik begin een patroon te zien.",

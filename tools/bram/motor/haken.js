@@ -46,8 +46,9 @@
     const r = S.run, na = v === 'win' && r && r.br && !r.solo ? brNaFase(r) : ''; brStop(); cyStem.stop();
     document.documentElement.classList.toggle('br-vol', v === 'bram' || v === 'start' || (!!na && na !== 'fb'));
     if (v === 'bram') brNu = BM.speel(document.getElementById('brhost'), r.br, brApi(false));
+    if (na === 'lastig') brNu = BM.speel(document.getElementById('brhost'), r.br, Object.assign(brApi(true), { alleenLastig: () => { brNu = null; r.br.na = 'finale'; render('#brh'); } }));
     if (na === 'spel') brNu = BM.speel(document.getElementById('brhost'), r.br.weer, brApi(true));
-    if (na && na !== 'fb' && na !== 'spel') { BM.dempKnop(document.getElementById('br-demp')); const li = app.querySelectorAll('#br-weg li'); li.forEach((x, i) => { x.className = i === 4 ? 'nu' : 'klaar'; }); brRing(na === 'jij' && !r.br.op); brRol(r, na); } else brRing(false);
+    if (na && na !== 'fb' && na !== 'spel' && na !== 'lastig') { BM.dempKnop(document.getElementById('br-demp')); const li = app.querySelectorAll('#br-weg li'); li.forEach((x, i) => { x.className = i === 4 ? 'nu' : 'klaar'; }); brRing(na === 'jij' && !r.br.op); brRol(r, na); } else brRing(false);
   }
   // the panel keeps its scroll position within one screen; a freshly opened day picker scrolls into view
   let brRolS = '', brRolY = 0; const brRol = (r, na) => { const P = app.querySelector('.br-paneel'); if (!P) return; const a = na === 'jij' ? doeA() : {}, sl = na + '|' + ((r.doe || {}).n || 0) + '|' + !!a.made + '|' + (na === 'jij' ? doeAsk(a) || '' : ''); if (sl === brRolS && brRolY) P.scrollTop = brRolY; else brRolY = 0; brRolS = sl; P.addEventListener('scroll', () => { brRolY = P.scrollTop; }, { passive: true });
@@ -59,7 +60,7 @@
   const brKader = (mood, arm, zegt, inhoud, o) => `<div class="br br-na"><div class="br-nakop">${BM.kopHtml()}</div><div class="br-nab"><div class="br-ballon br-naballon" role="status">${esc(zegt)}</div><div class="br-nabram">${BM.bramSvg(Object.assign({ mood, arm }, o || {}))}</div></div><section class="br-paneel" aria-labelledby="brh">${inhoud}</section></div>`;
   function brNa(r) {
     const f = brNaFase(r), b = r.br;
-    if (f === 'spel') return '<div id="brhost"></div>';
+    if (f === 'spel' || f === 'lastig') return '<div id="brhost"></div>';
     if (f === 'fb') { const box = document.createElement('div'); box.innerHTML = v13Step1(r); const x = box.querySelector('.v13-fb'); return `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st1"><h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">Klaar met de eindcheck. Hoe was het?</h1>${x ? x.outerHTML : ''}<div class="row v13-nav"><button type="button" class="btn ghost" data-br="skip-fb">Ga door zonder antwoord</button></div></section>`; }
     if (f === 'finale') return brFinale(r, b);
     if (f === 'jij') return brJij(r, b);
@@ -76,7 +77,7 @@
       return brKader(klaar ? (k === 0 ? 'trots' : 'betrapt') : 'denkt', klaar ? (k === 0 ? 'mok' : 'schouders') : 'bel', klaar ? `Eerst zei ik: ${BM.bordje(C.l, letter, false)}. Nu: ${BM.bordje(C.l, letter, true)}.` : 'Eerst jullie. Dan ik.', `<h1 id="brh" tabindex="-1">Beller ${i + 1} van 5</h1><div class="br-beller"><div>${BM.bellerSvg(C.p, klaar && k === 0 ? 'blij' : klaar ? 'mis' : 'vraag')}</div><p><b>${esc(C.naam)}, ${esc(C.wie)}.</b> ${esc(C.v)}</p></div><p class="br-ton">Oom Ton zegt: "${esc(T0[0])}"</p>
         <div class="br-keuzes">${volg.map(x => `<button type="button" class="br-knop ${klaar ? (x === 0 ? 'ja' : x === k ? 'nee' : 'wit') : 'wit'}" data-br="thuis" data-v="${x}"${klaar ? ' disabled' : ''}>${esc(L3.kort[x])}</button>`).join('')}</div>${klaar ? `<p class="br-regel">${esc(k === 0 ? L3.regel : L3.b[k].w)}</p><div class="br-knoppen"><b class="br-cijfer">Cijfer: ${brCijfer(i)}</b><button type="button" class="br-knop" data-br="thuis-next" id="brnext">Verder</button></div>` : ''}`, { nr: n });
     }
-    return brKader('rust', 'rust', 'Vijf bellers op het bord. Ik doe mee. Let op oom Ton.', `<h1 id="brh" tabindex="-1">Kijk naar het bord</h1><p>Zoek jullie Bram: nummer <b>${n || 'onbekend'}</b>. Op NU steek je 1, 2 of 3 vingers op.</p>${brCodeForm(b)}<details class="br-meer"><summary>Geen bord? Speel de finale hier</summary><p>Doe dit alleen als je docent het zegt.</p><button type="button" class="br-knop wit" data-br="thuis-start">Start de finale op deze laptop</button></details>`, { nr: n });
+    return brKader('rust', 'rust', 'Vijf bellers op het bord. Ik doe mee. Let op oom Ton.', `<h1 id="brh" tabindex="-1">Kijk naar het bord</h1><p>Zoek jullie Bram: nummer <b>${n || 'onbekend'}</b>. Op NU steek je 1, 2 of 3 vingers op.</p><p><button type="button" class="br-knop wit" data-br="lastig">Nog niet begonnen? Lastige bellers</button></p>${brCodeForm(b)}<details class="br-meer"><summary>Geen bord? Speel de finale hier</summary><p>Doe dit alleen als je docent het zegt.</p><button type="button" class="br-knop wit" data-br="thuis-start">Start de finale op deze laptop</button></details>`, { nr: n });
   }
   const brCodeForm = b => `<form class="br-code" data-brform="code" novalidate><label for="brcode">Na de finale: de code van het bord</label><input id="brcode" inputmode="numeric" autocomplete="off" maxlength="4"><button type="submit" class="br-knop">Open de kast</button>${b.codeErr ? `<p class="br-fout" role="alert" id="brcodeerr">${b.codeErr >= 3 ? `Dat is hem niet. De code is ${lockCode()}.` : 'Dat is niet de code. Kijk nog eens op het bord.'}</p>` : ''}</form>`;
   function brCode(v) { const r = run(), b = r.br, code = String(v || '').replace(/\D/g, ''); if (!code) return render('#brcode', true); r.lockTries++; const ok = code === lockCode(); plog('lock', { opened: ok, sec: elapsed() }); LOG.flush(); BM.geluid.wek();
@@ -108,6 +109,7 @@
     if (k === 'andere-klas' || k === 'nieuw') { clearRun(); endClear(); brStop(); S.run = null; S.klas = ''; S.klasTyped = ''; S.klasAsk = ''; S.view = 'start'; try { const u = new URL(location.href); u.searchParams.delete('klas'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (er) { /* no history */ } return render('#klas'); }
     if (!b || S.view !== 'win') return;
     if (k === 'skip-fb') { b.na = 'finale'; return render('#brh'); }
+    if (k === 'lastig') { b.na = 'lastig'; return render(); }
     if (k === 'thuis-start') { b.thuis = { i: 0, keus: [] }; return render('#brh'); }
     if (k === 'thuis' && b.thuis) { b.thuis.keus[b.thuis.i] = Number(v); if (Number(v) === 0) BM.geluid.goed(); else BM.geluid.fout(); return render('#brnext', true); }
     if (k === 'thuis-next' && b.thuis) { b.thuis.i++; return render('#brh'); }

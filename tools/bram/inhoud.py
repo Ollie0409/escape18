@@ -463,9 +463,10 @@ ZINNEN = {
     'betrapt': ['Dat had ik van jullie.', 'Ik zei wat jullie zeiden.', 'Het stond op jullie briefje.', 'Wie heeft mij ingewerkt?', 'Dit zet ik niet op mijn cv.', 'Ik vroeg het nog zo.', 'Ik geloofde jullie.'],
     'laatje': ['Dat laatje wezen jullie aan.', 'Ik lees alleen voor.', 'Goed briefje. Verkeerde vraag.', 'Dat was dus een ander laatje.'],
     'onzin': ['Eh. Dat vroeg ik niet.', 'Sorry, wat?', 'Ben ik verkeerd verbonden?', 'Oké. Maar mijn vraag?'],
-    'zoek': ['Een moment. Ik zoek het op.', 'Ik zet u even in de wacht.', 'Even kijken. Blijf hangen.'],
+    'zoek': ['Een moment. Ik zoek het op.', 'Ik zet je even in de wacht.', 'Even kijken. Blijf hangen.'],
     'zoekEcho': ['Opzoeken. Prima. Duurt wel even.', 'Dan zoek ik het op. Per beller.', 'Weten dat je het niet weet. Volwassen.'],
     'gevonden': ['Gevonden. Bladzijde 412.', 'Hebbes. Het stond gewoon op de site.', 'Ja. Hier staat het.'],
+    'reeks': {'5': 'Vijf op rij. Ik hang mijn foto op.', '10': 'Tien op rij. Medewerker van de maand. Er is geen prijs.', '15': 'Vijftien. De decaan heeft naar mij gevraagd.', '20': 'Twintig. Oom Ton belt nu mij voor advies.', '30': 'Dertig. Jullie mogen ook gewoon koffie halen.'},
     'weerfout': ['Dat is weer fout.', 'Ik begin een patroon te zien.', 'Twee foute briefjes. Van dezelfde mensen.'],
 }
 

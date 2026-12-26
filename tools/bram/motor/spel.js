@@ -189,14 +189,23 @@
       });
     }
 
+    /* ----- oom Ton nam op: klopt het wat hij zei? Twee van de drie lastige bellers. ----- */
+    async function tonBelt(terug) {
+      const x = B.maakTon(st); if (!x) return ''; const b = x.b, zei = B.zegtK(b.l, x.k, b); api.bewaar(); schoon(); lijst(B.bellerSvg(b.p, 'vraag'), `${b.naam}, ${b.wie}`, b.dat); $('#br-bram').innerHTML = B.tonSvg(); live(`${b.naam}: ${b.v} Oom Ton zegt: ${zei}`); zeg('#br-belB', b.v); await zeg('#br-brB', zei); if (dood) return 'stop';
+      deck('Oom Ton nam op. Klopt het wat hij zegt?', `<button type="button" class="br-knop" data-k="ja">Klopt</button><button type="button" class="br-knop" data-k="nee">Klopt niet</button><button type="button" class="br-knop wit" data-k="stop">${terug}</button>`, 'rij'); const [k] = await kies(); beurt++; if (dood || k === 'stop') { $('#br-bram').innerHTML = B.bramSvg({ mood: 'rust', arm: 'rust' }); return 'stop'; }
+      const goed = (k === 'ja') === (x.k === 0); st.reeks = goed ? st.reeks + 1 : 0; st.reeksMax = Math.max(st.reeksMax || 0, st.reeks); if (goed) S.goed(); else S.fout(); $('#br-lijst svg').dataset.mood = x.k === 0 ? 'blij' : 'mis'; $('#br-bram').innerHTML = B.bramSvg({ mood: goed ? 'trots' : 'betrapt', arm: goed ? 'mok' : 'schouders' }); zeg('#br-brB', goed ? B.zinnen.reeks[st.reeks] || (x.k === 0 ? 'Hij had gelijk. Dat komt voor.' : 'Dat dacht ik ook. Bijna.') : 'Ik had hem ook geloofd.');
+      deck('', kaartje(goed ? 'goed' : 'fout', x.k === 0 ? 'Het klopte' : 'Het klopte niet', 'op rij: ' + st.reeks, x.k === 0 ? B.laatjes[b.l].regel : B.laatjes[b.l].b[x.k].w, '', 'Nog een', `<button type="button" class="br-knop wit" data-k="stop">${terug}</button>`)); const [j] = await kies(); beurt++; api.bewaar(); return dood || j === 'stop' ? 'stop' : 'door';
+    }
+
     /* ----- lastige bellers: twee vragen, dus twee laatjes. Alleen een reeks, geen punten. ----- */
     async function lastig(terug) {
       st.reeks = 0; schoon(); for (;;) {
+        st.lastigN = (st.lastigN || 0) + 1; if (st.lastigN % 3 !== 1) { const k = await tonBelt(terug); if (dood || k === 'stop') return; if (k) continue; }
         const x = B.dubbel[B.maakDubbel(st)], L = B.laatjesDubbel(st, x), aan = []; api.bewaar(); schoon(); lijst(B.bellerSvg(x.p, 'vraag'), `${x.naam}, ${x.wie}`, x.dat); bram('denkt', 'bel'); live(`${x.naam}: ${x.v}`); zeg('#br-belB', x.v);
         deck('Twee vragen. Open twee laatjes.', L.map(l => `<button type="button" class="br-la" data-k="${l}">${esc(B.laatjes[l].naam)}</button>`).join('') + `<button type="button" class="br-knop wit" data-k="stop">${terug}</button>`, 'veel');
         let stop = false; while (aan.length < 2) { const [k, b] = await kies(); if (dood) return; if (k === 'stop') { stop = true; break; } aan.push(k); b.classList.add('uit'); b.disabled = true; b.insertAdjacentHTML('beforeend', `<span>${esc(st.hoofd[k] === undefined || st.hoofd[k] === B.ZOEK ? 'Zoek op' : B.laatjes[k].b[st.hoofd[k]].t)}</span>`); S.la(); }
         beurt++; if (stop) return; dicht(); const u = B.oordeelDubbel(st, x, aan); await wacht(700); bram('zeker', 'bel'); for (const l of aan) { await zeg('#br-brB', B.zegt(st, l, { dat: x.dat }) || 'Dat zoek ik nog op.'); await wacht(500); }
-        st.reeks = u.goed ? st.reeks + 1 : 0; st.reeksMax = Math.max(st.reeksMax || 0, st.reeks); $('#br-lijst svg').dataset.mood = u.goed ? 'blij' : 'mis'; if (u.goed) S.goed(); else S.fout(); bram(u.goed ? 'trots' : 'betrapt', u.goed ? 'mok' : 'schouders'); zeg('#br-brB', u.goed ? zin(B.zinnen.trots) : zin(B.zinnen.betrapt));
+        st.reeks = u.goed ? st.reeks + 1 : 0; st.reeksMax = Math.max(st.reeksMax || 0, st.reeks); $('#br-lijst svg').dataset.mood = u.goed ? 'blij' : 'mis'; if (u.goed) S.goed(); else S.fout(); bram(u.goed ? 'trots' : 'betrapt', u.goed ? 'mok' : 'schouders'); zeg('#br-brB', u.goed ? B.zinnen.reeks[st.reeks] || zin(B.zinnen.trots) : zin(B.zinnen.betrapt));
         const reden = u.goed ? x.ls.map(l => B.laatjes[l].regel) : (u.kapot.length ? u.kapot : u.mist).map(l => B.laatjes[l].regel);
         deck('', kaartje(u.goed ? 'goed' : 'fout', u.goed ? 'Tevreden' : 'Fout advies', 'op rij: ' + st.reeks, reden[0], reden[1] || '', 'Nog een', `<button type="button" class="br-knop wit" data-k="stop">${terug}</button>`)); const [k] = await kies(); beurt++; api.bewaar(); if (dood || k === 'stop') return;
       }
@@ -210,7 +219,7 @@
       ['k', 'a'].forEach(c => { if (B.thema(Z[c]).some(l => st.eerst[l] !== undefined)) logZaak(c); });
       for (;;) {
         schoon(); lijst(`<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#dfe8ea"/><rect x="26" y="40" width="148" height="92" rx="6" fill="#fff" stroke="#17161f" stroke-width="6"/><path d="M70 150H130M100 132V150" stroke="#17161f" stroke-width="6" stroke-linecap="round"/><path d="M52 74H148M52 96H124" stroke="#9aa3ad" stroke-width="8" stroke-linecap="round"/></svg>`, 'Kijk naar het bord'); bram('trots', 'mok');
-        zeg('#br-brB', 'Pauze. Ik haal koffie. Kijk maar naar het bord.'); deck('Straks staat er een woord op het bord. Typ het hier.', woordForm() + `<div class="br-knoppen los"><button type="button" class="br-knop wit" data-k="extra">Zolang: lastige bellers</button><button type="button" class="br-link" data-k="geen">Het bord doet het niet</button></div>`, 'kolom');
+        zeg('#br-brB', 'Pauze. Ik haal koffie.'); deck('Straks staat er een woord op het bord. Typ het hier.', woordForm() + `<div class="br-knoppen los"><button type="button" class="br-knop wit" data-k="extra">Zolang: lastige bellers</button><p class="br-tip">Of zonder laptop: verzin een beller en bel je buren.</p><button type="button" class="br-link" data-k="geen">Het bord doet het niet</button></div>`, 'kolom');
         let gaat; const w = new Promise(r => { gaat = r; }); bindWoord(() => gaat('woord')); const k = await Promise.race([w, kies().then(x => x[0])]); beurt++; if (dood) return;
         if (k === 'extra') { await lastig('Terug'); if (dood) return; continue; }
         if (k === 'geen') { schoon(); bram('denkt', 'rust'); zeg('#br-brB', 'Zegt je docent dat ook? Dan gaan we gewoon door.'); deck('', `<button type="button" class="br-knop" data-k="ja">Ja, ga door met deel 2</button><button type="button" class="br-knop wit" data-k="nee">Nee, terug</button>`); const [j] = await kies(); beurt++; if (dood) return; if (j !== 'ja') continue; }
@@ -257,7 +266,8 @@
     B.dempKnop($('#br-demp'), live);
     if (api.lees) { const b = $('#br-lees'); b.hidden = false; b.onclick = () => api.lees([...host.querySelectorAll('#br-belB,#br-brB,#br-op,#br-keus button:not([disabled]),.br-uitslag p')].filter(e => !e.hidden && e.offsetWidth).map(e => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean).join('. ')); }
     function stop() { if (dood) return; dood = true; clearInterval(ring); clearInterval(klok); document.removeEventListener('click', opKlik); document.removeEventListener('keydown', opToets); removeEventListener('pointermove', beweeg); removeEventListener('pointerup', los); removeEventListener('pointercancel', los); }
-    teken('rust', 'rust'); addEventListener('pointerdown', () => S.wek(), { once: true }); draaiNieuw();
+    teken('rust', 'rust'); addEventListener('pointerdown', () => S.wek(), { once: true });
+    if (api.alleenLastig) (async () => { kop(); await lastig('Terug naar het bord'); if (!dood) { stop(); api.alleenLastig(); } })(); else draaiNieuw();
     return { stop, st };
   };
 })(globalThis.BRAM);

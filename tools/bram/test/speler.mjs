@@ -50,6 +50,7 @@ export async function speel(p, P, K, opt = {}) {
     else if (/br-mk/.test(soort)) { for (const l of s.ks.filter(x => x !== 'klaar')) if (zeker(l)) { await klik(p, `#br-keus [data-k="${l}"]`); await K.adv(350); } k = 'klaar'; }
     else if (s.stap === 'mail') { const goed = ['0', '2', '3'].filter(x => s.ks.includes(x)); k = s.uitslag ? 'v' : r() < P.mail && goed.length ? goed[0] : s.ks[Math.floor(r() * s.ks.length)]; }
     else if (/br-la/.test(soort) && s.stap === 'oefen') k = 'toets';
+    else if (s.ks.includes('ja') && s.ks.includes('nee') && s.ks.includes('stop')) { const w = opt.woord ? await opt.woord(t / 1000) : 'X', uit = s.stap === 'nummer' ? opt.nummer && (await opt.nummer(t / 1000, s)) === 'eind' : !!w; k = uit ? 'stop' : r() < .7 ? 'nee' : 'ja'; lastig++; }
     else if (/br-la/.test(soort) && s.ks.includes('stop')) { const w = opt.woord ? await opt.woord(t / 1000) : 'X'; const uit = s.stap === 'nummer' ? opt.nummer && (await opt.nummer(t / 1000, s)) === 'eind' : !!w; if (uit) k = 'stop'; else { const x = Object.values(B.dubbel).find(d => s.tekst.includes(d.v)); const over = x ? x.ls.filter(l => s.ks.includes(l)) : []; k = over.length && r() < (P.lees || .3) ? over[0] : s.ks[Math.floor(r() * (s.ks.length - 1))]; } lastig++; }
     else if (/br-la/.test(soort) && la) { k = P.lees !== null && r() < P.lees && s.ks.includes(la.l) ? la.l : s.ks[Math.floor(r() * s.ks.length)]; }
     else if (soort === 'uitslag') { k = s.ks.includes('v') ? 'v' : s.ks[0]; if (la && r() < P.leer && !/_her/.test(s.stap)) kent[la.l] = true; }
