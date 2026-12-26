@@ -86,3 +86,7 @@
 .cy-klasf{display:grid;gap:8px;margin:6px 0 10px;padding:12px;border:2px solid var(--ink);border-radius:12px}.cy-klasf .row{flex-wrap:wrap;align-items:center;gap:8px}.cy-klasf input{width:8em;min-height:48px;text-transform:uppercase;text-align:center;font:800 22px/1 var(--mono);letter-spacing:.14em}
 .cy-skip{display:grid;gap:10px;margin-top:6px;padding:14px;border:3px solid var(--sun);border-radius:14px;background:var(--panel)}.cy-skip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.cy-skipq{margin:0;font-size:22px}.cy-skip .row{flex-wrap:wrap;gap:10px}
 .cy-waitn b{font:800 1.2em/1 var(--mono)}.cy-tk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.cy-tk input{width:7em;text-transform:uppercase;text-align:center;font:700 18px/1 var(--mono);letter-spacing:.12em}
+/* afwijking 18 (24 Dec 2026): the next class on the teacher screen, the class code on the checks */
+.cy-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 14px;padding:10px 14px;border:3px solid var(--teal);border-radius:14px}.cy-next p{margin:0;flex:1 1 260px;font-weight:700;line-height:1.35}.cy-next .btn{min-height:56px;margin:0}
+.cy-ask p{margin:0;font-size:20px}.cy-ask h2{font:800 clamp(24px,2.6vw,36px)/1.15 var(--display);margin:0}.cy-ask .btn{font-size:20px;min-height:62px}
+.cy-klastag{margin:0;font:600 14px/1.3 var(--body);color:var(--muted);white-space:nowrap}.cy-klastag b{font-family:var(--mono);letter-spacing:.08em}

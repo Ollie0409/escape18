@@ -9,8 +9,8 @@
    samen niet precies de kortste of de langste regels, en geen foute regel is als enige de langste of de kortste (23 december 2026).
 4. Gemaakte bestanden zijn bij: lesdata, sjabloon, pagina (build_all --verify), bord-data.js en voorleesscript.html.
 5. Geen gedachtestreepje in leerlingtekst (lesdata, motorblok, bord, A4).
-6. Een merge voegt alleen deze les toe (besluit Olivier 20 december 2026: RGO-groepen 1, 3 en 5 krijgen Gok, kijk, doe, groepen 2 en 4 en
-   Johannes Fontanus houden v1.2 op route-18/): tegen main (origin/main, anders main) zijn route-18/, route-18-v11/, de lesdata en het sjabloon van
+6. Een merge voegt alleen deze les toe (besluit Olivier 20 december 2026: op een pilotschool krijgen drie groepen Gok, kijk, doe; de andere
+   groepen en een pilotschool elders houden v1.2 op route-18/): tegen main (origin/main, anders main) zijn route-18/, route-18-v11/, de lesdata en het sjabloon van
    route-18 en de andere pagina's byte voor byte gelijk; in pages.json komt alleen de sleutel route-18-cycli bij; elk ander gewijzigd bestand valt
    onder route-18-cycli/, tools/structuur-proef/, de twee bronbestanden van deze les of docs/pilot-afwijkingen.md. Plus: route-18/index.html is
    gelijk aan een nieuwe build (build_all --verify route-18).

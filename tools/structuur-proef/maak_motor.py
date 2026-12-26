@@ -16,6 +16,13 @@ BASIS_REF = os.path.join(HERE, 'basis', 'route-18-v13.html.tpl')  # vaste kopie 
 JS_AFTER = '  // ===== Route 18 v1.3 end =====\n'
 CSS_BEFORE = '/* ===== Route 18 v1.3 end ===== */'
 
+START_OPNIEUW = """  // Pilotafwijking 21: the server keeps pupil events until 6 hours after teacher_start (Code.gs TS_SEC), later ones wait 2 hours for a new start and are then
+  // dropped while the laptops hear ok:true. So "same class" after a start of 2 hours ago or more sends the same teacher_start again, for the same Ja code.
+  function startAgain() {
+    if (T.share !== true || !T.code || now() - T.startAt < 2 * 3600000) return;
+    T.startAt = now(); tst.set('startat', T.startAt); tlog('teacher_start', { variant: L.variant || 'basis', rooms: L.rooms.length, lang }); LOG.flush();
+  }
+"""
 HAKEN = [
     ('<meta http-equiv="Content-Security-Policy"', '<meta name="robots" content="noindex, nofollow">\n<meta http-equiv="Content-Security-Policy"'),
     ('<title>@@E18_TITLE@@ · Escape 18</title>', '<title>@@E18_TITLE@@ · Gok, kijk, doe · Escape 18</title>'),
@@ -39,7 +46,7 @@ HAKEN = [
     ("const classEndAt = () => { const r = S.run; if (!r || !r.t0)", "const classEndAt = () => { const r = S.run; if (CY) return cyBossEnd(); /* cycli: no uitloop, the board's end screen; the first play still gets its whole start time */ if (!r || !r.t0)"),
     ("VORM.swipeInit(app, (v, card) => { if (!BOSS.swipe", "VORM.swipeInit(app, (v, card) => { if (CY && S.view === 'mis') return cySwipe(v, card); if (!BOSS.swipe"),
     ("VORM.lineInit(app, (row, bucket) => { if (!bossLive()", "VORM.lineInit(app, (row, bucket) => { if (CY && S.view === 'mis') return cyLineDrop(row, bucket); if (!bossLive()"),
-    ("${T.code ? '' : lookLine() + audienceBlock(TP)}", "${CY ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}"),
+    ("${T.code ? '' : lookLine() + audienceBlock(TP)}", "${CY && !T.ask ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}"),
     (": id === 'board' ? `<button class=\"btn ghost small\" data-act=\"proj\">${t('qsToProj')}</button>` : '';",
      ": id === 'board' ? (CY ? `<a class=\"btn ghost small\" href=\"${esc(cyBoardHref())}\" target=\"_blank\" rel=\"noopener\">${esc(CYS.tBoardBtn)}</a>` : `<button class=\"btn ghost small\" data-act=\"proj\">${t('qsToProj')}</button>`) : '';"),
     ("add('plan', '../pilotpakket/route-18-spelleiderskaart.pdf', t('v13QsCard'));", "add('plan', CY ? 'docent-a4.pdf' : '../pilotpakket/route-18-spelleiderskaart.pdf', CY ? CYS.tBoardA4 : t('v13QsCard'));"),
@@ -56,6 +63,26 @@ HAKEN = [
     ("if (v && !LOG.validCode(v)) { S.klasErr = true; render('#klas', true); return; }", "if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; }"),
     ("    const start = first ? fix : Math.max(0, Math.min(fix, room));", "    const start = first && !CY ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossEnd"),
     ("deadline: first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),", "deadline: first && !CY ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),"),
+    # afwijking 18 (24 Dec 2026): the next class never plays under the old class code, and the class code is on the screen of the start and end check.
+    # As in Route 18 v1.2 (afwijking 17), but here the teacher works on the board and does not tap Stop: a class code of more than 45 minutes also asks.
+    ("  const tst = {\n", "  const tsAt = () => { try { const x = JSON.parse(localStorage.getItem(TS_KEY) || 'null'); return x && Number.isFinite(x.at) ? x.at : 0; } catch (e) { return 0; } }; // cycli: time of the last change of the teacher state, 0 when unknown\n  const tst = {\n"),
+    ("  // A class started under Nee before codes carried the choice:", "  // cycli, afwijking 18: the teacher screen opens with a class that is finished (stopped, timer at 00:00, or no change for a whole lesson): ask first\n  const cyOld = () => !!RAW.cycli && !!T.code && tsAt() > 0 && now() - tsAt() > 45 * 60000;\n  T.ask = !!RAW.cycli && !!T.code && (T.stopped || T.left <= 0 || cyOld()); T.askAt = tsAt();\n  T.startAt = Number(tst.get('startat')) || tsAt() || now(); // cycli, afwijking 21: the last teacher_start\n  // A class started under Nee before codes carried the choice:"),
+    ("<div class=\"t-top${T.code ? ' started' : ''}\">", "${T.ask ? cyAskBlock() : `<div class=\"t-top${T.code ? ' started' : ''}\">"),
+    ("${steps}${start}</section>${timerBlock()}</div>\n", "${steps}${start}</section>${timerBlock()}</div>`}\n"),
+    (" + choiceBlock() + `<div class=\"row\"><button class=\"btn ghost small\" data-act=\"t-new\">${t('newCode')}</button></div>` : ", " + choiceBlock() + (CY ? '' /* cyNextBlock has it */ : `<div class=\"row\"><button class=\"btn ghost small\" data-act=\"t-new\">${t('newCode')}</button></div>`) : "),
+    ("<div class=\"p-main\"><section class=\"t-timer p-timer", "${T.ask ? cyAskBlock() : `<div class=\"p-main\"><section class=\"t-timer p-timer"),
+    ("</ol></section></div>\n      <div id=\"pprob\"", "</ol></section></div>`}\n      <div id=\"pprob\""),
+    ("    else if (act === 't-new') { resReset(); T.code = '';", "    else if (act === 't-same') { T.ask = false; startAgain(); saveT(); render(T.stopped ? '#tstoph' : 'h1'); }\n    else if (act === 't-new') { resReset(); T.ask = false; tst.set('startat', null); if (S.view === 'proj') S.view = 'teacher'; T.code = '';"),
+    # afwijking 21 (25 Dec 2026): "Dezelfde klas" long after Start (the day before, or in the morning) sends the same teacher_start again, as in Route 18 v1.2
+    ("    else if (act === 't-start') teacherStart();\n", "    else if (act === 't-start') { teacherStart(); T.startAt = now(); tst.set('startat', T.startAt); }\n"),
+    ("  function teacherStart() {\n", START_OPNIEUW + "  function teacherStart() {\n"),
+    ("saveT(); render('#shareq', true); } // R10", "saveT(); render('#shareq', true); if (CY) { const q = document.getElementById('tshare'); if (q) q.scrollIntoView({ block: 'center' }); } } // cycli: the question Ja or Nee stands below the board card; R10"),
+    ("return `<header class=\"top\">${brand()}</header>\n      <section class=\"esc-a\"><p class=\"eyebrow\">${phase === 'start'", "return `<header class=\"top\">${brand()}${CY ? cyKlasTag() : ''}</header>\n      <section class=\"esc-a\"><p class=\"eyebrow\">${phase === 'start'"),
+    ("  var SKIP = '.e18-ra,", "  var SKIP = '.e18-ra,.cy-klastag,"),
+    # afwijking 19 (24 Dec 2026): a click in the first 400 ms after a new pupil screen does nothing, as in Route 18 v1.2 (afwijking 17, part 2)
+    ("if (v === 'boss') bossSave(); if (v === 'win') endSave();\n    resSync();\n", "if (v === 'boss') bossSave(); if (v === 'win') endSave();\n    resSync(); if (!keepScroll) screenAt = performance.now(); // see REST_MS\n"),
+    ("  let fbAt = 0; // L-DOUBLETAP", "  // cycli, afwijking 19: the second tap of a double tap must not choose an answer on the screen that just came. An update of the same screen (render with\n  // keepScroll, e.g. the next card) starts no new rest. performance.now() never jumps with the clock of the laptop. E18_REST_MS is for the test suite.\n  const REST_MS = (typeof window.E18_REST_MS === 'number' && window.E18_REST_MS >= 0) ? window.E18_REST_MS : 400;\n  let screenAt = 0;\n  const resting = () => CY && !!S.run && !['start', 'teacher', 'proj'].includes(S.view) && performance.now() - screenAt < REST_MS;\n  let fbAt = 0; // L-DOUBLETAP"),
+    ("  // ----- events -----\n", "  // ----- events -----\n  app.addEventListener('click', e => { if (resting()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); // cycli, see REST_MS\n"),
 ]
 
 

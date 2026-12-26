@@ -376,6 +376,26 @@ De vijf fixes hierboven zijn opnieuw getest in een echte browser, de wacht en he
 
 Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel van de beoordeling (sterk tweetal op een Chromebook, traag tweetal met zwakke lezers op een telefoon). De video's zijn concepten zonder stem (ondertitels en piepjes); de stem wacht op het besluit over ElevenLabs. Tot die er is, rust de briefing op ondertitels of op de docent die voorleest, en dat brengt een deel van de leeslast terug. Een speeltest met jongeren buiten de pilot is een voorwaarde voor een klas, zoals bij 1.2.
 
+## 18. Route 18 "Gok, kijk, doe": volgende klas en klascode (24 december 2026, ingaand bij de merge; hoort bij afwijking 13 en staat daarom hier)
+
+- **Wanneer:** 24 december 2026, vóór de eerste januariles. Branch `claude/januari-pakket`. Mergen vóór 2 januari.
+- **Versie in de logs:** `route-18-vcycli-1.0-20261220-5770c73` wordt `route-18-vcycli-1.0-20261224-31aaff2`. De lesversie blijft cycli-1.0.
+- **Volgende klas (docentscherm):** zelfde fout als in afwijking 17, met een eigen oorzaak: hier werkt de docent op het klasbord en tikt niet op Stop. De knop Nieuwe klascode (nieuwe klas) stond op 1.762 tot 1.956 pixels en staat nu bovenaan, met één zin waarom. Opent het docentscherm (of komt het tabblad weer in beeld) met een les die klaar is, dan vraagt het eerst: dezelfde klas of een nieuwe klas? Klaar is: gestopt, de timer op 00:00, of 45 minuten niets veranderd. Zolang het vraagt, staat er geen code, link of startcode in beeld.
+- **Klascode (leerlingscherm):** de klascode staat nu ook in de kop van de startcheck en de eindcheck. Op het scherm Kijk naar het bord stond hij al, met een knop om hem aan te passen. Wie de fout pas daar zag, had de startcheck al onder de verkeerde code verstuurd. Een leeg vak was in deze les al een fout.
+- **Hulp (docentscherm):** twee tips klopten niet voor deze les ("laat het vak leeg", "de les werkt gewoon"). Op een laptop met een verkeerde klascode opent een startcode van het bord bij missie 1 in ongeveer 1 op de 5 gevallen de goede missie; in 3 op de 5 vraagt de laptop om een missie over te slaan en anders weigert hij de code (nagerekend met 4.000 willekeurige paren klascodes). Na Stop staat er niet meer "Typ ze in", want het stopscherm heeft geen invulveld.
+- **Gelijk:** start- en eindcheck (byte voor byte), alle andere lesdata behalve het wijzigingslogboek, missies, startcodes, klasbord, A4, events, toegestane velden, `tools/e18_analyse.py`, slotcode 4379 en netwerkverkeer. Bewijs: `python3 tools/structuur-proef/vergelijk_meting.py` en `tests/e2e/specs/gok-kijk-doe-herstel.spec.mjs` (dezelfde ronde geeft op de oude en de nieuwe pagina dezelfde events; een klas die op de oude pagina loopt, gaat door op de nieuwe).
+- **Gevolg voor de meting:** de vragen en de telling veranderen niet. Er kunnen minder tweetallen uit de meting vallen door een verkeerde code, en twee klassen onder één code komen minder voor.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie (Gok, kijk, doe).
+
+## 19. Route 18 "Gok, kijk, doe": 0,4 seconde rust na een nieuw scherm (24 december 2026, ingaand bij de merge; hoort bij afwijking 13)
+
+- **Wanneer:** 24 december 2026, vóór de eerste januariles. Branch `claude/januari-pakket`. Mergen vóór 2 januari. Zelfde wijziging als deel 2 van afwijking 17, voor deze les.
+- **Versie in de logs:** `route-18-vcycli-1.0-20261224-31aaff2` (nummer 18) wordt `route-18-vcycli-1.0-20261224-989f22c`. De lesversie blijft cycli-1.0.
+- **Wat (raakt hoe een antwoord binnenkomt):** op de leerlingschermen doen tikken in de eerste 400 milliseconden na een nieuw scherm niets. Een dubbelklik op Start, met een getypte klascode, vulde soms meteen een antwoord in van de startcheck. De volgende kaart in een missie is geen nieuw scherm: daar geldt geen rust. Vegen en toetsen veranderen niet.
+- **Gelijk:** start- en eindcheck (byte voor byte), missies, startcodes, events, velden, sleutels, slotcode en netwerkverkeer (`python3 tools/structuur-proef/vergelijk_meting.py`).
+- **Gevolg voor de meting:** minder antwoorden in de startcheck die niemand koos. Klassen van vóór deze wijziging speelden zonder deze rust; `version` laat zien welke. Bij een vergelijking tussen versies noemen we dit.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie (Gok, kijk, doe).
+
 ## 15. Route 18 v1.2 en Verzekerd v1.2: sloten op de telefoon en drie zinnen rechtgezet (23 december 2026, ingaand bij de merge)
 
 - **Wanneer:** 23 december 2026, vóór de eerste januariles. Branch `claude/route18-v12-fix`. Mergen vóór 2 januari.
@@ -385,3 +405,55 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - **Route 18, docenttekst zaak 2:** de bedragen van de ov-schuld staan er nu als bedragen van 2026 (duo.nl, gelezen 23 december 2026). Te laat stopzetten: dat kan dan pas vanaf de volgende maand (duo.nl, gelezen 23 december 2026). Er stond dat DUO geld kan terugvragen.
 - **Gelijk:** start- en eindcheck, events, toegestane velden, `tools/e18_analyse.py`, slotcodes, puzzels in de zaken en de tijden.
 - **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie v1.2.
+
+## 16. Route 18 v1.2: de regel over aanmelden op de jaarplanner (24 december 2026, ingaand bij de merge)
+
+- **Wanneer:** 24 december 2026, vóór de eerste januariles. Branch `claude/route18-planner-regel`. Mergen vóór 2 januari.
+- **Versie in de logs:** `route-18-v1.2-20261223-8e70fca` wordt `route-18-v1.2-20261224-ded07ce`. De lesversie blijft 1.2.
+- **Wat:** op de jaarplanner van de archiefkast (scherm, docentblad en pilotpakket) stond "15 januari tot 1 mei: aanmelden". Daar staat nu "Uiterlijk 15 januari, 1 april of 1 mei: aanmelden".
+- **Waarom:** leerlingen konden lezen dat aanmelden op 15 januari begint. Het is juist de laatste dag bij een numerus fixus; 1 april is de laatste dag voor het mbo en 1 mei voor andere bachelors. De les noemt die data al zo.
+- **Gelijk:** start- en eindcheck, events, toegestane velden, `tools/e18_analyse.py`, slotcodes, antwoorden, de puzzels en de tijden.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie v1.2.
+
+## 17. Route 18 v1.2 en Verzekerd v1.2: docentscherm, klascode op het leerlingscherm en de hulp bij de archiefkast (24 december 2026, ingaand bij de merge)
+
+- **Wanneer:** 24 december 2026, vóór de eerste januariles. Branch `claude/docentscherm-herstel`. Mergen vóór 2 januari. Nummer 16 is van branch `claude/route18-planner-regel`.
+- **Versies in de logs:** `route-18-v1.2-20261224-ded07ce` (nummer 16) wordt `route-18-v1.2-20261224-1e1b2ce` (met alleen deel 1: `route-18-v1.2-20261224-9ca4b65`; zonder nummer 16: `route-18-v1.2-20261224-9acbca9`); `verzekerd-v1.2-20261223-a9790be` wordt `verzekerd-v1.2-20261224-b25cc56` (met alleen deel 1: `verzekerd-v1.2-20261224-25517b7`). De lesversie blijft 1.2.
+- **Volgende klas (docentscherm):** na Stop staat Nieuwe klascode (nieuwe klas) bovenaan, groot, met één zin waarom. Eerst stond die knop twee schermen lager. Opent het docentscherm of het bord met een les die al klaar is (gestopt, of de klastimer op 00:00), dan vraagt het eerst: dezelfde klas of een nieuwe klas? Zo speelt een tweede klas niet onder de code van de eerste.
+- **Klascode (leerlingscherm):** de klascode staat klein in de kop, van de startcheck tot en met de eindcheck. Niet op de rangkaart, bij de eindbaas of op het eindscherm. Is het vak leeg, dan staat erbij: "Zonder code tellen jullie antwoorden niet mee." Starten kan dan gewoon. De raad "of laat het vak leeg" zonder uitleg is weg.
+- **Hulp (docentscherm, `docenten/bij-storing`):** bij de archiefkast geldt de volgorde van de jaarplanner, niet die van de zaken. Na Stop staat er niet meer "Typ ze in", want het stopscherm heeft geen invulveld. In het pilotpakket is de zin over de knop 30 min weg, want die knop bestaat niet in v1.2.
+- **Deel 2, rust na een nieuw scherm (raakt hoe een antwoord binnenkomt):** op de leerlingschermen doen tikken in de eerste 400 milliseconden na een nieuw scherm niets. Een dubbelklik op Start of Volgende puzzel vulde soms meteen een antwoord in op het volgende scherm, ook in de startcheck. Vragen, opties, volgorde, sleutels, events en velden blijven gelijk. Gevolg: minder antwoorden die niemand koos, in de startcheck, bij de puzzels en bij Weet je nog?. Bij de eindbaas geldt de rust ook; daar wordt niets van verstuurd. Klassen van vóór deze wijziging speelden zonder deze rust; `version` laat zien welke. Bij een vergelijking tussen versies noemen we dit.
+- **Gelijk:** start- en eindcheck (byte voor byte), alle andere lesdata behalve het wijzigingslogboek, events, toegestane velden, `tools/e18_analyse.py`, slotcodes (4379 en 2348) en netwerkverkeer. Bewijs: `python3 tools/lesfabriek/vergelijk_meting.py` en `tests/e2e/specs/docentscherm-herstel.spec.mjs` (dezelfde ronde geeft op de oude en de nieuwe pagina dezelfde events; een klas die op de oude pagina loopt, gaat door op de nieuwe).
+- **Gevolg voor de meting (deel 1):** de vragen en de telling veranderen niet. Er kunnen minder tweetallen uit de meting vallen door een lege of verkeerde code, en twee klassen onder één code komen minder voor.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie v1.2.
+
+## 21. Route 18 v1.2, Verzekerd v1.2 en Route 18 "Gok, kijk, doe": het docentenscherm dat open blijft staan (25 december 2026, ingaand bij de merge)
+
+- **Wanneer:** 25 december 2026, vóór de eerste januariles. Branch `claude/docentscherm-dag`. Mergen na #183 en vóór 2 januari. Nummer 20 is van de branch met de regels van het pilotverslag.
+- **Versies in de logs:** `route-18-v1.2-20261224-1e1b2ce` wordt `route-18-v1.2-20261225-f10b7ce`; `verzekerd-v1.2-20261224-b25cc56` wordt `verzekerd-v1.2-20261225-21d0f86`; `route-18-vcycli-1.0-20261224-989f22c` wordt `route-18-vcycli-1.0-20261225-548fb86`. De lesversies blijven 1.2 en cycli-1.0.
+- **Waarom:** gevonden in de generale repetitie van de januaripilot, met verzonnen klassen. (1) Bleef het docentenscherm open tussen twee klassen of tot de volgende dag, dan kwam de vraag van afwijking 17 niet, want die kwam alleen bij het openen. De volgende klas speelde onder de oude code. (2) Tikte de docent een dag eerder op Start, dan bewaarde de server niets van de klas: hij neemt antwoorden tot 6 uur na de start aan. De laptops kregen toch te horen dat alles goed was.
+- **Vraag bij een open scherm (Route 18 v1.2 en Verzekerd v1.2):** staat de klas er nog, dan vraagt ook een open docentenscherm of bord: dezelfde klas of een nieuwe klas? Dat gebeurt 15 minuten na Stop of 00:00 (lesminuut 45), op een andere dag, of een uur na Start als de klastimer niet liep. Ook Opnieuw vraagt het na Stop of 00:00. Het vraagt niets zolang de klastimer loopt, en niet terwijl de docent feedback typt. "Gok, kijk, doe" vroeg dit al bij terugkomst op het docentenscherm (afwijking 18).
+- **Dezelfde klas (alle drie):** is de start 2 uur geleden of langer, dan stuurt het docentenscherm na Dezelfde klas dezelfde `teacher_start` nog een keer: zelfde klascode, zelfde sessie, zelfde velden, alleen bij Ja. De server geeft dan ook vrij wat er minder dan 2 uur op wachtte.
+- **Midden in een les verversen:** de klascode blijft. Alleen de docent kan met Nieuwe klas een nieuwe code maken.
+- **Gelijk:** alle leerlingschermen, start- en eindcheck (byte voor byte), alle andere lesdata behalve het wijzigingslogboek, soorten events en velden, `tools/e18_analyse.py`, `backend/Code.gs`, slotcodes en startcodes. Bewijs: `python3 tools/lesfabriek/vergelijk_meting.py --oud 3266a342`, `python3 tools/structuur-proef/vergelijk_meting.py --oud 3266a342` en `tests/e2e/specs/docentscherm-dag.spec.mjs`. Beide scripts benoemen de ene nieuwe aanroep en vergelijken de rest zoals voorheen.
+- **Gevolg voor de meting:** de vragen en de telling veranderen niet. Er kan een regel `teacher_start` meer in de Sheet staan; het rekenscript telt die niet. Er vallen minder klassen weg.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.
+- **Niet opgelost:** staat alleen het klasbord van "Gok, kijk, doe" nog open, dan vraagt dat niets. Heeft de docent een link van de dag ervoor gedeeld en opent hij in de les een nieuw docentenscherm, dan is de oude code nog steeds te oud.
+
+## 22. Route 18 v1.2, Verzekerd v1.2 en Route 18 "Gok, kijk, doe": de sorteerpuzzel in Safari (25 december 2026, ingaand bij de merge)
+
+- **Wanneer:** 25 december 2026, vóór de eerste januariles. Branch `claude/januari-pakket-2`, bovenop nummer 21. Mergen vóór 2 januari.
+- **Versies in de logs:** `route-18-v1.2-20261225-f10b7ce` (nummer 21) wordt `route-18-v1.2-20261225-976b7e3`; `verzekerd-v1.2-20261225-21d0f86` wordt `verzekerd-v1.2-20261225-043edb5`; `route-18-vcycli-1.0-20261225-548fb86` wordt `route-18-vcycli-1.0-20261225-ea1450e`. De lesversies blijven 1.2 en cycli-1.0.
+- **Waarom:** gevonden in WebKit (de motor van Safari), ook in de grootte van een iPad. Vanaf 861 px breed stonden in de sorteerpuzzel de twee knoppen onder elkaar in een smalle eerste kolom, met woorden van een paar letters per regel. Safari negeert grid op een veld met een kopregel (`fieldset` met `legend`). Zaak 1 van Route 18 begint met zo'n puzzel.
+- **Wat:** alleen CSS. De regel staat links, de knoppen ernaast, zonder grid. Onder 861 px staat de regel in Safari nu binnen het kader, zoals in Chrome.
+- **Gelijk:** start- en eindcheck (byte voor byte), alle andere lesdata behalve het wijzigingslogboek, events, toegestane velden, `tools/e18_analyse.py`, `backend/Code.gs`, slotcodes en startcodes. Bewijs: `python3 tools/lesfabriek/vergelijk_meting.py --oud 3266a342` en `python3 tools/structuur-proef/vergelijk_meting.py --oud 3266a342`.
+- **Niet getest:** op een echte iPad of Mac.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.
+
+## 23. Route 18 v1.2 en Route 18 "Gok, kijk, doe": twee bronnen en een zin in de docenttekst (25 december 2026, ingaand bij de merge)
+
+- **Wanneer:** 25 december 2026, vóór de eerste januariles. Branch `claude/januari-pakket-2`, na nummer 22. Mergen vóór 2 januari.
+- **Versies in de logs:** `route-18-v1.2-20261225-976b7e3` (nummer 22) wordt `route-18-v1.2-20261225-ed211f6`; `route-18-vcycli-1.0-20261225-ea1450e` wordt `route-18-vcycli-1.0-20261225-4e21210`. Verzekerd blijft `verzekerd-v1.2-20261225-043edb5`.
+- **Wat:** de bron `skFeb` wees naar een algemene pagina en wijst nu naar Studiekeuze123, "Stoppen met je studie". De bron `skMboHbo` (nergens gebruikt) wijst nu naar "Welke leerroutes zijn er in het onderwijs?". In de docenttekst van zaak 3 is de zin "Voor instroom in februari is er geen landelijke datum." weg: daar is geen bron meer voor. De reserve `route-18-v11` blijft byte voor byte gelijk.
+- **Gelijk:** alle vragen, antwoorden, start- en eindcheck (byte voor byte), events, velden, slotcodes en startcodes.
+- **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.

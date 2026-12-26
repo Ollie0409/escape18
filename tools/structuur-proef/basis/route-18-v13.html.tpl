@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-8AxWh+olgVIb+Yn7qiq7WhyDQ4Xsz4juHLCUOQXGVtE=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-CB9iiJ9++6huuBEXeDUgwZjHdYp7ETTjoqEVOqcgr5I=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -805,9 +805,9 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .v12-task{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:var(--teal-soft);font-weight:600}.v12-task b{margin-right:4px}
 .v12-roles{margin:0;font-weight:600}
 .v12-sort,.v12-spot{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0}
-.v12-item{margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.v12-item{display:flow-root;margin:0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
 .v12-item legend{float:left;width:100%;padding:4px 0 6px;font-weight:700;line-height:1.35}
-.v12-item .opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.v12-item .opts{clear:both;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
 .v12-item .opt{flex:1 1 8.5em;min-height:46px;padding:8px 12px}
 .v12-item .opt.on{border-color:var(--teal);background:var(--teal-soft)}
 .v12-item.ok{border-color:var(--ok)}.v12-item.no{border-color:var(--stop)}
@@ -817,10 +817,10 @@ label.opt input:focus-visible{outline:none!important;box-shadow:none!important}
 .v12-kal .opt input{align-self:center}
 .v12-cards .v12-item legend{font-weight:600}.v12-cards .v12-item legend b{display:inline-block;min-width:1.6em;margin-right:4px;padding:1px 6px;border-radius:7px;background:var(--ink);color:var(--panel);text-align:center}
 /* Review 18 Dec 2026 (MOET 1): from 861 px a sort puzzle with short rows (v12-rows: every row 40 characters or less) puts each row on one line, the
-   name left and the buckets right, so six rows, the rules above them and Controleer fit on a Chromebook screen. The fieldset is a grid; its legend is
-   floated, so it is an ordinary grid item and not drawn in the border. Long rows (cards, wishes) keep the stacked layout, a little tighter. */
-@media (min-width:861px){.v12-rows{gap:5px}.v12-rows .v12-item{display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);align-items:center;column-gap:10px;padding:3px 8px 3px 12px}
-.v12-rows .v12-item legend{float:left;width:auto;padding:4px 0;hyphens:auto;overflow-wrap:anywhere}.v12-rows.v12-kal .v12-item{grid-template-columns:minmax(0,28%) minmax(0,1fr)}.v12-rows .v12-item .opts{clear:none;gap:6px}.v12-rows .v12-item .opt{flex:1 1 4em;min-height:44px;gap:6px;padding:4px 6px;font-size:16px}
+   name left and the buckets right, so six rows, the rules above them and Controleer fit on a Chromebook screen. No grid or flex on the fieldset: Safari then draws
+   the legend in the border and squeezes the buttons into the first column. The legend floats left, the buttons keep a margin next to it. Long rows (cards, wishes) keep the stacked layout, a little tighter. */
+@media (min-width:861px){.v12-rows{gap:5px}.v12-rows .v12-item{display:flow-root;padding:3px 8px 3px 12px}
+.v12-rows .v12-item legend{float:left;box-sizing:border-box;width:31%;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:2px 0;hyphens:auto;overflow-wrap:anywhere}.v12-rows.v12-kal .v12-item legend{width:28%}.v12-rows .v12-item .opts{clear:none;margin-top:0;margin-left:calc(31% + 10px);gap:6px}.v12-rows.v12-kal .v12-item .opts{margin-left:calc(28% + 10px)}.v12-rows .v12-item .opt{flex:1 1 4em;min-height:44px;gap:6px;padding:4px 6px;font-size:16px}
 .v12-rows.v12-kal .opt{flex-direction:row;align-items:center;gap:6px;padding:2px 8px;border-top:5px solid var(--stop)}.v12-rows.v12-kal .opt::before{display:none}.v12-rows.v12-kal .opt>span{padding:0;white-space:nowrap;font-size:15px}.v12-sort:not(.v12-rows) .v12-item{padding:6px 12px 8px}.v12-sort:not(.v12-rows) .v12-item .opt{min-height:44px;padding:6px 12px}}
 .v12-locks li{min-width:34px;padding:0 4px}.v12-locks svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .v12-locks li.set svg rect{fill:currentColor;fill-opacity:.18}.v12-lockbox{display:flex;flex-direction:column;align-items:center;gap:2px}.v12-slotn{font:600 12px/1.2 var(--body);white-space:nowrap;opacity:.85}
