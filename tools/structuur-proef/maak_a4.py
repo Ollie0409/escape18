@@ -52,7 +52,7 @@ def main():
 <li><b>Verkeerde toets:</b> pijl omhoog. <b>Valse start bij NU:</b> pijl links, dan spatie.</li>
 <li><b>Een tweetal is te laat:</b> u doet niets. De volgende missie is korter.</li>
 <li><b>Geen geluid of geen bord:</b> lees voor uit {e(D['url'])}voorleesscript.html. Noem bij elke missie de startcode van uw docentscherm. De laptops gaan door.</li>
-<li><b>Een startcode werkt niet:</b> vergelijk de klascode op de laptop met het bord. Typ dan de code die er nu staat: hij wisselt elke 15 seconden.</li>
+<li><b>Een startcode werkt niet:</b> vergelijk de klascode op de laptop met het bord. De code wisselt elke 15 seconden; een eerdere van dezelfde missie werkt ook.</li>
 <li><b>Vast:</b> <i>Terugkijken</i> op de laptop.</li></ul></section>
 <section><h2>De twee stellingen</h2><ol class="stel">{li(D['debrief'])}</ol><p><b>Reserve:</b> {' '.join(f"{e(s)} <i>{e(a.split('.')[0])}.</i>" for s, a, y in D['debriefReserve'])}</p></section>
 <p class="small">De laptops sturen alleen anonieme antwoorden, als u Ja koos. Nog niet getest met leerlingen.</p>

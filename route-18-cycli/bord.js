@@ -17,7 +17,7 @@
   const D = window.E18_BORD, Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const okKlas = x => /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{5}$/.test(String(x || '').toUpperCase()) ? String(x).toUpperCase() : '';
-  let KLAS = okKlas(Q.get('klas'));
+  let KLAS = okKlas(Q.get('klas')), klasTyp = null, klasMis = false; // klasTyp: what stands in the field when it is not (yet) a class code; klasMis: Zet, Enter or Start with a code that cannot exist
   const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const now = () => Date.now(), KEY = 'e18-bord-cycli-v12', MO = window.E18_MOTOR;
   const PH = ['setup'].concat(D.plan.map(p => p[0])), planAt = k => { const p = D.plan.find(x => x[0] === k); return p ? p[1] : 0; }, label = k => k === 'setup' ? 'Klaarzetten' : (D.plan.find(x => x[0] === k) || [, , k])[2];
@@ -64,6 +64,7 @@
   // ----- phases -----
   const TIMED = ['startcheck', 'eindcheck', 'eindbaas', 'eindscherm', 'nabespreken', 'strook', 'laatzien']; // these keep their clock when the teacher goes back and forth
   function go(k, how) {
+    if (k === 'intro' && S.phase === 'setup' && !klasVeld()) { render(); $('klasin').focus(); return; } // the field counts without a tap on Zet, and a wrong code never starts the old one
     if (k === 'intro' && S.phase === 'setup' && !KLAS) { S.klasFout = true; render(); const e = $('klasin'); if (e) { e.focus(); e.setAttribute('aria-invalid', 'true'); e.setAttribute('aria-describedby', 'klasfout'); } return; } // no QR code, no start codes: the laptops could not play
     const v = $('bv'); if (v) { try { v.pause(); } catch (e) { /* no video */ } } if (VO.aan || VO.deel >= 0) voStop(); /* a clip that is only loaded stays ready */ if (k === 'startcheck' || /^mis[123]$/.test(k)) voKlaarzetten('brief' + (k === 'startcheck' ? 1 : numOf(k) + 1));
     const from = S.phase, n0 = from.startsWith('mis') ? numOf(from) : 0, back = PH.indexOf(k) < PH.indexOf(from); armed = 0;
@@ -363,12 +364,21 @@
   // Klaarzetten: which sound files are really there
   const stemKlaar = {}; const stemTekst = () => { const N = Object.keys(ST.clips), mis = N.filter(x => VO.weg[x]); return S.stem === false ? 'Het bord toont de zinnen. U leest voor en drukt op spatie.' : mis.length ? `Speelt niet: ${mis.join(', ')}. Daar leest u voor.` : `${N.filter(x => stemKlaar[x]).length} van de ${N.length} bestanden klaar. Het bord leest voor en gaat vanzelf verder.`; };
   function stemProef() { if (S.stem === false) return; const zet = () => { const e = $('stemst'); if (e) e.textContent = stemTekst(); }; Object.entries(ST.clips).forEach(([n, c]) => { if (stemKlaar[n] || VO.weg[n]) return; const a = new Audio(); a.preload = 'metadata'; a.addEventListener('loadedmetadata', () => { stemKlaar[n] = true; zet(); }); a.addEventListener('error', () => { VO.weg[n] = true; zet(); }); a.src = c.file; }); }
+  // The class code by hand (26 Dec 2026, a test teacher typed it and tapped Start: the code was gone). The field counts as soon as it holds a class code, without Zet; what is typed
+  // survives another button; a code that cannot exist says why; and the address takes the code, so a reload keeps the typed one.
+  function zetKlas(v, meld) {
+    const x = String(v || '').replace(/\s+/g, '').toUpperCase(), k = okKlas(x); klasTyp = k ? null : x; klasMis = !k && !!meld && !!x; if (!k) return false; if (k === KLAS) return true;
+    KLAS = k; S.klas = k; S.klasFout = false; klasHand = true; save(); try { const u = new URL(location.href); u.searchParams.set('klas', k); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { /* no history here */ } return true;
+  }
+  let klasHand = false;
+  function klasVeld() { // reads the field for Zet, Enter and Start; false: something stands there that is no class code, or a code was taken out
+    const e = $('klasin'); if (!e || !e.value.trim() && !KLAS || zetKlas(e.value, true)) return true; klasMis = true; return false; }
   function setupHtml() {
     const vids = D.brief.map(b => { const v = S.vid[b.n] || {}; return `<li>Briefing ${b.n} · ${esc(b.title)}: <b class="${v.ok ? 'ok' : ''}" id="vs${b.n}">${v.ok ? 'video klaar' : v.err ? 'geen video: Voorlezen werkt zonder' : 'video zoeken...'}</b></li>`; }).join('');
     const allOk = D.brief.every(b => (S.vid[b.n] || {}).ok);
     const any = S.draft || D.brief.some(b => (S.vid[b.n] || {}).ok);
     return `<section class="b-scene b-setup"><p class="b-kick">Klaarzetten · minder dan 10 minuten</p><h1>Route 18 · gok, kijk, doe</h1>
-      <form class="b-klas" id="klasf"><label>Klascode <input id="klasin" maxlength="5" autocomplete="off" spellcheck="false" value="${esc(KLAS)}"></label> <button type="submit" class="b-btn">Zet</button>${KLAS ? cyKlasOk(KLAS) || Q.get('klas') ? '' : ' <span id="klaskijk"><b>Klopt deze klascode?</b> Vergelijk hem met het docentscherm.</span>' : S.klasFout ? ' <span class="b-warn" role="alert" id="klasfout"><b>Eerst de klascode.</b> Tik op het docentscherm op Maak de klascode. Typ hem hier en tik op Zet.</span>' : ' <span>Typ de klascode van het docentscherm. Dan kloppen de startcodes van de missies.</span>'}</form>
+      <form class="b-klas" id="klasf"><label>Klascode <input id="klasin" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(klasTyp != null ? klasTyp : KLAS)}"${klasMis ? ' aria-invalid="true" aria-describedby="klasmis"' : ''}></label> <button type="submit" class="b-btn">Zet</button>${klasMis ? ' <span class="b-warn" role="alert" id="klasmis"><b>Deze klascode klopt niet.</b> Een klascode heeft 5 tekens: letters en cijfers, nooit I, O, 0 of 1.</span>' : KLAS ? cyKlasOk(KLAS) || !klasHand && Q.get('klas') ? klasHand ? ` <span id="klasstaat"><b>✓ ${esc(KLAS)} staat.</b></span>` : '' : ' <span id="klaskijk"><b>Klopt deze klascode?</b> Vergelijk hem met het docentscherm.</span>' : S.klasFout ? ' <span class="b-warn" role="alert" id="klasfout"><b>Eerst de klascode.</b> Tik op het docentscherm op Maak de klascode. Typ hem hier en tik op Zet.</span>' : ' <span>Typ de klascode van het docentscherm. Dan kloppen de startcodes van de missies.</span>'}</form>
       <ol class="b-check"><li><b>Geluid:</b> <button type="button" class="b-btn y" data-b="test">Test geluid</button> <span>Hoort u de toon achter in de klas?</span></li>
       <li><b>Tweetallen:</b> <span class="b-seg"><button type="button" class="b-btn" data-pairs="-1" aria-label="Eén tweetal minder">−</button> <b id="fpairs">${pairs()}</b> <button type="button" class="b-btn" data-pairs="1" aria-label="Eén tweetal meer">+</button></span> <span>Hoeveel laptops spelen mee?</span></li>
       <li><b>Tijd:</b> <span class="b-seg"><button type="button" class="b-btn" data-min="-1" aria-label="Eén minuut minder">−</button> <b id="fmin">${S.minuten}</b> <button type="button" class="b-btn" data-min="1" aria-label="Eén minuut meer">+</button></span> <span>minuten tot de bel. Begint u later? Zet hem lager: het bord haalt zelf in.</span></li>
@@ -505,7 +515,8 @@
   // Videos come only from the address in bord-data.js (final videos, when hosted) or from files the teacher picks here. A draft (its name has
   // "concept") is taken for the briefing whose number is in its name, and Klaarzetten says that it is a draft with CONCEPT in the picture.
   document.addEventListener('change', e => { if (e.target.id === 'files') { [...e.target.files].forEach(f => { const m = /zaak(\d)/.exec(f.name), b = m && D.brief.find(x => x.n === +m[1]); if (!b) return; S.files[b.file] = URL.createObjectURL(f); S.vid[b.n] = {}; if (/concept/i.test(f.name)) S.draft = true; }); render(); } });
-  document.addEventListener('submit', e => { if (e.target.id === 'klasf') { e.preventDefault(); const k = okKlas($('klasin').value); if (k) { KLAS = k; S.klas = k; S.klasFout = false; save(); render(); } } });
+  document.addEventListener('submit', e => { if (e.target.id !== 'klasf') return; e.preventDefault(); const goed = klasVeld() && !!KLAS; if (!goed && !klasMis) S.klasFout = true; render(); if (!goed) $('klasin').focus(); });
+  document.addEventListener('input', e => { if (e.target.id !== 'klasin') return; const was = KLAS; klasMis = false; if (!zetKlas(e.target.value) || KLAS === was) return; render(); const f = $('klasin'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); });
   document.addEventListener('keydown', e => {
     if (e.target && e.target.closest && e.target.closest('input')) { if (e.key === 'Enter' && e.target.id !== 'klasin') e.target.blur(); return; } // Enter in the field of the class code sends its form
     const los = !e.ctrlKey && !e.metaKey && !e.altKey;
