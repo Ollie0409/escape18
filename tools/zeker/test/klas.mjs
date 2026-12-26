@@ -1,12 +1,12 @@
 // Een hele les op een nepklok: het bord loopt zijn draaiboek, drie tweetallen (langzaam, midden, snel) spelen op laptops met een tijdmodel. Geen verbinding tussen de schermen.
-//   node tools/zeker/test/klas.mjs <map> [A|B] [gewoon|laat|staan|nee] [sterk|slecht]
+//   node tools/zeker/test/klas.mjs <map> [A|B] [gewoon|laat|staan] [sterk|slecht]
 // Tijdmodel: lezen (woorden per minuut), denken per keuze, tikken; kennis = kans dat een antwoord goed is. Aannames, geen meting.
 import fs from 'node:fs'; import { chromium, serve, context, csp, kern, code, REPO } from './lib.mjs';
 const map = process.argv[2] || '/tmp/zeker/klas', set = process.argv[3] || 'A', soort = process.argv[4] || 'gewoon'; fs.mkdirSync(map, { recursive: true });
 const K = kern(), S = await serve(), b = await chromium.launch(), T0 = '2027-01-11T09:00:00+01:00'; let fout = 0; const ok = (n, x) => { console.log(x ? 'goed ' : 'FOUT ', n); if (!x) fout++; };
 const PERSOON = { langzaam: { wpm: 105, denk: 8, tik: 2.2, weet: .5, zeker: .5, inlog: 75, zoek: 105 }, midden: { wpm: 170, denk: 5, tik: 1.5, weet: .62, zeker: .65, inlog: 50, zoek: 75 }, snel: { wpm: 240, denk: 2.6, tik: 1, weet: .85, zeker: .85, inlog: 35, zoek: 50 } };
 let zaad = 7; const rnd = () => { zaad = (zaad * 1664525 + 1013904223) % 4294967296; return zaad / 4294967296; };
-const kl = code(K, set, soort === 'nee' ? 5 : 1), les = { v: 1, code: kl, share: true, session: 'AAAAAAAAAA', at: Date.parse(T0), startAt: Date.parse(T0), aantal: 28, les: 45, staan: soort === 'staan' };
+const kl = code(K, set, 1), les = { v: 1, code: kl, share: true, session: 'AAAAAAAAAA', at: Date.parse(T0), startAt: Date.parse(T0), aantal: 28, les: 45, staan: soort === 'staan' };
 async function scherm(o) { const x = await context(b, Object.assign({ klok: T0, traag: true, ctx: { reducedMotion: 'reduce' } }, o)); await x.c.clock.pauseAt(new Date(T0)); const p = await x.c.newPage(); return Object.assign(x, { p }); }
 const B = await scherm({ viewport: { width: 1920, height: 1080 } }); await B.p.addInitScript(x => { if (!localStorage.getItem('e18-tstate-route-18-zeker')) localStorage.setItem('e18-tstate-route-18-zeker', JSON.stringify(x)); }, les); await B.p.goto(S.url + '#bord'); await B.p.waitForFunction(() => window.ZW && ZW.bord.S());
 const P = []; for (const naam of Object.keys(PERSOON)) { const x = await scherm({}); await x.p.goto(S.url); P.push(Object.assign(x, { naam, m: PERSOON[naam], vrij: 0, spoor: [], leeg: 0, laatste: '', mist: 0 })); }
