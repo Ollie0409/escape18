@@ -24,8 +24,11 @@ export function startStatic(port = 0, { slowMs = 0 } = {}) {
     if (p === '/' || p === '/escape18') { res.writeHead(301, { Location: '/escape18/' }); return res.end(); }
     if (!p.startsWith('/escape18/')) { misses.push(p); res.writeHead(404); return res.end('not under /escape18/'); }
     const rel = p.slice('/escape18/'.length);
-    let file = path.join(REPO, rel);
-    if (!file.startsWith(REPO) || rel.split('/').some(s => s.startsWith('.'))) { res.writeHead(403); return res.end(); }
+    // App rond je 18e met echte 18 Hulp-inhoud: die build staat buiten de repo (E18_APP_ECHT) en komt op /escape18/app-echt/.
+    const echt = process.env.E18_APP_ECHT && (rel === 'app-echt' || rel.startsWith('app-echt/')) ? path.resolve(process.env.E18_APP_ECHT) : null;
+    const basis = echt || REPO;
+    let file = echt ? path.join(echt, rel.slice('app-echt'.length)) : path.join(REPO, rel);
+    if (!file.startsWith(basis) || rel.split('/').some(s => s.startsWith('.'))) { res.writeHead(403); return res.end(); }
     try {
       const st = fs.statSync(file);
       if (st.isDirectory()) {

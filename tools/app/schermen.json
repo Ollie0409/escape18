@@ -1,0 +1,93 @@
+{
+ "uitleg": "Inhoud van de schermen Kiezen, Ik en de start. Feiten en bronnen staan in taken.json. Elke zin eindigt op een tag: [f:feit-id] of [advies]. tools/app_build.py controleert dit (codes A02, A03, A09, A13, S01 tot en met S05).",
+ "bedragen": [
+  {"id": "zorgtoeslag", "taak": "zorgtoeslag", "naam": "Zorgtoeslag", "bedrag": "140", "per": "maand", "hoogstens": true, "tel": true, "voor": [{}],
+   "uitleg": "Dit is het hoogste bedrag in 2027 als je geen toeslagpartner hebt. [f:zt-bedrag] Je betaalt zelf ook zorgpremie. [f:zvw-premie] Ook als je ouders de premie betalen, kun je meestal zorgtoeslag krijgen. [f:zt-recht]"},
+  {"id": "tegemoetkoming", "taak": "tegemoetkoming", "naam": "Tegemoetkoming scholieren", "bedrag": "152,46", "kamers": "355,48", "per": "maand", "tel": true, "voor": [{"school": ["vmbo", "havo", "vwo"], "achttien_op_school": true}],
+   "uitleg": "Vanaf het kwartaal na je 18e verjaardag, zolang je op school zit. [f:tg-kwartaal,tg-wat] De basistoelage is een gift en hangt niet af van het inkomen van je ouders. [f:tg-gift] Dit is het bedrag voor 2027. [f:tg-bedrag]"},
+  {"id": "stufi-mbo", "taak": "stufi-mbo", "naam": "Basisbeurs mbo", "bedrag": "110,76", "kamers": "361,44", "per": "maand", "tel": true, "voor": [{"school": ["mbo"], "leerweg": ["bol", "weetniet"]}],
+   "uitleg": "Voor mbo bol, vanaf het kwartaal nadat je 18 wordt. [f:sfmbo-kwartaal] Dit is het bedrag voor 2027. [f:sfmbo-bedrag] Op mbo 1 en 2 is het een gift. Bij mbo 3 en 4 wordt het een gift als je binnen 10 jaar je diploma haalt. [f:bb-gift]"},
+  {"id": "stufi-ho", "taak": "stufi-ho", "naam": "Basisbeurs als je gaat studeren", "bedrag": "134,45", "kamers": "335,10", "per": "maand", "later": true, "voor": [{"daarna": ["hbo", "wo"]}],
+   "uitleg": "Gaat in als je begint met hbo of universiteit. [f:sfho-sept] Dit is het bedrag voor 2027. [f:sfho-bedrag] Het wordt een gift als je binnen 10 jaar je diploma haalt. Anders betaal je het terug. [f:bb-gift]"},
+  {"id": "minimumloon", "taak": "minimumloon", "naam": "Minimumloon als je 18 bent", "bedrag": "9,56", "was": "7,65", "per": "uur", "voor": [{}],
+   "uitleg": "Bruto per uur, vanaf 1 januari 2027. Ben je 17, dan is het 7,65 euro. [f:ml-2027]"}
+ ],
+ "deadlines": [
+  {"id": "fixus", "titel": "Numerus fixus", "maand": 1, "dag": 15, "tekst": "Aanmelden tot en met 15 januari, via Studielink. [f:ho-fixus]", "voorbij": "15 januari is voorbij. Kijk op de site van de opleiding wat nog kan. [advies]",
+   "link": {"tekst": "Staat jouw studie op de lijst?", "url": "https://www.studiekeuze123.nl/studiekeuzegids/numerus-fixus-opleidingen"}},
+  {"id": "mbo", "titel": "Mbo", "maand": 4, "dag": 1, "tekst": "Aanmelden uiterlijk 1 april, op de site van de mbo-school. [f:mbo-1april] Bij sommige opleidingen is niet genoeg plek, dus wees op tijd. [f:mbo-plek]", "voorbij": "1 april is voorbij. Aanmelden kan nog, maar de school kan je weigeren. [f:mbo-toelating]",
+   "link": {"tekst": "Zo meld je je aan voor het mbo", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/middelbaar-beroepsonderwijs/aanmelden-mbo"}},
+  {"id": "ho", "titel": "Hbo of universiteit", "maand": 5, "dag": 1, "tekst": "Aanmelden uiterlijk 1 mei, via Studielink. [f:ho-1mei] Dan heb je ook recht op een studiekeuzecheck. [f:ho-skc]", "voorbij": "1 mei is voorbij. Bij een aantal opleidingen kan het nog. Vraag het snel aan de opleiding. [f:ho-na1mei]",
+   "link": {"tekst": "Zo meld je je aan bij hbo of universiteit", "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/hoger-onderwijs/deadline-aanmelden-opleiding-hogeschool-of-universiteit"}}
+ ],
+ "dagsoorten": [
+  {"id": "open", "naam": "Open dag", "uitleg": "Rondkijken en veel opleidingen tegelijk zien. Een goed begin. [f:dag-open]"},
+  {"id": "meeloop", "naam": "Meeloopdag", "uitleg": "Je gaat mee met een student, meestal naar echte lessen. [f:dag-meeloop]"},
+  {"id": "proef", "naam": "Proefstuderen", "uitleg": "Je proeft van de vakken. Meestal zijn het geen echte colleges. [f:dag-proef]"},
+  {"id": "anders", "naam": "Iets anders", "uitleg": "Bijvoorbeeld een intake, een selectiedag of een gesprek. [advies]"}
+ ],
+ "kalenders": [
+  {"id": "ho", "voor": ["hbo", "wo"], "tekst": "Open dagen hbo en universiteit", "bij": "Studiekeuze123", "url": "https://www.studiekeuze123.nl/open-dagen", "uitleg": "Open dagen, meeloopdagen en proefstuderen, met datum en plaats. [f:dag-kalender-ho]"},
+  {"id": "mbo", "voor": ["mbo"], "tekst": "Open dagen mbo", "bij": "KiesMBO", "url": "https://kiesmbo.nl/zoekresultaten/scholen?openDayPeriod=deze_maand", "uitleg": "Mbo-scholen met een open dag deze maand. [f:dag-kalender-mbo]"}
+ ],
+ "criteria": [
+  {"id": "vakken", "naam": "Zin in de vakken", "vraag": "Heb je zin in de meeste vakken?"},
+  {"id": "leren", "naam": "Manier van leren", "vraag": "Past de manier van leren bij jou?"},
+  {"id": "sfeer", "naam": "Sfeer", "vraag": "Zie je jezelf hier rondlopen?"},
+  {"id": "werk", "naam": "Werk erna", "vraag": "Lijkt het werk erna je leuk?"},
+  {"id": "reis", "naam": "Reistijd", "vraag": "Is de reis elke dag te doen?"},
+  {"id": "kosten", "naam": "Kosten", "vraag": "Kun je de kosten aan?"}
+ ],
+ "vragen": [
+  {"id": "tegenvaller", "aan": "student", "tekst": "Wat viel je het meest tegen in het eerste jaar?"},
+  {"id": "uren", "aan": "student", "tekst": "Hoeveel uur per week ben je echt bezig, met lessen en thuis?"},
+  {"id": "zwaarste", "aan": "student", "tekst": "Welk vak vinden de meesten het zwaarst?"},
+  {"id": "vooraf", "aan": "student", "tekst": "Wat had je willen weten voordat je begon?"},
+  {"id": "stoppen", "aan": "docent", "tekst": "Hoeveel mensen stoppen in het eerste jaar, en waarom?"},
+  {"id": "hulp", "aan": "docent", "tekst": "Wat doen jullie als het iemand niet lukt?"},
+  {"id": "baan", "aan": "docent", "tekst": "Wat voor werk doen mensen een jaar na hun diploma?"},
+  {"id": "stage", "aan": "docent", "voor": ["mbo"], "tekst": "Hoe kom ik aan een stage of leerbedrijf?"},
+  {"id": "intake", "aan": "docent", "voor": ["mbo"], "tekst": "Hoe gaat de intake, en hoe bereid ik me voor?"},
+  {"id": "selectie", "aan": "docent", "voor": ["hbo", "wo"], "tekst": "Is er een selectie, en hoe gaat die?"},
+  {"id": "extra", "aan": "docent", "tekst": "Welke kosten komen er nog bij, zoals boeken, een laptop of gereedschap?"},
+  {"id": "wekker", "aan": "jezelf", "tekst": "Hoe laat moet mijn wekker om hier op tijd te zijn?"},
+  {"id": "alleen", "aan": "jezelf", "tekst": "Zou ik hier ook heen willen als niemand uit mijn klas ging?"},
+  {"id": "gevoel", "aan": "jezelf", "tekst": "Voel ik me hier op mijn plek?"}
+ ],
+ "documenten": [
+  {"id": "id", "naam": "Geldige ID-kaart of paspoort", "tip": "Kijk tot wanneer hij geldig is. [advies] Vanaf je 18e is een nieuwe 10 jaar geldig, daarvoor 5 jaar. [f:id-geldig]", "voor": [{}]},
+  {"id": "digid", "naam": "DigiD die werkt", "tip": "Log een keer in om het te testen. [advies]", "voor": [{}]},
+  {"id": "zorg", "naam": "Bewijs van je zorgverzekering", "tip": "Zoek je polis of pasje op in de app of de mail van je verzekeraar. [advies]", "voor": [{}]},
+  {"id": "bank", "naam": "Bankrekening waar jij zelf bij kunt", "tip": "Vanaf je 18e ben je zelf verantwoordelijk voor je geldzaken. [f:geldzaken] Check of jij kunt inloggen, en niet alleen je ouders. [advies]", "voor": [{}]},
+  {"id": "diploma", "naam": "Diploma en cijferlijst", "tip": "Nog bezig? Dan komt dit later. [advies] In Mijn diploma’s van DUO download je gratis een uittreksel. [f:diploma-uittreksel]", "voor": [{}]},
+  {"id": "duo", "naam": "Bericht van DUO over je geld", "tip": "Daarin staat hoeveel je krijgt en vanaf wanneer. Bewaar het. [advies]", "voor": [{"school": ["vmbo", "havo", "vwo", "mbo"]}]},
+  {"id": "contract", "naam": "Arbeidscontract", "tip": "Bewaar een kopie op een plek die je terugvindt. [advies]", "voor": [{"bijbaan": ["ja"]}, {"school": ["werk"]}]},
+  {"id": "loon", "naam": "Loonstroken en jaaropgaven", "tip": "Handig als je vanaf 1 maart aangifte doet. [f:aangifte-1maart]", "voor": [{"bijbaan": ["ja"]}, {"school": ["werk"]}]},
+  {"id": "huur", "naam": "Huurcontract", "tip": "Maak ook foto’s van je kamer op de dag dat je erin trekt. [advies]", "voor": [{"wonen": ["kamers"]}]}
+ ],
+ "sleutels": [
+  {"id": "digid", "naam": "Zelf inloggen", "wat": "Je DigiD werkt.", "taken": ["digid"], "taak": "digid"},
+  {"id": "post", "naam": "Eigen post", "wat": "Je post van de overheid komt bij jou binnen.", "taken": ["mijnoverheid"], "taak": "mijnoverheid"},
+  {"id": "zorg", "naam": "Eigen zorgverzekering", "wat": "Je zorgverzekering staat op jouw naam.", "taken": ["zorgverzekering"], "taak": "zorgverzekering"},
+  {"id": "geld", "naam": "Geld aangevraagd", "wat": "Je vroeg zelf geld aan waar je misschien recht op hebt.", "taken": ["zorgtoeslag", "tegemoetkoming", "stufi-mbo", "stufi-ho", "huurtoeslag"], "taak": "zorgtoeslag"},
+  {"id": "loon", "naam": "Je loon snappen", "wat": "Je checkte je loon of je belasting.", "taken": ["loonheffingskorting", "minimumloon", "aangifte"], "taak": "loonheffingskorting"},
+  {"id": "kijken", "naam": "Gaan kijken", "wat": "Je bent zelf bij een school gaan kijken.", "bij": "dag", "naar": "kiezen/#dagen"},
+  {"id": "wegen", "naam": "Eerlijk vergeleken", "wat": "Je zette drie opleidingen naast elkaar.", "bij": "vergelijk", "naar": "kiezen/#vergelijk"},
+  {"id": "aangemeld", "naam": "Aangemeld", "wat": "Je hebt je aangemeld voor je volgende stap.", "taken": ["aanmelden-ho", "aanmelden-mbo", "fixus"], "taak": "aanmelden-ho"},
+  {"id": "stem", "naam": "Je stem", "wat": "Je hebt je verdiept in stemmen.", "taken": ["stemmen-2027", "stemmen"], "taak": "stemmen"},
+  {"id": "brief", "naam": "Een brief afgehandeld", "wat": "Je hebt een lastige brief niet laten liggen.", "bij": "brief", "naar": "brieven/"},
+  {"id": "mapje", "naam": "Papieren op orde", "wat": "Alles in je mapje is geregeld.", "bij": "mapje", "naar": "ik/#mapje"}
+ ],
+ "stellingen": [
+  {"id": "vanzelf", "tekst": "Zorgtoeslag krijg je vanzelf als je 18 wordt.", "waar": false, "uitleg": "Je vraagt hem zelf aan, nadat je zorgverzekering geregeld is. [f:zvw-voor18]", "taak": "zorgtoeslag"},
+  {"id": "premie", "tekst": "Je ouders betalen je zorgpremie. Dan kun jij toch zorgtoeslag krijgen.", "waar": true, "uitleg": "Meestal wel. Ook als je ouders de premie betalen. [f:zt-recht]", "taak": "zorgtoeslag"},
+  {"id": "digid", "tekst": "Ben je 16? Dan vragen je ouders je DigiD aan.", "waar": false, "uitleg": "Vanaf 14 jaar doe je dat zelf. [f:digid-14]", "taak": "digid"},
+  {"id": "loon", "tekst": "Word je 18, dan gaat je minimumloon omhoog.", "waar": true, "uitleg": "In 2027 van 7,65 naar 9,56 euro bruto per uur. [f:ml-2027]", "taak": "minimumloon"},
+  {"id": "advies", "tekst": "Krijg je een studiekeuzeadvies van het mbo? Dan moet je dat volgen.", "waar": false, "uitleg": "Het advies is niet bindend. Jij kiest. [f:mbo-advies]", "taak": "aanmelden-mbo"},
+  {"id": "ov", "tekst": "Op het mbo krijg je pas een studentenreisproduct als je 18 bent.", "waar": false, "uitleg": "Je hebt er ook recht op als je nog geen 18 bent. [f:rp-mbo]", "taak": "reisproduct-mbo"},
+  {"id": "terug", "tekst": "De basistoelage voor scholieren moet je later terugbetalen.", "waar": false, "uitleg": "Het is een gift. Je hoeft hem wel zelf aan te vragen. [f:tg-gift,tg-aanvragen]", "taak": "tegemoetkoming"},
+  {"id": "tekenen", "tekst": "Onder de 18 mag je meestal geen contract sluiten zonder je ouders.", "waar": true, "uitleg": "Behalve voor gewone dingen, zoals kleren. [f:contract] Straks teken je zelf. Lees dus eerst wat er staat. [advies]"},
+  {"id": "idkaart", "tekst": "Een nieuwe ID-kaart is langer geldig als je 18 bent.", "waar": true, "uitleg": "10 jaar in plaats van 5. [f:id-geldig]"},
+  {"id": "belasting", "tekst": "Belasting terugvragen kan alleen over vorig jaar.", "waar": false, "uitleg": "Het kan tot 5 jaar terug. [f:aangifte-5jaar]", "taak": "aangifte"}
+ ]
+}

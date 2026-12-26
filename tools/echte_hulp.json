@@ -1,0 +1,272 @@
+{
+ "versie": 1,
+ "uitleg": "Echte hulp: hulplijnen voor wie het niet goed gaat. Eén bron voor 18 Hulp en de app rond je 18e. Elk nummer, elke tijd, elke leeftijd en elk 'gratis' of 'anoniem' staat letterlijk in het citaat, van de eigen site van die organisatie (eigen_sites) of van rijksoverheid.nl. tools/echte_hulp.py controleert dat. Een verzonnen lijn is een bouwfout, in elke build. Opnieuw lezen vóór geldig_tot.",
+ "gecontroleerd": "2026-12-19",
+ "geldig_tot": "2027-06-19",
+ "bronnen": {
+  "113-hulplijn": {
+   "url": "https://www.113.nl/heb-je-nu-hulp-nodig/hulplijn",
+   "titel": "Hulplijn",
+   "uitgever": "113 Zelfmoordpreventie",
+   "gelezen": "2026-12-19"
+  },
+  "113-niet": {
+   "url": "https://www.113.nl/heb-je-nu-hulp-nodig/hulplijn/kan-je-ons-niet-bereiken",
+   "titel": "Kan je ons niet bereiken?",
+   "uitgever": "113 Zelfmoordpreventie",
+   "gelezen": "2026-12-19"
+  },
+  "kt-home": {
+   "url": "https://www.kindertelefoon.nl/",
+   "titel": "De Kindertelefoon: gratis en anoniem bellen en chatten",
+   "uitgever": "De Kindertelefoon",
+   "gelezen": "2026-12-19"
+  },
+  "kt-vragen": {
+   "url": "https://www.kindertelefoon.nl/veelgestelde-vragen",
+   "titel": "Veelgestelde vragen",
+   "uitgever": "De Kindertelefoon",
+   "gelezen": "2026-12-19"
+  },
+  "ijb-home": {
+   "url": "https://injebol.nl/",
+   "titel": "In je bol",
+   "uitgever": "In je bol (Stichting De Kindertelefoon)",
+   "gelezen": "2026-12-19"
+  },
+  "geldfit": {
+   "url": "https://www.geldfit.nl/",
+   "titel": "Dé plek voor al je vragen en zorgen over geld",
+   "uitgever": "Geldfit",
+   "gelezen": "2026-12-19"
+  },
+  "ro-schuldhulp": {
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/schuldhulpverlening-aanvragen",
+   "titel": "Waar moet ik schuldhulpverlening aanvragen?",
+   "uitgever": "Rijksoverheid",
+   "gelezen": "2026-12-19"
+  },
+  "kt-over": {
+   "url": "https://www.kindertelefoon.nl/volwassenen/over-de-kindertelefoon",
+   "titel": "Over De Kindertelefoon",
+   "uitgever": "De Kindertelefoon",
+   "gelezen": "2026-12-19"
+  }
+ },
+ "nood": {
+  "tekst": "Ben je in levensgevaar? Bel meteen 112.",
+  "nummer": "112",
+  "citaat": "Ben je in levensgevaar? Bel meteen 112.",
+  "bron": "113-hulplijn",
+  "eigen_sites": [
+   "113.nl"
+  ]
+ },
+ "groepen": [
+  {
+   "kop": "Denk je aan zelfdoding?",
+   "lijnen": [
+    "lijn-113"
+   ]
+  },
+  {
+   "kop": "Wil je praten over wat je dwarszit?",
+   "lijnen": [
+    "in-je-bol",
+    "kindertelefoon"
+   ]
+  },
+  {
+   "kop": "Zorgen over geld of schulden?",
+   "lijnen": [
+    "geldfit",
+    "schuldhulp-gemeente"
+   ]
+  }
+ ],
+ "lijnen": {
+  "lijn-113": {
+   "naam": "113 Zelfmoordpreventie",
+   "site": "https://www.113.nl/",
+   "eigen_sites": [
+    "113.nl"
+   ],
+   "zinnen": [
+    {
+     "tekst": "Praat erover met een hulpverlener. De gesprekken zijn anoniem en vertrouwelijk.",
+     "citaat": "Denk je aan zelfmoord? Neem dat serieus en loop er niet mee rond. Je kan altijd contact opnemen met onze hulpverleners. (...) Uiteraard zijn de gesprekken anoniem en vertrouwelijk.",
+     "bron": "113-hulplijn"
+    }
+   ],
+   "contact": [
+    {
+     "kanaal": "telefoon",
+     "waarde": "113",
+     "knop": "Bel gratis 113",
+     "tijden": "24 uur per dag.",
+     "citaat": "Je kan ons gratis bellen via 113. We staan 24 uur per dag voor je klaar.",
+     "bron": "113-hulplijn"
+    },
+    {
+     "kanaal": "chat",
+     "waarde": "https://www.113.nl/chat",
+     "knop": "Chat met 113",
+     "tijden": "De chat is dag en nacht open.",
+     "citaat": "113 chatten (...) De chat is dag en nacht geopend.",
+     "bron": "113-hulplijn"
+    }
+   ],
+   "klein": [
+    {
+     "tekst": "Je hoeft alleen een naam te noemen, en die mag je zelf verzinnen.",
+     "citaat": "Je hoeft alleen je (zelfverzonnen) naam te noemen, verder vragen we geen informatie van je.",
+     "bron": "113-hulplijn"
+    }
+   ]
+  },
+  "kindertelefoon": {
+   "naam": "De Kindertelefoon",
+   "site": "https://www.kindertelefoon.nl/",
+   "eigen_sites": [
+    "kindertelefoon.nl"
+   ],
+   "zinnen": [
+    {
+     "tekst": "Ben je nog geen 18? Dan kun je bellen of chatten met De Kindertelefoon.",
+     "citaat": "Ieder kind in Nederland tussen de 8 en 18 jaar mag bellen en chatten met De Kindertelefoon.",
+     "bron": "kt-vragen"
+    },
+    {
+     "tekst": "Je hoeft niet je echte naam te zeggen.",
+     "citaat": "Je hoeft niet je echte naam te zeggen.",
+     "bron": "kt-home"
+    }
+   ],
+   "contact": [
+    {
+     "kanaal": "telefoon",
+     "waarde": "0800-0432",
+     "knop": "Bel gratis 0800-0432",
+     "tijden": "Elke dag van 11.00 tot 21.00 uur.",
+     "citaat": "Bel gratis 0800-0432 of start een gesprek via de knop hieronder. Dit kan elke dag van 11:00 tot 21:00.",
+     "bron": "kt-home"
+    },
+    {
+     "kanaal": "chat",
+     "waarde": "https://www.kindertelefoon.nl/chatten",
+     "knop": "Chat met De Kindertelefoon",
+     "tijden": "Gratis, elke dag van 11.00 tot 21.00 uur.",
+     "citaat": "Chat gratis elke dag tussen 11.00 en 21.00 uur. Je hoeft niet je echte naam te zeggen.",
+     "bron": "kt-home"
+    }
+   ],
+   "klein": []
+  },
+  "in-je-bol": {
+   "naam": "In je bol",
+   "site": "https://injebol.nl/",
+   "eigen_sites": [
+    "injebol.nl",
+    "kindertelefoon.nl"
+   ],
+   "zinnen": [
+    {
+     "tekst": "Ben je 16 tot en met 27 jaar? Dan kun je gratis en anoniem bellen of chatten met een getrainde vrijwilliger van In je bol.",
+     "citaat": "Bel gratis en anoniem met een getrainde vrijwilliger. Elke dag tussen 14.00 en 22.00 uur via 0800-0450. Voor jongeren van 16 t/m 27 jaar.",
+     "bron": "ijb-home"
+    }
+   ],
+   "contact": [
+    {
+     "kanaal": "telefoon",
+     "waarde": "0800-0450",
+     "knop": "Bel gratis 0800-0450",
+     "tijden": "Elke dag van 14.00 tot 22.00 uur.",
+     "citaat": "Bel gratis en anoniem met een getrainde vrijwilliger. Elke dag tussen 14.00 en 22.00 uur via 0800-0450. Voor jongeren van 16 t/m 27 jaar.",
+     "bron": "ijb-home"
+    },
+    {
+     "kanaal": "chat",
+     "waarde": "https://injebol.nl/",
+     "knop": "Chat met In je bol",
+     "tijden": "Elke dag van 14.00 tot 22.00 uur.",
+     "citaat": "Chat gratis en anoniem met een getrainde vrijwilliger. Elke dag tussen 14.00 en 22.00 uur. Voor jongeren van 16 t/m 27 jaar.",
+     "bron": "ijb-home"
+    }
+   ],
+   "klein": [
+    {
+     "tekst": "In je bol hoort bij Stichting De Kindertelefoon.",
+     "citaat": "De Kindertelefoon valt onder Stichting De Kindertelefoon. Dit is de overkoepelende organisatie, waar ook In je bol onder valt: een initiatief voor jongeren van 16 tot 27 jaar.",
+     "bron": "kt-over"
+    }
+   ]
+  },
+  "geldfit": {
+   "naam": "Geldfit",
+   "site": "https://www.geldfit.nl/",
+   "eigen_sites": [
+    "geldfit.nl"
+   ],
+   "zinnen": [
+    {
+     "tekst": "Geldfit is er voor al je vragen en zorgen over geld. Het contact is gratis.",
+     "citaat": "Geldfit is dé plek voor al je vragen en zorgen over geld. (...) Gratis en direct persoonlijk contact",
+     "bron": "geldfit"
+    }
+   ],
+   "contact": [
+    {
+     "kanaal": "telefoon",
+     "waarde": "0800-8115",
+     "knop": "Bel 0800-8115",
+     "tijden": "Maandag tot en met vrijdag van 9.00 tot 21.00 uur. Appen of mailen kan ook buiten die tijden.",
+     "citaat": "We zijn bereikbaar op maandag t/m vrijdag tussen 9.00 en 21.00 uur. Je kan ons altijd appen of mailen, ook buiten deze tijden. Bel 0800-8115",
+     "bron": "geldfit"
+    },
+    {
+     "kanaal": "site",
+     "waarde": "https://www.geldfit.nl/",
+     "knop": "Naar Geldfit: chat, app of mail",
+     "tijden": "",
+     "citaat": "Je stelt je vraag via WhatsApp, chat of telefoon.",
+     "bron": "geldfit"
+    }
+   ],
+   "klein": []
+  },
+  "schuldhulp-gemeente": {
+   "naam": "Schuldhulp van je gemeente",
+   "site": "https://www.rijksoverheid.nl/",
+   "eigen_sites": [],
+   "zinnen": [
+    {
+     "tekst": "Heb je schulden? Dan kun je je melden bij je gemeente. Binnen 4 weken hoor je welke hulp je kunt verwachten.",
+     "citaat": "Voor hulp bij uw schulden kunt u zich melden bij uw gemeente. (...) Binnen 4 weken nadat u zich bij de gemeente heeft gemeld, hoort u welke hulp u kunt verwachten.",
+     "bron": "ro-schuldhulp"
+    }
+   ],
+   "contact": [
+    {
+     "kanaal": "intern",
+     "waarde": "gratis-hulp/#buurt",
+     "knop": "Kies je gemeente bij Hulp",
+     "tijden": "",
+     "citaat": "",
+     "bron": ""
+    }
+   ],
+   "klein": []
+  }
+ },
+ "slot": [
+  {
+   "tekst": "Kun je niet wachten? Bel dan een vriend, iemand uit je familie of je huisarts. Buiten kantoortijden bel je de huisartsenpost.",
+   "citaat": "Is er geen gevaar, maar kan je toch niet wachten om iemand te spreken? Bel dan met een vriend, familielid of iemand anders uit je omgeving. Je kan ook je huisarts bellen, of buiten kantoortijden de huisartsenpost.",
+   "bron": "113-niet",
+   "eigen_sites": [
+    "113.nl"
+   ]
+  }
+ ]
+}
