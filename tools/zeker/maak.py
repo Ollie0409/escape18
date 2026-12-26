@@ -144,6 +144,7 @@ if __name__ == '__main__':
     schrijf(f'{SRC}/lesdata/{SLUG}.json', json.dumps(d, ensure_ascii=False, indent=1) + '\n')
     schrijf(f'{SRC}/engine/{SLUG}.html.tpl', sjabloon())
     bouw_les()
+    schrijf(f'{REPO}/{SLUG}/print.css', lees(f'{Z}/src/print.css'))
     schrijf(f'{REPO}/{SLUG}/stemmen.html', stemmen(d))
     if os.path.exists(f'{Z}/docent-a4.html'):
         schrijf(f'{REPO}/{SLUG}/docent-a4.html', pagina('Docent-A4 · Zeker weten?', lees(f'{Z}/docent-a4.html').strip(), 'print.css'))

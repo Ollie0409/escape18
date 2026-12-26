@@ -31,8 +31,8 @@
     const cv = document.createElement('canvas'), c = cv.getContext('2d'); cv.setAttribute('aria-hidden', 'true'); cv.className = 'hoop'; host.appendChild(cv);
     let W = 1, H = 1, dpr = 1, s = 40, doel = 0, t = 0, praat = 0, onrust = 0, strak = false, kx = .3, ky = 0, doelx = .3, doely = 0, leeft = true, vuil = 9, open = .1;
     const kaarten = [], los = [], max = opt.max || 62;
-    const aantal = n => Math.max(1, Math.min(max, Math.round(1 + n * .31)));
-    function maat() { const b = host.getBoundingClientRect ? host : null, w = b.clientWidth || 300, h = b.clientHeight || 300; dpr = Math.min(1.6, g.devicePixelRatio || 1) * (opt.fijn || 1); if (w === W && h === H) return; W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; s = Math.min(H * .165, W * .2) * (opt.schaal || 1); vuil = 9; }
+    const aantal = n => n <= 0 ? 0 : Math.max(1, Math.min(max, Math.round(1 + n * .31)));
+    function maat() { const b = host.getBoundingClientRect ? host : null, w = b.clientWidth || 300, h = b.clientHeight || 300; dpr = Math.min(1.6, g.devicePixelRatio || 1) * (opt.fijn || 1); if (w === W && h === H) return; W = w; H = h; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; s = Math.min(H * .165, W * .182) * (opt.schaal || 1); vuil = 9; }
     const grond = () => H - (opt.onder == null ? 14 : opt.onder);
     const straal = k => s * .4 * Math.sqrt(k + .6);
     function thuis(i, k) { // zonnebloemspiraal, platgedrukt op de vloer, met een bult
@@ -59,7 +59,7 @@
       if (KALM ? vuil <= 0 && tel % 30 : vuil <= 0 && praat <= 0 && !strak && tel % 3) return; teken(KALM ? 0 : dt * (vuil <= 0 && praat <= 0 && !strak ? 3 : 1)); }
     function teken(dt) { maat(); vuil--; kx += (doelx - kx) * Math.min(1, dt * 5 + (KALM ? 1 : 0)); ky += (doely - ky) * Math.min(1, dt * 5 + (KALM ? 1 : 0)); open += ((praat > 0 ? .35 + .5 * Math.abs(Math.sin(t * 9)) : strak ? .02 : .14) - open) * Math.min(1, dt * 14 + (KALM ? 1 : 0));
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(dpr, 0, 0, dpr, dpr * W / 2, dpr * grond()); const k = kaarten.length, R = straal(k), adem = KALM ? 0 : Math.sin(t * 1.35);
-      c.fillStyle = 'rgba(0,0,0,.34)'; c.beginPath(); c.ellipse(0, s * .06, R * 1.02 + s * .35, s * .15, 0, 0, 7); c.fill(); const klem = Math.min(1, (W / 2 - s * .6) / Math.max(1, R * 1.1));
+      if (k) { c.fillStyle = 'rgba(0,0,0,.34)'; c.beginPath(); c.ellipse(0, s * .06, R * 1.02 + s * .35, s * .15, 0, 0, 7); c.fill(); } const klem = Math.min(1, (W / 2 - s * .6) / Math.max(1, R * 1.1));
       for (let i = k - 1; i >= 0; i--) { const kk = kaarten[i]; if (kk.wacht > 0) { kk.wacht -= dt * 1.6; vuil = Math.max(vuil, 30); continue; } const h = thuis(kk.i, k); h[0] *= klem; const ax = (h[0] - kk.x) * 62 - kk.vx * 10.5, ay = (h[1] - kk.y) * 62 - kk.vy * 10.5; if (dt) { kk.vx += ax * dt; kk.vy += ay * dt; kk.x += kk.vx * dt; kk.y += kk.vy * dt; if (Math.abs(ax) + Math.abs(ay) > 60) vuil = Math.max(vuil, 12); }
         const zw = KALM ? 0 : Math.sin(t * 1.1 + kk.fase) * s * .02 + (onrust > 0 ? Math.sin(t * 31 + kk.fase * 3) * s * .05 * onrust : 0), hoogte = -kk.y / Math.max(1, R * 1.7); plaat(kk, zw + kx * hoogte * s * .28, adem * hoogte * s * .07 + zw * .5, i < 3 ? .98 : 1); }
       gezicht(k);

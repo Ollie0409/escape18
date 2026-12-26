@@ -26,11 +26,11 @@ a{color:var(--geel)}
 .b-s{display:flex;align-items:center;gap:.6em;padding:.25em 0 .3em;font-size:.85em;color:var(--grijs)}
 .b-play{width:0;height:0;border-left:.75em solid var(--papier);border-top:.5em solid transparent;border-bottom:.5em solid transparent}
 .b-g{display:flex;align-items:center;gap:3px;height:1.8em;flex:1;max-width:14em}.b-g i{flex:1;height:var(--h);background:var(--grijs);border-radius:3px}
-.b.weg .b-t{opacity:.62}
+.b.weg .b-t{opacity:.8}
 .streep{position:absolute;left:3%;right:3%;bottom:.25em;width:94%;height:2.6em;overflow:visible;pointer-events:none}
-.streep path,.rond path{fill:none;stroke:var(--rood);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:900;animation:trek .45s ease-out}
+.streep path,.rond path{fill:none;stroke:var(--rood);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:2400;animation:trek .5s ease-out}
 .b.juist{box-shadow:0 0 0 3px var(--groen)}
 .b-v{position:absolute;right:-.6em;top:-.6em;width:1.7em;height:1.7em;border-radius:50%;background:var(--groen);color:#0C2A1E;display:grid;place-items:center;font-size:.9em}
-@keyframes trek{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes trek{from{stroke-dashoffset:2400}to{stroke-dashoffset:0}}
 .pil{align-self:center;margin:.1em auto;background:var(--ink2);color:var(--grijs);border-radius:99px;padding:.15em .9em;font-size:.84em;width:fit-content}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}

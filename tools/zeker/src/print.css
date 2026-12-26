@@ -1,0 +1,18 @@
+/* Zeker weten?: docent-A4 en stemmenscript, op papier. */
+@font-face{font-family:'Archivo';font-weight:100 900;src:url(../assets/fonts/Archivo-100_900-normal-0.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;src:url(../assets/fonts/AtkinsonHyperlegible-400-normal-1.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;src:url(../assets/fonts/AtkinsonHyperlegible-700-normal-2.woff2) format('woff2')}
+@page{size:A4;margin:9mm 11mm}
+*{box-sizing:border-box}
+body{max-width:188mm;margin:0 auto;color:#16232D;font:400 10.4pt/1.27 'Atkinson Hyperlegible',Arial,sans-serif}
+h1{margin:0 0 1mm;font:900 19pt/1.05 Archivo,sans-serif}h2{margin:2.2mm 0 .8mm;font:800 12pt/1.1 Archivo,sans-serif}
+p{margin:0}ul,ol{margin:0;padding-left:5mm}li{margin:.4mm 0}
+header{border-bottom:1mm solid #16232D;padding-bottom:1.6mm}
+.prep{margin-top:2mm;padding:0 3.5mm 2mm;border:.7mm solid #16232D;border-radius:2.5mm;background:#FFF5CF}
+.tick{list-style:none;padding-left:0}.tick li{position:relative;padding-left:6mm}.tick li::before{content:"";position:absolute;left:0;top:.5mm;width:3.4mm;height:3.4mm;border:.45mm solid #16232D;border-radius:.8mm}
+table{width:100%;border-collapse:collapse}th{width:13mm;padding:.8mm 2mm .8mm 0;vertical-align:top;text-align:left;font-weight:700}td{padding:.8mm 1.5mm .8mm 0;border-bottom:.2mm solid #C5CDD3;vertical-align:top}
+thead th{width:auto;border-bottom:.5mm solid #16232D}.t{width:62%}.t small,td small{display:block;color:#4A5560;font-size:9.4pt}
+.twee{display:grid;grid-template-columns:2fr 3fr;gap:7mm}
+.small{margin-top:2mm;font-size:9.6pt;color:#4A5560}
+tr{break-inside:avoid}
+@media screen{body{padding:14px;font-size:12pt}.twee{grid-template-columns:1fr}}
