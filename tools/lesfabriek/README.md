@@ -60,6 +60,8 @@ installed, otherwise Helvetica.
   `verzekerd-v11/`: `src/lesdata/verzekerd-v11.json` on `belasting-terug.html.tpl`, with `"reserve": "1.1"` in `src/pages.json` (build_all.py adds a
   robots noindex line and the version in the title; the version is computed from the engine file as it is, so it equals v1.1 on main). Do not edit
   that lesson data. A fix to `belasting-terug.html.tpl` changes its version, like that of the four other lessons on that engine.
+- A fix to `route-18.html.tpl` during the pilot: show with `python3 tools/lesfabriek/vergelijk_meting.py` that the checks, events, codes and network
+  calls equal those on main, and put the output in the pull request (pilotafwijking 17).
 - Unlisted lessons use the `nu-kopen-later-betalen.html.tpl` template (it carries `noindex`); listing a lesson needs lessons.json,
   catalogue, les page, sitemap, menus and counts, and the slug in the platform's SLUGS (see claude/platform-release-runbook.md).
 - Not here: the platform's precache manifest (`platform/precache-manifest.json`) is built by the platform chat's own tool.

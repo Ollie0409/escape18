@@ -13,12 +13,14 @@ import { REPO } from '../lib/servers.mjs';
 
 const FROZEN = JSON.parse(fs.readFileSync(new URL('../lib/verzekerd-v1.0-frozen.json', import.meta.url), 'utf8'));
 const CHECK_SHA = '1cd74ce37b3246c20133652147eb664f299a733d1b67e7abefe35bb9a8b61507'; // afwijking 5: the check of v1.0 and v1.1
-const MAIN = 'd53a966'; // main after the merge of #148 (19 Dec 2026): Route 18 v1.2 and Verzekerd v1.1; the branch was made on d40b8da, same files
-const NOW = 'ebc1317'; // main on 23 Dec 2026, when Route 18 v1.3 left the shared engine
+const MAIN = '4610972'; // afwijking 15 (23 Dec 2026): Route 18 v1.2 with the phone, open day and DUO text fixes; merge without squash so this commit stays
 const rawBlob = html => html.match(/window\.E18_LESSON=(.*);\n/)[1];
 const cut = (raw, a, b) => raw.slice(raw.indexOf(a) + a.length, raw.indexOf(b));
 const sha256 = s => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 const LF = path.join(REPO, 'tools', 'lesfabriek');
+const JANUARY_SHA = { // the live January pages (branch claude/januari-pakket-2): Verzekerd v1.2, and the engine and data of the v1.2 reserve of Route 18
+  'verzekerd/index.html': '5b222122ac9719af0de901fb15cec8d6b488083e27854988316929de863d2944', 'tools/lesfabriek/src/lesdata/verzekerd.json': 'c31a57df3116b3f7fbc53de7839ce7e14d9719c151cd49dd1e79a1df64e78e60',
+  'tools/lesfabriek/src/engine/route-18-v12.html.tpl': 'b7b73398fdfd5e7602b7c28c50272a66bd709919d13f7b292f791f100be9d4b8', 'tools/lesfabriek/src/lesdata/route-18-v12.json': '3a9407c74b15033da124a7ea21ce1133a251b42027aa9ef15e0b56a865dc8230' };
 const PAGE = () => fs.readFileSync(path.join(REPO, 'verzekerd', 'index.html'), 'utf8');
 const SRC = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'verzekerd.json'), 'utf8'));
 const V11 = () => JSON.parse(fs.readFileSync(path.join(LF, 'src', 'lesdata', 'verzekerd-v11.json'), 'utf8'));
@@ -86,11 +88,12 @@ test('v1.2 keeps the start and end check byte for byte, lock code 2348, the slug
   else test.info().annotations.push({ type: 'note', description: 'no git history of main here: compared with the frozen copy only' });
 });
 
-test('Verzekerd stays the page of main byte for byte, also when Route 18 moves on: it runs on the frozen v1.2 engine, not on that of Route 18 v1.3', async ({ page }) => {
+test('Verzekerd stays the page of the January lessons byte for byte, also when Route 18 moves on: it runs on the frozen v1.2 engine, not on that of Route 18 v1.3', async ({ page }) => {
   // Route 18 v1.3 (afwijking 12) changes route-18.html.tpl. Verzekerd v1.2 does not follow: src/pages.json gives it route-18-v12.html.tpl, the engine
-  // both lessons had on main, so its page, its lesson data and its event version stay equal to main (23 Dec 2026).
-  for (const f of ['verzekerd/index.html', 'verzekerd-v11/index.html', 'route-18-v11/index.html', 'tools/lesfabriek/src/lesdata/verzekerd.json', 'tools/lesfabriek/src/engine/route-18-v11.html.tpl', 'tools/e18_analyse.py']) {
-    const m = git(NOW, f); if (!m) { test.info().annotations.push({ type: 'note', description: 'no git history: ' + f }); continue; }
+  // both lessons have in January (afwijking 17, 21, 22 and 23), so its page, its lesson data and its event version stay those of January.
+  for (const [f, h] of Object.entries(JANUARY_SHA)) expect(sha256(fs.readFileSync(path.join(REPO, f), 'utf8')), f).toBe(h);
+  for (const f of ['route-18-v11/index.html', 'tools/lesfabriek/src/engine/route-18-v11.html.tpl', 'tools/e18_analyse.py']) {
+    const m = git(MAIN, f); if (!m) { test.info().annotations.push({ type: 'note', description: 'no git history: ' + f }); continue; }
     expect(fs.readFileSync(path.join(REPO, f), 'utf8') === m, f + ' equals main').toBe(true);
   }
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
@@ -100,7 +103,7 @@ test('Verzekerd stays the page of main byte for byte, also when Route 18 moves o
   expect(fs.readdirSync(path.join(LF, 'src', 'engine')).filter(f => /verzekerd/.test(f))).toEqual([]); // no copy of the engine
   await page.goto(SITE() + 'verzekerd/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^verzekerd-v1\.2-20261219-[0-9a-f]{7}$/);
+  expect(v).toMatch(/^verzekerd-v1\.2-20261225-[0-9a-f]{7}$/);
   expect(man.verzekerd.build).toBe(v);
   expect(PAGE()).toMatch(/window\.E18_LESSON=\{.*\};\n/); // one line, as tools/e18_analyse.py reads it
 });

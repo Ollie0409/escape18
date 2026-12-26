@@ -1,0 +1,110 @@
+{
+  "feiten": [
+    {
+      "id": "belasting-terug-termijn",
+      "thema": "belasting",
+      "titel": "Belasting terugvragen: hoe lang?",
+      "zin": "Belasting terugvragen kan tot 5 jaar terug.",
+      "waarde": 5,
+      "eenheid": "jaar",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Wie geen bericht kreeg dat aangifte moet. Kreeg je wel een brief? Dan geldt de datum in de brief.",
+      "bron": {"naam": "Belastingdienst, Hoeveel jaar terug kan ik nog aangifte doen?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen"},
+      "citaat": "Dan kunt u dat tot 5 jaar terug doen.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["(?:aangifte|belasting|geld terug){..}tot {getal} jaar (?:terug|na)", "terugvragen kan tot {getal} jaar", "(?:tax|money back|return){..}(?:up to |until ){getal} years", "dan kun je tot {getal} jaar (?:na|terug)", "dan mag je aangifte doen tot {getal} jaar"]},
+      "gebruikt": [
+        {"bestand": "eerste-maand/index.html", "velden": ["regel 1100"]},
+        {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1101"]},
+        {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1100"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/belasting-terug.json", "velden": ["rooms[0].clue", "rooms[0].rules.lines[4][1]", "rooms[0].teacherDetail", "rooms[2].rules.lines[4][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan.json", "velden": ["rooms[3].questions[3].explain", "rooms[3].rules.lines[2][1]"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__belasting-terug.json", "velden": ["rooms[0].teacherDetail", "rooms[2].rules.lines[4][1]", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__eerste-bijbaan.json", "velden": ["rooms[3].questions[3].explain", "rooms[3].rules.lines[2][1]"]}
+      ]
+    },
+    {
+      "id": "aangifte-datum",
+      "thema": "belasting",
+      "titel": "Aangifte: uiterste datum",
+      "zin": "Kreeg je een brief dat je aangifte moet doen? Dan staat de datum in de brief. Vaak is dat 1 mei.",
+      "waarde": "1 mei",
+      "eenheid": "datum",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Wie een aangiftebrief kreeg.",
+      "bron": {"naam": "Belastingdienst, Wanneer moet ik aangifte doen?", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wanneer-moet-ik-aangifte-doen"},
+      "citaat": "Vaak is dit 1 mei.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["(?:vaak|meestal) (?:is dat |is dit )?{datum}", "datum voor aangifte is {datum}", "often (?:this is |that is )?{datum}"], "context": "aangifte|tax return"},
+      "gebruikt": [
+        {"bestand": "18-check.html", "velden": ["regel 173", "regel 436"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/belasting-terug.json", "velden": ["rooms[0].rules.lines[1][1]", "rooms[0].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__belasting-terug.json", "velden": ["rooms[0].rules.lines[1][1]", "rooms[0].teacherDetail"]}
+      ]
+    },
+    {
+      "id": "loonheffingskorting",
+      "thema": "belasting",
+      "titel": "Loonheffingskorting bij twee banen",
+      "zin": "Werk je tegelijk bij meer werkgevers? Vraag de loonheffingskorting dan bij 1 werkgever aan.",
+      "waarde": 1,
+      "eenheid": "werkgevers",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen met twee of meer banen tegelijk, of een baan en een uitkering.",
+      "bron": {"naam": "Belastingdienst, Loonheffingskorting met een bijbaan", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/jongeren/content/loonheffingskorting-met-een-bijbaan"},
+      "citaat": "Vraag dan bij 1 werkgever de loonheffingskorting aan.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["bij (?:maar )?{getal} (?:van de )?(?:werkgever|baas|baan)\\b", "maar bij {getal}\\b", "(?:with|at) (?:only |just )?{getal} (?:employer|job)\\b"], "context": "korting|credit"},
+      "gebruikt": [
+        {"bestand": "docenten/leerdoelenkaart-eerste-bijbaan-mbo.html", "velden": ["regel 41"]},
+        {"bestand": "docenten/leerdoelenkaart-eerste-bijbaan.html", "velden": ["regel 41"]},
+        {"bestand": "eerste-maand/index.html", "velden": ["regel 1100"]},
+        {"bestand": "gereedschap/loonstrook.js", "velden": ["regel 19"]},
+        {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1101"]},
+        {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1100"]},
+        {"bestand": "les/eerste-bijbaan-mbo.html", "velden": ["regel 63"]},
+        {"bestand": "les/eerste-bijbaan.html", "velden": ["regel 64"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/belasting-terug.json", "velden": ["check.B[1].options[0][1]", "rooms[1].docs.kw.plain", "rooms[1].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan-mbo.json", "velden": ["plan.then[3]", "rooms[3].remember", "rooms[3].teacherNote", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan.json", "velden": ["plan.then[3]", "rooms[3].questions[0].explain", "rooms[3].remember", "rooms[3].rules.lines[0][1]", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__belasting-terug.json", "velden": ["check.B[1].options[0][1]", "rooms[1].docs.kw.plain"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__eerste-bijbaan.json", "velden": ["plan.then[3]", "rooms[3].questions[0].explain", "rooms[3].remember", "rooms[3].rules.lines[0][1]", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__eerste-bijbaan-mbo.json", "velden": ["plan.then[3]", "rooms[3].remember", "rooms[3].teacherNote", "teacher.goal"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/verzekerd.json", "velden": ["boss.items[12].fix", "rooms[3].remember"]}
+      ]
+    },
+    {
+      "id": "algemene-heffingskorting",
+      "thema": "belasting",
+      "titel": "Algemene heffingskorting",
+      "zin": "De algemene heffingskorting is in 2027 hoogstens € 3.164 per jaar.",
+      "waarde": 3164,
+      "eenheid": "euro per jaar",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
+      "voor_wie": "Iedereen met een inkomen tot en met € 30.910, onder de AOW-leeftijd. Daarboven is het minder.",
+      "bron": {"naam": "Belastingdienst, Tabel algemene heffingskorting 2027", "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2027"},
+      "citaat": "tot en met € 30.910 € 3.164",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-12-15",
+      "risico": "laag",
+      "zoek": {"patronen": ["algemene heffingskorting van {euro}"], "context": "heffingskorting|tax credit"},
+      "gebruikt": [
+        {"bestand": "tools/lesfabriek/src/lesdata/belasting-terug.json", "velden": ["rooms[1].teacherDetail"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__belasting-terug.json", "velden": ["rooms[1].teacherDetail"]}
+      ],
+      "eerder": [
+        {"waarde": 3115, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "tot en met € 29.736 € 3.115", "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026"}
+      ]
+    }
+  ]
+}

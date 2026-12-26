@@ -38,6 +38,7 @@ export const test = base.extend({
     // Route 18 v1.1 (18 Dec 2026): the read time after a wrong answer (10 s) and the moment before "Naar de eindcheck" at the open lock (2.5 s).
     await context.addInitScript(() => {
       window.E18_GATE_MS = 120; window.E18_READ_MS = 120; window.E18_OPEN_MS = 60; window.E18_WHY_MS = 60; // Route 18 v1.3: Waarom? before a slot opens (4 s)
+      window.E18_REST_MS = 0; // no rest after a new screen: the suite taps faster than a pupil
       const of = window.fetch && window.fetch.bind(window);
       if (of) window.fetch = function (url, init) {
         if (init && init.e18Pagehide && /^https:\/\/script\.google(usercontent)?\.com\//.test(String(url))) {
@@ -418,7 +419,7 @@ export async function newDevice(browser, backend, opts = {}) {
   const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, locale: 'nl-NL', timezoneId: 'Europe/Amsterdam', proxy: { server: `http://127.0.0.1:${TRAP}`, bypass: '127.0.0.1,localhost' }, ...opts });
   await installGoogleMock(context, { backend });
   await context.route(url => !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(url.href) && !GOOGLE.test(url.href) && !/^(data|blob|about):/.test(url.href), r => r.abort('blockedbyclient'));
-  await context.addInitScript(() => { const n = navigator; if (n.sendBeacon) n.sendBeacon = () => true; });
+  await context.addInitScript(() => { const n = navigator; if (n.sendBeacon) n.sendBeacon = () => true; window.E18_REST_MS = 0; }); // no rest after a new screen, as in the shared context above
   const errors = [];
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(String(e.message)));

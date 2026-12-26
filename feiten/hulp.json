@@ -1,0 +1,108 @@
+{
+  "feiten": [
+    {
+      "id": "geldfit",
+      "thema": "hulp",
+      "titel": "Geldfit",
+      "zin": "Heb je zorgen over geld? Bel gratis met Geldfit: 0800-8115. Het kan anoniem.",
+      "waarde": "0800-8115",
+      "eenheid": "telefoonnummer",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen met vragen over geld of schulden.",
+      "bron": {"naam": "Rijksoverheid, Hoe kom ik van geldzorgen of schulden af?", "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/schulden/vraag-en-antwoord/schulden/hoe-kom-ik-van-mijn-schulden-af"},
+      "citaat": "Kijk op www.geldfit.nl of bel naar 0800-8115.",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "hoog",
+      "zoek": {"patronen": ["Geldfit(?: \\(| via | op |: )?(?:geldfit\\.nl, )?{tel}"]},
+      "gebruikt": [
+        {"bestand": "18-check.html", "velden": ["regel 144"]},
+        {"bestand": "blijf-aan-de-lijn/index.html", "velden": ["regel 295"]},
+        {"bestand": "docenten/begeleidersblad-jongerenwerk.html", "velden": ["regel 89", "regel 117"]},
+        {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1106"]},
+        {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1105"]},
+        {"bestand": "jongerenwerk.html", "velden": ["regel 86"]},
+        {"bestand": "tools/invalles-alleen-bord.html", "velden": ["regel 36"]},
+        {"bestand": "tools/invalles-met-laptops.html", "velden": ["regel 36"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["rooms[3].rules.lines[3][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[3].rules.lines[3][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/kopen-onder-druk.json", "velden": ["slip.footer", "teacher.care[1]", "teacher.plan[4].text"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/lenen-en-rood-staan.json", "velden": ["rooms[3].rules.lines[4][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/maandbudget.json", "velden": ["slip.footer", "teacher.care[1]", "teacher.plan[4].text"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/nu-kopen-later-betalen.json", "velden": ["rooms[3].rules.lines[2][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/rekening-blijft-liggen.json", "velden": ["rooms[3].rules.lines[3][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/studieschuld.json", "velden": ["slip.footer"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/toeslag-terugbetalen.json", "velden": ["rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/zorgpremie-achterstand.json", "velden": ["rooms[3].rules.lines[3][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]}
+      ]
+    },
+    {
+      "id": "juridisch-loket",
+      "thema": "hulp",
+      "titel": "Juridisch Loket",
+      "zin": "Heb je een vraag over je rechten? Bel gratis met het Juridisch Loket: 0800 80 20.",
+      "waarde": "0800 80 20",
+      "eenheid": "telefoonnummer",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Mensen met een laag inkomen en weinig vermogen. De website is voor iedereen.",
+      "bron": {"naam": "Rijksoverheid, Contactgids Juridisch Loket", "url": "https://www.rijksoverheid.nl/service/contact/contactgids/j/juridisch-loket"},
+      "citaat": "0800 80 20 (gratis)",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["Juridisch Loket(?: \\(| |, |: )?(?:juridischloket\\.nl, )?{tel}"]},
+      "gebruikt": [
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 262"]},
+        {"bestand": "tools/klopt-mijn-loon-docent.html", "velden": ["regel 53"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/en__rekening-blijft-liggen.json", "velden": ["rooms[3].teacherDetail", "rooms[3].teacherNote", "teacher.faq[10].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__rekening-blijft-liggen.json", "velden": ["rooms[3].teacherDetail", "rooms[3].teacherNote", "teacher.faq[10].a"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/huurder-rechten.json", "velden": ["slip.footer", "teacher.faq[1].a", "teacher.plan[4].text"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/rekening-blijft-liggen.json", "velden": ["rooms[3].teacherDetail", "rooms[3].teacherNote", "teacher.faq[10].a"]}
+      ]
+    },
+    {
+      "id": "belastingtelefoon",
+      "thema": "hulp",
+      "titel": "BelastingTelefoon",
+      "zin": "Vragen over belasting of toeslagen? Bel gratis met de BelastingTelefoon: 0800-0543.",
+      "waarde": "0800-0543",
+      "eenheid": "telefoonnummer",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen met vragen over belasting of toeslagen.",
+      "bron": {"naam": "Belastingdienst, Belastingdienst bellen", "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/belastingdienst-bellen"},
+      "citaat": "Bel: 0800 - 0543 (gratis)",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["BelastingTelefoon(?: \\(| is |: | )?{tel}"]},
+      "gebruikt": [
+        {"bestand": "les/toeslag-terugbetalen.html", "velden": ["regel 69"]},
+        {"bestand": "tools/lesfabriek/src/lesdata/toeslag-terugbetalen.json", "velden": ["rooms[3].rules.lines[4][1]", "rooms[3].teacherDetail", "rooms[3].teacherNote", "slip.footer", "teacher.plan[4].text"]}
+      ]
+    },
+    {
+      "id": "arbeidsinspectie",
+      "thema": "hulp",
+      "titel": "Arbeidsinspectie",
+      "zin": "Betaalt je werkgever te weinig of is je werk onveilig? Meld het bij de Arbeidsinspectie: 0800 5151.",
+      "waarde": "0800 5151",
+      "eenheid": "telefoonnummer",
+      "geldig_van": null,
+      "geldig_tot": null,
+      "voor_wie": "Iedereen die werkt. Je werkgever hoort niet wie er belde.",
+      "bron": {"naam": "Nederlandse Arbeidsinspectie, Melden", "url": "https://www.nlarbeidsinspectie.nl/onderwerpen/ik-wil-iets-melden/onveilig-ongezond-oneerlijk-werk-melden"},
+      "citaat": "U kunt ook telefonisch melden via 0800 5151",
+      "gelezen": "2026-12-23",
+      "volgende_check": "2027-06-15",
+      "risico": "midden",
+      "zoek": {"patronen": ["Arbeidsinspectie(?: \\(| |: )?{tel}"]},
+      "gebruikt": [
+        {"bestand": "klopt-mijn-loon/index.html", "velden": ["regel 263"]},
+        {"bestand": "tools/klopt-mijn-loon-docent.html", "velden": ["regel 53"]}
+      ]
+    }
+  ]
+}

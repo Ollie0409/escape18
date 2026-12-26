@@ -64,25 +64,24 @@ test('v1.3 keeps the start and end check byte for byte, lock code 4379, the even
   expect(diff).toBe('');
   await page.goto(SITE() + 'route-18/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^route-18-v1\.3-20261223-[0-9a-f]{7}$/); // quick wins of 23 Dec 2026
+  expect(v).toMatch(/^route-18-v1\.3-20261226-[0-9a-f]{7}$/); // with the repairs of the January lessons
   // the per-question ids that changed in substance are new, so the tables per question never mix versions
   const ids = L.rooms.flatMap(R => R.questions.map(Q => Q.id));
   expect(ids).toContain('z1a-mails'); expect(ids).not.toContain('z1a-inbox');
 });
 
-test('v1.2 stays on route-18-v12/: the page of main with only noindex, no canonical and the reserve title; its own version in the events; it plays', async ({ page, context }) => {
+test('v1.2 stays on route-18-v12/: the January page with only noindex, no canonical and the reserve title; its own version in the events; it plays', async ({ page, context }) => {
   const res = fs.readFileSync(path.join(REPO, 'route-18-v12', 'index.html'), 'utf8');
-  let main = null; try { main = execFileSync('git', ['-C', REPO, 'show', 'main:route-18/index.html'], { encoding: 'utf8', maxBuffer: 64 << 20 }); } catch { /* shallow clone */ }
-  if (main) {
-    const strip = s => s.replace('<meta name="robots" content="noindex">\n', '').replace(/<link rel="canonical"[^>]*>\n/, '').replace(' · reserve versie 1.2 · Escape 18</title>', ' · Escape 18</title>');
-    expect(strip(res)).toBe(strip(main));
-  }
+  // back to the page of January: without the noindex line and the reserve title, with the canonical line; its sha256 is that of route-18/index.html there
+  const page12 = res.replace('<meta name="robots" content="noindex">\n', '').replace(' · reserve versie 1.2 · Escape 18</title>', ' · Escape 18</title>')
+    .replace(/(<meta name="description"[^\n]*\n)/, '$1<link rel="canonical" href="https://ollie0409.github.io/escape18/les/route-18.html">\n');
+  expect(crypto.createHash('sha256').update(page12, 'utf8').digest('hex')).toBe('fbc61a081e8ffe6ff0929e6da9b80bd294695b2530d5b097bd0897860842d553');
   expect(res).toContain('<meta name="robots" content="noindex">');
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
-  expect(man['route-18-v12']).toMatchObject({ build: 'route-18-v1.2-20261218-41d0707', reserve: '1.2', engine: 'route-18-v12.html.tpl' });
+  expect(man['route-18-v12']).toMatchObject({ build: 'route-18-v1.2-20261225-ed211f6', reserve: '1.2', engine: 'route-18-v12.html.tpl' });
   expect(fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8')).not.toContain('route-18-v12');
   await page.goto(SITE() + 'route-18-v12/?speeltest=1');
-  expect(await page.evaluate(() => window.E18_BUILD.version)).toBe('route-18-v1.2-20261218-41d0707');
+  expect(await page.evaluate(() => window.E18_BUILD.version)).toBe('route-18-v1.2-20261225-ed211f6');
   const L = await lessonData(page);
   expect(L.lessonVersion).toBe('1.2'); expect(L.v13).toBeUndefined();
   const seen = await playLesson(page, L, {});
