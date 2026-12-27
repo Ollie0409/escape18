@@ -6,14 +6,15 @@ the lesson factory's own workspace.
 ## One command
 
 ```
-python3 tools/lesfabriek/make.py check            # all checks, writes nothing (about 2 seconds)
+python3 tools/lesfabriek/make.py check            # all checks, writes nothing (about 15 seconds)
 python3 tools/lesfabriek/make.py build [page ...] # topic-engine pages from src into the repository, then the CSP check
 python3 tools/lesfabriek/make.py pdf <slug> ...   # docent.pdf (+ checklist dag 1 and pilot pack for listed lessons), then the stamp
 ```
 
-`check` does four things: (1) rebuilds every topic-engine page from `src/` in a temporary folder and compares it byte for byte with the
+`check` does six things: (1) rebuilds every topic-engine page from `src/` in a temporary folder and compares it byte for byte with the
 page in the repository; (2) runs `validate.py` on the lesson data of the new-format lessons; (3) runs `tools/csp.py` on every page with
-a CSP meta tag and checks that every `les/` page has one; (4) runs `linkcheck.py` on every relative href and src of the site. The e2e
+a CSP meta tag and checks that every `les/` page has one; (4) runs `linkcheck.py` on every relative href and src of the site;
+(5) runs `checkoverlap.py` for Route 18 and Verzekerd; (6) runs `tests/pilot`, the tests of `tools/pilot_versies.py`. The e2e
 spec `tests/e2e/specs/lesfabriek.spec.mjs` runs it too.
 
 ## What is here
