@@ -104,7 +104,8 @@ test('one contact address everywhere (olivierrunge@gmail.com), no unfilled {CONT
   // phishing room) and the Rotterdam Jongerenloket on the municipal pages. The old project address is checked in its own test below.
   // Added 6 Dec 2026: the local help in the demo gemeente-editie of the 18-check (18-check.html?g=voorne-aan-zee): the gemeente and Stichting PUSH.
   // Added 19 Dec 2026: the fake sender of the fake DUO mail in the Route 18 eindbaas (a hyphen before @gmail.com: no Gmail address can have one).
-  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^duo-studiefinanciering@gmail\.com$|^escape18nl@outlook\.com$/;
+  // Added 26 Dec 2026: a second fake DUO sender (Opnieuw, Yara; also with a hyphen) and the maker of a font, in its copyright notice in assets/fonts/LICENSES.txt.
+  const allowExample = /@(school\.nl|example\.(org|com|nl)|voorbeeld\.nl|[a-z0-9-]+\.example|jongerenloket\.rotterdam\.nl|voorneaanzee\.nl|stichting-push\.nl)$|^valse-email@belastingdienst\.nl$|^duo-(studiefinanciering|berichten)@gmail\.com$|^info@latinotype\.com$|^escape18nl@outlook\.com$/;
   const scan = (name, s) => {
     for (const m of s.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g)) { const a = m[0].toLowerCase().replace(/^u003c/, ''); if (!ok.has(a) && !allowExample.test(a) && !/\.(png|jpg|svg|webp)$/.test(a)) other.set(a, (other.get(a) || []).concat(name)); }
     if (/\{CONTACT\}/.test(s)) placeholders.push(name);

@@ -1,14 +1,14 @@
 Escape 18: lettertypen en hun licentie / fonts and their licence
 
 Nederlands
-Deze map bevat de lettertypen die Escape 18 gebruikt. Alle drie vallen onder de
+Deze map bevat de lettertypen die Escape 18 gebruikt. Ze vallen allemaal onder de
 SIL Open Font License, Versie 1.1 (hieronder volledig opgenomen). De bestanden in
 deze map en de lettertypen die in de lespagina's zijn ingebouwd (als base64) zijn
 gesubset: alleen de tekens die de site nodig heeft. Dat is een aangepaste versie
 van de oorspronkelijke lettertypen, onder dezelfde licentie.
 
 English
-This folder contains the fonts used by Escape 18. All three are licensed under the
+This folder contains the fonts used by Escape 18. All are licensed under the
 SIL Open Font License, Version 1.1 (reproduced in full below). The files in this
 folder and the fonts embedded in the lesson pages (as base64) are subsets: only
 the characters the site needs. These are modified versions of the original fonts,
@@ -38,7 +38,23 @@ gesubsette bestanden zijn aangepaste versies en geen officiële uitgave van IBM.
 Reserved Font Name: IBM Plex has the Reserved Font Name "Plex". The subset files
 are modified versions and not an official release by IBM.
 
-Geen van de drie lettertypen wordt los verkocht. / None of the three fonts is
+=====================================================================
+4. Alleen ingebouwd in / only embedded in: route-18-yara/index.html
+=====================================================================
+Erica One, hier bewerkt en hernoemd tot "Kop" / modified and renamed "Kop" here
+Copyright (c) 2011 by LatinoType Limitada (info@latinotype.com), with Reserved
+Font Names "Erica" "Erica One"
+Bron / source: https://fonts.google.com/specimen/Erica+One
+
+Work Sans
+Copyright 2019 The Work Sans Project Authors
+Bron / source: https://github.com/weiweihuanghuang/Work-Sans
+
+Nothing You Could Do
+Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com)
+Bron / source: https://fonts.google.com/specimen/Nothing+You+Could+Do
+
+Geen van deze lettertypen wordt los verkocht. / None of these fonts is
 sold on its own.
 
 -----------------------------------------------------------
