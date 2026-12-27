@@ -309,7 +309,7 @@ TXT = dict(
     dubbel='Jullie waren zeker. Dat kost twee maandagen.', wissel='Wissel: wie las, tikt nu.',
     kal=dict(eerst='Wanneer meldt Yara zich aan?', eerstSub='Eerst kijken, dan ruim op tijd. Dat is goud.', spring='Spoel door naar {m}', weer='En nu? Wanneer meldt ze zich aan?', wacht='Wacht nog', nu='Nu aanmelden', hulp='Ze droomde: "{r}"'),
     deur=dict(q='Waar meldt ze zich aan?', sub='Studielink is een aanmeldsite.', link='Studielink', school='De school zelf', terug='Toch nog wachten'),
-    kaart=dict(q='Lina wil dit ook. Tot en met welke dag kan zij?', hoe='Hoe zeker zijn jullie?', sub='Zeker en mis: twee maandagen.', zeker='Zeker', gok='Gok', kop='Aanmelding', niet='Niet aangemeld'),
+    kaart=dict(q='Lina wil dit ook. Wat is haar laatste dag?', hoe='Hoe zeker zijn jullie?', sub='Zeker en mis: twee maandagen.', zeker='Zeker', gok='Gok', kop='Aanmelding', niet='Niet aangemeld'),
     dejavu=dict(wie='Yara rilt', zin='Brr. Dit voelt bekend. Deed ik dit al eens fout?', anders='Wacht, anders', toch='Toch doen'),
     zomer=['Geregeld! Mail lees ik later.', 'Nog meer mail. Nog steeds later.', 'Al die mail. Vast reclame.', 'Ik heb een vakantie zonder eind. Letterlijk.'],
     breuk=dict(winkel=['Iedereen zit op school. Ik vul vakken.', 'Gangpad 4. De blikken kennen mijn naam.', 'Weer medewerker van de maand. Weer september.', 'Ik leer nu nieuwe vakkenvullers alles over blikken.'],

@@ -8,7 +8,7 @@ Zie afwijking 27 in `docs/pilot-afwijkingen.md`. Niet in een klas vóór een ges
 |---|---|
 | `route-18-yara/` | De les voor een tweetal. `?klas=CODE` vult de klascode in, `?log=0` verstuurt nooit iets |
 | `route-18-yara/#docent` | Docentscherm: klascode, delen ja of nee, plan, antwoorden, feedback |
-| `route-18-yara/?klas=CODE#bord` | Het klasbord: loopt op eigen klok, verstuurt niets, ongeveer 14 toetsen |
+| `route-18-yara/?klas=CODE#bord` | Het klasbord: loopt op eigen klok, verstuurt niets, ongeveer 14 toetsen, met een val van een tweetal 18 |
 | `route-18-yara/?stap=1` | Alleen de eigen dag, voor op een telefoon. Bewaart en verstuurt niets |
 | `route-18-yara/docent-a4.pdf` | Alles voor de docent op één blad |
 | `route-18-yara/stemscript.pdf` | De zinnen van Yara, met bestandsnamen en lengte, om in te spreken |
@@ -32,6 +32,7 @@ python3 tools/yara/maak.py && python3 tools/lesfabriek/build_all.py route-18-yar
 node tools/yara/test/a4-pdf.mjs                    # docent-a4.pdf (moet 1 pagina zijn) en stemscript.pdf
 python3 tools/yara/controle.py                     # checks, feiten, weekdagen, bedragen, bronnen, twee sets, geen casus uit de check
 node tools/yara/test/sim.mjs 3000                  # tweetallen met een kennismodel: oktobers, punten, titels
+node tools/yara/test/truc.mjs                      # loont het om altijd meteen aan te melden zonder de dag te weten? (nee)
 node tools/yara/test/run-les.mjs /tmp/les 2        # de hele les met bord en drie tweetallen op een nepklok, met events.csv
 node tools/yara/test/run-schermen.mjs /tmp/scherm midden 360 740   # elk soort scherm, woorden en wat buiten beeld valt
 cd tests/e2e && npx playwright test --project=chromium specs/route-18-yara.spec.mjs
@@ -45,7 +46,9 @@ cd tests/e2e && npx playwright test --project=chromium specs/route-18-yara.spec.
 
 ## Wat vast ligt
 
-- Op tijd met uitleg is goud. De allerlaatste dag mag, maar is nooit de beste keuze.
+- Eerst kijken, dan ruim op tijd, met de goede laatste dag: goud. Meteen op 5 oktober is veilig en iets minder waard. De allerlaatste dag is het minst waard.
+- De laatste dag telt: een foute dag voor Lina of Ravi scheurt het jaar, en `first` is dan nooit waar.
+- De code van een val (`regels.js`, `valCode` en `valVan`): wie zegt het (1 tot 4), waarover (1 tot 3), deur en dag (1 tot 6). Hoogstens één fout.
 - 1 februari zelf is nergens een dag om te stoppen. De bron zegt "vóór 1 februari": per 1 januari of eerder is op tijd, per 1 maart is te laat.
 - Zeker of gok, het klasjaar, de titel en de eigen dag gaan nooit het apparaat af.
 - Tijden en scores komen uit een tijdmodel. Er is nog geen leerling bij geweest.
