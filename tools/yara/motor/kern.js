@@ -54,7 +54,7 @@
   const Beeld = window.Beeld;
   Y.Toneel = function (el) { // el: .toneel met .beeld en .over
     const beeld = el.querySelector('.beeld'), over = el.querySelector('.over'); let zaad = 7;
-    const ruim = () => { el.querySelectorAll('.helft,.klapwoord,.flits,.snip').forEach(x => x.remove()); el.classList.remove('leeg'); };
+    const ruim = () => { el.querySelectorAll('.helft,.klapwoord,.flits,.snip,.valvak').forEach(x => x.remove()); el.classList.remove('leeg'); };
     return {
       el, beeld, over,
       teken(t, kl) { ruim(); el.className = 'toneel ' + (kl || ''); beeld.innerHTML = Beeld.svg(t); },

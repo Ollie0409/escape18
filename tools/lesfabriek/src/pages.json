@@ -248,8 +248,8 @@
  },
  "route-18-yara": {
   "engine": "route-18-yara.html.tpl",
-  "build": "route-18-vyara-1.1-20261226-9757789",
+  "build": "route-18-vyara-1.1-20261226-b008c30",
   "data_sha1": "ab8b6914cb23e3e6e0034715e6928591beb00483",
-  "engine_sha1": "ddc1da6c2937833ecea3cdaeba893b72beeb259b"
+  "engine_sha1": "129b68edbc6764acb32eafe46fc08ce0e77bb300"
  }
 }

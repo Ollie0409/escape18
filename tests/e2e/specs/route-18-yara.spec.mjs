@@ -29,7 +29,7 @@ test('the page is unlisted: noindex, own address, in no list, menu or sitemap; t
   for (const f of ['sitemap.xml', 'lessons.json', 'index.html', 'docenten.html', 'alle-lessen.html', 'robots.txt']) if (fs.existsSync(`${REPO}/${f}`)) expect(fs.readFileSync(`${REPO}/${f}`, 'utf8'), f).not.toContain(S);
   for (const s of ['route-18', 'route-18-cycli']) expect(JSON.stringify(L.check), s).toBe(JSON.stringify(lesson(s).check));
   await open(page); const live = await page.evaluate(() => JSON.stringify(window.E18_LESSON.check)); expect(live).toBe(JSON.stringify(L.check));
-  expect(await page.evaluate(() => window.E18_LESSON.slug + '|' + window.E18_BUILD.version)).toMatch(/^route-18\|route-18-vyara-1\.0-/);
+  expect(await page.evaluate(() => window.E18_LESSON.slug + '|' + window.E18_BUILD.version)).toMatch(/^route-18\|route-18-vyara-1\.1-/);
 });
 
 test('controle.py: checks, facts, weekdays, amounts, sources, two sets, no case of the check, generated files up to date', () => {
@@ -45,10 +45,31 @@ test('the rules on 400 simulated pairs per kind: every pair ends, a thinker beat
 
 test('the loop: a failed dream comes back at once, on the third try the rule stands beside it, and then the year is whole but never gold', async () => {
   await import('../../../tools/yara/motor/regels.js'); const R = globalThis.YRegels.Regels(D), s = R.nieuw('A'); let t = 0; const d = (a, v) => { t += 5000; expect(R.doe(s, a, v, t), s.fase + ':' + a).toBeTruthy(); };
-  const jaar = goed => { d('uit'); expect(s.leven.w).toBe('S'); d('ok'); for (let i = 0; i < 2; i++) d('wacht'); d('nu'); d('kies', goed ? 'school' : 'link'); d('kies', { ld: 'apr', zeker: true }); if (s.fase === 'dejavu') d('toch'); d('ok'); };
+  const jaar = goed => { d('uit'); expect(s.leven.w).toBe('S'); if (s.fase === 'droom') d('ok'); d('spring'); expect(s.leven.p).toBe(2); d('nu'); d('kies', goed ? 'school' : 'link'); d('kies', { ld: 'apr', zeker: true }); if (s.fase === 'dejavu') d('toch'); d('ok'); };
   for (let n = 1; n < 3; n++) { jaar(false); expect(s.leven.hulp).toBe(false); d('ok'); d('kies', s.leven.kz.findIndex(k => k.t === 'deur')); d('ok'); expect(s.extra).toBe(2 * n); } // sure and wrong: two Mondays
   jaar(true); expect(s.leven.hulp).toBe(true); d('ok'); expect(s.leven.uitslag).toBe('hulp'); d('ok'); expect(s.jaren.S).toBe(1); expect(s.lus).toBe(6);
   const e = s.post.find(x => x.data.q === 'y1-mbo'); expect(e.data).toMatchObject({ first: false, tries: 3, hint: true, right: true });
+});
+
+test('the last day counts: the trick of always applying on 5 October with a wrong day never gives a whole year, a point or first: true; early is worth more than the very last day', async () => {
+  expect(execFileSync('node', ['tools/yara/test/truc.mjs'], { cwd: REPO, encoding: 'utf8' })).toContain('truc: OK');
+  await import('../../../tools/yara/motor/regels.js'); const R = globalThis.YRegels.Regels(D); const jaar = (p, ld) => { const s = R.nieuw('A'); let t = 0; const d = (a, v) => { t += 5000; expect(R.doe(s, a, v, t), s.fase + ':' + a).toBeTruthy(); }; d('uit'); d('ok'); for (let i = 0; i < p; i++) d('wacht'); d('nu'); d('kies', 'school'); d('kies', { ld, zeker: true }); d('ok'); return { s, d }; };
+  const uit = p => { const { s, d } = jaar(p, 'apr'); d('ok'); const u = s.leven.uitslag; d('ok'); return [u, R.punten(s)]; }; const vroeg = uit(0), goud = uit(2), laatst = uit(R.maxP(R.nieuw('A'), 'mbo'));
+  expect([vroeg[0], goud[0], laatst[0]]).toEqual(['vroeg', 'goud', 'nipt']); expect(goud[1]).toBeGreaterThan(vroeg[1]); expect(vroeg[1]).toBeGreaterThan(laatst[1]);
+  for (const [ld, soort] of [['mei', 'laat'], ['jan', 'vroeg']]) { const { s } = jaar(2, ld); expect(s.fase).toBe('breuk'); expect(R.breuk(s)).toBe('vriendin'); expect(s.leven.fouten).toEqual([{ t: 'tip', soort, i: 3 }]); expect(D.briefjes['mbo-tip-' + soort][1]).toContain('1 april'); expect(s.post.length).toBe(0); }
+});
+
+test('a trap for the class: the pair must know its own mistake, the code of three digits is the first moment on the board', async ({ page, context }) => {
+  await open(page, '?klas=' + CODE_A); await naarLus(page, CODE_A); await page.evaluate(() => { const g = window.YaraLes.S.g; g.deel = 4; g.fase = 'val'; g.leven = null; window.YaraLes.naar('lus'); });
+  const zet = async (r, deur, ld) => { for (const [k, v] of [['wie', '4'], ['r', r], ['deur', deur], ['ld', ld]]) await page.locator(`[data-val="${k}"][data-v="${v}"]`).click(); };
+  await zet('mbo', 'link', 'mei'); await expect(page.locator('#sub')).toContainText('Twee fouten'); await expect(page.locator('#knoppen button')).toHaveCount(0);
+  await zet('mbo', 'link', 'apr'); await expect(page.locator('#zin')).toContainText('De kat zegt'); await page.locator('#knoppen button').nth(1).click(); await loop(page, .5); await expect(page.locator('.flits')).toContainText('Bij de school zelf'.toLowerCase().slice(4)); await page.locator('#knoppen button').nth(0).click(); await loop(page, .5);
+  const code = (await page.locator('#valcode').textContent()).trim(); expect(code).toBe('412'); await page.evaluate(() => window.YaraLes.naar('klas', { kj: { stap: 'kies' } })); await expect(page.locator('#wie')).toContainText(code);
+  const bord = await context.newPage(); await open(bord, '?klas=' + CODE_A + '#bord'); const st = () => bord.evaluate(() => { const s = window.YaraBord.S; return [s.stap, s.fase, s.i, s.okt].join(); }); await bord.keyboard.press(' ');
+  while (!(await bord.evaluate(() => window.YaraBord.les() > 900))) await loop(bord, 60); await bord.keyboard.press(' '); expect(await st()).toMatch(/^lus/); // a stray space does not start the class year
+  while (!(await bord.evaluate(() => window.YaraBord.les() > 1030))) await loop(bord, 20); await expect(bord.locator('#bverder')).toHaveText('Klasjaar nu'); await bord.keyboard.press(' '); expect(await st()).toMatch(/^klas/); // most pairs are ready: one key
+  for (const c of '777') await bord.keyboard.press(c); await expect(bord.locator('.flits')).toContainText('kennen we niet'); for (const c of code) await bord.keyboard.press(c); await expect(bord.locator('#valvak')).toContainText('staat klaar'); await bord.keyboard.press(' '); expect(await st()).toBe('moment,vraag,-1,1');
+  await expect(bord.locator('#zin')).toContainText('De kat zegt'); await loop(bord, 26); await bord.keyboard.press('2'); expect(await st()).toBe('moment,uit,-1,2'); await expect(bord.locator('.klapwoord')).toContainText('Gevangen'); await loop(bord, 12); expect(await st()).toMatch(/^moment,vraag,0/); await bord.close();
 });
 
 test('a whole pair, from the alarm to the last screen: every event passes Code.gs, no field too many, no event twice', async ({ page, context, mock }) => {
@@ -68,7 +89,7 @@ test('a whole pair, from the alarm to the last screen: every event passes Code.g
   expect([n('start'), n('check'), n('lock'), n('end'), n('pupil_feedback')]).toEqual([1, 2, 2, 1, 1]); expect(n('room')).toBeGreaterThanOrEqual(3); expect(n('answer')).toBeGreaterThanOrEqual(12);
   expect(new Set(ev.map(e => e.type))).toEqual(new Set(['start', 'check', 'answer', 'room', 'lock', 'end', 'pupil_feedback']));
   const kamers = Object.fromEntries(L.rooms.map(r => [r.id, r.questions.map(q => q.id)])); for (const e of ev.filter(x => x.type === 'answer')) { expect(kamers[e.data.room], JSON.stringify(e.data)).toContain(e.data.q); expect(Object.keys(e.data).sort()).toEqual(expect.arrayContaining(['q', 'right', 'room'])); expect(JSON.stringify(e.data)).not.toMatch(/zeker|gok/); }
-  expect(ev.every(e => e.version.startsWith('route-18-vyara-1.0-'))).toBe(true);
+  expect(ev.every(e => e.version.startsWith('route-18-vyara-1.1-'))).toBe(true);
   await doc.close();
 });
 
@@ -165,7 +186,7 @@ test.describe('axe', () => {
     expect.soft(r, naam).toEqual([]); };
   for (const [w, h] of [[1366, 768], [360, 740]]) test(`every kind of pupil screen at ${w}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h }); await open(page, '?klas=' + (w > 700 ? CODE_A : CODE_B)); const gehad = new Set(); const bij = async (s, x, naam) => { if (gehad.has(naam)) return; gehad.add(naam); await loop(page, .5); await axe(page, naam); expect.soft(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), naam + ': no sideways scroll').toBe(true); };
-    await speel(page, 'midden', w > 700 ? 5 : 7, x => x.scherm === 'lus' && x.g.fase === 'levens', { bij }); expect(gehad.size).toBeGreaterThan(24); await bij(null, null, 'levens');
+    await speel(page, 'midden', w > 700 ? 5 : 7, x => x.scherm === 'lus' && x.g.fase === 'levens', { bij }); expect(gehad.size).toBeGreaterThan(24); await bij(null, null, 'levens'); await page.evaluate(() => { const g = window.YaraLes.S.g; g.uit = 1; g.reeks = { reeks: 10, record: 10 }; g.fase = 'uit'; window.YaraLes.naar('lus'); }); await bij(null, null, 'uit');
     await page.evaluate(() => window.YaraLes.naar('klas', { kj: { stap: 'kies' } })); await axe(page, 'vote'); await page.locator('.stem [data-v="0"]').click(); await page.locator('#gok').click(); await axe(page, 'sign'); await page.evaluate(() => window.YaraLes.naar('klas', { kj: { stap: 'lees', m: null } })); await axe(page, 'no board');
     await page.evaluate(() => window.YaraLes.naar('klas', { kj: { stap: 'kies' } })); await page.locator('#naarwekker').click(); await axe(page, 'alarm'); await wekkerUit(page); await axe(page, 'end check'); await speel(page, 'sterk', 2, x => x.scherm === 'mening'); await axe(page, 'opinion'); await page.evaluate(() => window.YaraLes.naar('klaar')); await axe(page, 'last screen'); await page.evaluate(() => window.YaraLes.naar('eigen')); await axe(page, 'own day');
   });

@@ -51,8 +51,8 @@
     slot() { const z = C.slot; toneel.teken(S0.dinsdag({ jaren: jarenAlles() })); zeg(z.zin, z.kop, z.zin2 + (S.echt ? ' ' + (S.echt === 1 ? C.hand.een : vul(C.hand.uit, { n: S.echt })) : '')); Y.stem('slot', 1); el.knoppen.innerHTML = ''; knop('Nieuwe klas', () => { Y.lokaal.zet('bord', null); Y.lokaal.zet('nieuw', 1); location.hash = '#docent'; }, 'bnieuw'); toets('Klaar. Nieuwe klas: maak een nieuwe klascode, dan begint alles leeg.'); },
   };
   function lusKnop() { const mag = magKlas(); knop(mag ? C.lus.nu : '', verder); toets(mag ? 'Zijn de meeste knoppen Klasjaar geel? Spatie: nu beginnen. Anders roept het bord u om ' + Y.mmss(klasOp()) + '.' : 'Loop rond. Vraag alleen: waar scheurde het? Het bord roept u om ' + Y.mmss(klasOp()) + '.'); }
-  function valVak() { toneel.laag(`<p class="valvak${S.val ? ' klaar' : ''}" id="valvak">${esc(S.val ? C.klas.valOk : C.klas.val)} <b>${[0, 1, 2].map(i => esc((S.val || S.valN)[i] || '_')).join(' ')}</b></p>`); }
-  function valToets(k) { if (S.val) S.val = ''; S.valN = (S.valN + k).slice(-3); if (S.valN.length === 3) { if (Y.R.valVan(S.valN)) { S.val = S.valN; snd('raak'); } else { snd('mis'); toneel.flits(C.klas.valMis, 1); } S.valN = ''; } valVak(); bewaar(); }
+  function valVak() { const oud = Y.$('#valvak'); if (oud) oud.remove(); toneel.el.insertAdjacentHTML('beforeend', `<p class="valvak${S.val ? ' klaar' : ''}" id="valvak" role="status">${esc(S.val ? C.klas.valOk : C.klas.val)} <b>${[0, 1, 2].map(i => esc((S.val || S.valN)[i] || '_')).join(' ')}</b></p>`); }
+  function valToets(k) { if (S.val) S.val = ''; S.valN = (S.valN + k).slice(-3); if (S.valN.length === 3) { toneel.el.querySelectorAll('.flits').forEach(x => x.remove()); if (Y.R.valVan(S.valN)) { S.val = S.valN; snd('raak'); } else { snd('mis'); toneel.flits(C.klas.valMis, 1); } S.valN = ''; } valVak(); bewaar(); }
   const jarenAlles = () => Object.fromEntries(D.dromen[set()].map(k => [k, 3]));
   let tipI = -1;
   function lusBeeld() { const z = C.lus, i = Math.floor(les() / 45); tipI = i; const n = 4 + Math.floor((les() - 360) / 120); toneel.teken(S0.kamer({ lus: Math.max(4, Math.min(10, n)), jaren: {}, wakker: i % 2 }));
@@ -101,7 +101,7 @@
     if (f === 'code') { if (les() > 360) return ga('lus'); if (les() >= 90 && laatst !== 90) { laatst = 90; zeg('Startcheck', C.code.kop, C.code.zin); } }
     else if (f === 'lus') { if (les() >= klasOp()) return ga('klas'); if (Math.floor(les() / 45) !== tipI) lusBeeld(); if (magKlas() && !el.knoppen.firstChild) lusKnop(); const r = Math.max(0, klasOp() - les()); if (Math.ceil(r) !== laatst) { laatst = Math.ceil(r); el.aftel.innerHTML = `<small>${esc(C.lus.tot)}</small>${Y.mmss(r)}`; } }
     else if (f === 'moment' && S.fase === 'vraag') { if (rest(DUUR.fluister + 3) && laatst <= 3 && laatst > 0) snd('tel'); if (s >= DUUR.fluister + 3) return ga('moment', { fase: 'tel' }); }
-    else if (f === 'moment' && S.fase === 'uit') { const d = (S.keuze === q().ok ? DUUR.uitGoed : DUUR.uitMis) + (m().na && (S.keuze === q().ok || S.tapeNu) ? 4 : 0); el.aftel.textContent = ''; if (s >= d) return naUit(); }
+    else if (f === 'moment' && S.fase === 'uit') { const d = S.keuze === q().ok ? DUUR.uitGoed : DUUR.uitMis; el.aftel.textContent = ''; if (s >= d) return naUit(); }
     else if (f === 'wekker' && S.fase === 'tel') { const r = 3 - Math.floor(s); if (r !== laatst) { laatst = r; if (r >= 0) toneel.ruim(); if (r > 0) { toneel.klapwoord(String(r)); snd('tel'); } else if (r === 0) { toneel.klapwoord(C.wekker.nu); snd('knal'); } } if (s >= 4.6) return ga('dinsdag'); }
     else if (f === 'dinsdag') { if (s >= DUUR.dinsdag) return ga('eind'); }
     else if (f === 'eind') { const d = Math.max(150, Math.min(DUUR.eind, S.les * 60 - (S.op - S.t0) / 1000 - 400)); rest(d); if (s >= d) { rekenPlan(); return ga('eigen', { fase: 'l1' }); } }
