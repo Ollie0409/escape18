@@ -388,7 +388,7 @@ test('terugblik: one hand count "Heb je je stap gedaan?" on the teacher side, pe
   const s = fs.readFileSync(path.join(REPO, 'tools', 'terugblik-route-18-v13.html'), 'utf8');
   expect(s).toContain('Heb je je stap gedaan?'); expect(s).toContain('Stap gedaan (handen van leerlingen)');
   let main = null; try { main = execFileSync('git', ['-C', REPO, 'show', 'main:tools/terugblik-route-18.html'], { encoding: 'utf8' }); } catch { /* shallow */ }
-  if (main) { const page1 = x => x.slice(0, x.indexOf('<div class="pb"></div>')); expect(page1(s)).toBe(page1(main)); }
+  if (main) { const page1 = x => x.slice(0, x.indexOf('<div class="pb"></div>')).replace(/<!--[\s\S]*?-->/, '').replace(/<title>.*?<\/title>/, ''); /* the comment and the page title differ on purpose */ expect(page1(s)).toBe(page1(main)); }
 });
 
 test('slow Chromebook (CPU 4x slower): a tap to the new screen under 100 ms for a swipe card, Zeker and a tab; the v1.3 code stays small', async ({ context }) => {

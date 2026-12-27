@@ -33,7 +33,7 @@ test('teacher screen, board and files of v1.3 name the new address only; the fil
   for (const f of ['docent', 'spelleiderskaart', 'strookje', 'terugblik', 'printpakket', 'checklist-dag-1']) expect(fs.existsSync(path.join(REPO, S, f + '.pdf')), f).toBe(true);
   for (const f of ['docent', 'spelleiderskaart', 'checklist-dag-1']) { const x = pdf(`${S}/${f}.pdf`).replace(/\s/g, ''); expect(x, f).toContain(`escape18/${S}/`); expect(old(x), f).toBe(0); }
   expect(pdf('pilotpakket/route-18-spelleiderskaart.pdf')).toContain('lesversie 1.2'); expect(pdf(`${S}/spelleiderskaart.pdf`)).toContain('lesversie 1.3');
-  const five = f => read(f).split('<div class="pb"></div>')[0].replace(/^[\s\S]*?-->/, ''); expect(five('tools/terugblik-route-18-v13.html')).toBe(five('tools/terugblik-route-18.html')); // the same five questions
+  const five = f => read(f).split('<div class="pb"></div>')[0].replace(/^[\s\S]*?-->/, '').replace(/<title>.*?<\/title>/, ''); expect(five('tools/terugblik-route-18-v13.html')).toBe(five('tools/terugblik-route-18.html')); // the same five questions
 });
 
 test('on one computer v1.2 and v1.3 keep their own class, run and record; the events of both name the same lesson and their own version', async ({ page, context, mock }) => {

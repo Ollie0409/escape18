@@ -383,7 +383,7 @@ test.describe('storage blocked', () => {
   test.use({ storageMode: 'blocked' });
   test('without storage the boss plays and ends; no record is kept, no error', async ({ page, context }) => {
     const { p, L } = await toBoss(page, context);
-    await expect(p.locator('.bx-intro')).toContainText('Nog geen record');
+    await expect(p.locator('.bx-intro')).not.toContainText('Record op dit toestel'); // v1.3 shows a record only when there is one (60 words before the first tap)
     await playBoss(p, L, { stay: true });
     expect(await kind(p)).toBe('end');
     await expect(p.locator('#bossrec')).toContainText('Nieuw record'); // in memory for this play

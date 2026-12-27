@@ -192,7 +192,7 @@ test('Tijdlijn: the first card is up, a tap on a pin puts it there and the next 
   await p.clock.pauseAt(await pnow(p) + 1000); const c0 = await clockS(p), s0 = await pts(p);
   await p.locator('#bossok').click(); // one card wrong: wrong, -5 s, the fix stays
   expect(await clockS(p)).toBe(c0 - 5); expect(await pts(p)).toBe(s0);
-  await expect(p.locator('#bossprev')).toContainText(it.fix);
+  await expect(p.locator('#bossprev')).toContainText(it.why?.[`${b}:${wrongPin}`] || it.fix); // one card wrong: the reason for that card
 });
 
 // ---------- Schuif ----------
