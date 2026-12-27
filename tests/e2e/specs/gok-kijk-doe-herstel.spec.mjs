@@ -1,14 +1,15 @@
 // Pilotafwijking 18 (24 Dec 2026), Route 18 "Gok, kijk, doe" (route-18-cycli/): the next class never plays under the old class code, the class code is on the
 // start check and the end check, and the help for a wrong class code is right for this lesson. What is measured does not change: the same play gives the
 // same events in the old and the new page, and a class that runs on the old page goes on in the new one. The page of route-18/ has its own spec.
+// Version 1.0 stands on route-18-cycli-v10/ since version 1.3b took route-18-cycli/; 1.3b itself: gok-kijk-doe-v13b-januari.spec.mjs.
 import { test, expect, SITE, teacherStart, lessonData, playLesson, waitQueueEmpty } from '../lib/fixtures.mjs';
 import { newBackend } from '../lib/backend-mock.mjs';
-import { playMission, finishMission, startCode, state, PERSONAS } from '../../../tools/structuur-proef/test/speler.mjs';
+import { playMission, finishMission, startCode, state, PERSONAS } from '../lib/speler-cycli-v10.mjs';
 import { execFileSync } from 'node:child_process';
 import { REPO } from '../lib/servers.mjs';
 
-const SLUG = 'route-18-cycli', OLD = 'c29cbcf4', TS = 'e18-tstate-route-18'; // OLD: main before this change
-const oldPage = () => { try { return execFileSync('git', ['-C', REPO, 'show', `${OLD}:${SLUG}/index.html`], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
+const SLUG = 'route-18-cycli-v10', OLDSLUG = 'route-18-cycli', OLD = 'c29cbcf4', TS = 'e18-tstate-route-18'; // OLD: main before this change
+const oldPage = () => { try { return execFileSync('git', ['-C', REPO, 'show', `${OLD}:${OLDSLUG}/index.html`], { encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
 const reopen = async (page, hash = '#docent') => { await page.goto('about:blank'); await page.goto(SITE() + SLUG + '/' + hash); };
 const ago = (page, min) => page.evaluate(([k, m]) => { const x = JSON.parse(localStorage.getItem(k)); x.at -= m * 60000; localStorage.setItem(k, JSON.stringify(x)); }, [TS, min]);
 const inFirstScreen = async loc => { const b = await loc.boundingBox(), vh = loc.page().viewportSize().height; expect(b.y).toBeGreaterThanOrEqual(0); expect(b.y + b.height).toBeLessThanOrEqual(vh); };

@@ -1,0 +1,19 @@
+// The time plan as the class board really plays it (route-18-cycli/bord.html on a fake clock): a teacher who follows the plan, but `late` seconds behind it from the start
+// check on. Returns the start of every phase (seconds from the start), how much shorter mission 4 was, the statements and the length of Doe het nu.
+// Used by run-les.mjs (--laat=240) and run-r2.mjs. Sends nothing.
+export async function bordPlan(ctx, BASE, late = 0, klas = 'KQ7MP') {
+  const page = await ctx.newPage(); await page.clock.install({ time: new Date('2027-01-12T14:00:00+01:00') }); await page.clock.pauseAt(new Date('2027-01-12T14:00:00+01:00'));
+  await page.goto(BASE + 'route-18-cycli/bord.html?klas=' + klas); await page.evaluate(() => document.fonts.ready); const D = await page.evaluate(() => window.E18_BORD), at = Object.fromEntries(D.plan.map(p => [p[0], p[1]])), len = k => { const i = D.plan.findIndex(p => p[0] === k); return D.plan[i + 1][1] - D.plan[i][1]; };
+  const st = () => page.evaluate(() => window.E18_BORD_STATE()), run = s => page.clock.runFor(Math.max(0, Math.round(s * 1000))), T = {}, codes = [], hints = {}; let t = 0;
+  const to = async x => { if (x > t) { await run(x - t); t = x; } }, note = async () => { const s = await st(); if (!(s.phase in T)) { T[s.phase] = t; hints[s.phase] = await page.locator('#hint').textContent(); } return s; };
+  const space = async want => { for (let i = 0; i < 40; i++) { const s = await st(); if (s.phase === want) break; await page.keyboard.press('Space'); await run(0.35); t += 0.35; } return note(); };
+  await page.click('#bstart'); await note(); await to(at.login); await note(); await to(at.startcheck + late); await space('startcheck'); await to(T.startcheck + len('startcheck'));
+  for (let z = 1; z <= 4; z++) { if (z > 1) { const s = await note(); await to(T['reveal' + z] + (s.late >= (D.laat || {}).telVanaf ? 5 : 13) + (z === 3 ? 20 : 0)); } await space('brief' + z); for (let i = 0; i < 60 && !(await page.evaluate(() => { const f = document.getElementById('podium'); return !!(f && f.contentWindow && f.contentWindow.E18_PODIUM); })); i++) { await page.waitForTimeout(100); } await run(0.2); t += 0.2; await to(T['brief' + z] + len('brief' + z) - (await page.evaluate(z => { const f = document.getElementById('podium'); return f.contentWindow.E18_PODIUM.steps(z).length; }, z)) * 0.35); const s = await space('mis' + z);
+    codes.push(s.code); await to(T['mis' + z] + D.brief[z - 1].sec - (z === 4 ? s.misOff || 0 : 0) + 0.3); }
+  // from the cabinet on the board goes by itself; the teacher starts the class round after 12 seconds, takes 6 seconds for the hands and leads the statements
+  const m = await note(), wacht = async (weg, max) => { for (let i = 0; i < max && (await st()).phase === weg; i++) await to(t + 1); return note(); }; await wacht('kast', 400); await wacht('eindcheck', 130); await wacht('eindbaas', 400); await to(t + 12); await page.keyboard.press('Space');
+  for (let i = 0; i < 100 && (await st()).sub === 1; i++) await to(t + 1); if ((await st()).phase === 'klasronde' && (await st()).sub === 2) { await to(t + 6); await page.keyboard.press('Space'); } await wacht('klasronde', 60); const n = await wacht('eindscherm', 120), S = n.phase === 'nabespreken' ? n.deb : 0;
+  if (S) { const each = Math.max(52, (at.strook - t) / S); for (let i = 0; i < S; i++) { const b = t; await to(b + 25); await page.keyboard.press('Space'); await to(t + 4); await page.keyboard.press('Space'); await to(b + each - 1); if (i < S - 1) await page.keyboard.press('Space'); await run(.05); } await wacht('nabespreken', 60); }
+  await wacht('strook', 420); await wacht('laatzien', 120); await page.close();
+  return { T, at, sec: D.brief.map(b => b.sec), off: m.misOff || 0, deb: S, doe: Math.round(T.laatzien - T.strook), zien: Math.round(T.einde - T.laatzien), codes, hints, laat: D.laat };
+}

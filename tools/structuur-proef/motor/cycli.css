@@ -1,14 +1,14 @@
 /* ===== Route 18 cycli begin (structuurproef Gok, kijk, doe; concept-afwijking 13): only under html.cy ===== */
-.cy-top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;border-radius:16px;background:var(--ink);color:var(--bg)}
+.cy-top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;border-radius:16px;background:#10262f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e}
 .cy-tl{display:grid;line-height:1.1;min-width:0}.cy-k{margin:0;font:600 12.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
-.cy-top h1{font-size:clamp(19px,2.6vw,24px);font-stretch:105%;color:var(--bg)}
+.cy-top h1{font-size:clamp(19px,2.6vw,24px);font-stretch:105%;color:#fff}
 .cy-locks{display:flex;gap:4px;margin:0;padding:0;list-style:none}.cy-lk{display:grid;place-items:center;width:32px;height:36px;border-radius:9px;background:#ffffff1a}
 .cy-lk svg{width:22px;height:22px;fill:none;stroke:#c9d3d6;stroke-width:2}.cy-lk.open{background:var(--teal)}.cy-lk.open svg,.cy-lk.half svg{stroke:#fff}.cy-lk.open svg .sh{transform:translateY(-3px)}
 .cy-lk.half{background:linear-gradient(90deg,var(--teal) 50%,#ffffff33 50%)}.cy-lk.half svg .sh{transform:translateY(-1.5px)}.cy-lk.now{box-shadow:inset 0 0 0 2px var(--sun)}
-.cy-stars{margin:0;font:700 18px/1 var(--body);color:var(--sun)}.cy-stars b{color:var(--bg)}
-.cy-clock{margin:0 0 0 auto;padding:4px 12px;border-radius:10px;background:#ffffff1f}.cy-clock b{font:700 22px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:var(--bg)}
+.cy-stars{margin:0;font:700 18px/1 var(--body);color:var(--sun)}.cy-stars b{color:#fff}
+.cy-clock{margin:0 0 0 auto;padding:4px 12px;border-radius:10px;background:#ffffff1f}.cy-clock b{font:700 22px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:#fff}
 .cy-clock.low{background:var(--sun)}.cy-clock.low b{color:var(--sun-ink)}
-.cy-top .cy-peekb{margin:0;min-height:44px;background:transparent;border-color:#ffffff80;color:var(--bg)}.cy-top .cy-peekb small{font-weight:400;opacity:.85}
+.cy-top .cy-peekb{margin:0;min-height:44px;background:transparent;border-color:#ffffff80;color:#fff}.cy-top .cy-peekb small{font-weight:400;opacity:.85}
 .cy-top .cy-clock+.cy-peekb,.cy-top .cy-stars+.cy-peekb{margin-left:0}.cy-top>.cy-peekb:only-of-type{margin-left:auto}
 .cy-mis,.cy-watch{gap:12px;max-width:920px;width:100%;margin:0 auto;padding:18px clamp(14px,3vw,28px)}
 .cy-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
@@ -32,6 +32,7 @@
 .cy-mail{margin:0;padding:10px 14px;border-radius:12px;background:var(--sunk);border:1.5px solid var(--line);font-weight:600}
 .cy-whys{margin:0;padding:8px 12px 8px 30px;border-radius:12px;background:var(--stop-soft)}.cy-whys li{margin:3px 0}
 .cy-stick{position:sticky;bottom:0;z-index:6;padding:10px 0 8px;margin-top:-4px;background:linear-gradient(to bottom,transparent,var(--panel) 30%)}
+.cy-stick.los{position:static;background:none}
 .cy-stick{pointer-events:none}.cy-stick>*{pointer-events:auto} /* the see-through top of the bar never takes a tap (MUST 4, 20 Dec 2026) */
 .cy-code{display:grid;gap:8px;margin-top:4px}.cy-codel{font-weight:800;font-size:18px}.cy-code .row{flex-wrap:wrap;align-items:center}.cy-codein{width:6.2em;min-height:56px;padding:6px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font:800 30px/1 var(--mono);letter-spacing:.18em;text-align:center}
 .cy-codein:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -54,7 +55,7 @@
 .cy-opt{min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);text-align:left;font:600 17px/1.35 var(--body);cursor:pointer}
 .cy-opt:hover{border-color:var(--teal)}.cy-opt:disabled{opacity:.55;text-decoration:line-through;cursor:default}
 .cy-sq{margin:0;font-size:18px}
-.cy-watch{text-align:left}.cy-eye{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--ink)}.cy-eye svg{width:48px;height:48px;fill:none;stroke:var(--sun);stroke-width:2}
+.cy-watch{text-align:left}.cy-eye{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#10262f}.cy-eye svg{width:48px;height:48px;fill:none;stroke:var(--sun);stroke-width:2}
 .cy-watch h2{font-size:clamp(28px,4vw,40px)}.cy-big{margin:0;font-size:19px;font-weight:600}.cy-cue{margin:0;padding:10px 14px;border-radius:12px;background:var(--warn-soft);border-left:5px solid var(--sun);font-weight:700}
 .cy-story{display:grid;gap:4px;padding:10px 14px;border-radius:12px;background:var(--sunk)}.cy-story p{margin:0}
 .cy-banner{margin:0;padding:8px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font-weight:800}
@@ -75,7 +76,7 @@
 .cy-sumh{margin:0;font:600 13px/1.3 var(--mono);letter-spacing:.08em;color:var(--muted)}.cy-sum{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .cy-sum li{display:grid;grid-template-columns:minmax(80px,120px) minmax(0,1fr);gap:4px 12px;align-items:baseline}.cy-sum li.gap{margin-top:8px;padding-top:10px;border-top:2px dashed var(--line)}
 .cy-sum b{font:800 18px/1.2 var(--display);color:var(--teal)}.cy-sum small{display:block;font-weight:600;color:var(--muted)}
-.cy-tg{display:inline-block;margin:0 4px 4px 0;padding:3px 10px;border-radius:8px;background:var(--teal);color:#fff;font-weight:800}.cy-tg.alt{background:var(--sun);color:var(--sun-ink)}
+.cy-tg{display:inline-block;margin:0 4px 4px 0;padding:3px 10px;border-radius:8px;background:var(--teal);color:var(--teal-ink);font-weight:800}.cy-tg.alt{background:var(--sun);color:var(--sun-ink)}
 .cy-tcard{border:2px solid var(--sun)}
 @media (max-width:640px){.cy-top{padding:8px 10px;gap:6px 10px}.cy-lk{width:26px;height:30px}.cy-lk svg{width:18px;height:18px}.cy-clock b{font-size:19px}.cy-top .cy-peekb small{display:none}.cy-mis,.cy-watch{padding:14px 12px}.cy-bub{max-width:94%}.cy-sum li{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.cy-lockbig svg .sh{transition:none}}
@@ -86,6 +87,8 @@
 .cy-klasf{display:grid;gap:8px;margin:6px 0 10px;padding:12px;border:2px solid var(--ink);border-radius:12px}.cy-klasf .row{flex-wrap:wrap;align-items:center;gap:8px}.cy-klasf input{width:8em;min-height:48px;text-transform:uppercase;text-align:center;font:800 22px/1 var(--mono);letter-spacing:.14em}
 .cy-skip{display:grid;gap:10px;margin-top:6px;padding:14px;border:3px solid var(--sun);border-radius:14px;background:var(--panel)}.cy-skip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.cy-skipq{margin:0;font-size:22px}.cy-skip .row{flex-wrap:wrap;gap:10px}
 .cy-waitn b{font:800 1.2em/1 var(--mono)}.cy-tk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.cy-tk input{width:7em;text-transform:uppercase;text-align:center;font:700 18px/1 var(--mono);letter-spacing:.12em}
+/* On a phone the bar with Zeker and Gok would cover the cards: there it stands under the task */
+@media (max-width:640px){.cy-stick:has(.v13-confq){position:static;background:none}}
 /* afwijking 18 (24 Dec 2026): the next class on the teacher screen, the class code on the checks */
 .cy-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 14px;padding:10px 14px;border:3px solid var(--teal);border-radius:14px}.cy-next p{margin:0;flex:1 1 260px;font-weight:700;line-height:1.35}.cy-next .btn{min-height:56px;margin:0}
 .cy-ask p{margin:0;font-size:20px}.cy-ask h2{font:800 clamp(24px,2.6vw,36px)/1.15 var(--display);margin:0}.cy-ask .btn{font-size:20px;min-height:62px}

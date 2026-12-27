@@ -1,16 +1,16 @@
 <!doctype html>
-<!-- Route 18 cycli (concept): gemaakt door tools/structuur-proef/maak_motor.py uit tools/structuur-proef/basis/route-18-v13.html.tpl + motor/cycli.css + motor/cycli.js. Niet met de hand wijzigen. -->
+<!-- Route 18 cycli (concept): gemaakt door tools/structuur-proef/maak_motor.py uit tools/structuur-proef/basis/route-18-v13.html.tpl + motor/cycli.css + motor/cycli.js + motor/v11.css + motor/v11.js + motor/v12.css + motor/v12.js. Niet met de hand wijzigen. -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-h4zNOOasa2EqMHD86pTZXpFmujDE9irAoXrGmG+yF3A=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-mqwi7RKL/ufdE0vKX1zvRyULuQw9+lgYDGYbe5HJjy0=' 'sha256-4QXJUHvyS6EE4fSgPxyDgb/MwanDLlKqrgBLauerPdc='; font-src data:; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
 <meta name="e18-stop" content="32">
-<title>@@E18_TITLE@@ · Gok, kijk, doe · Escape 18</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f2b43c%22/%3E%3Cpath d=%22M9.7 46.8V41.1H16.2V27.6H9.7V23.3Q11.4 23.2 13.4 22.6Q15.4 22 17.4 21.1Q19.3 20.2 20.9 19.2H23.5V41.1H29.7V46.8ZM43.1 47.2Q39.5 47.2 37 46.3Q34.5 45.3 33.2 43.5Q31.9 41.7 31.9 39.2Q31.9 36.8 33 35.3Q34.2 33.8 36.2 32.8Q34.3 31.3 33.5 29.9Q32.8 28.6 32.8 26.8Q32.8 24.3 34.1 22.5Q35.4 20.7 37.8 19.7Q40.1 18.8 43.1 18.8Q46 18.8 48.4 19.7Q50.7 20.7 52 22.5Q53.4 24.3 53.4 26.8Q53.4 28.6 52.6 30Q51.9 31.4 49.9 32.8Q52 33.8 53.2 35.3Q54.3 36.8 54.3 39.2Q54.3 41.7 53 43.5Q51.7 45.3 49.1 46.3Q46.6 47.2 43.1 47.2ZM43.1 42.2Q44.9 42.2 46 41.3Q47.1 40.4 47.1 38.7Q47.1 36.9 45.9 36Q44.7 35.2 43.1 35.2Q41.4 35.2 40.3 36Q39.1 36.9 39.1 38.7Q39.1 40.4 40.2 41.3Q41.3 42.2 43.1 42.2ZM43.1 30.3Q44.7 30.3 45.8 29.6Q46.9 28.8 46.9 27.1Q46.9 25.4 45.9 24.6Q44.8 23.8 43.1 23.8Q41.4 23.8 40.3 24.6Q39.3 25.4 39.3 27.1Q39.3 28.8 40.4 29.6Q41.5 30.3 43.1 30.3Z%22 fill=%22%2310262f%22/%3E%3C/svg%3E">
+<title>Gok, kijk, doe · @@E18_TITLE@@ · Escape 18</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f2b43c%22/%3E%3Cpath d=%22M9.7 46.8V41.1H16.2V27.6H9.7V23.3Q11.4 23.2 13.4 22.6Q15.4 22 17.4 21.1Q19.3 20.2 20.9 19.2H23.5V41.1H29.7V46.8ZM43.1 47.2Q39.5 47.2 37 46.3Q34.5 45.3 33.2 43.5Q31.9 41.7 31.9 39.2Q31.9 36.8 33 35.3Q34.2 33.8 36.2 32.8Q34.3 31.3 33.5 29.9Q32.8 28.6 32.8 26.8Q32.8 24.3 34.1 22.5Q35.4 20.7 37.8 19.7Q40.1 18.8 43.1 18.8Q46 18.8 48.4 19.7Q50.7 20.7 52 22.5Q53.4 24.3 53.4 26.8Q53.4 28.6 52.6 30Q51.9 31.4 49.9 32.8Q52 33.8 53.2 35.3Q54.3 36.8 54.3 39.2Q54.3 41.7 53 43.5Q51.7 45.3 49.1 46.3Q46.6 47.2 43.1 47.2ZM43.1 42.2Q44.9 42.2 46 41.3Q47.1 40.4 47.1 38.7Q47.1 36.9 45.9 36Q44.7 35.2 43.1 35.2Q41.4 35.2 40.3 36Q39.1 36.9 39.1 38.7Q39.1 40.4 40.2 41.3Q41.3 42.2 43.1 42.2ZM43.1 30.3Q44.7 30.3 45.8 29.6Q46.9 28.8 46.9 27.1Q46.9 25.4 45.9 24.6Q44.8 23.8 43.1 23.8Q41.4 23.8 40.3 24.6Q39.3 25.4 39.3 27.1Q39.3 28.8 40.4 29.6Q41.5 30.3 43.1 30.3Z%22 fill=%22%2310262f%22/%3E%3C/svg%3E">
 <style>/* Escape 18 topic escapes: design tokens and components taken from d32 src/shell.html so the new lessons look like the same family. */
 :root{
   --bg:#f3f6f5; --panel:#ffffff; --sunk:#e8efed; --ink:#10262f; --muted:#52666d; --line:#d0dcd9;
@@ -936,9 +936,9 @@ body[data-view="teacher"] .v13-snd,body[data-view="proj"] .v13-snd{display:none}
 .v13-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;width:100%}.v13-col{display:flex;flex-direction:column;gap:14px;min-width:0}
 @media (min-width:1000px){.v13-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .v13-win .v13-hero{width:100%}.v13-win .v13-hero .esc-won{font-size:clamp(26px,3.4vw,38px)}
-html.v13 .v12-rows .v12-item{grid-template-columns:minmax(0,44%) minmax(0,1fr)}
+@media (min-width:861px){html.v13 .v12-rows .v12-item legend{width:44%}html.v13 .v12-rows .v12-item .opts{margin-left:calc(44% + 10px)}}
 /* MUST 1 (grade 20 Dec 2026): the date rows of case 3 keep the narrow label column of v1.2, and a date option never shrinks below its text (it wraps to a new line instead of "15 janu") */
-html.v13 .v12-rows.v12-kal .v12-item{grid-template-columns:minmax(0,30%) minmax(0,1fr)}html.v13 .v12-kal .opt{min-width:max-content}
+@media (min-width:861px){html.v13 .v12-rows.v12-kal .v12-item legend{width:30%}html.v13 .v12-rows.v12-kal .v12-item .opts{margin-left:calc(30% + 10px)}}html.v13 .v12-kal .opt{min-width:max-content}
 .v13-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .v13-tk{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer}
 .v13-tk input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--ok)}.v13-tk span{display:flex;flex-direction:column}.v13-tk small{color:var(--muted)}.v13-tk small.ok{color:var(--ok);font-weight:700}
@@ -970,18 +970,70 @@ html.v13 .e18-ra{padding-top:4px}
 @media (prefers-reduced-motion:reduce){.v13-goalgot.pop{animation:none}}
 /* a note document keeps its light paper in dark mode: its own text dark too (it was light on light in v1.2) */
 html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v13 .v12-notitie>.v12-count{color:#10262f}
+/* second round (23 Dec 2026): zeker or gok, joker, waarom, phone call, swipe and time line in the cases, spoedzaken, sprint, class points, Doe het nu, the board */
+.v13-conf{align-items:center;gap:10px}.v13-confq{font-weight:700;margin-right:2px}.v13-conf .btn{min-width:112px}.btn.v13-gok{background:var(--panel);color:var(--ink);border-color:var(--ink)}.btn.v13-gok:disabled{opacity:.6}
+.esc-card[data-act="pick"][aria-pressed="true"],.esc-card.sel{border-color:var(--teal);background:var(--teal-soft)}
+.v13-bolt{width:22px;height:22px;fill:#f2b43c;stroke:#7a5200;stroke-width:1.2;stroke-linejoin:round;flex:none}
+.v13-volt,.v13-cel{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin:0;padding:6px 14px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-weight:800}.v13-volt .v13-bolt{fill:#2a1d00;stroke:none}.v13-cel{background:var(--teal);color:var(--teal-ink)}
+.v13-zm{margin:0;padding:8px 12px;border-radius:12px;background:var(--warn-soft);border-left:5px solid var(--warn);font-weight:600}.v13-zm.ok{background:var(--sunk);border-left-color:var(--teal)}
+.v13-znudge{margin:0;font-weight:600}.v13-jk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}.v13-jk.on{padding:8px 12px;border-radius:12px;background:var(--sunk);font-weight:600}.v13-jk .btn{display:inline-flex;align-items:center;gap:8px}
+.v13-jkc{width:20px;height:20px;flex:none}.v13-jkc rect{fill:#fffdf4;stroke:#2a1d00;stroke-width:1.6}.v13-jkc path{fill:#d0453b}
+.v13-jchip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 6px;border-radius:99px;background:var(--sunk);font-weight:600}
+.v13-wy{display:flex;flex-direction:column;gap:8px;margin-top:4px;padding:12px 14px;border-radius:14px;background:var(--panel);border:2px solid var(--teal)}.v13-wy p{margin:0}.v13-wy-h{display:flex;align-items:center;gap:8px;font-weight:800}.v13-wy-h svg{width:24px;height:24px;fill:var(--teal);flex:none}.v13-wy-s{font:700 19px/1.35 var(--body)}
+.v13-said{margin:0;padding:8px 12px;border-radius:12px;background:var(--sunk);border-left:5px solid var(--teal)}
+.v13-shortl{margin:0;padding:8px 12px;border-radius:12px;background:var(--ok-soft);border-left:5px solid var(--ok);font-weight:600}
+.v13-call{max-width:780px;border:2px solid var(--teal)}.v13-callh{display:flex;gap:16px;align-items:center}.v13-callh h2,.v13-callh p{margin:0}.v13-ph{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--teal);flex:none}.v13-ph svg{width:34px;height:34px;fill:var(--teal-ink)}
+.v13-ph.ring{animation:v13ring .9s ease-in-out 2}@keyframes v13ring{0%,60%,100%{transform:none}10%,30%{transform:rotate(-14deg) scale(1.06)}20%,40%{transform:rotate(14deg) scale(1.06)}}
+.v13-say{position:relative;margin:0;padding:12px 16px;border-radius:4px 16px 16px 16px;background:var(--teal-soft);font:700 19px/1.4 var(--body)}
+.v13-call .esc-card:disabled:not(.tried),.v13-spoed .esc-card:disabled:not(.tried){text-decoration:none;border-color:var(--line)}
+.r18-open .btn.ghost#opennext{background:transparent;color:#fff;border-color:#fffc}
+.esc-card.v13-good,.v13-call .esc-card.v13-good:disabled,.v13-spoed .esc-card.v13-good:disabled{opacity:1;text-decoration:none;border-color:var(--ok);background:var(--ok-soft);border-bottom-width:4px}
+.v13-veeg{display:grid;gap:10px}.v13-veegn{display:flex;align-items:center;gap:10px;margin:0;font-weight:700}.v13-dots{display:inline-flex;gap:6px}.v13-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.v13-dots i.on{background:var(--teal)}.v13-dots i.now{background:var(--sun);transform:scale(1.25)}
+.v13-veegt{margin:0;font:700 clamp(20px,2.2vw,25px)/1.35 var(--body)}.v13-veegt:focus{outline:none}.v13-veeg .vf-b{font-size:18px}.v13-rev{margin:0;font-weight:700}.v13-rev:focus{outline:none}
+html.v13 .esc-qv .vl-pin{font-size:15px}
+.v13-spo{width:min(100%,560px);margin:0 auto;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:left;position:relative;z-index:4}.v13-spo p{margin:0}
+.v13-spoed{border:2px solid var(--stop);max-width:860px}.v13-sph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.v13-sph .eyebrow{color:var(--stop)}.v13-sps{display:inline-flex;gap:6px;margin:0}.v13-sps i{width:26px;height:12px;border-radius:6px;background:var(--line)}.v13-sps i.ok{background:var(--ok)}.v13-sps i.no{background:var(--stop)}.v13-sps i.now{background:var(--sun)}.v13-spoed h1{margin:0}
+.v13-dbl{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:4px 12px;border-radius:10px;background:#f2b43c;color:#2a1d00;font:800 18px/1.3 var(--body)}.v13-dbl[hidden]{display:none}.v13-dbl .v13-bolt{fill:#2a1d00;stroke:none}
+.bx-hud.v13-sprint{background:#7a1f28;color:#fff}.bx-hud.v13-sprint .v13-dbl{animation:v13beat .8s ease-in-out 3}@keyframes v13beat{50%{transform:scale(1.03)}}
+.v13-first{position:fixed;inset:0;z-index:90;display:grid;place-content:center;justify-items:center;gap:6px;pointer-events:none;animation:v13firstbg 1.7s both}.v13-first b{font:800 clamp(80px,16vw,190px)/1 var(--display);font-stretch:115%;color:#fff;text-shadow:0 6px 0 #02524e,0 18px 40px #0008;animation:v13firstp .55s cubic-bezier(.2,1.6,.4,1) both}.v13-first span{padding:8px 20px;border-radius:99px;background:#f2b43c;color:#2a1d00;font:800 22px/1.3 var(--body);animation:v13firstp .5s .14s cubic-bezier(.2,1.6,.4,1) both}.v13-first i{position:absolute;left:50%;top:46%}
+@keyframes v13firstp{from{transform:scale(.2) rotate(-6deg)}to{transform:none}}@keyframes v13firstbg{0%{background:#036b6600}15%,65%{background:#036b66d9}78%{opacity:1}100%{background:#036b6600;opacity:0}}
+.v13-klas{background:#10262f;color:#fff}.v13-klas p{margin:0}.v13-klas .note{color:inherit;opacity:.9}.v13-klasn{display:flex;align-items:center;gap:14px}.v13-klasn b{font:800 60px/1 var(--display);color:#f2b43c}.v13-klasn span{font-weight:600}
+.v13-dolead{margin:0}.v13-who{display:flex;gap:8px;flex-wrap:wrap}.v13-who .btn[aria-pressed="true"],.v13-btabs .btn[data-v13m][aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.v13-do{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;width:100%}.v13-win .v13-sub{padding:10px 16px;gap:10px}.v13-sub.next{opacity:.75;background:transparent}.v13-subh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.v13-subh h2{margin:0}.v13-subh h2:focus{outline:none}.v13-subs{color:var(--muted);font-weight:600}.v13-subh .btn{margin-left:auto}
+.v13-subn{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sunk);color:var(--ink);font-weight:800;flex:none}.v13-sub.on{border:2px solid var(--teal)}.v13-sub.on .v13-subn{background:var(--teal);color:var(--teal-ink)}.v13-sub.past .v13-subn{background:var(--ok);color:var(--bg)}
+.v13-sub form{display:flex;flex-direction:column;gap:10px}.v13-sub fieldset{border:0;margin:0;padding:0}.v13-sub legend{font-weight:700;margin-bottom:6px}.v13-sub .opts{display:flex;flex-wrap:wrap;gap:8px}.v13-sub .opt{min-height:44px}.v13-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 16px}.v13-links li{display:flex;flex-direction:column;gap:4px;min-width:0}.v13-links small{color:var(--muted);overflow-wrap:anywhere}.v13-after{margin:0;font-weight:700}
+.v13-dt{display:flex;flex-wrap:wrap;gap:12px}.v13-dt .field{flex:0 1 220px}.v13-out{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.v13-qr{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:210px;text-align:center}.v13-qr svg{width:170px;height:170px;border-radius:8px;border:1px solid var(--line);forced-color-adjust:none}.v13-qr p{margin:0}
+.v13-swapbox{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:14px;background:var(--sun);color:var(--sun-ink);width:100%}.v13-swapbox p{margin:0;font:800 20px/1.2 var(--display)}.v13-alldone{margin:0;padding:12px 16px;border-radius:14px;background:var(--ok-soft);border-left:5px solid var(--ok);font-weight:700}
+.v13-btabs{display:flex;flex-wrap:wrap;gap:8px}.v13-btabs .btn{min-height:44px;padding:8px 16px}.v13-btabs .v13-bsnd{margin-left:auto}.p-view.v13-pv{gap:8px;min-height:calc(100vh - 74px)}.p-main[hidden]{display:none}
+.v13-pv .p-timer .t-clock{font-size:clamp(72px,min(10vw,18vh),200px)}.v13-pv .p-timer,.v13-pv .p-join,.v13-pv .p-side{padding:12px 16px}.v13-pv .p-qr svg{width:clamp(130px,min(14vw,24vh),300px)}.v13-pv .p-rules{gap:2px;font-size:clamp(15px,1.2vw,22px)}.v13-pv .p-rooms{gap:4px}.v13-pv .p-rooms li{padding:4px 10px}
+.v13-strip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:8px 16px;border-radius:18px;background:#10262f;color:#fff}.v13-stripm svg{width:112px;height:115px;display:block}.v13-strips{display:grid;gap:8px;min-width:0}.v13-striph{margin:0;font-size:17px}.v13-striph b{font:800 20px/1 var(--display);margin-right:6px}
+.v13-hp{position:relative;height:30px;border-radius:15px;overflow:hidden;background:#ffffff2e;border:2px solid #fff6}.v13-hp i{position:absolute;inset:0;background:#e4574f;transform-origin:left;transition:transform .5s cubic-bezier(.2,.9,.3,1)}.v13-hp i.low{background:#f2b43c}.v13-hp b{position:absolute;inset:0;display:grid;place-items:center;font:800 16px/1 var(--mono);color:#fff;text-shadow:0 1px 3px #000c}
+.v13-cnts{display:flex;flex-wrap:wrap;gap:8px 18px}.v13-cnt{display:inline-flex;align-items:center;gap:6px}.v13-cnt .btn{min-width:44px;min-height:44px;padding:4px;background:transparent;color:inherit;border-color:currentColor}.v13-cnt b{min-width:1.6em;text-align:center;font:800 20px/1 var(--mono)}.v13-cntl{font-weight:700}
+.v13-board{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding:20px 28px;border-radius:22px;background:#10262f;color:#fff;min-height:58vh}.v13-board h2{margin:0;font:800 clamp(32px,3.6vw,64px)/1.08 var(--display);font-stretch:112%}.v13-board h2:focus{outline:none}.v13-board p{margin:0}.v13-board .btn.ghost{color:#fff;border-color:#fff8;background:transparent}.v13-board .btn:not(.ghost){background:#f2b43c;color:#2a1d00;border-color:#f2b43c}.v13-board .btn:disabled{opacity:.45}.v13-board .note{color:#d6e4e2}
+.v13-mon{width:100%;height:auto;max-height:52vh;display:block}.v13-mon .ps{fill:#fffdf4;stroke:#b7ab8c;stroke-width:1.5}.v13-mon .pl{stroke:#c9bfa6;stroke-width:2.5;fill:none}.v13-mon .sh{fill:#0006}.v13-mon .fp{fill:#fff6d8;stroke:#8a7a4e;stroke-width:3}.v13-mon .st{fill:none;stroke:#c23b3b;stroke-width:4}.v13-mon .face circle,.v13-mon .face ellipse{fill:#10262f}.v13-mon .face .w{fill:#fff;stroke:#10262f;stroke-width:3}.v13-mon .ln{fill:none;stroke:#10262f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.v13-mon .okk{fill:none;stroke:#5fcf8f;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.v13-bergm{position:relative;display:grid;place-items:center}.v13-bergm .v13-conf-p{position:absolute;left:50%;top:40%;width:12px;height:18px}.v13-bergm.bam .v13-mon{animation:v13bam .5s}@keyframes v13bam{15%{transform:translateX(-16px) rotate(-3deg)}35%{transform:translateX(14px) rotate(3deg)}60%{transform:translateX(-8px)}}.v13-hit{position:absolute;top:8%;right:14%;font:800 clamp(48px,6vw,96px)/1 var(--display);color:#f2b43c;opacity:0}.v13-hit.go{animation:v13hit 1.1s ease-out both}@keyframes v13hit{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.2)}70%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+.v13-bergs{display:grid;gap:8px}.v13-berg{padding:14px 24px}.v13-board.v13-berg h2{font-size:clamp(26px,2.5vw,52px)}.v13-berg .v13-hp{height:38px;border-radius:22px}.v13-berg .v13-hp b{font-size:22px}.v13-bergt{font:600 clamp(18px,1.5vw,28px)/1.3 var(--body)}.v13-berg form{display:grid;gap:6px}.v13-berg label{font-weight:700;font-size:18px}.v13-berg input{width:96px;min-height:48px;font:800 30px/1 var(--mono);text-align:center;border-radius:12px;border:3px solid #fff;background:#fff;color:#10262f}.v13-berg input:focus-visible{outline:4px solid #f2b43c;outline-offset:2px}.v13-berg .row{align-items:center}.v13-berg.won{background:#02524e}
+.v13-kin{grid-template-rows:minmax(0,1fr) auto}.v13-kina{display:grid;place-items:center}.v13-kint{display:grid;gap:18px}.v13-kint h2{font-size:clamp(44px,5.4vw,104px)}.v13-kint p{font:600 clamp(24px,2.3vw,44px)/1.3 var(--body);color:#e8f3f1}.v13-kinf{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.v13-kin .v13-dots i{width:16px;height:16px;background:#fff4}.v13-kin .v13-dots i.on{background:#3db3a9}.v13-kin .v13-dots i.now{background:#f2b43c}
+.v13-art{width:min(100%,46vh);height:auto}.v13-art *{fill:#fffdf4;stroke:#0b1a20;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.v13-art .a{fill:#3db3a9}.v13-art .r{fill:#e4574f}.v13-art .d{fill:none;stroke:#56656a}.v13-art .r2{fill:none;stroke:#e4574f;stroke-width:9}.v13-art .g{fill:none;stroke:#0b8a5a;stroke-width:12}.v13-art .wh{fill:none;stroke:#0b8a5a;stroke-width:10}.v13-art .r+.wh{stroke:#fff;stroke-width:4}.v13-art .dk{fill:none;stroke:#0b1a20;stroke-width:7}
+.v13-kin h2{animation:v13firstp .5s cubic-bezier(.2,1.5,.4,1) both}.v13-kin .v13-kina>svg{animation:v13firstp .55s .08s cubic-bezier(.2,1.5,.4,1) both}.v13-kin .v13-kint p{animation:v13kinp .5s .45s ease-out both}@keyframes v13kinp{from{transform:translateY(24px)}to{transform:none}}.v13-kin.k-ping{background:#7a1f28}.v13-kin.k-start{background:#02524e}
+.v13-dob .t-clock{color:#f2b43c;font-size:clamp(96px,min(15vw,30vh),280px);line-height:1}.v13-dow{font:800 clamp(22px,2vw,38px)/1.25 var(--body);margin:8px 0 14px!important}.v13-dow.pop{animation:v13beat .8s 3}.v13-dol{margin:16px 0;padding-left:1.3em;font:700 clamp(22px,2.1vw,42px)/1.35 var(--body);display:grid;gap:8px}.v13-doq{font-weight:600;font-size:clamp(17px,1.4vw,26px)}
+.v13-board .row{gap:10px}
+@media (max-width:1000px){.v13-board{grid-template-columns:minmax(0,1fr);padding:16px}.v13-mon{max-height:34vh}.v13-art{max-height:26vh}}
+@media (max-width:560px){.v13-conf .btn{flex:1 1 40%;min-width:0}.v13-confq{flex:1 1 100%}.v13-strip{grid-template-columns:minmax(0,1fr)}.v13-stripm{display:none}.v13-jchip{padding:2px 8px 2px 4px}}
+@media (prefers-reduced-motion:reduce){.v13-ph.ring,.bx-hud.v13-sprint .v13-dbl,.v13-bergm.bam .v13-mon,.v13-hit.go,.v13-kin h2,.v13-kin .v13-kina>svg,.v13-kin .v13-kint p,.v13-dow.pop{animation:none}.v13-hp i{transition:none}}
+@media print{.v13-who,.v13-qr,.v13-swapbox,.v13-btabs{display:none!important}}
 /* ===== Route 18 v1.3 end ===== */
 /* ===== Route 18 cycli begin (structuurproef Gok, kijk, doe; concept-afwijking 13): only under html.cy ===== */
-.cy-top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;border-radius:16px;background:var(--ink);color:var(--bg)}
+.cy-top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;border-radius:16px;background:#10262f;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e}
 .cy-tl{display:grid;line-height:1.1;min-width:0}.cy-k{margin:0;font:600 12.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
-.cy-top h1{font-size:clamp(19px,2.6vw,24px);font-stretch:105%;color:var(--bg)}
+.cy-top h1{font-size:clamp(19px,2.6vw,24px);font-stretch:105%;color:#fff}
 .cy-locks{display:flex;gap:4px;margin:0;padding:0;list-style:none}.cy-lk{display:grid;place-items:center;width:32px;height:36px;border-radius:9px;background:#ffffff1a}
 .cy-lk svg{width:22px;height:22px;fill:none;stroke:#c9d3d6;stroke-width:2}.cy-lk.open{background:var(--teal)}.cy-lk.open svg,.cy-lk.half svg{stroke:#fff}.cy-lk.open svg .sh{transform:translateY(-3px)}
 .cy-lk.half{background:linear-gradient(90deg,var(--teal) 50%,#ffffff33 50%)}.cy-lk.half svg .sh{transform:translateY(-1.5px)}.cy-lk.now{box-shadow:inset 0 0 0 2px var(--sun)}
-.cy-stars{margin:0;font:700 18px/1 var(--body);color:var(--sun)}.cy-stars b{color:var(--bg)}
-.cy-clock{margin:0 0 0 auto;padding:4px 12px;border-radius:10px;background:#ffffff1f}.cy-clock b{font:700 22px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:var(--bg)}
+.cy-stars{margin:0;font:700 18px/1 var(--body);color:var(--sun)}.cy-stars b{color:#fff}
+.cy-clock{margin:0 0 0 auto;padding:4px 12px;border-radius:10px;background:#ffffff1f}.cy-clock b{font:700 22px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:#fff}
 .cy-clock.low{background:var(--sun)}.cy-clock.low b{color:var(--sun-ink)}
-.cy-top .cy-peekb{margin:0;min-height:44px;background:transparent;border-color:#ffffff80;color:var(--bg)}.cy-top .cy-peekb small{font-weight:400;opacity:.85}
+.cy-top .cy-peekb{margin:0;min-height:44px;background:transparent;border-color:#ffffff80;color:#fff}.cy-top .cy-peekb small{font-weight:400;opacity:.85}
 .cy-top .cy-clock+.cy-peekb,.cy-top .cy-stars+.cy-peekb{margin-left:0}.cy-top>.cy-peekb:only-of-type{margin-left:auto}
 .cy-mis,.cy-watch{gap:12px;max-width:920px;width:100%;margin:0 auto;padding:18px clamp(14px,3vw,28px)}
 .cy-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
@@ -1005,6 +1057,7 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .cy-mail{margin:0;padding:10px 14px;border-radius:12px;background:var(--sunk);border:1.5px solid var(--line);font-weight:600}
 .cy-whys{margin:0;padding:8px 12px 8px 30px;border-radius:12px;background:var(--stop-soft)}.cy-whys li{margin:3px 0}
 .cy-stick{position:sticky;bottom:0;z-index:6;padding:10px 0 8px;margin-top:-4px;background:linear-gradient(to bottom,transparent,var(--panel) 30%)}
+.cy-stick.los{position:static;background:none}
 .cy-stick{pointer-events:none}.cy-stick>*{pointer-events:auto} /* the see-through top of the bar never takes a tap (MUST 4, 20 Dec 2026) */
 .cy-code{display:grid;gap:8px;margin-top:4px}.cy-codel{font-weight:800;font-size:18px}.cy-code .row{flex-wrap:wrap;align-items:center}.cy-codein{width:6.2em;min-height:56px;padding:6px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font:800 30px/1 var(--mono);letter-spacing:.18em;text-align:center}
 .cy-codein:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -1027,7 +1080,7 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .cy-opt{min-height:52px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);text-align:left;font:600 17px/1.35 var(--body);cursor:pointer}
 .cy-opt:hover{border-color:var(--teal)}.cy-opt:disabled{opacity:.55;text-decoration:line-through;cursor:default}
 .cy-sq{margin:0;font-size:18px}
-.cy-watch{text-align:left}.cy-eye{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--ink)}.cy-eye svg{width:48px;height:48px;fill:none;stroke:var(--sun);stroke-width:2}
+.cy-watch{text-align:left}.cy-eye{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#10262f}.cy-eye svg{width:48px;height:48px;fill:none;stroke:var(--sun);stroke-width:2}
 .cy-watch h2{font-size:clamp(28px,4vw,40px)}.cy-big{margin:0;font-size:19px;font-weight:600}.cy-cue{margin:0;padding:10px 14px;border-radius:12px;background:var(--warn-soft);border-left:5px solid var(--sun);font-weight:700}
 .cy-story{display:grid;gap:4px;padding:10px 14px;border-radius:12px;background:var(--sunk)}.cy-story p{margin:0}
 .cy-banner{margin:0;padding:8px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font-weight:800}
@@ -1048,7 +1101,7 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .cy-sumh{margin:0;font:600 13px/1.3 var(--mono);letter-spacing:.08em;color:var(--muted)}.cy-sum{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .cy-sum li{display:grid;grid-template-columns:minmax(80px,120px) minmax(0,1fr);gap:4px 12px;align-items:baseline}.cy-sum li.gap{margin-top:8px;padding-top:10px;border-top:2px dashed var(--line)}
 .cy-sum b{font:800 18px/1.2 var(--display);color:var(--teal)}.cy-sum small{display:block;font-weight:600;color:var(--muted)}
-.cy-tg{display:inline-block;margin:0 4px 4px 0;padding:3px 10px;border-radius:8px;background:var(--teal);color:#fff;font-weight:800}.cy-tg.alt{background:var(--sun);color:var(--sun-ink)}
+.cy-tg{display:inline-block;margin:0 4px 4px 0;padding:3px 10px;border-radius:8px;background:var(--teal);color:var(--teal-ink);font-weight:800}.cy-tg.alt{background:var(--sun);color:var(--sun-ink)}
 .cy-tcard{border:2px solid var(--sun)}
 @media (max-width:640px){.cy-top{padding:8px 10px;gap:6px 10px}.cy-lk{width:26px;height:30px}.cy-lk svg{width:18px;height:18px}.cy-clock b{font-size:19px}.cy-top .cy-peekb small{display:none}.cy-mis,.cy-watch{padding:14px 12px}.cy-bub{max-width:94%}.cy-sum li{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.cy-lockbig svg .sh{transition:none}}
@@ -1059,10 +1112,141 @@ html.v13 .v12-notitie>.v12-doc-h h3,html.v13 .v12-notitie>.v12-doc-h span,html.v
 .cy-klasf{display:grid;gap:8px;margin:6px 0 10px;padding:12px;border:2px solid var(--ink);border-radius:12px}.cy-klasf .row{flex-wrap:wrap;align-items:center;gap:8px}.cy-klasf input{width:8em;min-height:48px;text-transform:uppercase;text-align:center;font:800 22px/1 var(--mono);letter-spacing:.14em}
 .cy-skip{display:grid;gap:10px;margin-top:6px;padding:14px;border:3px solid var(--sun);border-radius:14px;background:var(--panel)}.cy-skip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.cy-skipq{margin:0;font-size:22px}.cy-skip .row{flex-wrap:wrap;gap:10px}
 .cy-waitn b{font:800 1.2em/1 var(--mono)}.cy-tk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.cy-tk input{width:7em;text-transform:uppercase;text-align:center;font:700 18px/1 var(--mono);letter-spacing:.12em}
+/* On a phone the bar with Zeker and Gok would cover the cards: there it stands under the task */
+@media (max-width:640px){.cy-stick:has(.v13-confq){position:static;background:none}}
 /* afwijking 18 (24 Dec 2026): the next class on the teacher screen, the class code on the checks */
 .cy-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 14px;padding:10px 14px;border:3px solid var(--teal);border-radius:14px}.cy-next p{margin:0;flex:1 1 260px;font-weight:700;line-height:1.35}.cy-next .btn{min-height:56px;margin:0}
 .cy-ask p{margin:0;font-size:20px}.cy-ask h2{font:800 clamp(24px,2.6vw,36px)/1.15 var(--display);margin:0}.cy-ask .btn{font-size:20px;min-height:62px}
 .cy-klastag{margin:0;font:600 14px/1.3 var(--body);color:var(--muted);white-space:nowrap}.cy-klastag b{font-family:var(--mono);letter-spacing:.08em}
+/* ===== Route 18 cycli v1.1 (concept-afwijking 13, versie 1.1) ===== */
+.cy-doewho{margin:0;font-weight:700}.cy-doewho b{display:inline-block;margin-right:6px;padding:4px 12px;border-radius:99px;background:var(--sun);color:var(--sun-ink)}
+.cy-doebox.esc-wide{width:100%;max-width:none}.cy-doebox{display:flex;flex-direction:column;gap:14px;align-items:stretch}.cy-doeq{margin:0;font-size:clamp(22px,3vw,30px)}
+.cy-doeopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.cy-doeopts .cy-opt{min-height:56px;font-size:18px;font-weight:700}.cy-doeopts.small{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}.cy-doeopts.small .cy-opt{min-height:46px;font-size:16px}
+.cy-doeopts .cy-opt[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.cy-doechips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}.cy-doechips>span:not(.sr){padding:4px 12px;border-radius:99px;background:var(--sunk);font-weight:700}
+.cy-doe{display:grid;gap:16px;margin:0;padding:0;list-style:none;counter-reset:doe}.cy-doe>li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:14px;border-radius:14px;border:1.5px solid var(--line);counter-increment:doe}
+.cy-doe h2{display:flex;align-items:center;gap:8px;margin:0;font-size:20px}.cy-doe h2::before{content:counter(doe);display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:16px}
+.cy-doe .note{margin:0}.cy-doe .cy-doeopts{width:100%}
+.cy-doedate{width:100%;padding:10px 14px;border-radius:12px;background:var(--sunk)}.cy-doedate p{margin:0}.cy-doedate p+p{margin-top:4px}.cy-doedate.ok{background:var(--ok-soft)}.cy-doedate.no{background:var(--warn-soft)}.cy-doeday b{font-size:1.12em}
+.cy-doedo{margin:0;font-size:18px;font-weight:700}.cy-url{margin:0;overflow-wrap:anywhere}.cy-url a{font-weight:800;font-size:18px;overflow-wrap:anywhere}.cy-url small{display:block;color:var(--muted);font-size:15px}
+.cy-doepick{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%}.cy-doepick p{margin:0}.cy-doeown{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}.cy-doeown input{min-height:46px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.cy-doecard{max-width:none}.cy-doecard .cy-url{color:var(--muted);font-size:15px}
+.cy-roles{margin:0;font-weight:700}.cy-spoed{border-color:var(--stop)}.cy-opt[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft)}.cy-opt.v13-good:disabled{opacity:1;text-decoration:none;border-color:var(--ok);background:var(--ok-soft)}.cy-opt.v13-good~.cy-opt:disabled,.cy-opts:has(.v13-good) .cy-opt:disabled:not(.v13-good){text-decoration:none}
+.cy-mis .v13-callh h2{margin:0}.cy-stick.row{flex-wrap:wrap}.cy-stick .v13-confq{font-weight:700}@media (max-width:560px){.cy-stick .v13-confq{flex:1 1 100%}.cy-stick .btn.esc-go{flex:1 1 40%}}
+.cy-doelate{margin:0;padding:8px 12px;border-radius:12px;background:var(--warn-soft)}.cy-doebox .v13-qr{align-items:flex-start}
+@media (min-width:1000px){.cy-doe{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);align-items:start}.cy-doe .cy-doeopts:not(.small){grid-template-columns:1fr}}
+@media print{body.print-plan .cy-doecard{margin-bottom:12px;break-inside:avoid}}
+/* the cabinet: only what the code needs (the class board shows the same planner) */
+html.cy #app:has(form[data-form="lock"]) :is(.v12-next,.esc-stopbar,.v12-notes small,.v12-planner header small,section.esc-a>.esc-cluetext,#hudboss,#hudstars small){display:none}
+/* the open cabinet: the moment and one button; the rank follows on the end screen */
+html.cy #app:has(#opennext) :is(.esc-rank,.lead){display:none}
+@media (max-width:560px){html.cy .v13-steps li:not(.on){font-size:0;gap:0;padding:6px}html.cy .v13-steps li:not(.on) span{font-size:15px}}
+/* ===== second round (23 Dec 2026): code field on top, queue, lock animation, found day ===== */
+.cy-look{display:flex;align-items:center;gap:12px}.cy-look svg{flex:none;width:46px;height:46px;padding:7px;border-radius:50%;background:#10262f;fill:none;stroke:var(--sun);stroke-width:2}
+.cy-watch .cy-look{font-size:clamp(24px,3.4vw,36px)}.cy-watch .cy-code{margin:0;padding:12px 14px;border-radius:14px;border:2px solid var(--teal);background:var(--teal-soft)}.cy-watch .cy-klas{margin:0}
+.cy-late{margin:0;padding:8px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font-weight:800}
+.cy-stars small{margin-left:4px;font:700 14px/1 var(--body);color:#fff}
+.cy-later{display:grid;gap:8px}.cy-later p{flex:none}
+.cy-rijh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.cy-rijh p{margin:0}.cy-rijn{font-weight:700}.cy-rijn b{font:800 30px/1 var(--mono);color:var(--teal)}.cy-opt .cy-kn{margin-right:8px}
+.cy-rijc{border-color:var(--teal);width:100%}.esc-wide .cy-h2{margin:10px 0}
+.cy-scale{display:flex;justify-content:space-between;gap:12px;max-width:330px}
+.cy-found{padding-top:4px}.cy-found input{max-width:100%}.cy-found #cydplace{flex:1 1 180px;min-width:0}.cy-place{overflow-wrap:anywhere}
+.cy-lockbig{position:relative}.cy-lockbig i{display:none}.cy-lockbig.open svg .sh{transform-box:fill-box;transform-origin:100% 100%;transform:translateY(-2px) rotate(24deg)}
+@media (prefers-reduced-motion:no-preference){
+.cy-lockbig.anim{animation:cylock .55s cubic-bezier(.3,1.6,.5,1)}.cy-lockbig.anim svg .sh{animation:cyshackle .7s .1s cubic-bezier(.3,1.6,.5,1) backwards}
+.cy-lockbig.anim i{display:block;position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:3px;background:var(--sun);opacity:0;animation:cyspark .7s .25s ease-out}
+.cy-lockbig.anim i:nth-of-type(1){--a:0deg}.cy-lockbig.anim i:nth-of-type(2){--a:45deg}.cy-lockbig.anim i:nth-of-type(3){--a:90deg}.cy-lockbig.anim i:nth-of-type(4){--a:135deg}.cy-lockbig.anim i:nth-of-type(5){--a:180deg}.cy-lockbig.anim i:nth-of-type(6){--a:225deg}.cy-lockbig.anim i:nth-of-type(7){--a:270deg}.cy-lockbig.anim i:nth-of-type(8){--a:315deg}}
+@keyframes cylock{0%{transform:scale(.7)}60%{transform:scale(1.08)}to{transform:none}}@keyframes cyshackle{0%{transform:none}to{transform:translateY(-2px) rotate(24deg)}}
+@keyframes cyspark{0%{opacity:1;transform:rotate(var(--a)) translateX(30px)}80%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateX(92px)}}
+/* step 1 of the end screen in this lesson: no brand line above it (the pair reads the feedback first) */
+html.cy #app:has(.v13-st1,#opennext)>header.top,html.cy .v13-st1 .v13-steps,html.cy .v13-st1 #v13fbh{display:none}
+html.cy #app:has(form[data-form="lock"]) :is(.esc-kicker,#lt,.v12-slotn,.v12-planner .v12-doc-h span){display:none}
+.cy-tclock p{margin:0 0 8px}
+/* ===== Route 18 cycli v1.2 (concept-afwijking 13, versie 1.2) ===== */
+/* K4: the big button starts in the level of the letter, the small one under it in the other level */
+.cy-keuze{display:grid;gap:8px;margin:4px 0 10px}.cy-keuze h2{margin:0}.cy-keuze .note{margin:0}
+.cy-kz{display:grid;gap:4px;align-content:center;justify-items:start;min-height:96px;width:100%;padding:12px 18px;border:3px solid var(--ink);border-radius:18px;background:var(--sun);color:var(--sun-ink);text-align:left;font:600 16px/1.25 var(--body);box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.cy-kz b{font:800 clamp(24px,3vw,30px)/1.05 var(--display)}.cy-kz:hover{filter:brightness(1.04)}.cy-kz:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.cy-kz:focus-visible{outline:4px solid var(--teal);outline-offset:3px}.cy-kzo{margin:4px 0 0}.cy-kzo .btn{width:100%;font-weight:600;white-space:normal}
+html:not(.cy-stem) :is(.cy-zeg,.cy-zegt){display:none!important}
+.cy-zeg{display:inline-flex;align-items:center;gap:8px;align-self:center;min-height:48px;padding:8px 18px;border:2px solid var(--teal);border-radius:99px;background:var(--panel);color:var(--ink);font:700 17px/1 var(--body);cursor:pointer}
+.cy-zeg svg{width:24px;height:24px;fill:var(--teal);stroke:var(--teal);stroke-width:2;stroke-linejoin:round}.cy-zeg .w{fill:none;stroke-linecap:round}.cy-zeg:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* the header: locks, clock, Kort, one help button; stuck: the yellow bar */
+.cy-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cy-tools .btn{margin:0;min-height:48px}.cy-tools .cy-lees{margin-left:auto}.cy-tools [hidden],.cy-top [hidden]{display:none!important}
+.cy-lees::before{content:'';flex:none;width:34px;height:20px;margin-right:8px;border-radius:99px;background:radial-gradient(circle at 10px 10px,var(--panel) 7px,transparent 7.5px),var(--muted)}.cy-lees[aria-pressed="true"]::before{background:radial-gradient(circle at 24px 10px,var(--panel) 7px,transparent 7.5px),var(--teal)}.cy-lees{display:inline-flex;align-items:center}
+.cy-peekb small{margin-left:6px;font-weight:600;color:var(--muted)}
+.cy-top .cy-kijkb{flex:1 1 100%;margin:0;min-height:52px;border:0;background:var(--sun);color:var(--sun-ink);font:800 19px/1.1 var(--display)}.cy-kijkb small{margin-left:8px;font:700 15px/1 var(--body)}
+.cy-top.kort .cy-tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a card in Kort */
+.cy-doe1{margin:0;font:700 clamp(18px,2.2vw,22px)/1.3 var(--body)}
+.cy-kk{display:grid;gap:8px;justify-items:center;width:100%}.cy-kk p{margin:0}.cy-pijl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}.cy-pijl .cy-chip{padding:6px 14px;border-width:3px;border-radius:12px;font:800 clamp(20px,3vw,28px)/1.1 var(--display)}
+.cy-pijl svg{flex:none;width:44px;height:22px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.cy-kw{font-size:18px;font-weight:700;color:var(--muted)}
+.cy-km.multi{display:grid;gap:6px;justify-items:center}.cy-km .wie{font-size:.72em;color:var(--muted)}
+.cy-dots{display:inline-flex;gap:6px}.cy-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.cy-dots i.done{background:var(--teal)}.cy-dots i.now{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
+.cy-steun{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.cy-steun li{padding:7px 13px;border-radius:99px;background:var(--teal-soft);border:2px solid var(--teal);font-weight:700}
+/* Even samen kijken: one card at a time */
+.cy-kijk{align-items:stretch}.cy-kijkz{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;color:var(--muted);font-weight:600}
+.cy-kijkk{display:grid;gap:10px;justify-items:center;align-content:center;min-height:190px;padding:20px;border-radius:18px;border:3px solid var(--teal);background:var(--teal-soft);text-align:center}.cy-kijkk>b{font:800 clamp(30px,6vw,46px)/1 var(--display);color:var(--ink)}.cy-kijkk p{margin:0}
+.cy-kijkk .cy-tg{margin:0 3px 6px;padding:6px 14px;font-size:clamp(20px,3.4vw,26px)}.cy-kijkn{font-weight:700;font-size:18px}.cy-kijk .row{flex-wrap:wrap;align-items:center}
+/* ahead: one card, one prize */
+.cy-voor{border-style:solid;background:var(--warn-soft)}.cy-voor small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--muted)}.cy-voor b{font-size:1.08em}
+.cy-exn{display:inline-block;text-transform:none;letter-spacing:0;padding:4px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font:800 20px/1.1 var(--mono)!important}.cy-exl{font-weight:700}
+.cy-turbok{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.cy-turbok .cy-exl{font:700 15px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}.cy-genq{font-size:clamp(21px,2.6vw,27px)}
+.cy-3.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:720px){.cy-3.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.cy-3.n5>:last-child{grid-column:1/-1}}
+@media (max-width:640px){.cy-kz{min-height:84px}.cy-top{gap:6px 10px}.cy-top.kort{flex-wrap:nowrap}.cy-top.kort:has(.cy-kijkb:not([hidden])){flex-wrap:wrap}.cy-top .cy-locks{gap:2px}.cy-top .cy-lk{width:21px;height:30px;border-radius:7px}.cy-top .cy-lk svg{width:17px}.cy-top.kort .cy-gered{margin:0 auto}.cy-top .cy-gered small{display:none}.cy-top .cy-clock{padding:3px 8px}.cy-tools{gap:6px}.cy-tools .btn,.cy-tools .cy-zeg{padding:6px 10px;font-size:15px}.cy-tools .cy-lees::before{margin-right:6px}.cy-voor .btn{width:100%}}
+@media (prefers-reduced-motion:no-preference){.cy-top .cy-kijkb{animation:cykijkin .5s cubic-bezier(.3,1.5,.5,1)}.cy-kijkk{animation:cykaart .3s ease-out}.cy-exn{animation:cypop .45s cubic-bezier(.3,1.6,.5,1)}}
+@keyframes cykijkin{from{transform:scaleX(.6);opacity:0}}@keyframes cykaart{from{transform:translateX(24px);opacity:0}}@keyframes cypop{0%{transform:scale(.6)}60%{transform:scale(1.15)}to{transform:none}}
+/* K2: the counter Gered, the price tag, De spijtbalie */
+.cy-gered{display:flex;align-items:center;gap:8px;margin:0;padding:5px 12px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-variant-numeric:tabular-nums}.cy-gered small{font:700 14px/1 var(--body)}.cy-gered b{white-space:nowrap;font:700 18px/1.2 var(--mono)}.cy-gered b+b{padding-left:8px;border-left:2px solid #0000003d;font-family:var(--body);font-weight:800}
+.cy-red{display:grid;justify-items:center;gap:6px;text-align:center}.cy-red p{margin:0;font-weight:700}.cy-kaartje{padding:14px 26px 14px 48px;background:var(--sun);color:var(--sun-ink);font:800 clamp(24px,4.4vw,38px)/1.05 var(--display)!important;border-radius:12px;clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 50%);transform-origin:0 50%}
+.cy-red .cy-redr{max-width:34em;font-weight:600;color:var(--muted)}
+.cy-bon{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;width:100%;margin:8px 0 0;padding:7px 12px;border:2px dashed var(--stop);border-radius:12px;font-weight:600;font-size:16px}.cy-bon b{white-space:nowrap}
+.cy-toen{display:inline-block;margin-right:8px!important;padding:3px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 14px/1.3 var(--mono)}
+.cy-eind{margin:0;padding:12px 16px;border-radius:14px;background:var(--sun);color:var(--sun-ink);font:800 clamp(19px,2.6vw,26px)/1.25 var(--display);text-wrap:balance}
+@media (max-width:640px){.cy-gered{padding:5px 9px;gap:6px}.cy-gered b{font:800 15px/1.2 var(--body)}.cy-gered b+b{padding-left:6px}}
+@media (prefers-reduced-motion:no-preference){.cy-gered.pop{animation:cypop .5s cubic-bezier(.3,1.6,.5,1)}.cy-kaartje{animation:cyzwaai .7s cubic-bezier(.3,1.5,.5,1) backwards}.cy-terug{animation:cyspoel .55s}}
+@keyframes cyzwaai{from{transform:rotate(-18deg) scale(.4);opacity:0}}@keyframes cyspoel{0%{transform:none}45%{transform:translateX(-26px) skewX(5deg)}100%{transform:none}}
+/* the start screen on a phone: the choice is in the first screen, the long lead and the rules under it */
+@media (max-width:640px){html.cy #app:has(.cy-keuze) :is(.eyebrow,.esc-lead,.esc-map){display:none}html.cy .esc-startf{gap:8px;padding:14px}html.cy .esc-startf .consent{font-size:15px}}
+.cy-steps li:not(.now){padding:5px}
+/* K3: the class round */
+.cy-krkop{justify-content:space-between}.kr{display:grid;gap:14px;max-width:820px;width:100%;margin:0 auto;padding:18px clamp(14px,3vw,28px);justify-items:center;text-align:center}.kr h2{margin:0;font:800 clamp(24px,4.4vw,38px)/1.15 var(--display);text-wrap:balance}.kr p{margin:0}
+.kr-nu{width:min(100%,320px);min-height:clamp(150px,30vh,230px);border:4px solid var(--ink);border-radius:44px;background:var(--sun);color:var(--sun-ink);font:800 84px/1 var(--display);box-shadow:0 10px 0 var(--ink);cursor:pointer;touch-action:manipulation}.kr-nu:active{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}.kr-nu:focus-visible{outline:5px solid var(--teal);outline-offset:4px}
+.kr-nrs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.kr-nr{min-width:56px;min-height:52px;border:3px solid var(--ink);border-radius:14px;background:var(--panel);color:var(--ink);font:800 22px/1 var(--display);cursor:pointer}
+.kr-pt{display:flex;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}.kr-pt li{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sunk);color:var(--muted);font:800 15px/1 var(--display)}.kr-pt .nu{background:var(--ink);color:var(--bg);transform:scale(1.2)}.kr-pt .ok{background:var(--ok);color:#fff}.kr-pt .no{background:var(--warn-soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sun)}
+.kr-tik{width:100%;height:12px;border-radius:99px;overflow:hidden;background:var(--sunk)}.kr-tik i{display:block;height:100%;border-radius:99px;background:var(--teal);transform-origin:0 50%}
+.kr-post{display:grid;gap:8px;align-content:center;width:100%;min-height:150px;padding:16px 18px;border:3px solid var(--ink);border-radius:22px 22px 22px 6px;background:var(--panel);text-align:left}.kr-post h2{font-size:clamp(23px,4vw,34px)}.kr-van{font:600 15px/1.2 var(--mono);color:var(--muted)}.kr-brief{border-radius:8px;background:var(--cream,#fff6d6)}.kr-brief :is(h2,.kr-van){color:#2a1d00}
+.kr-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}.kr-k{min-height:92px;border:3px solid var(--ink);border-radius:20px;background:var(--panel);color:var(--ink);font:800 clamp(22px,4vw,30px)/1.1 var(--display);box-shadow:0 6px 0 var(--ink);cursor:pointer}.kr-k[aria-pressed="true"]{background:var(--sun);color:var(--sun-ink);transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}.kr-k:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.kr.win{background:var(--ok-soft)}.kr.mis{background:var(--warn-soft)}.kr-uit,.kr.mid{align-content:center;min-height:320px}.kr-ant{font-size:clamp(19px,2.8vw,24px);font-weight:600}.kr-ant b{font:800 1.15em/1.2 var(--display)}.kr-bord{font-size:20px;font-weight:700}.kr-terug{margin:4px 0 0;text-align:center}
+html.cy .v13-st1 .v13-fb{max-width:720px;margin:0 auto}html.cy .v13-st1 #v13endh{text-align:center}html.cy .v13-st1 .cy-uitslag{max-width:720px;margin:0 auto}
+@media (max-width:640px){.kr{gap:12px;padding:14px 12px}.kr-post{min-height:170px}}
+@media (prefers-reduced-motion:no-preference){.kr-uit.win h2{animation:cypop .45s cubic-bezier(.3,1.6,.5,1)}.kr-msg .kr-post{animation:cykaart .3s ease-out}}
+/* K12: the partner looks at one thing */
+.cy-maatje{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-radius:14px;border:3px solid var(--sun);background:var(--warn-soft)}.cy-maatje p{margin:0;flex:1 1 240px;font-size:18px;font-weight:600}.cy-maatje .btn{margin:0;min-height:50px}.cy-gezien{color:var(--ok);font-weight:800}
+@media (prefers-reduced-motion:no-preference){.cy-maatje.nu{animation:cypop .5s cubic-bezier(.3,1.6,.5,1) 2}}
+.cy-solo{max-width:760px;margin:0 auto}
+.kr [hidden],.cy-solo [hidden]{display:none!important}.kr-pt{padding:4px 0 6px}
+html.cy .v13-st1:has([data-act="send-pfb"]) #v13next{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}html.cy .v13-st1 .v13-nav{justify-content:center}
+.kr-gen{justify-items:stretch;text-align:left}.kr-gen .cy-turbok{margin:0}
+/* grade 1.3b: the boss ends with its number, and the number stays on the feedback screen */
+.cy-tijd{text-align:center;padding:clamp(24px,8vh,72px) 16px}.cy-tijd h1{font-size:clamp(28px,5vw,48px);margin:.2em 0 .5em}.cy-tijd .bx-result{justify-content:center}
+.cy-baasn{max-width:720px;margin:0 auto 10px;text-align:center;font-size:18px}.cy-baasn b{font-size:1.15em}
+.cy-rang{display:inline-block;padding:1px 10px;border-radius:99px;background:#f2b43c;color:#0e2329;font-weight:700;white-space:nowrap}
+.cy-groei{max-width:720px;margin:12px auto;padding:14px 18px;border-radius:14px;border:3px solid #0a7d74;font-size:20px;font-weight:700;text-align:center}.cy-groei p{margin:0 0 6px}.cy-groei ul{margin:0;padding:0;list-style:none}.cy-groei li{font-weight:400}.cy-groei li::before{content:'\2713\00a0';font-weight:700}
+.cy-groei span{display:inline-block;white-space:nowrap}
+/* on a phone the card that flies away may not cover the buttons of the next question: shorter, and faded before it gets there */
+@media (max-width:640px){html.cy .vf-ghost{animation:vfR .4s cubic-bezier(.5,0,.8,.4) forwards,cyWeg .4s linear forwards}html.cy .vf-ghost.vf-goL{animation-name:vfL,cyWeg}html.cy .vf-ghost.vf-goR.vf-no{animation-name:vfRno,cyWeg}html.cy .vf-ghost.vf-goL.vf-no{animation-name:vfLno,cyWeg}}
+@keyframes cyWeg{0%{opacity:.9}50%,to{opacity:0}}
+/* Gok eerst per pair: two answers, then Zeker or Gok; the guess that stays; the result on the first screen of the mission. The letter on the end screen. */
+.cy-gok{display:grid;gap:8px;padding:12px 14px;border-radius:14px;border:2px solid var(--sun);background:var(--warn-soft)}.cy-gok p{margin:0}.cy-gok2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cy-gok2 .cy-opt{min-height:52px;font-weight:700}.cy-gok2 .cy-gn{margin-right:6px;font:800 20px/1 var(--mono)}
+.cy-gok2.zg .btn{margin:0;min-height:52px;flex-direction:column;gap:2px;line-height:1.15}.cy-gok2.zg small{display:block;font-weight:600;font-size:14px}
+.cy-gokt{margin:0;padding:10px 14px;border-radius:12px;background:var(--warn-soft);border-left:5px solid var(--sun);font-weight:600}.cy-gokt small{font-weight:600}
+.cy-gokuit{display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;border-radius:12px;font-weight:700;background:var(--warn-soft)}.cy-gokuit.ok{background:var(--ok-soft)}.cy-gs{flex:none;font:800 20px/1 var(--mono)}
+@media (max-width:640px){.cy-gok{gap:6px;padding:8px 12px 10px}.cy-gok2.zg .btn{padding-top:6px;padding-bottom:6px}}
+.cy-letter{margin:0;font-weight:700}.cy-letter b{display:inline-block;min-width:1.5em;margin-left:4px;padding:1px 8px;border:2px solid var(--ink);border-radius:8px;text-align:center;font:800 22px/1.2 var(--mono)}
+/* the four start codes on the teacher screen: large enough to read aloud when the board is dead */
+.cy-tcodes{margin:0;padding:10px 14px;border-radius:12px;border-left:5px solid var(--sun);background:var(--warn-soft);font-size:17px}.cy-tcodes b{font:800 26px/1.4 var(--mono);white-space:nowrap}
 /* Route 18 v1.2 eindbaas "Het spreekuur" (19 Dec 2026, pilotafwijking 4 A13), only with the lesson field boss. Chrome 90: no has-selector, no
    container queries. Only transform and opacity move, 200 to 600 ms, and nothing waits for them; with reduced motion a short fade (the stamp and
    the clock chip stand still). */
@@ -1938,7 +2122,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const tijdParam = parseInt(params.get('tijd'), 10);
   const TIME_IN_LINK = tijdParam >= 5 && tijdParam <= 90;
   const LIMIT_MIN = TIME_IN_LINK ? tijdParam : (RAW.minutes || 30);
-  const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro', 'brief', 'mis']; // cycli: brief and mis
+  const ESCAPE_VIEWS = ['intro', 'q', 'clue', 'lock', 'pro', 'call', 'brief', 'mis']; // cycli: brief and mis; // call: v1.3, a phone call inside a case
   // A lesson page offers only the languages its data has (Dutch always); the site index keeps its own switch.
   const LESSON_LANGS = I.LANGS.filter(x => x === 'nl' || I.hasLang(RAW, x));
   let lang = LESSON_LANGS.includes(params.get('lang')) ? params.get('lang') : 'nl';
@@ -1954,7 +2138,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   let t = nounT(I.t(lang), lang), L = I.localise(RAW, lang);
   function setLang(x) {
-    lang = LESSON_LANGS.includes(x) ? x : 'nl'; t = nounT(I.t(lang), lang); if (V12) t = v12t(t); if (V13) t = v13t(t); L = I.localise(RAW, lang);
+    lang = LESSON_LANGS.includes(x) ? x : 'nl'; t = nounT(I.t(lang), lang); if (V12) t = v12t(t); if (V13) t = v13t(t); if (CY) t = cyT11(cyT(t)); L = I.localise(RAW, lang);
     document.documentElement.lang = lang;
     try { const u = new URL(location.href); if (lang === 'nl') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang); history.replaceState(null, '', u.href); } catch (e) { /* file:// in some browsers */ }
   }
@@ -1962,7 +2146,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   // v1.2: the rooms are cases ("zaken"), the questions puzzles and the lock the cabinet ("archiefkast"). Dutch only (the lesson has no other language).
   // v1.2 (review 18 Dec 2026, beloning): a star for right first time without a hint, half a star for right at the second try without the Hint button
   // ("Toon wat nog niet klopt" after the first answer does not cost it). The HUD, the rank card and the rank count points; the events do not change.
-  const v12Pts = r => ((r && r.first) || 0) + ((r && r.half) || 0) / 2, v12BPts = r => ((r && r.bstars) || 0) + ((r && r.bhalf) || 0) / 2;
+  const v12Pts = r => ((r && r.first) || 0) + ((r && r.jk) || 0) + ((r && r.half) || 0) / 2, // jk (v1.3): right after one wrong answer with the joker, a whole star
+    v12BPts = r => ((r && r.bstars) || 0) + ((r && r.bhalf) || 0) / 2;
   const fmtPts = x => { const w = Math.floor(x + 1e-9), h = x - w > .25; return h ? (w ? w + '½' : '½') : String(w); };
   const srPts = x => { const w = Math.floor(x + 1e-9), h = x - w > .25; return h ? (w ? w + ' en een halve' : 'een halve') : String(w); };
   const v12Gold = () => Math.ceil((RAW.accuracy.gold || 0.75) * nStd() - 1e-9), v12Silver = () => Math.ceil((RAW.accuracy.silver || 0.5) * nStd() - 1e-9);
@@ -2119,7 +2304,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const pupilLogs = klas => LOG.on() && pupilMayLog && !tabVeto() && jaCode(klas);
   // Start screen before the code is typed: shown as before unless this run cannot log; after the start: whether this run logs.
   const logActive = () => S.run ? pupilLogs(S.run.klas) : LOG.on() && pupilMayLog && !tabVeto() && (!S.klas || jaCode(S.klas));
-  function plog(type, data) { if (!S.run || !pupilLogs(S.run.klas)) return; LOG.send({ type, product: PRODUCT, version: B.version, cls: S.run.klas, session: S.run.session, data }); }
+  function plog(type, data) { if (!S.run || !pupilLogs(S.run.klas)) return; LOG.send({ type, product: PRODUCT, version: B.version + (CY && cyLetter() ? '-' + cyLetter() : ''), cls: S.run.klas, session: S.run.session, data }); }
   // The class sharing choice governs teacher_start and pupil events only; teacher feedback is the teacher's own choice (spec v2, last line).
   function tlog(type, data) {
     if ((T.share === false && type !== 'feedback') || !LOG.on()) return false;
@@ -2131,7 +2316,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const lockCode = () => V12 && L.kast && Array.isArray(L.kast.order) ? L.kast.order.map(id => (L.rooms.find(R => R.id === id) || { digit: '' }).digit).join('') : L.rooms.map(r => r.digit).join('');
   const elapsed = () => S.run && S.run.t0 ? Math.round((now() - S.run.t0) / 1000) : 0;
   const nQ = () => L.rooms.reduce((s, r) => s + r.questions.length, 0);
-  const stdQs = R => R.questions.filter(Q => !Q.bonus), nStd = () => L.rooms.reduce((s, R) => s + stdQs(R).length, 0), bonusIdx = R => R.questions.findIndex(Q => Q.bonus);
+  const stdQs = R => R.questions.filter((Q, i) => !Q.bonus && !(i > 0 && v13Short(R))), nStd = () => L.rooms.reduce((s, R) => s + stdQs(R).length, 0), bonusIdx = R => R.questions.findIndex(Q => Q.bonus);
   // Check forms: A and B (parallel, equal length) or one list used for both phases (form A).
   const formQs = f => !L.check ? [] : L.check.A ? L.check[f] : L.check.questions;
   const hasB = () => !!(L.check && L.check.B);
@@ -2143,8 +2328,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   // Never kept: names (there are none), the if-then plan, the plan-slip inputs and the circling gate tap. The end screen is not kept here: a
   // finished run is cleared, so the next pair on the same device starts clean (v1.3 keeps its end screen in this tab only: endSave).
   const RUN_LS = 'e18-run-' + RAW.slug, RUN_TTL = 60 * 60 * 1000; // 60 minutes (review 1 Dec 2026, R9): a shared device is clean by the next lesson period
-  const RUN_FP = RAW.rooms.map(R => R.id + ':' + R.questions.length + ':' + String(R.digit).length).join('|') + '/' + (RAW.check ? (RAW.check.A ? 'AB' : 'Q') : '-') + (RAW.v13 ? '/v13' : '') + (RAW.cycli ? '/cycli' : '');
-  const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'brief', 'mis'];
+  const RUN_FP = RAW.rooms.map(R => R.id + ':' + R.questions.length + ':' + String(R.digit).length).join('|') + '/' + (RAW.check ? (RAW.check.A ? 'AB' : 'Q') : '-') + (RAW.v13 ? '/v13' + (RAW.v13.build || '') : '') + (RAW.cycli ? '/' + RAW.lessonVersion : '');
+  const SAVE_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'call', 'brief', 'mis'];
   let runSaved = '';
   function freshRun() {
     return { session: LOG.newSession(), klas: S.klas || 'GEEN', forms: ['A', hasB() ? 'B' : 'A'],
@@ -2177,7 +2362,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       if (LOG.validCode(urlCode) && (!d || d.klas !== urlCode)) continue; // R9: a link with another class code (the next class) is not this pair's run
       if (!r || typeof r !== 'object' || !SAVE_VIEWS.includes(d.view) || !/^[A-Za-z0-9]{10}$/.test(r.session || '')) continue;
       if (!(Number.isInteger(r.ri) && r.ri >= 0 && r.ri < RAW.rooms.length && Number.isInteger(r.qi) && r.qi >= 0 && r.qi < RAW.rooms[r.ri].questions.length)) continue;
-      if ((d.view === 'q' && !r.q) || (d.view === 'clue' && !r.clue) || (d.view === 'check' && !RAW.check)) continue;
+      if ((d.view === 'q' && !r.q) || (d.view === 'clue' && !r.clue) || (d.view === 'check' && !RAW.check) || (d.view === 'call' && !((RAW.rooms[r.ri].v13 || {}).call && r.calls))) continue;
       if ((d.view === 'brief' || d.view === 'mis') && !(r.cy && Array.isArray(r.cyLock))) continue; // cycli
       return d;
     }
@@ -2325,8 +2510,39 @@ window.E18_LESSON=@@E18_LESSON@@;
     // header chip, rank card (review 20 Dec 2026: the chip read at 12 px; the rank key needed a second read)
     accStarsSub: r => v12Bonus(r) ? `sterren · goud: ${v12Gold()}, met bonus ${v12GoldAll(r)}` : `sterren · goud vanaf ${v12Gold()}`,
     accRankKey: (g, z, r) => `Goud: 3 sterren op elke 4 puzzels. Zilver: 2 op elke 4.${v12Bonus(r) ? ' Een bonuspuzzel telt alleen mee als dat jullie hoger brengt.' : ''} Jullie: ${fmtPts(v12Pts(r))} ${v12Pts(r) === 1 ? 'ster' : 'sterren'} in ${r.done} puzzels.`,
-    accRules: s => ['Speel met z\'n tweeën op één scherm. Overleg bij elke puzzel.', 'In één keer goed: een ster. Bij de tweede keer goed: een halve ster.',
-      `Fout? Lees eerst ${s} seconden. Vast? Tik op Hint.`, 'Elke zaak opent een slot. Vier sloten open? Dan de code van de archiefkast.'].concat(RAW.boss ? ['Kast open? Na de eindcheck wacht de eindbaas. Elke ster geeft extra tijd.'] : []),
+    accRules: s => ['Samen op één scherm. De bestuurder tikt, de checker vraagt: waarom?', 'In één keer goed: een ster. Bij de tweede keer goed: een halve ster.',
+      'Kies bij elke puzzel zeker of gok. Zeker én goed is een voltreffer.', `Fout? Lees eerst ${s} seconden. Jullie hebben één joker.`, 'Vier sloten open? Dan de code van de archiefkast' + (RAW.boss ? ', en later de eindbaas.' : '.')],
+    accProjRules: s => ['Bestuurder tikt. Checker vraagt: waarom?', 'Zeker of gok? Zeker én goed is een voltreffer.', `Fout? Eerst ${s} seconden lezen.`, 'Eén joker per tweetal.', 'Wissel bij elke zaak.'],
+    // fixed roles (23 Dec 2026): the reader of v1.2 is the checker, the other pupil the driver; they swap every case
+    v12Lezer: who => `Checker: ${who}`, v12Roles1: 'Links is de checker: leest voor en vraagt waarom. Rechts is de bestuurder: tikt als jullie het eens zijn.', v12Swap: (a, b) => `Wissel! Nu is ${a} de checker en ${b} de bestuurder.`,
+    toDigit: 'Zaak sluiten', v12NextIntro: (i, n) => (i === n ? 'Laatste zaak! ' : '') + (stdQs(L.rooms[i - 1]).length < 2 ? `Zaak ${i} van ${n}, kort: 1 puzzel, dan gaat slot ${i} open.` : `Zaak ${i} van ${n}: 2 puzzels, dan gaat slot ${i} open.`),
+    v12NextQ1: i => stdQs(L.rooms[i - 1]).length < 2 ? `Eén puzzel. Daarna gaat slot ${i} open.` : `Puzzel 1 van 2. Daarna nog 1, dan slot ${i}.`, v12NextDone2: i => `Zeg het hardop, dan gaat slot ${i} open.`,
+    v13NextCall: 'Een telefoontje tussendoor. Geen ster, geen straf.', v13ShortL: 'Jullie krijgen de korte versie van deze zaak: één puzzel. Zo halen jullie alle vier de sloten.',
+    v13ConfQ: 'Hoe zeker zijn jullie?', v13Zeker: 'Zeker', v13Gok: 'Gok', v13Volt: 'Voltreffer: zeker én goed!', v13VoltOff: 'Eén voltreffer eraf.', v13ZmAll: 'Je was zeker, maar dit klopte niet. Lees de uitleg goed: juist zo\'n fout onthoud je.',
+    v13GokOk: 'Goed gegokt. Lees even waarom het klopt.', v13ZNudge: 'Jullie waren zeker. Toch klopt er iets niet.', v13GNudge: 'Een gok mag mis zijn.',
+    v13Joker: 'Zet de joker in', v13JokerSub: 'Eén per les. Nu goed? Dan toch een hele ster.', v13JokerOn: 'Joker ingezet. Gebruik gerust de hint. Nu goed? Dan toch een hele ster.', v13JokerChip: '1 joker', v13JokerGot: 'Joker! Toch een hele ster.',
+    v13FirstH: 'Raak!', v13FirstT: 'De eerste puzzel is opgelost.',
+    v13WhyH: i => `Waarom? Zeg het hardop. Dan gaat slot ${i} open.`, v13WhyT: (a, b) => `De checker (${a}) vraagt: waarom? De bestuurder (${b}) maakt de zin af:`, v13WhyGo: i => `Gezegd! Open slot ${i}`, v13WhyWait: 'Eerst hardop zeggen ...', v13WhyM: 'Zo kun je het zeggen:',
+    v13CallK: z => `Telefoon! Terug naar zaak ${z}`, v13CallH: x => `${x} belt`, v13CallOk: 'Goed geholpen!', v13CallNo: 'Niet helemaal.', v13CallNext: 'Ophangen en verder',
+    v13VeegN: (k, n) => `Kaart ${k} van ${n}`, v13VeegHint: 'Veeg de kaart, of tik op een knop.', v13VeegRev: 'Klopt het zo? Je kunt nog wisselen.', v13LineAll: 'Alles staat op de tijdlijn. Klopt het? Kies zeker of gok.',
+    v13SpN: (i, n) => `${i} van ${n}`, v13SpScore: (a, n) => `${a} goed, ${n} spoedzaken`, v13SpOk: 'Goed!', v13SpVolt: 'Voltreffer: zeker én goed!', v13SpNo: 'Niet goed.', v13SpZNo: 'Je was zeker, maar dit klopt niet.', v13SpNext: 'Volgende spoedzaak', v13SpLast: 'Klaar',
+    v13SpEnd: (a, n) => `${a} van de ${n} spoedzaken goed`, v13SpAll: 'Mevrouw Bakker kan jullie wel aannemen. Nu de eindcheck.', v13SpSome: 'Knap: dit waren de moeilijkste. Nu de eindcheck.', v13SpLate: 'Tijd! De klastimer staat op 00:00. Nu de eindcheck. Neem rustig de tijd.',
+    v13Dbl: 'Eindsprint: dubbele punten!', v13DblRule: (s, n) => `Eindsprint: in de laatste ${s} seconden en bij de laatste ${n} leerlingen tellen punten dubbel.`,
+    v13KlasH: 'Jullie klaspunten', v13KlasSub: (v, h) => `${v} ${v === 1 ? 'voltreffer' : 'voltreffers'} + ${h} geholpen ${h === 1 ? 'leerling' : 'leerlingen'} bij de eindbaas`, v13KlasSay: 'Roep dit getal als je docent de Papierberg opent. Elk punt is een klap.',
+    v13Cal: (z, zg, g, gg) => `Zeker: ${z} keer, ${zg} goed. Gok: ${g} keer, ${gg} goed.`, v13CalOk: 'Jullie weten goed wat jullie weten.', v13CalNo: 'Vaker zeker dan goed: let op bij het nabespreken.',
+    // Doe het nu
+    v13DoLead: 'Ieder regelt nu zijn eigen eerste stap. Eén tikt, de ander kijkt mee. Na 4 minuten wisselen jullie.', v13WhoL: 'Voor wie?', v13Who: ['Leerling links', 'Leerling rechts'], v13Subs: ['Jouw datum', 'Zoek het echt op', 'Jouw plan', 'In je agenda'], v13SubEdit: 'Wijzig',
+    v13ToLook: 'Verder: zoek het op', v13TrAgain: 'Kies iets anders', v13NewTab: 'opent in een nieuw tabblad', v13LookQ: 'Hoe ging het?', v13LookNeed: 'Kies eerst hoe het ging.', v13LookGo: 'Verder: mijn plan',
+    v13PlanDay: 'Welke dag?', v13PlanTime: 'Hoe laat?', v13PlanPlace: 'Waar doe je het?', v13PlanObst: 'Wat kan er misgaan? Kies je oplossing.', v13PlanNeed2: 'Kies een stap, een dag, een tijd en een plek.',
+    v13IcsBtn: 'Zet in mijn agenda', v13IcsNote: 'Je krijgt een agendabestand met twee meldingen per afspraak: jouw stap en, als hij nog komt, jouw aanmelddatum. Het wordt op dit apparaat gemaakt.', v13IcsOk: 'Gemaakt. Open mijn-stap.ics om het in je agenda te zetten.',
+    v13QrL: 'QR-code met jouw stap voor je agenda', v13QrT: 'Of scan met je telefoon. Lukt dat niet? Typ de dag in je agenda.', v13Al1: 'Morgen:', v13Al2: 'Over een uur:', v13Dead: 'Laatste dag om me aan te melden voor een opleiding',
+    v13SwapT: x => `Klaar! Nu ${x}.`, v13SwapB: x => `Wissel: nu ${x}`, v13AllDone: 'Allebei klaar. Hand omhoog als je docent erom vraagt: elke stap is een klap voor de Papierberg.',
+    // the board
+    v13TabsBoard: 'Kies wat er op het bord staat', v13KinTab: 'Klasintro', v13TimerTab: 'Klastimer', v13BergTab: 'Papierberg', v13DoTab: 'Doe het nu', v13KinPrev: 'Vorige', v13KinNext: 'Volgende', v13KinPause: 'Pauze', v13KinPlay: 'Verder', v13KinEnd: 'Naar de klastimer', v13KinN: (i, n) => `Beeld ${i} van ${n}`,
+    v13StripT: 'Bij elke gong: hoeveel tweetallen hebben dit slot open?', v13Slot: i => `Slot ${i}`, v13Van: n => `van ${n}`, v13Pairs: 'Tweetallen', v13Less: 'één minder', v13More: 'één meer', v13Hp: (a, b) => `nog ${a} van ${b}`, v13HpNul: 'weg!', v13HpSr: (a, b) => `Papierberg: nog ${a} van ${b} papieren`,
+    v13BergH: 'De klas tegen de Papierberg', v13BergT: 'Elk tweetal roept zijn klaspunten. Elk punt is een klap.', v13BergWon: 'De Papierberg is weg!', v13BergWonT: 'Dat deed de hele klas samen.', v13BergP: 'Klaspunten van een tweetal', v13BergGo: 'Klap!', v13BergC: (a, n) => `${a} van ${n} tweetallen geteld`,
+    v13BergHd: 'De laatste klap: handen met een datum en een tijd', v13BergHgo: 'Tel de handen', v13BergUndo: 'Laatste getal terug', v13BergNew: 'Opnieuw beginnen',
+    v13DoOne: 'Links op het scherm, rechts zoekt mee.', v13DoTwo: 'Wissel! Nu rechts op het scherm.', v13DoEnd: 'Tijd! Handen omhoog.', v13DoStart: 'Start 8 minuten', v13DoList: ['Jouw eigen aanmelddatum', 'Zoek een echte open dag of meeloopdag', 'Kies een dag, een tijd en een plek', 'Zet het in je agenda'], v13DoQ: 'Straks: hand omhoog als je stap een datum en een tijd heeft.',
     weStopAsk: 'Zegt je docent dat jullie moeten stoppen?',
     // the teacher screen (review 20 Dec 2026: "kamer" was left where pupils see "zaak")
     qsH: 'Klaar in 10 minuten', qsLead: 'Vier stappen. Een klok houdt de voorbereidingstijd bij. U ziet die terug in het lesverslag op dit scherm.',
@@ -2344,7 +2560,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     v13TimeH: 'Tijd! De klastimer staat op 00:00.', v13TimeLead: (k, n) => `Jullie sloten ${k} van de ${n} zaken.`, v13TimeNext: 'Nu de eindcheck: dezelfde soort vragen als aan het begin. Neem rustig de tijd.',
     v13MailL: 'De mail', v13Found: (a, n) => `Gevonden: ${a} van ${n} tekens van nep.`, v13Sign: 'Teken van nep.', v13NoSign: 'Geen teken van nep.', v13Missed: 'Deze zag je niet.',
     v13ScamDone: 'Klaar met de mail', v13Todo: 'Wat doe je?',
-    v13StepsL: 'Eindscherm', v13Step: (i, n) => `Stap ${i} van ${n}`, v13StepNames: ['Wat jullie bereikten', 'Nabespreken', 'Jouw plan'], v13Next: x => `Verder: ${x}`, v13Prev: 'Terug',
+    v13StepsL: 'Eindscherm', v13Step: (i, n) => `Stap ${i} van ${n}`, v13StepNames: ['Wat jullie bereikten', 'Nabespreken', 'Doe het nu'], v13Next: x => `Verder: ${x}`, v13Prev: 'Terug',
     v13TickH: 'Kun je het nu? Vink aan wat je kunt.', v13Practiced: n => `geoefend in zaak ${n}`, v13Part: n => `deels geoefend, in zaak ${n}`, v13NotPracticed: 'niet aan toegekomen: kijk bij de nabespreking',
     v13ChkLine: (a, b, c, d) => `Startcheck: ${a} van ${b} goed. Eindcheck: ${c} van ${d} goed.`, v13ChkMore: 'Per vraag bekijken',
     v13Local: 'Wat je hier kiest en typt, wordt niet verstuurd. Het blijft alleen in dit tabblad, en hooguit een uur.',
@@ -2371,7 +2587,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const v13Behind = () => { const r = S.run, g = r && L.guideAt && L.guideAt[r.ri]; return !!(r && r.t0 && g != null && (S.view === 'intro' || S.view === 'q') && elapsed() > g * 60 + (X13.paceSec || 60)); };
   function v13Clock() {
     if (CY) return ''; // cycli: the mission clock in the header, not the class clock
-    const r = run(), left = v13Left(), at = S.view === 'lock' ? null : v13GuideLeft(r.ri);
+    const r = run(), left = v13Left(), at = S.view === 'lock' || S.view === 'spoed' ? null : v13GuideLeft(r.ri);
     return `<span class="v13-clock${left <= 120 ? ' low' : ''}" id="v13clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="sr">${esc(t('v13ClockSr'))} </span><b id="v13left" role="timer">${mmss(left)}</b>${at != null ? `<small id="v13guide">${esc(t('v13Guide', r.ri + 1, mmss(at)))}</small>` : ''}</span>`;
   }
   // The pacing line and the one-minute line are two parts, each at most once on the screen (v13Tick adds a part only when its own id is absent:
@@ -2387,9 +2603,11 @@ window.E18_LESSON=@@E18_LESSON@@;
   // ----- sound: short synthesized effects (WebAudio, no files) -----
   const V13SND = 'e18-geluid', TUNES = { right: [[784, 0, .09], [1047, .07, .18]], wrong: [[247, 0, .16, 'triangle'], [196, .11, .22, 'triangle']], unlock: [[587, 0, .07], [880, .06, .16]],
     open: [[523, 0, .12], [659, .1, .12], [784, .2, .12], [1047, .3, .4]], win: [[523, 0, .11], [659, .11, .11], [784, .22, .11], [1047, .33, .22], [784, .55, .09], [1047, .64, .5]],
-    end: [[392, 0, .14], [523, .14, .3]], time: [[880, 0, .2], [698, .22, .2], [523, .44, .45]], gong: [[440, 0, .7], [659, 0, .7]] };
+    end: [[392, 0, .14], [523, .14, .3]], time: [[880, 0, .2], [698, .22, .2], [523, .44, .45]], gong: [[440, 0, .7], [659, 0, .7]],
+    first: [[523, 0, .1], [659, .09, .1], [784, .18, .1], [1047, .27, .16], [1319, .4, .45]], ring: [[1175, 0, .07], [1480, .08, .07], [1175, .16, .07], [1480, .24, .1], [1175, .5, .07], [1480, .58, .07], [1175, .66, .07], [1480, .74, .1]], tick: [[660, 0, .05]],
+    sprint: [[587, 0, .09], [587, .12, .09], [880, .24, .3]], hit: [[150, 0, .2, 'triangle'], [95, .05, .28, 'triangle'], [900, 0, .04, 'square']], ping: [[1319, 0, .12], [1760, .11, .35]], whoosh: [[330, 0, .16, 'triangle'], [494, .1, .24, 'triangle']] };
   // Off by default (control room, 20 Dec 2026: 30 laptops at once is too loud). A pair turns it on with Geluid; that choice is the one flag "e18-geluid" = 1.
-  let v13SndOn = (() => { try { return localStorage.getItem(V13SND) === '1'; } catch (e) { return false; } })(), v13Ac = null, v13BoardSnd = false;
+  let v13SndOn = (() => { try { return localStorage.getItem(V13SND) === '1'; } catch (e) { return false; } })(), v13Ac = null, v13BoardSnd = true; // the board: on by default with one clear switch (23 Dec 2026), the laptops stay off
   function v13Audio() { if (v13Ac) return v13Ac; const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; try { v13Ac = new A(); } catch (e) { v13Ac = null; } return v13Ac; }
   function v13Snd(k) {
     if (!V13) return; const board = S.view === 'proj';
@@ -2419,7 +2637,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (b.v === 'open' && a.v !== 'open') return v13Snd('open');
     if (b.d > a.d) return v13Snd('unlock');
     if (b.br > a.br || b.bw > a.bw) { v13BossSeen = [b.br, b.bw]; return v13Snd(b.br > a.br ? 'right' : 'wrong'); }
-    if (a.v === 'q' && b.v === 'q' && b.qt > a.qt) return v13Snd(b.qs === 'done' && b.qr ? 'right' : 'wrong');
+    if (a.v === 'q' && b.v === 'q' && b.qt > a.qt) return v13Snd(b.qs === 'done' && b.qr ? (S.run.q && S.run.q.cel ? 'first' : 'right') : 'wrong');
     if (a.rc === 'ask' && b.rc && b.rc !== 'ask') { const R = L.rooms[b.ri]; return v13Snd(R && R.recall && v13RecallOk(R.recall, b.rc) ? 'right' : 'wrong'); }
     if (a.v === 'lock' && b.v === 'lock' && b.lt > a.lt) return v13Snd('wrong');
   }
@@ -2428,7 +2646,10 @@ window.E18_LESSON=@@E18_LESSON@@;
 
   function v13Tick() {
     if (!V13) return;
-    const r = S.run;
+    const r = S.run; v13BoardTick();
+    if (S.view === 'q' && r && r.q && r.q.state === 'done') { const b = document.getElementById('v13whygo'); if (b && b.disabled && v13WhyReady(r.q)) { b.disabled = false; b.textContent = t('v13WhyGo', r.ri + 1); } }
+    if (r && S.view === 'spoed') { const l = v13Left(), e = document.getElementById('v13left'); if (e && e.textContent !== mmss(l)) e.textContent = mmss(l); if (l <= 0) { v13Snd('time'); v13SpoedEnd(true); return; } }
+    if (BS && S.view === 'boss' && BS.phase === 'play') v13Sprint();
     if (r && r.t0 && ESCAPE_VIEWS.includes(S.view) && !CY) { // cycli: the mission clock, not the class clock
       const left = v13Left(), el = document.getElementById('v13left');
       if (el && el.textContent !== mmss(left)) { el.textContent = mmss(left); const c = el.closest('.v13-clock'); if (c) c.classList.toggle('low', left <= 120); }
@@ -2436,7 +2657,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       if (left <= 0 && !r.timeOut) { r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; S.view = 'stop'; render('#stoph'); v13Snd('time'); return; }
       if (v13Behind() && !document.getElementById('v13pace')) { const n = document.getElementById('v12next'); if (n) n.insertAdjacentHTML('afterend', v13PaceLine()); }
     }
-    // the board: a soft gong at each guide time and a close at 00:00, only with "Geluid op het bord" on (off by default)
+    // the board: a soft gong at each guide time and a close at 00:00, with "Geluid op het bord" on (the default)
     if (S.view === 'proj' && (T.running || T.left <= 0)) { const marks = (L.guideAt || []).map(g => g * 60).concat(T.dur * 60), gone = T.dur * 60 - T.left, k = marks.filter(x => gone >= x).length;
       if (v13BoardMark >= 0 && k > v13BoardMark && v13BoardSnd) v13Snd(k >= marks.length ? 'time' : 'gong'); v13BoardMark = k; } else v13BoardMark = -1;
     // a boss answer by a swipe or an arrow key (no click): the same sound, from here
@@ -2563,65 +2784,42 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function v13Fb(r) {
     if (!logActive()) return '';
-    const row = (k, lab, lo, hi) => `<fieldset><legend>${lab}</legend><div class="taps" role="group">${[1, 2, 3, 4, 5].map(v => `<button class="tap" data-act="tap" data-k="${k}" data-v="${v}" aria-pressed="${r.fb[k] === v}" aria-label="${t('ofFive', v)}${v === 1 ? ', ' + lo : v === 5 ? ', ' + hi : ''}">${v}</button>`).join('')}</div><small class="note">1 = ${lo}, 5 = ${hi}</small></fieldset>`;
+    const row = (k, lab, lo, hi) => `<fieldset><legend>${lab}</legend><div class="taps" role="group">${[1, 2, 3, 4, 5].map(v => `<button class="tap" data-act="tap" data-k="${k}" data-v="${v}" aria-pressed="${r.fb[k] === v}" aria-label="${t('ofFive', v)}${v === 1 ? ', ' + lo : v === 5 ? ', ' + hi : ''}">${v}</button>`).join('')}</div>${CY ? `<small class="note cy-scale"><span>${lo}</span><span>${hi}</span></small>` : `<small class="note">1 = ${lo}, 5 = ${hi}</small>`}</fieldset>`;
     const wish = `<fieldset class="wish"><legend>${t('wishQ')} <small>${t('wishOpt')}</small></legend><div class="wish-opts" role="group">${wishList().map(w => `<button class="tap wish-tap" data-act="wish" data-v="${w}" aria-pressed="${r.fb.wish === w}">${esc(t('wishes')[w])}</button>`).join('')}</div></fieldset>`;
     return r.fb.sent ? `<section class="card esc-wide v13-fb" id="pfb" tabindex="-1"><p id="pfbmsg">${pfbMsg()}</p></section>`
       : `<section class="card esc-wide v13-fb" aria-labelledby="v13fbh"><h2 class="h3" id="v13fbh">${t('pfbTitle')}</h2><div class="v13-fbrow">${row('fun', t('fun'), t('funLo'), t('funHi'))}${row('learned', t('learned'), t('learnedLo'), t('learnedHi'))}</div>${CY ? `<details class="cy-more" id="cymore"${r.fb.hard || r.fb.wish ? ' open' : ''}><summary>${esc(CYS.moreQ)}</summary>` : ''}<fieldset class="wish" id="hardq"><legend>${t('hardQ')} <small>${t('hardOpt')}</small></legend><div class="wish-opts" role="group">${HARDS.map(w => `<button class="tap wish-tap" data-act="hard" data-v="${w}" aria-pressed="${r.fb.hard === w}">${esc(t('hards')[w])}</button>`).join('')}</div></fieldset>${wish}${CY ? '</details>' : ''}
           <div class="row"><button class="btn" data-act="send-pfb" ${r.fb.fun && r.fb.learned ? '' : 'disabled'}>${t('send')}</button></div><p class="note">${t('pfbNote')}</p></section>`;
   }
   function v13Step1(r) {
-    const A = r.chk.start, Z = r.chk.end, skipped = r.stopped === 'skip', rk = rankOf(r.first, r.done), G = X13.goals || [], tk = r.v13tick || {};
+    const A = r.chk.start, Z = r.chk.end, skipped = r.stopped === 'skip', rk = rankOf(r.first, r.done);
     const rows = res => res ? formQs(res.form).filter(Q => !Q.control).map(Q => `<tr><th scope="row">${esc(Q.prompt)}</th><td data-h="${esc(t('colRight'))}">${esc(chkAns(Q))}</td><td data-h="${esc(t('colResult'))}">${res.ans[Q.id] === Q.correct ? t('ok') : t('wrong')}</td></tr>`).join('') : '';
     const xr = res => { const Q = res && formQs(res.form).find(x => x.control); return Q ? res.ans[Q.id] === Q.correct : null; }, xa = xr(A), xz = xr(Z), hi = x => !!x && x.score >= Math.ceil(0.75 * x.max);
-    const goals = G.length ? `<section class="card esc-wide v13-tickcard" aria-labelledby="v13tickh"><h2 class="h3" id="v13tickh">${esc(t('v13TickH'))}</h2><ul class="v13-ticks">${G.map((g, i) => { const done = v13GoalDone(g, r), ix = (g.rooms || []).map(id => L.rooms.findIndex(R => R.id === id)), got = ix.filter(k => k >= 0 && r.digits[k] != null).map(k => k + 1).join(' en ');
-      return `<li><label class="v13-tk"><input type="checkbox" data-v13tick="${esc(g.id || String(i))}"${tk[g.id || String(i)] ? ' checked' : ''}><span><b>${esc(g.text)}</b><small class="${done ? 'ok' : ''}">${esc(done ? t('v13Practiced', got) : got ? t('v13Part', got) : t('v13NotPracticed'))}</small></span></label></li>`; }).join('')}</ul></section>` : '';
     const strook = L.check && A && Z ? `<p class="note" id="strook"><b>${t('strookH')}:</b> ${esc(t('strookLine', hi(A), hi(Z), xa, xz))}</p>` : '';
     // the checks in one card: the line, the class count line, and per question (with the control question) folded
     const chk = L.check && A && Z ? `<section class="card esc-wide v13-chk"><p id="v13chk">${esc(t('v13ChkLine', A.score, A.max, Z.score, Z.max))}</p>${strook}<details><summary>${esc(t('v13ChkMore'))}</summary>${xa != null || xz != null ? `<p id="xline">${esc(t('ctlLine', xa, xz))}</p>` : ''}<table class="esc-chk-t"><thead><tr><th scope="col">${t('colQ')}</th><th scope="col">${t('colRight')}</th><th scope="col">${t('colResult')}</th></tr></thead><tbody>
       <tr><th colspan="3" scope="colgroup">${t('colBefore')}</th></tr>${rows(A)}<tr><th colspan="3" scope="colgroup">${t('colAfter')}</th></tr>${rows(Z)}</tbody></table></details></section>` : '';
     const head = `<h1 class="esc-won" tabindex="-1" id="v13endh">${skipped ? t('roomsDone', L.rooms.filter((x, i) => r.digits[i] != null).length, L.rooms.length) : t('won')}</h1>${skipped ? `<p class="lead" id="stopnote">${t('wonStopNote')}</p>` : ''}`;
     return `<div class="v13-cols"><div class="v13-col"><div class="r18-vault r18-hero v13-hero r18-${rk || 'goud'}">${rk ? '<i class="r18-glow"></i>' : ''}${head}${rankCard(r, false)}</div>
-      <p class="v13-statline" id="statfirst">${esc(t('v12FirstLine', r.first, r.done))} · ${esc(t('statHints'))}: ${r.hints}</p>${bossWinCard()}${CY ? '' : goals}</div><div class="v13-col">${v13Fb(r)}${chk}</div></div>`;
+      <p class="v13-statline" id="statfirst">${esc(t('v12FirstLine', r.first, r.done))} · ${esc(t('statHints'))}: ${r.hints}</p>${v13Klas(r)}${bossWinCard()}</div><div class="v13-col">${v13Fb(r)}${chk}</div></div>`;
   }
+  // The goals to tick stand with the debrief (23 Dec 2026: step 1 got the class points and must stay within 1.5 screens).
+  function v13GoalCard(r) { const G = X13.goals || [], tk = r.v13tick || {}; if (!G.length) return '';
+    return `<section class="card esc-wide v13-tickcard" aria-labelledby="v13tickh"><h2 class="h3" id="v13tickh">${esc(t('v13TickH'))}</h2><ul class="v13-ticks">${G.map((g, i) => { const done = v13GoalDone(g, r), ix = (g.rooms || []).map(id => L.rooms.findIndex(R => R.id === id)), got = ix.filter(k => k >= 0 && r.digits[k] != null).map(k => k + 1).join(' en ');
+      return `<li><label class="v13-tk"><input type="checkbox" data-v13tick="${esc(g.id || String(i))}"${tk[g.id || String(i)] ? ' checked' : ''}><span><b>${esc(g.text)}</b><small class="${done ? 'ok' : ''}">${esc(done ? t('v13Practiced', got) : got ? t('v13Part', got) : t('v13NotPracticed'))}</small></span></label></li>`; }).join('')}</ul></section>`; }
   function v13Step2(r) {
     const talk = L.debrief && L.debrief.length ? `<section class="card esc-wide"><h2 class="h3">${t('talkTitle')}</h2><ul class="esc-talk">${L.debrief.map(p => `<li>${esc(p)}</li>`).join('')}</ul></section>` : '';
     const fast = L.fast && L.fast.q ? `<details class="card esc-wide esc-quick" id="quick"><summary>${t('quickH')}</summary><p>${esc(L.fast.q)}</p><p class="note">${t('quickNote')}</p></details>` : '';
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(t('v13StepNames')[1])}</h1><div class="v13-cols"><div class="v13-col">${talk}</div><div class="v13-col">${CY ? cyGoalsCard(r) : ''}<p class="note" id="buddy">${t('buddy')}</p>${fast}</div></div>`;
-  }
-  function v13Step3(r) {
-    const X = X13.transfer || {}, P = X.past || {}, tr = r.v13tr || {}, pl = r.v13plan || {}, years = X.years || [], g = tr.done ? v13Reg(tr) : null;
-    const radios = (name, opts, cur) => `<div class="opts">${opts.map(([v, x]) => `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"${String(cur) === String(v) ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div>`;
-    let trFb = '';
-    if (tr.done) { const ok = tr.date === (X.key || {})[tr.route];
-      const mine = !g ? '' : !g.past ? `<p class="v13-yourdate" id="v13your"><b>${esc(t('v13TrYour', g.when.txt))}</b>${g.today ? ' ' + esc(t('v13TrToday')) : g.when.we ? ' ' + esc(t('v13TrWeekend')) : ''}</p>`
-        : `<p class="v13-yourdate v13-past" id="v13your"><b>${esc(v13Fill(P.h, { d: g.when.txt }))}</b> ${esc(v13Fill(P[tr.route], { n: g.next.txt }))}${g.alt && P.alt ? ' ' + esc(v13Fill(P.alt, { m: g.alt.txt })) : ''}</p>`;
-      trFb = `<div class="esc-fb ${ok ? 'ok' : 'no'} v13-trfb" id="v13trfb" tabindex="-1"><p><b>${esc(ok ? t('v13TrOk') : t('v13TrNo'))}</b> ${esc((X.why || {})[tr.route] || '')}</p>${mine}</div>`; }
-    const trBox = `<section class="card esc-wide v13-tr" aria-labelledby="v13trh"><h2 class="h3" id="v13trh">${esc(X.h || '')}</h2><p>${esc(X.lead || '')}</p><form data-v13form="tr" novalidate>
-      <fieldset><legend>${esc(X.qRoute || '')}</legend>${radios('v13route', X.routes || [], tr.route)}</fieldset>
-      <fieldset><legend>${esc(X.qYear || '')}</legend>${radios('v13year', years.map(y => [String(y), String(y)]), tr.year)}</fieldset>
-      <fieldset><legend>${esc(X.qDate || '')}</legend>${radios('v13date', (X.dates || []).map(d => [d[0], d[1]]), tr.date)}</fieldset>
-      ${tr.err ? `<p class="err" role="alert" id="v13trerr">${esc(t('v13TrNeed'))}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${esc(t('v13TrCheck'))}</button></div></form>${trFb}</section>`;
-    const PL = X13.plan || {}, step = (PL.steps || []).find(s => s[0] === pl.step);
-    const cardX = g ? `<p class="v13-card-x" id="v13cardx">${esc(X.cardDate || 'Mijn aanmelddatum')}: ${esc(g.past ? v13Fill((X.cardPast || {})[tr.route] || '{d}', { d: g.when.txt, n: g.next.txt }) : g.when.txt)}</p>` : '';
-    const card = pl.made && step ? `<div class="plan-out v13-card" id="v13card" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(t('v13PlanCardH'))}</p><p class="v13-card-a"><b>${esc(step[1])}</b>${pl.where ? ' · ' + esc(pl.where) : ''}</p><p class="v13-card-d">${esc(v13Date(pl.when))}</p>${cardX}<p class="v13-card-h">${esc(t('v13PlanHome'))}</p></div>
-      <p class="note">${esc(t('v13PlanSlip'))}</p><div class="row"><button class="btn ghost" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button class="btn ghost" type="button" data-v13plan="again">${esc(t('v13PlanAgain'))}</button></div>` : '';
-    const form = pl.made && step ? '' : `<form data-v13form="plan" novalidate><fieldset><legend>${esc(t('v13PlanStep'))}</legend>${radios('v13step', (PL.steps || []).map(s => [s[0], s[1]]), pl.step)}</fieldset>
-      <label class="field" for="v13when">${esc(t('v13PlanWhen'))} <small>${esc(t('v13PlanWhenHelp'))}</small><input type="date" id="v13when" name="v13when" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(pl.when || '')}" autocomplete="off"></label>
-      <label class="field" for="v13where">${esc(t('v13PlanWhere'))} <small>${esc(t('v13PlanWhereHelp'))}</small><input type="text" id="v13where" name="v13where" maxlength="60" autocomplete="off" spellcheck="false" value="${esc(pl.where || '')}"></label>
-      ${pl.err ? `<p class="err" role="alert" id="v13planerr">${esc(t(pl.err === 'past' ? 'v13PlanPast' : 'v13PlanNeed'))}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${esc(t('v13PlanMake'))}</button></div></form>`;
-    const take = `<details class="card esc-wide esc-take v13-take"><summary>${esc(t('v13TakeH'))}</summary><ul>${L.rooms.filter(R => remText(R)).map(R => `<li>${esc(remText(R))}</li>`).join('')}</ul></details>`;
-    const slip = L.slip ? `<details class="card esc-wide v13-take" id="slipcard"><summary>${esc(t('v13SlipH'))}</summary><ol class="esc-talk slip-read">${L.slip.fields.map(f => `<li>${slipLabel(f)}${f.choices ? `<small class="slip-hint">${esc(choiceText(f))}</small>` : ''}</li>`).join('')}</ol>${L.slip.footer ? `<p class="note">${esc(L.slip.footer)}</p>` : ''}</details>` : '';
-    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(t('v13StepNames')[2])}</h1><p class="note v13-local">${esc(t('v13Local'))}</p><div class="v13-cols"><div class="v13-col">${trBox}</div><div class="v13-col"><section class="card esc-wide print-me v13-plan" aria-labelledby="v13planh"><h2 class="h3" id="v13planh">${esc(t('v13PlanH'))}</h2>${form}${card}</section>${slip}${take}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}</div></div>${SPEELTEST ? playCard(r) : ''}`;
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(t('v13StepNames')[1])}</h1><div class="v13-cols"><div class="v13-col">${talk}</div><div class="v13-col">${CY ? v13Reveal(r) : ''}${v13GoalCard(r)}<p class="note" id="buddy">${t('buddy')}</p>${fast}</div></div>`;
   }
   function v13Win() {
-    const r = run(), st = Math.max(1, Math.min(3, r.v13end || 1)), N = t('v13StepNames');
-    const steps = `<ol class="v13-steps" aria-label="${esc(t('v13StepsL'))}">${N.map((x, i) => `<li class="${i + 1 === st ? 'on' : i + 1 < st ? 'past' : ''}"${i + 1 === st ? ' aria-current="step"' : ''}><span aria-hidden="true">${i + 1}</span> ${esc(x)}</li>`).join('')}</ol>`;
+    const r = run(); if (CY && cyRondeOn(r)) return cyRondeView(r); if (CY && r.solo) return cySoloView(r); const st = Math.max(1, Math.min(3, r.v13end || 1)), N = t('v13StepNames');
+    const steps = `<ol class="v13-steps" aria-label="${esc(t('v13StepsL'))}">${N.map((x, i) => `<li class="${i + 1 === st ? 'on' : i + 1 < st ? 'past' : ''}"${i + 1 === st ? ' aria-current="step"' : ''}><span aria-hidden="true">${i + 1}</span> ${CY && i + 1 !== st ? `<span class="sr">${esc(x)}</span>` : esc(x)}</li>`).join('')}</ol>`;
     const nav = `<div class="row v13-nav">${st > 1 ? `<button type="button" class="btn ghost" data-v13end="${st - 1}">${esc(t('v13Prev'))}</button>` : ''}${st < 3 ? `<button type="button" class="btn esc-go" data-v13end="${st + 1}" id="v13next">${esc(t('v13Next', N[st].toLowerCase()))}</button>` : ''}</div>`;
-    return `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st${st}">${steps}${st === 1 ? v13Step1(r) : st === 2 ? v13Step2(r) : v13Step3(r)}${nav}</section>`;
+    return `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st${st}">${steps}${st === 1 ? (CY ? cyStep1(r) : v13Step1(r)) : st === 2 ? v13Step2(r) : CY && DOE ? cyDoeView(r) : v13Step3(r)}${nav}</section>`;
   }
   // MUST 6: the end screen in this tab only. Kept: the run as the boss keeps it (no plan drafts), the end step, ticks, transfer, plan card and
   // feedback taps (and whether they were sent, so nothing goes twice), and the boss result for its card. Read back only on a reload or Back.
-  const END_LS = 'e18-endrun-' + RAW.slug;
+  const END_LS = 'e18-endrun-' + RAW.slug + (RAW.cycli && params.get('stap') === '1' ? '-stap' : '');
   let endSaved = '';
   function endStore(val) { try { if (val == null) sessionStorage.removeItem(END_LS); else sessionStorage.setItem(END_LS, val); } catch (e) { /* blocked: memory only */ } }
   function endClear() { endSaved = ''; endStore(null); }
@@ -2649,37 +2847,300 @@ window.E18_LESSON=@@E18_LESSON@@;
   document.addEventListener('click', e => {
     if (!V13 || S.view !== 'win' || !S.run) return; const r = run();
     const s = e.target.closest && e.target.closest('[data-v13end]'); if (s) { r.v13end = Number(s.dataset.v13end) || 1; render('#v13endh'); return; }
-    const p = e.target.closest && e.target.closest('[data-v13plan]'); if (p) { r.v13plan = Object.assign({}, r.v13plan, { made: false }); render('[name="v13step"]', true); }
   });
   document.addEventListener('change', e => { const x = e.target; if (!V13 || S.view !== 'win' || !S.run || !x || !x.dataset || !x.dataset.v13tick) return; const r = run(); r.v13tick = Object.assign({}, r.v13tick, { [x.dataset.v13tick]: x.checked }); endSave(); });
-  document.addEventListener('submit', e => {
-    const f = V13 && S.view === 'win' && S.run && e.target.closest && e.target.closest('form[data-v13form]'); if (!f) return; e.preventDefault(); const r = run(), val = n => { const x = f.querySelector(`[name="${n}"]:checked`); return x ? x.value : ''; };
-    if (f.dataset.v13form === 'tr') { const tr = { route: val('v13route'), year: val('v13year'), date: val('v13date') };
-      if (!tr.route || !tr.year || !tr.date) { r.v13tr = Object.assign(tr, { err: true }); render('#v13trerr', true); return; }
-      const X = X13.transfer || {}; r.v13tr = Object.assign(tr, { done: true }); v13Snd(tr.date === (X.key || {})[tr.route] ? 'right' : 'wrong'); render('#v13trfb', true); inView('#v13trfb'); }
-    else { const when = (f.querySelector('#v13when') || {}).value || '', where = String((f.querySelector('#v13where') || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 60), step = val('v13step');
-      if (!step || !/^\d{4}-\d{2}-\d{2}$/.test(when)) { r.v13plan = { step, when, where, err: true }; render('#v13planerr', true); return; }
-      if (when < v13Iso(v13Today())) { r.v13plan = { step, when, where, err: 'past' }; render('#v13planerr', true); return; } // MUST 2: never a plan card with a past date
-      r.v13plan = { step, when, where, made: true }; v13Snd('unlock'); render('#v13card', true); inView('#v13card'); }
-  });
-
   // ----- after every render: sticky Controleer, the board's sound switch -----
   function v13After(v) {
-    app.querySelectorAll('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"]').forEach(b => { const row = b.closest('.row'); if (!row) return; row.classList.add('v13-stick');
+    app.querySelectorAll('[data-act="sort-ok"], [data-act="spot-ok"], [data-act="multi-ok"], [data-act="single-ok"]').forEach(b => { const row = b.closest('.row'); if (!row || row.classList.contains('v13-stick')) return; row.classList.add('v13-stick');
       // Hint next to Controleer: one row less to scroll past, and the hint stays in reach (the cost line stays under the answers)
       const h = row.parentElement && row.parentElement.querySelector(':scope > .row > [data-act="hint"]'); if (h && h.parentElement !== row) { const old = h.parentElement; row.appendChild(h); if (!old.children.length) old.remove(); } });
     // cards with long labels (case 2): the puzzle side gets more room than the document, so a label takes fewer lines
     app.querySelectorAll('.esc-stage.esc-qv:not(.nodocs)').forEach(x => x.classList.toggle('v13-wide', !!x.querySelector('.v12-cards')));
     if (v === 'teacher') {
       const add = (id, href, label) => { const li = document.getElementById('qs-' + id), row = li && li.closest('li') && li.closest('li').querySelector('.row'); if (row && !row.querySelector('[data-v13qs]')) row.insertAdjacentHTML('afterbegin', `<a class="btn ghost small" href="${href}" target="_blank" rel="noopener" data-v13qs="${id}">${esc(label)}</a>`); };
-      add('plan', CY ? 'docent-a4.pdf' : '../pilotpakket/route-18-spelleiderskaart.pdf', CY ? CYS.tBoardA4 : t('v13QsCard')); add('print', '../pilotpakket/route-18-printpakket.pdf', t('v13QsPack'));
+      add('plan', CY ? 'docent-a4.pdf' : '../pilotpakket/route-18-spelleiderskaart.pdf', CY ? CYS.tBoardA4 : t('v13QsCard')); add('print', CY ? '../pilotpakket/route-18-strookje.pdf' : '../pilotpakket/route-18-printpakket.pdf', CY ? CYS.qsStrook : t('v13QsPack'));
     }
-    if (v === 'proj') { const row = app.querySelector('.p-head .row'); if (row && !document.getElementById('v13bsnd')) row.insertAdjacentHTML('afterbegin', `<button type="button" class="btn ghost small v13-bsnd" id="v13bsnd" aria-pressed="${v13BoardSnd}">${esc(t('v13SndBoard'))}<small aria-hidden="true">${esc(v13BoardSnd ? t('v13SndOn') : t('v13SndOff'))}</small></button>`); }
+    if (v === 'proj') v13ProjAfter();
   }
   document.addEventListener('click', e => { const a = V13 && S.view === 'teacher' && e.target.closest && e.target.closest('a[data-v13qs]'); if (!a) return; const id = a.dataset.v13qs; qsTick(id);
     const c = document.getElementById('qs-' + id); if (c) { c.checked = true; c.closest('li').classList.add('done'); }
     const st = document.getElementById('qsstatus'); if (st) { const n = t('qsSteps').filter(x => T.qs.done.has(x[0])).length; st.textContent = T.qs.fin ? t('qsFin', qsMin()) : t('qsStatus', n, t('qsSteps').length); } });
   document.addEventListener('click', e => { const b = V13 && e.target.closest && e.target.closest('#v13bsnd'); if (!b) return; v13BoardSnd = !v13BoardSnd; b.setAttribute('aria-pressed', String(v13BoardSnd)); b.querySelector('small').textContent = v13BoardSnd ? t('v13SndOn') : t('v13SndOff'); if (v13BoardSnd) v13Snd('gong'); });
+  // ===== Route 18 v1.3, second round (23 Dec 2026, concept-afwijking 12): learning, fun and action =====
+  // Levers from the research report of 23 Dec 2026: zeker or gok on every first answer with "Je was zeker, maar ..." after a confident error, "Waarom?"
+  // said out loud before a slot opens, a phone call about an earlier case inside case 3 and 4, swipe cards and the time line inside the cases, fixed
+  // roles (bestuurder, checker), one joker per pair, a shorter case for a pair behind the guide time and five expert cases for a pair that is early, a
+  // loud first success, a sprint with double points in the eindbaas, the whole class against one meter on the board, a class intro on the board, and
+  // "Doe het nu": the pupil's own date, a real open day and a step with date, time and place in the pupil's own calendar (a file made on the device).
+  // Still nothing new is sent: no event, no field. Everything a pair does here lives in the run (as before) or in the end screen of this tab; the
+  // board's class meter lives with the teacher's timer on the teacher's computer (numbers of pairs and points, never a name).
+  const WHY_MS = typeof window.E18_WHY_MS === 'number' && window.E18_WHY_MS >= 0 ? window.E18_WHY_MS : 4000;
+  const v13Cf = r => r.cf || (r.cf = { z: 0, zg: 0, g: 0, gg: 0, v: 0 }); // zeker, zeker and right, gok, gok and right, voltreffers
+  function v13Short(R) { const r = S.run; return !!(V13 && r && r.short && R && r.short[R.id]); } // this pair plays the short form of this case (one puzzle)
+  function v13EnterRoom(i) { const r = run(), g = i > 0 && L.guideAt ? L.guideAt[i - 1] : null;
+    if (g != null && v12Lead() > g * 60 + Number(X13.shortLagSec || 60)) r.short = Object.assign({}, r.short, { [L.rooms[i].id]: true }); }
+
+  // ----- zeker or gok -----
+  const v13Ask = q => V13 && !!q && q.state === 'ask';
+  const v13Conf = (act, lock) => `<div class="row v13-conf" role="group" aria-labelledby="v13confq"><span class="v13-confq" id="v13confq">${esc(t('v13ConfQ'))}</span><button class="btn esc-go" data-act="${act}" data-conf="z" ${lock ? 'disabled' : ''}>${esc(t('v13Zeker'))}</button><button class="btn esc-go v13-gok" data-act="${act}" data-conf="g" ${lock ? 'disabled' : ''}>${esc(t('v13Gok'))}</button></div>`;
+  function v13Pick(v) { const q = run().q; if (!v13Ask(q)) return; q.sel = v; render(`[data-act="pick"][data-v="${CSS.escape(String(v))}"]`, true); const c = app.querySelector('.v13-conf'); if (c && c.getBoundingClientRect().bottom > innerHeight) c.scrollIntoView({ block: 'end' }); }
+  function v13Answered(Q, q) { // after the state of the answer is set, before the render
+    const r = run(), c = v13Cf(r), ok = q.state === 'done' && q.right;
+    if (q.tries === 1 && q.conf === 'z') { c.z++; if (ok) { c.zg++; if (!q.hint) { c.v++; q.volt = 1; } } else if (c.v > 0) { c.v--; q.volt = -1; } }
+    else if (q.tries === 1 && q.conf === 'g') { c.g++; if (ok) c.gg++; }
+    if (ok && !r.cel) { r.cel = true; q.cel = true; }
+  }
+  function v13Zm(Q, q) { // the line for this confident error; the general one when the lesson has none
+    const M = Q.zm || {}, f = [].concat(q.first == null ? [] : q.first).map(String); let k = '';
+    if (Q.type === 'sort') k = f.map(x => { const i = x.lastIndexOf('-'); return [x.slice(0, i), x.slice(i + 1)]; }).filter(([i, b]) => Q.correct[i] !== b).map(([i, b]) => i + ':' + b).find(x => M[x]) || '';
+    else k = f.filter(x => !(Array.isArray(Q.correct) ? Q.correct : [Q.correct]).includes(x)).find(x => M[x]) || '';
+    return M[k] || t('v13ZmAll');
+  }
+  const BOLT = '<svg class="v13-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L5 13.5h5.6L9.5 22 19 9.8h-6z"/></svg>';
+  function v13FbExtra(Q, q) {
+    return (q.cel ? `<p class="v13-cel"><b>${esc(t('v13FirstH'))}</b> ${esc(t('v13FirstT'))}</p>` : '') + (q.volt === 1 ? `<p class="v13-volt" id="v13volt">${BOLT}${esc(t('v13Volt'))}</p>` : '')
+      + (q.conf === 'z' && (q.tries > 1 || !q.right) ? `<p class="v13-zm" id="v13zm">${esc(v13Zm(Q, q))}</p>` : '') + (q.conf === 'g' && q.right && q.tries === 1 ? `<p class="v13-zm ok" id="v13zm">${esc(t('v13GokOk'))}</p>` : '');
+  }
+  const v13Nudge = q => (q.conf ? `<p class="v13-znudge">${esc(t(q.conf === 'z' ? 'v13ZNudge' : 'v13GNudge'))}${q.volt === -1 ? ' ' + esc(t('v13VoltOff')) : ''}</p>` : '')
+    + (q.joker ? `<p class="v13-jk on" id="v13jk" tabindex="-1">${esc(t('v13JokerOn'))}</p>` : !run().jokerUsed ? `<div class="v13-jk"><button class="btn small" data-act="joker" id="jokerbtn">${JOKER}${esc(t('v13Joker'))}</button><small>${esc(t('v13JokerSub'))}</small></div>` : '');
+  const JOKER = '<svg class="v13-jkc" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M12 7.4l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z"/></svg>';
+  const v13JokerChip = r => r.jokerUsed ? '' : `<span class="v13-jchip">${JOKER}${esc(t('v13JokerChip'))}</span>`;
+
+  // ----- the first success of the pair: a full screen moment that never blocks a tap -----
+  function v13First() {
+    if (RM()) return; const o = document.createElement('div'); o.className = 'v13-first'; o.setAttribute('aria-hidden', 'true');
+    o.innerHTML = `<b>${esc(t('v13FirstH'))}</b><span>${esc(t('v13FirstT'))}</span>`; document.body.appendChild(o);
+    const Z = Math.random, C = ['#f2b43c', '#3db3a9', '#ffffff', '#5fcf8f', '#e4574f'];
+    for (let i = 0; i < 34; i++) { const e = document.createElement('i'), a = Z() * 7, v = 160 + Z() * 360, x = Math.cos(a) * v, y = Math.sin(a) * v * .7 - 80, z = 7 + Z() * 8; e.style.background = C[i % 5]; e.style.width = z + 'px'; e.style.height = z * 1.6 + 'px'; o.appendChild(e);
+      e.animate([{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: `translate(${x}px,${y}px) rotate(${Z() * 360}deg)`, opacity: 1, offset: .4, easing: 'cubic-bezier(.5,0,1,1)' }, { transform: `translate(${x * 1.25}px,${y + 300}px) rotate(${Z() * 800}deg)`, opacity: 0 }], { duration: 1300 + Z() * 400, fill: 'forwards' }); }
+    setTimeout(() => o.remove(), 1750);
+  }
+
+  // ----- "Waarom?" out loud before the slot opens -----
+  const v13WhyOf = R => { const X = (V13 && R && R.v13) || {}; return (v13Short(R) && X.whyShort) || X.why || null; };
+  const v13WhyReady = q => v13Behind() || now() - (q.whyAt || 0) >= WHY_MS;
+  function v13Why(R) {
+    const W = v13WhyOf(R), r = run(), q = r.q, rd = v12Reader(r.ri); if (!W) return ''; if (!q.whyAt || q.whyAt > now()) q.whyAt = now(); const ok = v13WhyReady(q);
+    return `<div class="v13-wy" id="v13wy"><p class="v13-wy-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>${esc(t('v13WhyH', r.ri + 1))}</p><p>${esc(t('v13WhyT', rd[0], rd[1]))}</p><p class="v13-wy-s">${esc(W.start)}</p>
+      <div class="row"><button class="btn esc-go" data-act="next-q" id="v13whygo" ${ok ? '' : 'disabled'}>${esc(ok ? t('v13WhyGo', r.ri + 1) : t('v13WhyWait'))}</button></div></div>`;
+  }
+  const v13Said = R => { const W = v13WhyOf(R); return W ? `<p class="v13-said" id="v13said"><b>${esc(t('v13WhyM'))}</b> ${esc(W.model)}</p>` : ''; };
+
+  // ----- a phone call inside case 3 and 4: one question about an earlier case (no star, no penalty, nothing sent) -----
+  const v13CallOf = R => (V13 && R && R.v13 && R.v13.call) || null;
+  function v13CallDue() { const r = run(), R = room(), C = v13CallOf(R); return !!C && !v13Short(R) && C.after === r.qi && !(r.calls && r.calls[R.id]); }
+  function v13CallGo() { const r = run(); r.calls = Object.assign({}, r.calls, { [room().id]: 'ask' }); S.view = 'call'; r.fx = 'q'; render('#callh'); v13Snd('ring'); }
+  function viewCall() {
+    const r = run(), R = room(), C = v13CallOf(R), a = (r.calls || {})[R.id], ok = a === C.correct, done = a && a !== 'ask', src = (C.sources || []).map(srcLink).filter(Boolean).join('; '), fx = r.fx === 'q' ? ' v12-enter' : ''; r.fx = '';
+    return hud() + `<div class="esc-stage nodocs${fx}"><section class="esc-a card v13-call"><div class="v13-callh"><span class="v13-ph${done ? '' : ' ring'}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3l3 4.2-1.9 2.2c1.2 2.7 3.2 4.7 5.9 5.9l2.2-1.9 4.2 3-1 4c-9 .9-17.3-7.4-16.4-16.4z"/></svg></span><div><p class="eyebrow">${esc(t('v13CallK', C.zaak))}</p><h2 tabindex="-1" id="callh">${esc(t('v13CallH', C.who))}</h2><p class="note">${esc(C.sub || '')}</p></div></div>
+      <p class="v13-say">${esc(C.say)}</p><div class="esc-cards" role="group" aria-label="${t('answers')}">${ordered({ id: 'call-' + R.id, options: C.options }).map(([id, x]) => `<button class="esc-card${done && id === C.correct ? ' v13-good' : ''}${done && id === a && !ok ? ' tried' : ''}" data-act="call" data-v="${esc(id)}" ${done ? 'disabled' : ''}><span class="esc-card-t">${esc(x)}</span></button>`).join('')}</div>
+      ${done ? `<div class="v12-recall-fb${ok ? ' ok' : ''}" id="callfb" tabindex="-1"><p><b>${esc(ok ? t('v13CallOk') : t('v13CallNo'))}</b> ${esc(C.fix)}</p></div>${src ? `<details class="esc-src v12-src"><summary>${t('v12Sources', C.sources.length)}</summary><p>${src}</p></details>` : ''}<div class="row"><button class="btn esc-go" data-act="call-next" id="callnext">${esc(t('v13CallNext'))}</button></div>` : ''}</section></div>`;
+  }
+
+  // ----- swipe cards and the time line inside the cases (the forms of the eindbaas; the answer keeps the shape of a sort) -----
+  const v13LineO = () => ({ p: 'zl', act: 'zl', T: { turn: x => t('bxLineTurn', x), pickOne: t('bxLinePick'), all: t('v13LineAll'), tray: t('bxLineTray'), trayEmpty: t('bxLineTrayEmpty'), line: t('bxLineL'), here: t('bxLineHere'), move: t('bxLineMove') } });
+  const v13LineQ = Q => ({ rows: Q.items.map(x => [x[0], x[1]]), buckets: Q.buckets, correct: Q.correct, end: Q.end || '' });
+  const v13VeegOn = () => { const q = S.view === 'q' && run() && run().q; return !!q && v13Ask(q) && ques().layout === 'veeg' && ques().items.some(([i]) => !(q.sorted || {})[i]); };
+  function v13Form(Q, q, lock) { // the view of a sort puzzle as swipe cards or as a time line, for the first answer; '' for the rows with radio buttons
+    if (!V13 || Q.type !== 'sort' || !v13Ask(q)) return '';
+    if (Q.layout === 'veeg') { const s = q.sorted || {}, left = Q.items.filter(([i]) => !s[i]), n = Q.items.length; if (!left.length) return ''; const [id, x] = left[0], k = n - left.length + 1, [A, Z] = Q.buckets;
+      return `<div class="v13-veeg" data-veeg="${esc(id)}"><p class="v13-veegn"><span class="v13-dots" aria-hidden="true">${Q.items.map((y, i) => `<i class="${i < k - 1 ? 'on' : i === k - 1 ? 'now' : ''}"></i>`).join('')}</span>${esc(t('v13VeegN', k, n))}</p>${VORM.swipeHtml({ id: 'v13card', act: 'veeg', left: [A[0], A[1], '←'], right: [Z[0], Z[1], '→'],
+        hint: k === 1 ? t('v13VeegHint') : '', hintWide: t('bxSwipeKeys'), head: `<h3 class="v13-veegt" id="v13cardh" tabindex="-1">${esc(x)}</h3>` })}</div>`; }
+    if (Q.layout === 'lijn') { const X = v13LineQ(Q), st = q.ln = VORM.lineState(X, q.ln); q.sorted = st.put;
+      return `${VORM.lineHtml(X, st, v13LineO())}${q.sortErr ? `<p class="err" role="alert" id="sorterr">${t('bxNeedLine')}</p>` : ''}${v13Conf('sort-ok', lock)}`; }
+    return '';
+  }
+  function v13Swipe(v, card) {
+    const r = run(), q = r.q, Q = ques(); if (!v13VeegOn()) return; const el = app.querySelector('[data-veeg]'); if (!el || !Q.buckets.some(b => b[0] === v)) return;
+    VORM.swipeFly(card || document.getElementById('v13card'), v, null); q.sorted = Object.assign({}, q.sorted, { [el.dataset.veeg]: v }); q.sortErr = false; v13Snd('tick');
+    render(v13VeegOn() ? '#v13cardh' : '#v13rev', true); inView(v13VeegOn() ? '.v13-veeg' : '#v13rev');
+  }
+  function v13Line(kind, v) {
+    const q = run().q, Q = ques(); if (!v13Ask(q) || Q.layout !== 'lijn') return; const X = v13LineQ(Q), st = q.ln = VORM.lineState(X, q.ln), mv = VORM.lineAct(X, st, kind, v); q.sorted = st.put; if (!mv) return;
+    const er = document.getElementById('sorterr'); if (er) er.remove(); q.sortErr = false; VORM.lineUpdate(X, st, v13LineO(), mv); if (kind === 'put') v13Snd('tick');
+    const f = document.getElementById(kind === 'put' ? 'zls-' + v : 'zlc-' + v); if (f) f.focus({ preventScroll: true }); saveRun();
+  }
+
+  // ----- five expert cases for a pair that opened the cabinet early (before the end check; skipped when little time is left) -----
+  const v13SpoedOn = r => !!(V13 && X13.spoed && (X13.spoed.items || []).length && r && r.kastSec != null && !r.spoed && v13Left() >= Number(X13.spoed.minLeftSec || 240));
+  function v13SpoedGo() { const r = run(); clearTimeout(openTimer); openTimer = 0; r.spoed = { i: 0, sel: '', a: [] }; S.view = 'spoed'; render('#spoedh'); }
+  function v13SpoedEnd(late) { const r = run(); if (late) r.spoedLate = true; S.view = 'open'; openNext(); }
+  function viewSpoed() {
+    const r = run(), X = X13.spoed, sp = r.spoed, n = X.items.length, it = X.items[sp.i], A = sp.a[sp.i], good = sp.a.filter(x => x.ok).length;
+    const top = `<header class="top">${brand()}</header><section class="card v13-spoed" id="spoed"><div class="v13-sph"><p class="eyebrow">${esc(X.h)}${it ? ' · ' + esc(t('v13SpN', sp.i + 1, n)) : ''}</p><p class="v13-sps" aria-label="${esc(t('v13SpScore', good, n))}">${X.items.map((x, i) => `<i class="${sp.a[i] ? (sp.a[i].ok ? 'ok' : 'no') : i === sp.i ? 'now' : ''}"></i>`).join('')}</p>${v13Clock()}</div>`;
+    if (!it) return top + `<h1 id="spoedh" tabindex="-1">${esc(t('v13SpEnd', good, n))}</h1><p class="lead">${esc(t(good === n ? 'v13SpAll' : 'v13SpSome'))}</p><div class="row"><button class="btn esc-go big" data-act="spoed-end" id="spoedend">${esc(X.skip)}</button></div></section>`;
+    const src = (it.sources || []).map(srcLink).filter(Boolean).join('; ');
+    return top + `${sp.i === 0 && !A ? `<p>${esc(X.lead)}</p>` : ''}<p class="esc-situ">${esc(it.situ)}</p><h1 class="esc-prompt" id="spoedh" tabindex="-1">${esc(it.q)}</h1>
+      <div class="esc-cards" role="group" aria-label="${t('answers')}">${ordered(it).map(([id, x]) => `<button class="esc-card${A && id === it.correct ? ' v13-good' : ''}${A && id === A.v && !A.ok ? ' tried' : ''}${!A && sp.sel === id ? ' sel' : ''}" data-act="spoed-pick" data-v="${esc(id)}" aria-pressed="${A ? A.v === id : sp.sel === id}" ${A ? 'disabled' : ''}><span class="esc-card-t">${esc(x)}</span></button>`).join('')}</div>
+      ${A ? `<div class="v12-recall-fb${A.ok ? ' ok' : ''}" id="spoedfb" tabindex="-1"><p><b>${esc(t(A.ok ? (A.c === 'z' ? 'v13SpVolt' : 'v13SpOk') : (A.c === 'z' ? 'v13SpZNo' : 'v13SpNo')))}</b> ${esc(it.why)}</p></div>${src ? `<details class="esc-src v12-src"><summary>${t('v12Sources', it.sources.length)}</summary><p>${src}</p></details>` : ''}<div class="row"><button class="btn esc-go" data-act="spoed-next" id="spoednext">${esc(sp.i + 1 < n ? t('v13SpNext') : t('v13SpLast'))}</button></div>`
+        : sp.sel ? v13Conf('spoed-ok', false) : ''}</section>`;
+  }
+  function v13SpoedOk(c) { const r = run(), sp = r.spoed, it = X13.spoed.items[sp.i]; if (!it || !sp.sel || sp.a[sp.i]) return; const ok = sp.sel === it.correct, k = v13Cf(r); sp.a[sp.i] = { v: sp.sel, c, ok };
+    if (c === 'z') { k.z++; if (ok) { k.zg++; k.v++; } else k.v = Math.max(0, k.v - 1); } else { k.g++; if (ok) k.gg++; } v13Snd(ok ? 'right' : 'wrong'); render('#spoedfb', true); inView('#spoedfb'); }
+
+  app.addEventListener('click', e => { // before the lesson's own click handler (added later): which button closed the first answer
+    const b = V13 && e.target.closest && e.target.closest('[data-act]'); if (!b || b.disabled || !S.run) return; const a = b.dataset.act, v = b.dataset.v, r = run();
+    if (b.dataset.conf && S.view === 'q' && v13Ask(r.q)) r.q.conf = b.dataset.conf === 'z' ? 'z' : 'g';
+    if (a === 'single-ok' && S.view === 'q' && v13Ask(r.q) && r.q.sel) answer(r.q.sel);
+    else if (a === 'veeg') v13Swipe(v);
+    else if (a === 'zl-pick' || a === 'zl-put') v13Line(a === 'zl-put' ? 'put' : 'pick', v);
+    else if (a === 'joker' && S.view === 'q' && r.q && r.q.state === 'retry' && !r.jokerUsed) { r.jokerUsed = true; r.q.joker = true; v13Snd('unlock'); render('#v13jk', true); }
+    else if (a === 'call' && S.view === 'call' && (r.calls || {})[room().id] === 'ask') { r.calls[room().id] = v; v13Snd(v === v13CallOf(room()).correct ? 'right' : 'wrong'); render('#callfb', true); inView('#callfb'); }
+    else if (a === 'call-next' && S.view === 'call') { S.view = 'q'; showQ(r.qi + 1); }
+    else if (a === 'spoed-go' && S.view === 'open') v13SpoedGo();
+    else if (a === 'spoed-pick' && S.view === 'spoed' && !r.spoed.a[r.spoed.i]) { r.spoed.sel = v; render(`[data-act="spoed-pick"][data-v="${CSS.escape(v)}"]`, true); }
+    else if (a === 'spoed-ok' && S.view === 'spoed') v13SpoedOk(b.dataset.conf);
+    else if (a === 'spoed-next' && S.view === 'spoed') { r.spoed.i++; r.spoed.sel = ''; render('#spoedh'); }
+    else if (a === 'spoed-end' && S.view === 'spoed') v13SpoedEnd(false);
+  });
+
+  // ----- eindbaas: the sprint (double points in the last seconds and for the last pupils of the queue) -----
+  const v13Dbl = () => !!(V13 && BOSS && Number(BOSS.doubleSec) > 0 && BS && BS.phase === 'play' && !BS.mail && (bossLeft() <= BOSS.doubleSec * 1000 || (BS.seq && BS.i >= BS.seq.length - Number(BOSS.doubleLast || 0))));
+  function v13Sprint() { const on = v13Dbl(), h = document.querySelector('.bx-hud'), p = document.getElementById('v13dbl'); if (h) h.classList.toggle('v13-sprint', on); if (p) p.hidden = !on;
+    if (on && !BS.said.dbl) { BS.said.dbl = true; v13Snd('sprint'); bossSay(t('v13Dbl')); } const s = Math.ceil(bossLeft() / 1000); if (on && !BS.paused && s <= 10 && s > 0 && BS.tk !== s) { BS.tk = s; v13Snd('tick'); } }
+
+  // ----- the pair's points for the class meter, and how well "zeker" fitted -----
+  function v13Klas(r) {
+    const c = r.cf || { z: 0, zg: 0, g: 0, gg: 0, v: 0 }, h = r.helped || 0, n = c.v + h, k = c.z >= 3 ? (c.zg / c.z >= .75 ? 'v13CalOk' : c.zg / c.z < .6 ? 'v13CalNo' : '') : '';
+    return `<section class="card esc-wide v13-klas" id="v13klas" aria-labelledby="v13klash"><h2 class="h3" id="v13klash">${esc(t('v13KlasH'))}</h2><p class="v13-klasn"><b>${n}</b><span>${esc(t('v13KlasSub', c.v, h))}</span></p><p>${esc(t('v13KlasSay'))}</p>${c.z + c.g ? `<p class="note" id="v13cal">${esc(t('v13Cal', c.z, c.zg, c.g, c.gg))}${k ? ' ' + esc(t(k)) : ''}</p>` : ''}</section>`;
+  }
+
+  // ----- Doe het nu (step 3 of the end screen): per pupil four small steps, one open at a time -----
+  const v13P = r => { if (!Array.isArray(r.v13p)) r.v13p = [{ sub: 1 }, { sub: 1 }]; return r.v13p; };
+  const v13Me = r => v13P(r)[r.v13w ? 1 : 0];
+  const v13IcsE = s => String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const v13Fold = x => { const E = new TextEncoder(), out = []; let cur = '', max = 74; for (const ch of x) { if (E.encode(cur + ch).length > max) { out.push(cur); cur = ch; max = 73; } else cur += ch; } out.push(cur); return out.join('\r\n '); };
+  const v13Ymdt = (iso, time) => iso.replace(/-/g, '') + 'T' + time.replace(':', '') + '00';
+  const v13Day = d => v13Iso(d).replace(/-/g, '');
+  const v13End1 = (iso, time) => { const [y, m, d] = iso.split('-').map(Number), [h, i] = time.split(':').map(Number), e = new Date(y, m - 1, d, h + 1, i); return v13Day(e) + 'T' + String(e.getHours()).padStart(2, '0') + String(e.getMinutes()).padStart(2, '0') + '00'; };
+  const v13StepTxt = pl => { const s = ((X13.plan || {}).steps || []).find(x => x[0] === pl.step); return s ? s[1] : ''; };
+  // The calendar file: the step (with date, time and place; reminders a day and an hour before) and, when it is still ahead, the pupil's own last
+  // registration day (whole day; reminders two weeks and two days before, at four in the afternoon). Local time without a zone, made on this device.
+  function v13Ics(me) {
+    const pl = me.plan, g = me.tr && me.tr.done ? v13Reg(me.tr) : null, st = new Date(now()).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), uid = LOG.newSession().toLowerCase(), D = X13.doe || {}, ob = (D.obst || []).find(o => o[0] === pl.obst);
+    const al = (tr, x) => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + v13IcsE(x), 'TRIGGER:' + tr, 'END:VALARM'], sum = v13StepTxt(pl) + (pl.where ? ': ' + pl.where : '');
+    let L1 = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Escape 18//Route 18//NL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:stap-${uid}@escape18`, 'DTSTAMP:' + st, 'DTSTART:' + v13Ymdt(pl.when, pl.time), 'DTEND:' + v13End1(pl.when, pl.time), 'SUMMARY:' + v13IcsE(sum)]
+      .concat(pl.place ? ['LOCATION:' + v13IcsE(pl.place)] : [], ob ? ['DESCRIPTION:' + v13IcsE(ob[1])] : [], al('-P1D', t('v13Al1') + ' ' + sum), al('-PT1H', t('v13Al2') + ' ' + sum), ['END:VEVENT']);
+    if (g && !g.past) { const e = new Date(g.when.dt.getFullYear(), g.when.dt.getMonth(), g.when.dt.getDate() + 1), x = t('v13Dead'); L1 = L1.concat(['BEGIN:VEVENT', `UID:datum-${uid}@escape18`, 'DTSTAMP:' + st, 'DTSTART;VALUE=DATE:' + v13Day(g.when.dt), 'DTEND;VALUE=DATE:' + v13Day(e), 'SUMMARY:' + v13IcsE(x), 'DESCRIPTION:' + v13IcsE(String(((X13.transfer || {}).why || {})[me.tr.route] || '').replace(/ Dat is regel \d van zaak \d\./, '') + (g.when.we ? ' ' + t('v13TrWeekend') : ''))], al('-P13DT8H', x), al('-P1DT8H', x), ['END:VEVENT']); }
+    return L1.concat(['END:VCALENDAR']).map(v13Fold).join('\r\n') + '\r\n';
+  }
+  function v13IcsGo() { const me = v13Me(run()); if (!me.plan || !me.plan.made) return; const u = URL.createObjectURL(new Blob([v13Ics(me)], { type: 'text/calendar;charset=utf-8' })), a = document.createElement('a'); a.href = u; a.download = 'mijn-stap.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+    me.ics = true; v13Snd('unlock'); const s = document.getElementById('v13icsok'); if (s) s.textContent = t('v13IcsOk'); endSave(); }
+  function v13Qr(me) { const pl = me.plan, x = ['BEGIN:VEVENT', 'SUMMARY:' + v13IcsE(v13StepTxt(pl) + (pl.where ? ': ' + pl.where : '')), 'DTSTART:' + v13Ymdt(pl.when, pl.time), 'DTEND:' + v13End1(pl.when, pl.time)].concat(pl.place ? ['LOCATION:' + v13IcsE(pl.place)] : [], ['END:VEVENT']).join('\n'), M = QR ? QR.qr(x) : null, n = M ? M.length + 8 : 0;
+    return M ? `<div class="v13-qr"><svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(t('v13QrL'))}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${QR.qrPath(M)}" fill="#000"/></svg><p class="note">${esc(t('v13QrT'))}</p></div>` : ''; }
+  function v13Step3(r) {
+    const X = X13.transfer || {}, D = X13.doe || {}, P = X.past || {}, me = v13Me(r), tr = me.tr || {}, pl = me.plan || {}, g = tr.done ? v13Reg(tr) : null, sub = Math.max(1, Math.min(4, me.sub || 1)), who = r.v13w ? 1 : 0, both = v13P(r).map(p => !!(p.plan && p.plan.made));
+    const radios = (name, opts, cur) => `<div class="opts">${opts.map(([v, x]) => `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}"${String(cur) === String(v) ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div>`;
+    const past = g && g.past, ok = tr.done && tr.date === (X.key || {})[tr.route];
+    const mine = !g ? '' : !past ? `<p class="v13-yourdate" id="v13your"><b>${esc(t('v13TrYour', g.when.txt))}</b>${g.today ? ' ' + esc(t('v13TrToday')) : g.when.we ? ' ' + esc(t('v13TrWeekend')) : ''}</p>`
+      : `<p class="v13-yourdate v13-past" id="v13your"><b>${esc(v13Fill(P.h, { d: g.when.txt }))}</b> ${esc(v13Fill(P[tr.route], { n: g.next.txt }))}${g.alt && P.alt ? ' ' + esc(v13Fill(P.alt, { m: g.alt.txt })) : ''}</p>`;
+    const body = {
+      1: () => tr.done && !tr.err ? `<div class="esc-fb ${ok ? 'ok' : 'no'} v13-trfb" id="v13trfb" tabindex="-1"><p><b>${esc(ok ? t('v13TrOk') : t('v13TrNo'))}</b> ${esc((X.why || {})[tr.route] || '')}</p>${mine}</div><div class="row"><button type="button" class="btn esc-go" data-v13sub="2" id="v13tolook">${esc(t('v13ToLook'))}</button><button type="button" class="btn ghost" data-v13tragain="1">${esc(t('v13TrAgain'))}</button></div>`
+        : `<form data-v13form="tr" novalidate><fieldset><legend>${esc(X.qRoute || '')}</legend>${radios('v13route', X.routes || [], tr.route)}</fieldset><fieldset><legend>${esc(X.qYear || '')}</legend>${radios('v13year', (X.years || []).map(y => [String(y), String(y)]), tr.year)}</fieldset><fieldset><legend>${esc(X.qDate || '')}</legend>${radios('v13date', (X.dates || []).map(d => [d[0], d[1]]), tr.date)}</fieldset>
+        ${tr.err ? `<p class="err" role="alert" id="v13trerr">${esc(t('v13TrNeed'))}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${esc(t('v13TrCheck'))}</button></div></form>`,
+      2: () => `<p>${esc((D.look || {})[tr.route || 'bach'] || '')}</p><ul class="v13-links">${((D.links || {})[tr.route || 'bach'] || []).map(([x, u]) => `<li><a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(x)}<span class="sr"> (${esc(t('v13NewTab'))})</span></a><small>${esc(u.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, ''))}</small></li>`).join('')}</ul><p class="note">${esc(D.deadline || '')}</p>
+        <form data-v13form="look" novalidate><fieldset><legend>${esc(t('v13LookQ'))}</legend>${radios('v13found', D.found || [], me.found)}</fieldset>${me.lookErr ? `<p class="err" role="alert" id="v13lookerr">${esc(t('v13LookNeed'))}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${esc(t('v13LookGo'))}</button></div></form>`,
+      3: () => `${me.found && (D.after || {})[me.found] ? `<p class="v13-after">${esc(D.after[me.found])}</p>` : ''}<form data-v13form="plan" novalidate><fieldset><legend>${esc(t('v13PlanStep'))}</legend>${radios('v13step', (X13.plan || {}).steps || [], pl.step || (D.pre || {})[me.found])}</fieldset>
+        <label class="field" for="v13where">${esc(t('v13PlanWhere'))} <small>${esc(t('v13PlanWhereHelp'))}</small><input type="text" id="v13where" name="v13where" maxlength="60" autocomplete="off" spellcheck="false" value="${esc(pl.where || '')}"></label>
+        <div class="v13-dt"><label class="field" for="v13when">${esc(t('v13PlanDay'))}<input type="date" id="v13when" name="v13when" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(pl.when || '')}" autocomplete="off"></label><label class="field" for="v13time">${esc(t('v13PlanTime'))}<input type="time" id="v13time" name="v13time" value="${esc(pl.time || '16:00')}" autocomplete="off"></label></div>
+        <fieldset><legend>${esc(t('v13PlanPlace'))}</legend>${radios('v13place', (D.places || []).map(x => [x, x]), pl.place)}</fieldset><fieldset><legend>${esc(t('v13PlanObst'))}</legend>${radios('v13obst', D.obst || [], pl.obst)}</fieldset>
+        ${pl.err ? `<p class="err" role="alert" id="v13planerr">${esc(t(pl.err === 'past' ? 'v13PlanPast' : 'v13PlanNeed2'))}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${esc(t('v13PlanMake'))}</button></div></form>`,
+      4: () => { const cx = g ? `<p class="v13-card-x" id="v13cardx">${esc(X.cardDate || 'Mijn aanmelddatum')}: ${esc(past ? v13Fill((X.cardPast || {})[tr.route] || '{d}', { d: g.when.txt, n: g.next.txt }) : g.when.txt)}</p>` : '', ob = (D.obst || []).find(o => o[0] === pl.obst);
+        return `<div class="v13-out"><div class="print-me"><div class="plan-out v13-card" id="v13card" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(t('v13PlanCardH'))}</p><p class="v13-card-a"><b>${esc(v13StepTxt(pl))}</b>${pl.where ? ' · ' + esc(pl.where) : ''}</p><p class="v13-card-d">${esc(v13Date(pl.when))}, ${esc(pl.time)} uur${pl.place ? ', ' + esc(pl.place) : ''}</p>${ob ? `<p>${esc(ob[1])}</p>` : ''}${cx}<p class="v13-card-h">${esc(t('v13PlanHome'))}</p></div></div>${v13Qr(me)}</div>
+          <div class="row"><button class="btn esc-go big" type="button" data-v13ics="1" id="v13ics">${esc(t('v13IcsBtn'))}</button><button class="btn ghost" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button class="btn ghost" type="button" data-v13plan="again">${esc(t('v13PlanAgain'))}</button></div><p class="note" id="v13icsok" role="status">${esc(t(me.ics ? 'v13IcsOk' : 'v13IcsNote'))}</p><p class="note">${esc(t('v13PlanSlip'))}</p>`; } };
+    const sum = { 1: g ? (past ? v13Fill(P.h, { d: g.when.txt }) : t('v13TrYour', g.when.txt)) : '', 2: ((D.found || []).find(x => x[0] === me.found) || [, ''])[1], 3: pl.made ? `${v13StepTxt(pl)}, ${v13Date(pl.when)}` : '', 4: '' };
+    const list = t('v13Subs').map((x, i) => { const k = i + 1, st = k === sub ? 'on' : k < sub ? 'past' : 'next';
+      return `<li class="card esc-wide v13-sub ${st}${k === 1 ? ' v13-tr' : k === 3 ? ' v13-plan' : ''}"><div class="v13-subh"><span class="v13-subn" aria-hidden="true">${st === 'past' ? '✓' : k}</span><h2 class="h3" id="v13sub${k}h" tabindex="-1">${esc(x)}</h2>${st === 'past' ? `<span class="v13-subs">${esc(sum[k] || '')}</span><button type="button" class="btn ghost small" data-v13sub="${k}" aria-label="${esc(t('v13SubEdit') + ': ' + x)}">${esc(t('v13SubEdit'))}</button>` : ''}</div>${st === 'on' ? body[k]() : ''}</li>`; }).join('');
+    const tabs = `<div class="v13-who" role="group" aria-label="${esc(t('v13WhoL'))}">${[0, 1].map(i => `<button type="button" class="btn ghost" data-v13who="${i}" aria-pressed="${who === i}">${both[i] ? '<span aria-hidden="true">✓ </span>' : ''}${esc(t('v13Who')[i])}</button>`).join('')}</div>`;
+    const swap = sub === 4 && !both[1 - who] ? `<div class="v13-swapbox"><p>${esc(t('v13SwapT', t('v13Who')[1 - who].toLowerCase()))}</p><button type="button" class="btn esc-go" data-v13who="${1 - who}" id="v13swap">${esc(t('v13SwapB', t('v13Who')[1 - who].toLowerCase()))}</button></div>` : both[0] && both[1] ? `<p class="v13-alldone" id="v13alldone">${esc(t('v13AllDone'))}</p>` : '';
+    const take = `<details class="card esc-wide esc-take v13-take"><summary>${esc(t('v13TakeH'))}</summary><ul>${L.rooms.filter(R => remText(R)).map(R => `<li>${esc(remText(R))}</li>`).join('')}</ul></details>`;
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(t('v13StepNames')[2])}</h1><p class="lead v13-dolead">${esc(t('v13DoLead'))}</p>${tabs}<ol class="v13-do">${list}</ol>${swap}<p class="note v13-local">${esc(t('v13Local'))}</p>${take}${logActive() ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}${SPEELTEST ? playCard(r) : ''}`;
+  }
+  document.addEventListener('click', e => {
+    if (!V13 || S.view !== 'win' || !S.run) return; const r = run(), q = s => e.target.closest && e.target.closest(s); let x;
+    if ((x = q('[data-v13who]'))) { r.v13w = Number(x.dataset.v13who) ? 1 : 0; render(`#v13sub${v13Me(r).sub || 1}h`, true); inView('.v13-who'); }
+    else if ((x = q('[data-v13sub]'))) { v13Me(r).sub = Number(x.dataset.v13sub) || 1; render(`#v13sub${v13Me(r).sub}h`, true); inView(`#v13sub${v13Me(r).sub}h`); }
+    else if (q('[data-v13tragain]')) { const me = v13Me(r); me.tr = Object.assign({}, me.tr, { done: false }); render('[name="v13route"]', true); }
+    else if (q('[data-v13plan]')) { const me = v13Me(r); me.plan = Object.assign({}, me.plan, { made: false }); me.sub = 3; render('#v13sub3h', true); }
+    else if (q('[data-v13ics]')) v13IcsGo();
+  });
+  document.addEventListener('submit', e => {
+    const f = V13 && S.view === 'win' && S.run && e.target.closest && e.target.closest('form[data-v13form]'); if (!f) return; e.preventDefault(); const r = run(), me = v13Me(r), val = n => { const x = f.querySelector(`[name="${n}"]:checked`); return x ? x.value : ''; }, txt = n => String((f.querySelector('#' + n) || {}).value || '');
+    if (f.dataset.v13form === 'tr') { const tr = { route: val('v13route'), year: val('v13year'), date: val('v13date') }; if (!tr.route || !tr.year || !tr.date) { me.tr = Object.assign(tr, { err: true }); render('#v13trerr', true); return; }
+      const X = X13.transfer || {}; me.tr = Object.assign(tr, { done: true }); me.sub = 1; v13Snd(tr.date === (X.key || {})[tr.route] ? 'right' : 'wrong'); render('#v13trfb', true); inView('#v13trfb'); }
+    else if (f.dataset.v13form === 'look') { const v = val('v13found'); me.lookErr = !v; if (!v) { render('#v13lookerr', true); return; } me.found = v; me.sub = 3; if (v !== 'later') v13Snd('unlock'); render('#v13sub3h', true); inView('#v13sub3h'); }
+    else { const pl = { step: val('v13step'), when: txt('v13when'), time: txt('v13time'), where: txt('v13where').replace(/\s+/g, ' ').trim().slice(0, 60), place: val('v13place'), obst: val('v13obst') };
+      if (!pl.step || !/^\d{4}-\d{2}-\d{2}$/.test(pl.when) || !/^\d{2}:\d{2}/.test(pl.time) || !pl.place) { me.plan = Object.assign(pl, { err: true }); render('#v13planerr', true); inView('#v13planerr'); return; }
+      pl.time = pl.time.slice(0, 5); if (pl.when < v13Iso(v13Today())) { me.plan = Object.assign(pl, { err: 'past' }); render('#v13planerr', true); inView('#v13planerr'); return; } // never a plan with a past date
+      me.plan = Object.assign(pl, { made: true }); me.sub = 4; v13Snd('unlock'); render('#v13card', true); inView('#v13card'); }
+  });
+
+  // ----- the board (Projectiemodus): Klasintro, the class timer, the Papierberg and Doe het nu -----
+  // The class meter needs no backend and holds no pupil data: the teacher counts hands per slot and types the points a pair calls out. The state (number
+  // of pairs, hands per slot, a list of points, hands with a date) is kept with the timer on this computer for at most 3 hours (tst), never sent.
+  const BRD = { mode: 'timer', sc: 0, at: 0, play: false, left: 0, dEnd: 0, dRun: false, dLeft: 0, dSw: false };
+  const v13Berg = () => { let b = null; try { b = JSON.parse(tst.get('berg') || 'null'); } catch (e) { b = null; } const N = (x, hi) => Math.max(0, Math.min(hi, Math.round(Number(x) || 0)));
+    return { n: N(b && b.n != null ? b.n : 12, 20) || 1, s: L.rooms.map((x, i) => N(b && b.s && b.s[i], 20)), p: (b && Array.isArray(b.p) ? b.p : []).slice(0, 40).map(x => N(x, 60)), h: N(b && b.h, 40) }; };
+  const v13BergSet = b => tst.set('berg', JSON.stringify(b));
+  const v13BergSum = b => { const B = X13.berg || {}, max = b.n * Number(B.perPair || 22), hit = b.s.reduce((a, x) => a + x, 0) * Number(B.slot || 2) + b.p.reduce((a, x) => a + x, 0) + b.h * Number(B.hand || 1); return { max, left: Math.max(0, max - hit), hit }; };
+  function v13Monster(k) { // the paper mountain: fewer sheets as the class hits it (k: 1 is whole, 0 is gone); an own drawing
+    const n = k <= 0 ? 1 : Math.max(2, Math.ceil(k * 15)), top = 396 - n * 22, W = i => 262 - i * 5 + (i * 37 % 26), sheet = i => { const w = W(i), x = 200 - w / 2 + (i * 53 % 22) - 11, y = 392 - i * 22, a = ((i * 29) % 9) - 4; return `<g transform="rotate(${a} 200 ${y})"><rect class="ps" x="${x.toFixed(0)}" y="${y - 20}" width="${w.toFixed(0)}" height="24" rx="3"/><path class="pl" d="M${(x + 14).toFixed(0)} ${y - 12}h${(w * .45).toFixed(0)}M${(x + 14).toFixed(0)} ${y - 5}h${(w * .3).toFixed(0)}"/></g>`; };
+    const fy = Math.min(300, top + 74), mood = k <= 0 ? 'x' : k < .35 ? 'bang' : k < .7 ? 'moe' : 'boos';
+    const eyes = mood === 'boos' ? '<path class="ln" d="M-52 -26l34 12M52 -26l-34 12"/><circle r="9" cx="-32" cy="-4"/><circle r="9" cx="32" cy="-4"/>' : mood === 'moe' ? '<path class="ln" d="M-50 -16h32M50 -16h-32"/><circle r="9" cx="-32" cy="-2"/><circle r="9" cx="32" cy="-2"/>' : '<circle class="w" r="17" cx="-32" cy="-4"/><circle class="w" r="17" cx="32" cy="-4"/><circle r="6" cx="-32" cy="0"/><circle r="6" cx="32" cy="0"/>';
+    const mouth = mood === 'boos' ? '<path class="ln" d="M-34 34l11-12 11 12 12-12 12 12 11-12 11 12"/>' : mood === 'moe' ? '<path class="ln" d="M-26 30h52"/>' : '<ellipse cx="0" cy="30" rx="12" ry="15"/>';
+    return `<svg class="v13-mon m-${mood}" viewBox="0 0 400 410" role="img" aria-label="${esc((X13.berg || {}).name || '')}"><ellipse class="sh" cx="200" cy="398" rx="168" ry="10"/>${Array.from({ length: n }, (x, i) => sheet(i)).join('')}${k <= 0 ? '<path class="okk" d="M168 340l24 26 46-54"/>' : `<g transform="translate(200 ${fy})"><rect class="fp" x="-86" y="-62" width="172" height="124" rx="8"/><path class="st" d="M40 -56l40 6-6 24-40-6z"/><g class="face">${eyes}${mouth}</g></g>`}</svg>`;
+  }
+  const v13Bar = (b, id) => { const m = v13BergSum(b); return `<div class="v13-hp" role="img" aria-label="${esc(t('v13HpSr', m.left, m.max))}"><i id="${id}"></i><b>${esc(m.left ? t('v13Hp', m.left, m.max) : t('v13HpNul'))}</b></div>`; };
+  const v13Cnt = (id, lab, v, sub) => `<div class="v13-cnt"><span class="v13-cntl">${esc(lab)}</span><button type="button" class="btn ghost small" data-v13b="${id}" data-d="-1" aria-label="${esc(lab)}: ${esc(t('v13Less'))}">−</button><b>${v}</b><button type="button" class="btn ghost small" data-v13b="${id}" data-d="1" aria-label="${esc(lab)}: ${esc(t('v13More'))}">+</button>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+  function v13Strip(b) { return `<section class="v13-strip" id="v13strip" aria-label="${esc((X13.berg || {}).name || '')}"><div class="v13-stripm">${v13Monster(v13BergSum(b).left / v13BergSum(b).max)}</div><div class="v13-strips"><p class="v13-striph"><b>${esc((X13.berg || {}).name || '')}</b> ${esc(t('v13StripT'))}</p>${v13Bar(b, 'v13hpi')}<div class="v13-cnts">${b.s.map((x, i) => v13Cnt('s' + i, t('v13Slot', i + 1), x, t('v13Van', b.n))).join('')}${v13Cnt('n', t('v13Pairs'), b.n, '')}</div></div></section>`; }
+  const v13Art = k => { const m = { ping: '<rect x="20" y="24" width="160" height="92" rx="18"/><path d="M52 116l-14 30 42-30z"/><path class="d" d="M46 56h104M46 80h70"/><circle class="r" cx="176" cy="28" r="17"/><path class="wh" d="M176 19v10M176 34v1"/>', vraag: '<rect x="30" y="28" width="140" height="124" rx="12"/><path class="d" d="M30 60h140M64 16v24M136 16v24"/><path class="r2" d="M82 90c0-22 36-22 36 0 0 14-18 14-18 28M100 134v1"/>', kast: '<rect x="44" y="14" width="112" height="148" rx="8"/><path class="d" d="M44 52h112M44 88h112M44 124h112"/><circle class="r" cx="100" cy="33" r="7"/><circle class="r" cx="100" cy="70" r="7"/><circle class="r" cx="100" cy="106" r="7"/><circle class="r" cx="100" cy="143" r="7"/>', rol: '<circle cx="62" cy="54" r="26"/><path d="M20 148c0-52 84-52 84 0z"/><circle class="a" cx="142" cy="54" r="26"/><path class="a" d="M100 148c0-52 84-52 84 0z"/>', zeker: '<rect x="14" y="52" width="82" height="66" rx="16"/><rect class="a" x="106" y="52" width="82" height="66" rx="16"/><path class="wh" d="M38 86l14 14 24-28"/><path class="dk" d="M136 76c0-16 24-16 24 0 0 9-12 9-12 18M148 104v1"/>', stap: '<rect x="30" y="28" width="140" height="124" rx="12"/><path class="d" d="M30 60h140M64 16v24M136 16v24"/><path class="g" d="M70 106l22 22 42-46"/>', start: '<rect x="28" y="30" width="144" height="94" rx="10"/><path d="M10 138h180l-10 14H20z"/><path class="g" d="M86 56l36 21-36 21z"/>' }; return k === 'berg' ? v13Monster(1) : `<svg class="v13-art" viewBox="0 0 200 170" aria-hidden="true">${m[k] || ''}</svg>`; };
+  function v13IntroHtml() { const X = X13.intro || [], s = X[BRD.sc]; if (!s) return ''; const last = BRD.sc === X.length - 1;
+    return `<section class="v13-board v13-kin k-${esc(s.k)}" id="v13kin"><div class="v13-kina">${v13Art(s.k)}</div><div class="v13-kint"><h2 id="v13kinh" tabindex="-1">${esc(s.big)}</h2><p>${esc(s.sub)}</p></div><div class="v13-kinf"><span class="v13-dots" role="img" aria-label="${esc(t('v13KinN', BRD.sc + 1, X.length))}">${X.map((x, i) => `<i class="${i < BRD.sc ? 'on' : i === BRD.sc ? 'now' : ''}"></i>`).join('')}</span><div class="row"><button type="button" class="btn ghost" data-v13k="prev" ${BRD.sc ? '' : 'disabled'}>${esc(t('v13KinPrev'))}</button><button type="button" class="btn ghost" data-v13k="play" id="v13kinplay">${esc(t(BRD.play ? 'v13KinPause' : 'v13KinPlay'))}</button><button type="button" class="btn" data-v13k="${last ? 'stop' : 'next'}">${esc(t(last ? 'v13KinEnd' : 'v13KinNext'))}</button></div></div></section>`; }
+  function v13BergHtml() { const b = v13Berg(), m = v13BergSum(b), won = !m.left;
+    return `<section class="v13-board v13-berg${won ? ' won' : ''}" id="v13berg"><div class="v13-bergm" id="v13bergm">${v13Monster(m.left / m.max)}<b class="v13-hit" id="v13hit" aria-hidden="true"></b></div><div class="v13-bergs"><h2 id="v13bergh" tabindex="-1">${esc(won ? t('v13BergWon') : t('v13BergH'))}</h2>${v13Bar(b, 'v13hpb')}<p class="v13-bergt" id="v13bergt" role="status">${esc(won ? t('v13BergWonT') : t('v13BergT'))}</p>
+      <form data-v13bf="p" novalidate><label for="v13bp">${esc(t('v13BergP'))}</label><div class="row"><input id="v13bp" inputmode="numeric" autocomplete="off" maxlength="2"><button class="btn" type="submit">${esc(t('v13BergGo'))}</button><span class="note">${esc(t('v13BergC', b.p.length, b.n))}</span></div></form>
+      <form data-v13bf="h" novalidate><label for="v13bh">${esc(t('v13BergHd'))}</label><div class="row"><input id="v13bh" inputmode="numeric" autocomplete="off" maxlength="2" value="${b.h || ''}"><button class="btn" type="submit">${esc(t('v13BergHgo'))}</button></div></form>
+      <div class="v13-cnts">${b.s.map((x, i) => v13Cnt('s' + i, t('v13Slot', i + 1), x, t('v13Van', b.n))).join('')}${v13Cnt('n', t('v13Pairs'), b.n, '')}</div><div class="row"><button type="button" class="btn ghost small" data-v13k="undo" ${b.p.length ? '' : 'disabled'}>${esc(t('v13BergUndo'))}</button><button type="button" class="btn ghost small" data-v13k="reset">${esc(t('v13BergNew'))}</button></div></div></section>`; }
+  const v13DoLeft = () => BRD.dRun ? Math.max(0, Math.round((BRD.dEnd - now()) / 1000)) : BRD.dLeft;
+  function v13DoHtml() { const D = X13.doe || {}, l = v13DoLeft();
+    return `<section class="v13-board v13-dob" id="v13dob"><div><p class="t-clock" id="v13dclock" role="timer">${mmss(l)}</p><p class="v13-dow" id="v13dow" role="status">${esc(l <= 0 ? t('v13DoEnd') : t(l <= Number(D.swapMin || 4) * 60 ? 'v13DoTwo' : 'v13DoOne'))}</p><div class="row"><button type="button" class="btn" data-v13k="dorun" id="v13dorun">${esc(t(BRD.dRun ? 'v13KinPause' : 'v13DoStart'))}</button><button type="button" class="btn ghost" data-v13k="doreset">${t('reset')}</button></div></div><div><h2 id="v13dobh" tabindex="-1">${esc(t('v13StepNames')[2])}</h2><ol class="v13-dol">${t('v13DoList').map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="v13-doq">${esc(t('v13DoQ'))}</p></div></section>`; }
+  function v13ProjAfter() { // after a render of the board: the four views, the class meter and the sound switch
+    const head = app.querySelector('.p-head .row'), main = app.querySelector('.p-main'); if (!head || !main || document.getElementById('v13btabs')) return;
+    main.closest('.p-view').classList.add('v13-pv', 'v13-m-' + BRD.mode); if (T.stopped && BRD.mode === 'intro') BRD.mode = 'timer';
+    head.closest('.p-head').insertAdjacentHTML('afterend', `<div class="v13-btabs" id="v13btabs" role="group" aria-label="${esc(t('v13TabsBoard'))}">${[['intro', 'v13KinTab'], ['timer', 'v13TimerTab'], ['berg', 'v13BergTab'], ['doe', 'v13DoTab']].map(([k, x]) => `<button type="button" class="btn ghost" data-v13m="${k}" aria-pressed="${BRD.mode === k}">${esc(t(x))}</button>`).join('')}<button type="button" class="btn ghost v13-bsnd" id="v13bsnd" aria-pressed="${v13BoardSnd}">${esc(t('v13SndBoard'))}<small aria-hidden="true">${esc(v13BoardSnd ? t('v13SndOn') : t('v13SndOff'))}</small></button></div>`);
+    if (BRD.mode === 'timer') main.insertAdjacentHTML('afterend', v13Strip(v13Berg())); else { main.hidden = true; main.insertAdjacentHTML('afterend', BRD.mode === 'intro' ? v13IntroHtml() : BRD.mode === 'berg' ? v13BergHtml() : v13DoHtml()); }
+    v13HpPaint();
+  }
+  function v13HpPaint() { const m = v13BergSum(v13Berg()), k = Math.max(0, Math.min(1, m.left / m.max)); ['v13hpi', 'v13hpb'].forEach(id => { const e = document.getElementById(id); if (e) { e.style.transform = `scaleX(${k.toFixed(4)})`; e.classList.toggle('low', k < .35); } }); }
+  function v13Mode(k, focus) { BRD.mode = k; if (k === 'intro') { BRD.sc = 0; BRD.play = true; BRD.at = now(); } else BRD.play = false; if (k === 'doe' && !BRD.dRun && !BRD.dLeft) BRD.dLeft = Number((X13.doe || {}).min || 8) * 60; render(focus || `[data-v13m="${k}"]`); if (k === 'intro') v13Snd('ping'); }
+  function v13Scene(i, play) { const X = X13.intro || []; if (i >= X.length) { BRD.play = false; v13Mode('timer'); return; } BRD.sc = Math.max(0, i); BRD.at = now(); if (play != null) BRD.play = play; const o = document.getElementById('v13kin'); if (o) o.outerHTML = v13IntroHtml(); v13Snd({ ping: 'ping', berg: 'hit', start: 'open' }[X[BRD.sc].k] || 'whoosh'); }
+  function v13Hit(n, focus) { // the class hits the mountain: the bar and the drawing change, a number flies off
+    const b = v13Berg(), m = v13BergSum(b), was = document.getElementById('v13berg'); if (!was) { render(focus); return; }
+    was.outerHTML = v13BergHtml(); v13HpPaint(); const el = document.getElementById('v13hit'), box = document.getElementById('v13bergm'), won = !m.left;
+    if (n > 0) { v13Snd(won ? 'win' : 'hit'); if (!RM()) { if (el) { el.textContent = '−' + n; el.classList.add('go'); } if (box) { box.classList.add('bam'); if (won) { const C = ['#f2b43c', '#3db3a9', '#fff', '#5fcf8f'], Z = Math.random; for (let i = 0; i < 50; i++) { const e = document.createElement('i'), a = Z() * 7, v = 140 + Z() * 320; e.className = 'v13-conf-p'; e.style.background = C[i % 4]; box.appendChild(e); e.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * v}px,${Math.sin(a) * v}px) rotate(${Z() * 600}deg)`, opacity: 0 }], { duration: 1200 + Z() * 900, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' }); } } } } }
+    const f = focus && app.querySelector(focus); if (f) f.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    if (!V13 || S.view !== 'proj' || !e.target.closest) return; let x;
+    if ((x = e.target.closest('[data-v13m]'))) { v13Mode(x.dataset.v13m); return; }
+    if ((x = e.target.closest('[data-v13b]'))) { const b = v13Berg(), k = x.dataset.v13b, d = Number(x.dataset.d) || 0; if (k === 'n') b.n = Math.max(1, Math.min(20, b.n + d)); else { const i = Number(k.slice(1)); b.s[i] = Math.max(0, Math.min(b.n, b.s[i] + d)); } v13BergSet(b);
+      const sel = `[data-v13b="${k}"][data-d="${x.dataset.d}"]`; if (BRD.mode === 'berg') v13Hit(k !== 'n' && d > 0 ? Number((X13.berg || {}).slot || 2) : 0, sel); else { const s = document.getElementById('v13strip'); if (s) s.outerHTML = v13Strip(b); v13HpPaint(); if (k !== 'n' && d > 0) v13Snd('hit'); const f = app.querySelector(sel); if (f) f.focus({ preventScroll: true }); } return; }
+    if (!(x = e.target.closest('[data-v13k]'))) return; const k = x.dataset.v13k, b = v13Berg();
+    if (k === 'next') v13Scene(BRD.sc + 1); else if (k === 'prev') v13Scene(BRD.sc - 1); else if (k === 'stop') v13Mode('timer');
+    else if (k === 'play') { BRD.play = !BRD.play; BRD.at = now(); x.textContent = t(BRD.play ? 'v13KinPause' : 'v13KinPlay'); }
+    else if (k === 'undo') { b.p.pop(); v13BergSet(b); v13Hit(0, '#v13bp'); } else if (k === 'reset') { v13BergSet({ n: b.n, s: [], p: [], h: 0 }); v13Hit(0, '#v13bp'); }
+    else if (k === 'dorun') { if (BRD.dRun) { BRD.dLeft = v13DoLeft(); BRD.dRun = false; } else { if (!BRD.dLeft) BRD.dLeft = Number((X13.doe || {}).min || 8) * 60; BRD.dEnd = now() + BRD.dLeft * 1000; BRD.dRun = true; BRD.dSw = BRD.dLeft <= Number((X13.doe || {}).swapMin || 4) * 60; v13Snd('gong'); } render('#v13dorun', true); }
+    else if (k === 'doreset') { BRD.dRun = false; BRD.dLeft = Number((X13.doe || {}).min || 8) * 60; BRD.dSw = false; render('#v13dorun', true); }
+  });
+  document.addEventListener('submit', e => { const f = V13 && S.view === 'proj' && e.target.closest && e.target.closest('form[data-v13bf]'); if (!f) return; e.preventDefault(); const b = v13Berg(), i = f.querySelector('input'), v = String(i.value).trim(); if (!/^\d{1,2}$/.test(v)) { i.select(); return; } const n = Number(v);
+    if (f.dataset.v13bf === 'p') { if (b.p.length >= 40) return; b.p.push(Math.min(60, n)); v13BergSet(b); v13Hit(n, '#v13bp'); } else { const was = b.h; b.h = Math.min(40, n); v13BergSet(b); v13Hit(Math.max(0, b.h - was) * Number((X13.berg || {}).hand || 1), '#v13bh'); } });
+  function v13BoardTick() { // the class intro moves on by itself; the clock of Doe het nu with a gong at the swap and at the end
+    if (S.view !== 'proj') return;
+    if (BRD.mode === 'intro' && BRD.play) { const s = (X13.intro || [])[BRD.sc]; if (s && now() - BRD.at >= (s.sec || 8) * 1000) v13Scene(BRD.sc + 1); }
+    if (BRD.dRun) { const l = v13DoLeft(), D = X13.doe || {}, c = document.getElementById('v13dclock'), w = document.getElementById('v13dow'); if (c && c.textContent !== mmss(l)) c.textContent = mmss(l);
+      if (!BRD.dSw && l <= Number(D.swapMin || 4) * 60) { BRD.dSw = true; v13Snd('gong'); if (w) { w.textContent = t('v13DoTwo'); w.classList.add('pop'); } }
+      if (l <= 0) { BRD.dRun = false; BRD.dLeft = 0; v13Snd('time'); if (w) w.textContent = t('v13DoEnd'); const g = document.getElementById('v13dorun'); if (g) g.textContent = t('v13DoStart'); } }
+  }
   // ===== Route 18 v1.3 end =====
   // ===== Route 18 cycli begin (structuurproef "Gok, kijk, doe", concept-afwijking 13, 20 Dec 2026) =====
   // Only with the lesson field `cycli` (route-18-cycli.json, made by tools/structuur-proef/maak_lesdata.py); without it nothing below runs.
@@ -2694,70 +3155,80 @@ window.E18_LESSON=@@E18_LESSON@@;
   // (an option id), Schuif a number. No new event, no new field. The version in the events is this page's own build. The board (bord.html) has no
   // connection with the laptops. Progress is part of the run (saveRun), so a reload comes back to the same mission with the same clock.
   const CY = V13 && !!(RAW.cycli && Array.isArray(RAW.cycli.missions) && RAW.cycli.missions.length === RAW.rooms.length), XC = CY ? RAW.cycli : { missions: [] };
-  const CY_BOSS_MIN = 28; // fallback without a start code of mission 4: minutes after the start check (minute 6), so the boss ends by about minute 34
-  const CY_AFTER = Object.assign({ kastSec: 60, kastHalfSec: 30, kastGraceSec: 30, bossEndSec: 270, cutFromStartSec: 1440 }, XC.after || {}); // the board after mission 4: kast 1 min, end check at 30:00, boss to +4.5 min
+  // The board after mission 4 (cycli.after): the cabinet 2 minutes, then the end check, the boss to bossEndSec. Only the start code of mission 4 starts that
+  // clock (fix 23 Dec 2026, grade 75.1 bug 1: before, a pair without it was cut 23:30 after its own start check, so a late class lost mission 4). Without
+  // that code: the plan of the cases that are left (caseSec each) plus lateSec, counted from the end of the last mission on this laptop.
+  const CY_AFTER = Object.assign({ kastSec: 119, kastHalfSec: 119, kastGraceSec: 30, bossEndSec: 440, caseSec: 310, lateSec: 600 }, XC.after || {});
   const CY_SLOT = 15; // seconds per start code on the board
   const CY_WAIT = 15; // seconds the field waits after three wrong start codes
   const CYQ = (() => { const n = Number(params.get('missie')); return Number.isFinite(n) && n >= 5 && n <= 900 ? n : 0; })(); // tests only: every mission n seconds
+  const cySolo = CY && params.get('stap') === '1' && XC.doe && !location.hash; // version 1.2, K12: the own step on the own phone (motor/v12.js)
   const CYS = {
     zaakN: (i, n) => `Zaak ${i} van ${n}`, watchH: 'Kijk naar het bord',
-    watchLead: 'Eerst een uitleg van ongeveer 2 minuten. Midden in de uitleg gok je mee: steek 1 of 2 vingers op.',
+    briefDate: 'Het is dinsdag 12 januari 2027. Jullie zijn vandaag de decaan.',
     start: i => `Start missie ${i}`, startNote: i => `Druk pas als het bord zegt: open zaak ${i}.`,
-    codeL: 'Startcode van het bord', codeNote: 'De code staat op het bord als de missie begint. Hij verandert elke 15 seconden: elke code van het bord werkt.',
+    codeL: 'Startcode van het bord', codeNote: 'De code komt na de uitleg.', lateL: 'Staat op het bord al Eindcheck? Tik dan onderaan op We stoppen.',
     codeBad: 'Deze code werkt niet. Kijk goed naar het bord en typ de code die daar nu staat. Klopt je klascode wel?', codeWait: 'Drie keer een foute code. Kijk goed naar het bord.', codeWaitN: n => `Je kunt het opnieuw proberen over ${n} seconden.`, codeAgain: 'Je kunt weer een code typen.',
-    skipQ: (a, m) => { const n = Array.from({ length: m - a }, (x, i) => a + 1 + i); return `Je slaat missie ${n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1]} over. Zeker?`; }, skipNote: 'Het cijfer van die missies krijg je toch. Klopt de code niet? Ga dan terug en typ hem opnieuw.', skipYes: 'Ja, sla over', skipNo: 'Nee, typ de code opnieuw',
-    klasIs: 'Klascode op deze laptop', klasEdit: 'Verkeerd? Pas de klascode aan', klasL: 'Klascode van het bord', klasSave: 'Bewaar klascode', klasBack: 'Terug', klasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers. Kijk op het bord.', klasNone: 'Nog geen klascode. Typ de klascode van het bord.',
-    klasNote: 'De startcode hoort bij de klascode. Staat de klascode hier anders dan op het bord, dan werkt de startcode niet. Je voortgang blijft staan.', klasHelp: 'Staat op het bord. 5 tekens.', klasStartErr: 'Typ de klascode van het bord. Een klascode heeft 5 tekens: letters en cijfers.', klasSaved: k => `Klascode is nu ${k}.`,
+    skipQ: (a, m) => { const n = Array.from({ length: m - a }, (x, i) => a + 1 + i); return `Je slaat missie ${n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' en ' + n[n.length - 1]} over. Zeker?`; }, skipNote: 'Het cijfer van die missies krijg je toch. Klopt het niet? Vergelijk eerst je klascode met het bord.', skipYes: 'Ja, sla over', skipNo: 'Nee, typ de code opnieuw',
+    klasIs: 'Klascode op deze laptop', klasKort: 'Klascode', klasEdit: 'Verkeerd? Pas de klascode aan', klasL: 'Klascode van het bord', klasSave: 'Bewaar klascode', klasBack: 'Terug', klasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers. Kijk op het bord.', klasNone: 'Nog geen klascode. Typ de klascode van het bord.',
+    klasNote: 'De startcode hoort bij de klascode. Staat de klascode hier anders dan op het bord, dan werkt de startcode niet. Je voortgang blijft staan.', klasHelp: 'Staat op het bord. 5 tekens.', klasTwice: k => `Kijk nog een keer op het bord. Staat daar ook ${k}? Tik dan weer op de knop.`, klasStartErr: 'Typ de klascode van het bord. Een klascode heeft 5 tekens: letters en cijfers.', klasSaved: k => `Klascode is nu ${k}.`,
     tKlasL: 'Klascode van de laptops', tKlasGo: 'Toon de codes', tKlasErr: 'Deze klascode klopt niet. Een klascode heeft 5 tekens: letters en cijfers.', tCodesFor: k => `Startcodes voor klascode ${k} als het bord niet werkt (lees de code voor als de missie begint):`,
     codeShort: 'Typ de drie cijfers van het bord.', codePlay: c => `Speeltest zonder bord: de startcode is ${c}.`, codeSkip: (a, m) => `Deze code hoort bij missie ${m + 1}. ` + (m - a === 1 ? `Zaak ${a + 1} is voorbij: het cijfer krijg je toch.` : m - a === 2 ? `Zaak ${a + 1} en ${m} zijn voorbij: de cijfers krijg je toch.` : `Zaak ${a + 1} tot en met ${m} zijn voorbij: de cijfers krijg je toch.`),
-    freeK: 'Pas op · zonder ster', freeTodo: 'Eerst nog dit: Fenna stuurt een mail door. Zie jij wat er niet klopt?', freeTodoShort: 'Eerst nog dit, 30 seconden: Fenna stuurt een mail door.', freeGo: 'Bekijk de mail',
-    freeSeen: 'De tijd is op, maar lees dit nog even. Fenna stuurt een mail door: \'Moet ik hier inloggen?\' Drie dingen verraden dat hij nep is. Lees ze, en wat je doet.',
-    coachK: 'Coach-ronde', coachH: 'Klaar? Word coach.', coachHelp: 'Zit een tweetal naast je vast? Help ze. Vraag alleen: welke regel? Welke kaart? Zeg nooit het antwoord.',
-    coachTalk: 'Niemand vast? Praat samen:', coachMake: 'Of verzin samen een nieuwe kaart voor deze zaak: een verzonnen leerling, en klopt het of klopt het niet? Schrijf hem op. Misschien kiest je docent hem straks.',
+    freeK: 'Extra · nepmail', extraOk: '5 seconden extra voor de eindbaas!', extraVol: 'Goed.', extraNo: 'Geen extra seconden. Wel weer een regel.',
+    eyebrow: 'Escape 18 · 4 zaken · samen met het bord, één lesuur', roles: ['Links tikt. Rechts vraagt: waarom?', 'Wissel! Rechts tikt. Links vraagt: waarom?'],
+    slotsDone: k => k === 0 ? 'Vier zaken gespeeld!' : k === 4 ? 'Alle vier de sloten open!' : `Jullie openden ${k} van de 4 sloten.`, slotsLead: k => k === 0 ? 'Jullie speelden alle vier de zaken.' : k === 4 ? 'Jullie openden alle vier de sloten.' : `Jullie openden ${k} van de 4 sloten.`, stopNote: 'De tijd was om. Alle cijfers voor de kast hebben jullie.', again: 'Er is nog tijd. Verbeter jullie ronde.',
+    zOk: 'Je was zeker, en het klopt.', zNo: 'Je was zeker, maar dit klopte niet. Juist zo\'n fout onthoud je.', gOk: 'Goed gegokt. Lees even waarom het klopt.', gNo: 'Een gok mag mis zijn. Lees waarom.', rcLater: 'Nog tijd? Weet je nog?',
+    spoedK: 'Extra zaak: twee regels', tweedeQ: 'Er is nog tijd. Speel ook puzzel ', tweedeGo: 'Ja, doen', genK: 'Nieuwe leerling',
     timeH: 'Tijd! Kijk naar het bord: de eindcheck.', timeNext: 'Nu de eindcheck: dezelfde soort vragen als aan het begin. Neem rustig de tijd.',
-    moreQ: 'Nog twee vragen (mag je overslaan)',
+    moreQ: 'Meer vragen (mag)',
     tCodes: 'Startcodes als het bord niet werkt (lees de code voor als de missie begint):', tCodesNone: 'Startcodes: start eerst de les, dan staan ze hier.',
-    rules: ['Elke zaak begint op het bord: een uitleg van ongeveer 2 minuten. Gok mee met je vingers.', 'Dan de missie op de laptop, met z\'n tweeën. In één keer goed: een ster. De tweede keer goed: een halve ster.',
-      'Iets gemist? Tik op Terugkijken. Dat kost de ster van die opdracht.', 'Elke missie geeft een cijfer en opent een slot. Klaar en nog tijd? Doe de Turbo.', 'Na vier zaken: de code van de archiefkast, de eindcheck en de eindbaas.'],
+    rules: ['Kijk eerst naar het bord en gok mee. Dan speel je de missie, met z\'n tweeën.', 'In één keer goed? Een ster. Elke ster is 5 seconden extra voor de eindbaas.', 'Elke missie opent een slot en geeft een cijfer. Vier cijfers openen de kast.'],
     stepsL: 'Stappen van de missie', recallS: 'Weet je nog?', turboS: 'Turbo', now: ' (nu)',
-    clockSr: 'Tijd voor de missie: ', peek: 'Terugkijken', peekCost: 'kost je ster', peekH: 'Dit neem je mee',
-    peekK: 'Zo eindigde de uitleg op het bord.', peekClose: 'Terug naar de missie', peekUsed: 'Terugkijken gebruikt: geen ster voor deze opdracht.',
-    ok: '✓ Goed.', no: '✗ Niet goed.', firstRight: (a, n, x) => `${a} van de ${n} kaarten in één keer goed. Laatste kaart: ${x}`, swipeHint: 'Veeg de kaart, of tik op een knop.', swipeWide: 'Pijltjestoetsen werken ook.',
-    kiesHint: 'Tik op een knop. De toetsen 1, 2 en 3 werken ook.', pos: (i, n) => `Kaart ${i} van ${n}`, redo: (i, n) => `Nog een keer: kaart ${i} van ${n}`,
+    clockSr: 'Tijd voor de missie: ', peek: 'Terugkijken', peekCost: 'kost je ster', peekKort: 'Steun',
+    peekClose: 'Terug naar de missie', peekUsed: 'Terugkijken gebruikt: geen ster voor deze opdracht.', leesL: 'Kort', leesTip: 'Weinig tekst: aan of uit', zeg: 'Lees voor', zegStop: 'Stop',
+    ok: '✓ Goed.', no: 'Nog niet.', firstRight: (a, n) => `${a} van de ${n} in één keer.`, swipeHint: 'Veeg of tik.',
+    kiesHint: 'Tik, of toets 1, 2 of 3.', pos: (i, n) => `Kaart ${i} van ${n}`, redo: (i, n) => `Nog een keer: kaart ${i} van ${n}`,
     lineT: { turn: x => `Waar hoort <b>${esc(x)}</b>? Tik op een plek op de lijn.`, pickOne: 'Tik op een kaart om hem te kiezen.', all: 'Alle kaarten liggen. Klopt het? Tik op Controleer.',
       tray: 'Kaarten zonder plek', trayEmpty: 'Alle kaarten liggen op de lijn.', line: 'De lijn', here: 'leg de kaart hier', move: 'tik om te verplaatsen' },
     check: 'Controleer', needAll: 'Leg eerst alle kaarten op de lijn.', needPick: 'Tik eerst iets aan.',
     lineWrong: n => `${n} ${n === 1 ? 'kaart ligt' : 'kaarten liggen'} niet goed. Lees waarom en leg ${n === 1 ? 'hem' : 'ze'} opnieuw.`,
     lineShown: 'Zo is het wel goed. Lees waarom bij de kaarten die fout lagen.',
-    tikN: (a, n) => `Aangetikt: ${a}. Zoek er ${n}.`, tikWrong: n => `Nog niet goed. Er zijn er precies ${n}. Kijk nog een keer.`, tikShown: 'Zo is het goed. Lees waarom.',
+    tikN: (a, n) => `Aangetikt: ${a}. Zoek er ${n}.`, tikWrong: n => `Er zijn er precies ${n}. Kijk nog een keer.`, tikShown: 'Zo is het goed. Lees waarom.',
     keyWord: { app: 'Fabel', mail: 'Teken van nep', notitie: 'Fout', flyer: 'Fout' }, noKeyWord: { mail: 'Geen teken van nep' },
     chatPick: 'Kies wat jullie terugsturen.', chatWrong: 'Kies nog een keer.', chatShown: 'Dit antwoord helpt wel.', chatWith: x => `Chat met ${x}`, you: 'Jullie',
     sliderLess: 'Een dag eerder', sliderMore: 'Een dag later', mine: 'jullie', right: 'goed', sliderNear: 'Bijna! Reken nog een keer.', sliderOff: 'Niet goed. Reken nog een keer.',
-    star: s => s === 1 ? 'Een ster!' : s === 0.5 ? 'Een halve ster.' : 'Geen ster, wel door.', bonusStar: s => s === 1 ? 'Bonusster!' : s === 0.5 ? 'Een halve bonusster.' : 'Geen bonusster.',
+    star: s => s === 1 ? '★ Een ster!' : s === 0.5 ? '★ Een halve ster.' : 'Geen ster, wel door.',
     next: 'Verder', toStep: i => `Door naar stap ${i}`, toOpen: 'Door: open het slot',
-    clueK: 'Briefje voor de kast', clueDo: 'Schrijf het cijfer op. Je hebt het straks nodig voor de kast.', clueSr: (d, x) => `Briefje voor de kast: cijfer ${d}. ${x}`,
-    openH: i => `Slot ${i} is open!`, halfH: 'Tijd! Kijk naar het bord.', halfLead: 'Je slot gaat half open. Het cijfer krijg je toch:', digitLine: 'Cijfer voor de kast:', starsHere: 'sterren in deze zaak:',
+    clueK: 'Briefje voor de kast', clueDo: 'Schrijf het cijfer op voor de kast.', clueSr: (d, x) => `Briefje voor de kast: cijfer ${d}. ${x}`,
+    openH: i => `Slot ${i} is open!`, halfH: 'Tijd! Kijk naar het bord.', halfLead: 'Je slot gaat half open. Het cijfer krijg je toch:', digitLine: 'Cijfer voor de kast:', 
     timeOpen: i => `Tijd! Slot ${i} was al open. Kijk naar het bord.`, remember: 'Dit neem je mee',
-    turboGo: 'Turbo: een bonusopdracht', turboLead: 'Klaar en nog tijd? Een bonusster kan je rang alleen hoger maken.', turboDone: 'Turbo klaar.', turboK: 'Turbo · bonus',
-    wait: i => `Kijk naar het bord zodra briefing ${i} begint.`, waitKast: 'Kijk naar het bord: zo meteen de archiefkast.', toNext: i => `Naar zaak ${i}`, toKast: 'Naar de archiefkast',
+    turboK: 'Extra zaak',
+    wait: i => `Kijk naar het bord zodra briefing ${i} begint.`, waitKast: 'Alle vier de cijfers? Open meteen de archiefkast.', toNext: i => `Naar zaak ${i}`, toKast: 'Naar de archiefkast',
     recallSub: 'Uit de vorige zaak. Telt niet mee voor je sterren.', recallQ: 'Klopt dit?', recallOk: 'Goed onthouden!', recallNo: 'Niet helemaal.',
     lockSr: (k, n) => `Sloten van de archiefkast: ${k} van ${n} open`, lk: { open: 'open', half: 'half open', now: 'dicht, nu bezig', '': 'dicht' }, starsSr: ' sterren',
     tBoardH: 'Klasbord voor deze les (gok, kijk, doe)',
     tBoardText: 'Open het klasbord op de computer van het digibord. Het bord speelt het intro, de vier briefings met de gok, de klok van elke missie, de sloten, de kast en de nabespreking. Het bord en de laptops zijn los van elkaar: er gaat niets heen en weer.',
-    tBoardBtn: 'Open het klasbord', tBoardA4: 'De A4 voor deze les (pdf)', tBoardScript: 'Voorleesscript van de vier briefings',
-    tBoardNote: 'Geen geluid of geen video op het bord? Kies op het bord Voorlezen en lees het script voor. De laptops werken hetzelfde.',
     // afwijking 18 (24 Dec 2026): the next class, and the help that is right for this lesson (the class code is needed here: an empty box is refused)
     nextWhy: 'Komt er een volgende klas? Tik eerst op deze knop, anders tellen twee klassen als één.',
     askH: 'Dezelfde klas of een nieuwe klas?', askText: (c, time) => `Op deze computer staat nog een les${time ? ` van ${time} uur` : ''}, met klascode <b class="t-url">${c}</b>.`, askNew: 'Nieuwe klas: nieuwe klascode', askSame: 'Dezelfde klas: ga verder',
     askWhy: 'Gebruikt een nieuwe klas de oude code? Dan tellen twee klassen als één.',
-    stopBoard: ['Tik op We stoppen, onderaan je scherm.', 'Tik dan op Naar de eindcheck.', 'Maak de eindcheck en daarna je plan.'],
-    probs: { join: ['Leerlingen komen niet in de les', ['Laat ze de korte link precies overtypen. Of laat ze de QR-code scannen.', 'Klopt de klascode niet? Laat ze de QR-code of de lange link bij de QR-code gebruiken. Daar zit de klascode al in. Het vak mag niet leeg blijven: de startcodes van het bord horen bij de klascode.', 'Werkt de link op één laptop niet? Laat dat tweetal meedoen met een ander tweetal: met z\'n vieren op één scherm.']],
-      typo: ['Een tweetal typte de klascode verkeerd', ['De klascode staat bovenaan bij de startcheck en op elk scherm Kijk naar het bord. Laat het tweetal die vergelijken met het bord.', 'Klopt hij niet? Laat het op het scherm Kijk naar het bord tikken op Verkeerd? Pas de klascode aan. De voortgang blijft staan.', 'Met een verkeerde klascode werkt de startcode van het bord vaak niet: de laptop weigert hem, of vraagt of het tweetal een missie wil overslaan. De antwoorden tellen dan niet mee in de klasresultaten.', 'De klascode heeft geen letter O en geen cijfer 0. Typ hem in hoofdletters zonder spaties.']] },
+    tBoardBtn: 'Open het klasbord', tBoardEerst: 'Kan pas na Maak de klascode, hieronder.', tBoardA4: 'De A4 voor deze les (pdf)', tBoardScript: 'Voorleesscript van de vier briefings',
+    tBoardNote: 'Geen geluid op het bord? De les werkt hetzelfde: u leest de zinnen voor. Valt het bord uit? Lees dan voor uit het voorleesscript en noem de startcodes hieronder.',
+    tClockH: 'De klok staat op het klasbord', tClockText: ['U hoeft hier geen klok te starten. Het klasbord houdt de tijd bij, van 0:00 tot 45:00.', 'De laptops stoppen vanzelf: elke missie, de archiefkast en de eindbaas. Niemand hoeft op We stoppen te tikken.', 'Loopt de klas achter? Het klasbord haalt zelf in en zegt wat u kunt overslaan.'],
+    tResBtn: 'Toon het klasresultaat (na de les)', tResUndo: 'Verberg het klasresultaat', tResNote: 'Alleen als u Ja koos bij delen.', tTyped: 'De laptops lopen gelijk met het klasbord en stoppen vanzelf.', tStopH: 'Het klasresultaat', tStopSteps: ['Klaar met de les? Dan staat hieronder wat de klas invulde.'],
+    qsStrook: 'Open de strookjes (pdf)', probs: { join: ['Laat ze de QR-code op het bord scannen, of de link precies overtypen.', 'Wordt de klascode geweigerd? Vergelijk hem teken voor teken met het bord. Zonder klascode werken de startcodes niet.', 'Werkt de link op een laptop niet? Laat dat tweetal meedoen met een ander tweetal: met z\'n vieren op een scherm.'],
+      timer: ['De klok staat op het klasbord. Herladen kan: het bord onthoudt waar u was.', 'Is het bord helemaal weg? Lees voor uit het voorleesscript. De startcodes staan bovenaan dit scherm.'],
+      typo: ['De laptop merkt een typefout meestal zelf en vraagt dan: kijk nog een keer op het bord. Tikt het tweetal weer op de knop, dan gaat het toch verder.', 'De klascode staat bovenaan bij de startcheck en de eindcheck, en op elk scherm Kijk naar het bord. Klopt hij niet? Laat het op het scherm Kijk naar het bord tikken op Verkeerd? Pas de klascode aan. De voortgang blijft staan.', 'Met een verkeerde klascode weigert de laptop de startcode van het bord bijna altijd. De antwoorden tellen dan niet mee in de klasresultaten.', 'De klascode heeft geen letter O en geen cijfer 0. Typ hem in hoofdletters zonder spaties.'] },
     qsPlan: ['plan', 'Lees de A4 Gok, kijk, doe', 'Eén A4: wat u per minuut doet en welke toets op het klasbord. Ongeveer 3 minuten.'],
-    qsBoard: ['board', 'Start de les en open het klasbord', 'Kies Ja of Nee bij de vraag over delen en tik op Start de les. Open dan het klasbord: het toont de klascode en bij elke missie de startcode.'],
+    qsBoard: ['board', 'Maak de klascode en open het klasbord', 'Kies Ja of Nee bij de vraag over delen en tik op Maak de klascode. Open dan het klasbord: het toont de klascode en bij elke missie de startcode.'],
     qsPrint: ['print', 'Print de strookjes', 'Mijn volgende stap, 4 per A4: één per leerling. Leg ze vooraf bij de laptops.']
   };
-  if (CY) { const t13 = t; t = (k, ...a) => k === 'klasHelp' ? CYS.klasHelp : k === 'klasErr' ? CYS.klasStartErr : k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'stopBoard' ? CYS.stopBoard : k === 'probs' ? t13(k, ...a).map(x => CYS.probs[x[0]] ? [x[0], ...CYS.probs[x[0]]] : x) : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); document.documentElement.classList.add('cy'); }
+  // the button of the teacher screen makes the class code, the button on the board starts the lesson: two names (grade 1.3b, bug 3)
+  const CY_TNAAM = ['startLesson', 'startNote', 'lookRest', 'chooseFirst', 'projNoCode', 'teacherDev', 'qsSteps', 'probs'], cyNaam = x => typeof x === 'string' ? x.replace(/Start de les/g, 'Maak de klascode') : Array.isArray(x) ? x.map(cyNaam) : x;
+  const cyBordKnop = (cls, id) => T.code && !T.ask && LOG.validCode(T.code) ? `<a class="${cls}" href="${esc(cyBoardHref())}" target="_blank" rel="noopener"${id ? ` id="${id}"` : ''}>${esc(CYS.tBoardBtn)}</a>` : `<button type="button" class="${cls}" disabled${id ? ` id="${id}"` : ''} title="${esc(CYS.tBoardEerst)}">${esc(CYS.tBoardBtn)}</button>`;
+  const cyT = t13 => (k, ...a) => { const x = k === 'klasHelp' ? CYS.klasHelp : k === 'klasErr' ? CYS.klasStartErr : k === 'accRules' ? CYS.rules : k === 'v13TimeH' ? CYS.timeH : k === 'v13TimeNext' ? CYS.timeNext : k === 'eyebrowStart' ? CYS.eyebrow : k === 'roomsDone' ? CYS.slotsDone(cyOpenN()) : k === 'v13TimeLead' ? CYS.slotsLead(cyOpenN()) : k === 'wonStopNote' ? CYS.stopNote : k === 'bxAgainNote' ? CYS.again : k === 'typedNote' ? CYS.tTyped : k === 'stopH' ? CYS.tStopH : k === 'stopBoard' ? CYS.tStopSteps : k === 'probs' ? t13(k, ...a).map(x => CYS.probs[x[0]] ? [x[0], x[1], CYS.probs[x[0]]] : x) : k === 'qsSteps' ? t13(k, ...a).map(x => x[0] === 'plan' ? CYS.qsPlan : x[0] === 'board' ? CYS.qsBoard : x[0] === 'print' ? CYS.qsPrint : x) : t13(k, ...a); return CY_TNAAM.includes(k) ? cyNaam(x) : x; }; // also after setLang (a reload, the end screen): see the hook in maak_motor.py
+  if (CY) { t = cyT(t); document.documentElement.classList.add('cy'); }
+  const cyOpenN = () => ((S.run && S.run.cyLock) || []).filter(x => x === 'open').length; // the locks a pair opened itself (a half lock gave its digit when the time was up)
   const cyM = i => XC.missions[i == null ? run().ri : i], cyRoom = i => L.rooms[i == null ? run().ri : i];
   const cyStep = () => { const c = run().cy, M = cyM(); return c.ph === 'turbo' ? M.turbo : c.ph === 'free' ? M.free : M.steps[c.k]; };
   // ----- the start code (MUST 1): offline, nothing sent. The board shows it when a mission starts; it comes from the class code (the seed: on the board
@@ -2765,24 +3236,38 @@ window.E18_LESSON=@@E18_LESSON@@;
   // laptop finds the slot of a typed code and starts its mission clock at the board's time left (within 15 s). A code of a later mission opens that
   // mission; the missions in between are over (their digit comes, no event). bord.js has the same cyCode; test/run-bord.mjs compares the two.
   const cySeed = () => { const k = String((S.run && S.run.klas) || S.klas || T.code || '').toUpperCase(); return /^[A-Z0-9]{5}$/.test(k) && k !== 'GEEN' ? k : ''; };
-  // MUST 3 (grade 74.5): a one-digit typo of a start code never gives another valid code. The code words are the 90 numbers abc with a from 1 to 9 and
-  // (a + b + c) a multiple of 10: two of them always differ in at least 2 digits. Every class code puts them in its own order (a hash of the class
-  // code), and mission n takes slots n-1 times 22 to n times 22 minus 1 (4 x 22 = 88 of the 90), so no two codes of a class are the same. bord.js has the same.
-  const CY_CAP = 22; // slots (of 15 s) per mission: the board uses at most 17 of them (240 s)
+  // MUST 3 (grade 74.5) and version 1.1: a typo of one digit AND a swap of two digits (145 for 154) never give another valid code. The code words are the
+  // numbers abc with a from 1 to 9 and a + 2b + 3c = r modulo 11 (as in an ISBN: every weight and every difference of weights is no multiple of 11), 81 or
+  // 82 of them. Bug 8 (grade 75.1): r comes from the class code (cyRest), so two class codes with one other character or two swapped ones share no code word at
+  // all, unless the two characters have the same rest (3 of the 31, never two that look alike). Every class code also orders its words by its own
+  // hash; mission n takes 20 slots. bord.js has the same functions (run-bord.mjs compares them).
+  const CY_CAP = 20; // slots (of 15 s) per mission: the board uses at most 15 of them (225 s)
   const cyHash = str => { let h = 2166136261; for (const ch of str) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
   const cyWordsMemo = {};
-  function cyWords(seed) { if (cyWordsMemo[seed]) return cyWordsMemo[seed]; const w = []; for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) w.push(a * 100 + b * 10 + (10 - (a + b) % 10) % 10);
+  const CY_ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ65243897'; // the 32 characters of a class code; the digits in this order, so S and 5, G and 6, Z and 2, B and 8 never have the same rest modulo 11
+  const cySum = k => [...String(k || '')].reduce((s, ch, i) => s + (i + 1) * CY_ALPH.indexOf(ch), 0), cyRest = seed => ((cySum(seed) % 11) + 11) % 11;
+  function cyWords(seed) { if (cyWordsMemo[seed]) return cyWordsMemo[seed]; const w = [], r = cyRest(seed); for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) for (let c = 0; c <= 9; c++) if ((a + 2 * b + 3 * c) % 11 === r) w.push(a * 100 + b * 10 + c);
     return (cyWordsMemo[seed] = w.map(x => [cyHash(`e18|${seed}|${x}`), x]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(x => x[1])); }
   function cyCode(seed, n, slot) { const W = cyWords(seed), k = ((slot % CY_CAP) + CY_CAP) % CY_CAP; return W[((n - 1) * CY_CAP + k) % W.length]; }
+  // Bug 8, first line of defence: a class code made on the teacher screen of this lesson checks itself (cySum is 5 modulo 31, a prime). Typed on a laptop with
+  // one wrong character or two swapped ones, the sum is off and the laptop asks to look at the board once more. A class code from elsewhere has no
+  // such sum: then the pair gets the same question once and goes on with a second tap. A link or a QR code is never asked. bord.js has cyKlasOk too.
+  const cyKlasOk = k => ((cySum(k) % 31) + 31) % 31 === 5;
+  const cyMakeKlas = f => { let k = f(); for (let i = 0; i < 4000 && !cyKlasOk(k); i++) k = f(); return k; };
   const cySecOf = m => CYQ || XC.missions[m].sec || 240;
   function cyFind(code) { const r = run(), seed = cySeed(), c = Number(code);
     for (let m = r.ri; m < XC.missions.length; m++) { const max = Math.min(CY_CAP - 1, Math.ceil(cySecOf(m) / CY_SLOT) + 3); for (let k = 0; k <= max; k++) if (cyCode(seed, m + 1, k) === c) return { m, slot: k }; }
     return null; }
-  // MUST 3: the end of the escape and of the boss follow the board after mission 4 (its clock comes from the start code), else the start check
-  const cyBossEnd = () => { const r = S.run; return !r || !r.t0 ? now() + 600000 : r.cyM4End ? r.cyM4End + CY_AFTER.bossEndSec * 1000 : r.t0 + CY_BOSS_MIN * 60000; };
+  // MUST 3: the end of the escape and of the boss follow the board after mission 4 (its clock comes from the start code). A pair that left for the end check
+  // without that code (We stoppen, because the board was there) counts from that moment, as if the time of the cabinet was over.
+  // The boss stops here (plan.baasSlot); the pair sees its number until cyBossEnd, when the screen of the class round comes
+  const cyBossStop = () => cyBossEnd() - (XC.plan.baasSlot - XC.plan.baasVoor) * 1000;
+  const cyBossEnd = () => { const r = S.run; return !r || !r.t0 ? now() + 600000 : r.cyM4End ? r.cyM4End + CY_AFTER.bossEndSec * 1000 : (r.cyLeft || now()) + (CY_AFTER.bossEndSec - CY_AFTER.kastSec) * 1000; };
+  // The end of the plan without a start code of mission 4: the cases left after the last mission of this laptop (or after the start check), and the cabinet
+  const cyPlanEnd = () => { const r = S.run, N = XC.missions.length; let i = N - 1, ends = r.cyEnds || []; while (i >= 0 && !ends[i]) i--; return (i >= 0 ? ends[i] : r.t0) + ((N - 1 - i) * CY_AFTER.caseSec + CY_AFTER.kastSec) * 1000; };
   const cyCutAt = () => { const r = S.run; if (!r || !r.t0) return 0; const last = (r.cyLock || [])[XC.missions.length - 1]; // a pair that did not finish mission 4 goes sooner
     const grace = S.view === 'lock' && last === 'open' ? CY_AFTER.kastGraceSec : 0; // typing the code of the cabinet: a little longer
-    return r.cyM4End ? r.cyM4End + (last === 'half' ? CY_AFTER.kastHalfSec : CY_AFTER.kastSec + grace) * 1000 : r.t0 + (CY_AFTER.cutFromStartSec + grace) * 1000; };
+    return r.cyM4End ? r.cyM4End + (last === 'half' ? CY_AFTER.kastHalfSec : CY_AFTER.kastSec + grace) * 1000 : cyPlanEnd() + CY_AFTER.lateSec * 1000; };
   const cyS = id => { const c = run().cy; return c.st[id] || (c.st[id] = {}); };
   const cyBoardHref = () => 'bord.html' + (T.code && !T.ask && LOG.validCode(T.code) ? '?klas=' + encodeURIComponent(T.code) : '');
   function cyLive(x) { let el = document.getElementById('cylive'); if (!el) { el = document.createElement('p'); el.id = 'cylive'; el.className = 'sr'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); } el.textContent = ''; setTimeout(() => { el.textContent = x; }, 60); }
@@ -2790,7 +3275,10 @@ window.E18_LESSON=@@E18_LESSON@@;
     g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.05, t0 + .005); g.gain.exponentialRampToValueAtTime(.0001, t0 + d); o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + d + .02); } catch (e) { /* no sound here */ } }
 
   // ----- flow: start check -> brief 1 -> mission 1 -> ... -> mission 4 -> the cabinet (v1.2) -> end check -> boss -> end screen (v1.3) -----
-  function cyAfterStart() { const r = run(); r.t0 = now(); r.cyLock = L.rooms.map(() => null); cyToBrief(0); }
+  function cyAfterStart() { const r = run(); r.t0 = now(); r.cyStartSec = r.checkAt ? Math.round((r.t0 - r.checkAt) / 1000) : 0; r.cyLock = L.rooms.map(() => null); cyToBrief(0); }
+  // The short form (cycli.kort): a pair whose start check took long, or whose last lock went half open, plays one task (the one with the digit), so its lock opens too.
+  function cyShortNow(i) { const K = XC.kort, r = run(); if (!K) return false; if (i === 0) return (r.cyStartSec || 0) > K.slowStartSec; const p = (r.cyRes || [])[i - 1]; return !p || (p.half && !(i === 1 && p.een)) || !!(p.short && (p.begon ? !p.twee : p.left < K.backSec)); }
+  const cyRes = half => { const r = run(), c = r.cy; r.cyRes = r.cyRes || []; if (!r.cyRes[r.ri]) r.cyRes[r.ri] = { half, short: !!c.short, een: !c.short && !!(c.st[cyM().steps[0].id] || {}).done, left: Math.max(0, Math.round((c.endAt - now()) / 1000)) }; };
   function cyToBrief(i, banner) {
     const r = run(); r.ri = i; r.qi = 0; r.q = null; r.cy = { m: i, ph: 'watch', k: 0, st: {}, endAt: 0, t0: 0, timeUp: false, peek: false, peeked: {}, pts: 0, turbo: '', rc: null, last: null, banner: banner || '' };
     S.view = 'brief'; render('#cyh2');
@@ -2822,16 +3310,17 @@ window.E18_LESSON=@@E18_LESSON@@;
   function cyArmWait() { clearTimeout(cyWaitTimer); cyWaitTimer = 0; const c = S.run && S.run.cy; if (!c || !c.codeWait) return; cyWaitTimer = setTimeout(cyUnlock, Math.max(0, c.codeWait - now()) + 20); }
   function cyBegin(hit, elapsed) {
     let r = run(), c = r.cy; elapsed = Math.max(0, Math.min(120000, elapsed || 0));
-    if (hit.m > r.ri) { const a = r.ri; for (let k = a; k < hit.m; k++) { if (r.digits[k] == null) r.digits[k] = L.rooms[k].digit; r.cyLock[k] = r.cyLock[k] || 'half'; } cyToBrief(hit.m, CYS.codeSkip(a, hit.m)); r = run(); c = r.cy; }
+    if (hit.m > r.ri) { const a = r.ri; for (let k = a; k < hit.m; k++) { if (r.digits[k] == null) r.digits[k] = L.rooms[k].digit; r.cyLock[k] = r.cyLock[k] || 'half'; (r.cyRes = r.cyRes || [])[k] = { half: true, short: false, left: 0 }; } cyToBrief(hit.m, CYS.codeSkip(a, hit.m)); r = run(); c = r.cy; }
     const M = cyM();
-    c.t0 = now(); c.endAt = c.t0 + (CYQ || Math.max(CY_SLOT, cySecOf(r.ri) - hit.slot * CY_SLOT - CY_SLOT / 2)) * 1000 - (CYQ ? 0 : elapsed); /* CYQ: tests only */ c.slot = hit.slot; r.roomT0 = c.t0 - elapsed; c.ph = M.recall ? 'recall' : 'step'; c.k = 0; c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null;
-    if (r.ri === XC.missions.length - 1) r.cyM4End = c.endAt;
-    if (!M.recall) cyInit(M.steps[0]); S.view = 'mis'; v13Snd('unlock'); render(c.banner ? '#cybanner' : '#cyq');
+    c.t0 = now(); c.endAt = c.t0 + (CYQ || Math.max(CY_SLOT, cySecOf(r.ri) - hit.slot * CY_SLOT - CY_SLOT / 2)) * 1000 - (CYQ ? 0 : elapsed); /* CYQ: tests only */ c.slot = hit.slot; r.roomT0 = c.t0 - elapsed; c.short = cyShortNow(r.ri); const rec = !c.short && !!M.recall; c.ph = rec ? 'recall' : 'step'; c.k = c.short ? M.shortStep || 0 : 0; if (c.short) c.banner = (c.banner ? c.banner + ' ' : '') + t('v13ShortL'); c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null;
+    cyGokUit(); (r.cyEnds = r.cyEnds || [])[r.ri] = c.endAt; if (r.ri === XC.missions.length - 1) r.cyM4End = c.endAt;
+    if (!rec) cyInit(M.steps[c.k]); S.view = 'mis'; v13Snd(rec && M.recall.call ? 'ring' : 'unlock'); render(c.banner ? '#cybanner' : '#cyq');
   }
   // MUST 2: the class code on this laptop. The pair can change it on the screen where the start code is typed; the run (session, digits, locks, clocks) stays.
   function cyKlasSave(v) {
     const r = run(), c = r.cy; if (!c) return; v = String(v || '').trim().toUpperCase();
-    if (!LOG.validCode(v)) { c.klasErr = true; c.klasTyped = v; return render('#cyklasin', true); }
+    if (!LOG.validCode(v)) { c.klasErr = true; c.klasAsk = ''; c.klasTyped = v; return render('#cyklasin', true); }
+    if (!cyKlasOk(v) && v !== cySeed() && c.klasAsk !== v) { c.klasErr = false; c.klasAsk = v; c.klasTyped = v; return render('#cyklastwice', true); } c.klasAsk = '';
     const other = v !== cySeed(); r.klas = v; S.klas = v; c.klasEdit = false; c.klasErr = false; c.klasTyped = ''; c.klasSaved = v;
     if (other) { c.codeMsg = ''; c.codeErr = 0; c.codeWait = 0; c.skipAsk = null; } // saving the same class code changes nothing: the 15 seconds, the count and the skip question stay
     try { const u = new URL(location.href); if (u.searchParams.has('klas')) { u.searchParams.set('klas', v); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) { /* no history here */ } // a reload keeps this run
@@ -2840,8 +3329,8 @@ window.E18_LESSON=@@E18_LESSON@@;
   function cyInit(St) {
     const s = cyS(St.id); if (s.t0) return s;
     s.t0 = now(); s.tries = 0; s.done = false; s.fb = null;
-    if (St.kind === 'veeg' || St.kind === 'kies') { s.queue = St.cards.map(x => x.id); s.i = 0; s.first = {}; s.pick = {}; s.fixed = {}; s.redo = false; }
-    else if (St.kind === 'lijn') { s.line = VORM.lineState(St, null); s.wrong = []; }
+    if (St.kind === 'veeg' || St.kind === 'kies') { s.queue = St.cards.map(x => x.id).filter(x => !run().cy.short || !St.shortCards || St.shortCards.includes(x)); s.ids = s.queue.slice(); s.i = 0; s.first = {}; s.pick = {}; s.fixed = {}; s.redo = false; }
+    else if (St.kind === 'lijn') { s.line = VORM.lineState(St, null); s.wrong = []; s.km = cyKort(); s.queue = St.rows.map(x => x[0]); s.ids = s.queue.slice(); s.i = 0; s.first = {}; s.pick = {}; s.fixed = {}; s.redo = false; } // km (version 1.2): one card at a time in Kort, from the first answer on; the event is that of the time line
     else if (St.kind === 'tik') s.on = [];
     else if (St.kind === 'chat') s.tried = [];
     else if (St.kind === 'schuif') s.v = VORM.sliderStart(St);
@@ -2849,48 +3338,50 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // A task is over: its star (first try 1, second try a half, never after Terugkijken), the counts the rank and the boss read, and one answer event.
   function cyDone(St, s, right) {
-    const r = run(), c = r.cy, bonus = c.ph === 'turbo', hint = !!c.peeked[St.id], tries = Math.max(1, s.tries || 1);
+    const r = run(), c = r.cy, bonus = c.ph === 'turbo', hint = !!c.peeked[St.id], paid = c.peeked[St.id] === true, tries = Math.max(1, s.tries || 1); // peeked: true costs the star; 'vrij' (Kort, or stuck: version 1.2) does not, but the event still says that the pair looked
     s.done = true; s.right = !!right; s.sec = Math.round((now() - s.t0) / 1000);
     if (St.free) { s.star = null; return; } // MUST 5: the fake mail for every pair, as in v1.3: no star, no count, nothing sent
-    const star = right && !hint ? (tries === 1 ? 1 : tries === 2 ? 0.5 : 0) : 0; s.star = star;
+    const star = right && !paid ? (tries === 1 ? 1 : tries === 2 ? 0.5 : 0) : 0; s.star = star;
     r.done = (r.done || 0) + 1; if (!bonus) r.std = (r.std || 0) + 1;
     if (star === 1) { r.first = (r.first || 0) + 1; if (bonus) r.bstars = (r.bstars || 0) + 1; } else if (star === 0.5) { r.half = (r.half || 0) + 1; if (bonus) r.bhalf = (r.bhalf || 0) + 1; }
-    c.pts = (c.pts || 0) + star;
+    c.pts = (c.pts || 0) + star; if (s.firstChoice !== undefined) cyDeelZet(St, s); // the counter Gered (motor/v12.js)
     plog('answer', Object.assign({ room: cyRoom().id, q: St.id }, s.firstChoice !== undefined ? { choice: s.firstChoice } : {}, { first: !!right && tries === 1, tries: Math.min(20, tries), hint, sec: Math.min(86400, s.sec), right: !!right }));
   }
   function cyAfter(St, s) { // after a task: its result goes on top of the next screen
-    const r = run(), c = r.cy, M = cyM(); c.banner = ''; c.last = { ok: s.right, text: s.fb && s.fb.text ? s.fb.text : '', star: s.star, bonus: c.ph === 'turbo', free: !!St.free };
-    if (c.ph === 'free') { c.ph = c.timeUp ? 'half' : 'open'; c.freeTodo = ''; c.last = null; return render('#cyh2'); } // after the mail: back to the open or half lock
-    if (c.ph === 'turbo') { c.turbo = 'done'; c.ph = 'open'; return render('#cyh2'); }
+    const r = run(), c = r.cy, M = cyM(); c.banner = ''; c.vast = ''; c.last = { extra: s.extra || '', ok: s.right, text: s.fb && s.fb.text ? s.fb.text : '', star: s.star };
+    if (c.ph === 'free' || c.ph === 'turbo') { if (c.ph === 'turbo') c.turbo = 'done'; c.last = { ok: s.right, text: '', ex: cyExWin(!!s.right && s.tries === 1, c.ph === 'turbo') }; c.ph = c.timeUp ? 'half' : 'open'; return render('#cyh2'); }
+    if (c.tweede) { c.tweede = 'done'; if (r.cyRes && r.cyRes[r.ri]) r.cyRes[r.ri].twee = true; c.ph = 'open'; return render('#cyh2'); }
     if (c.k === M.clueAfter) { cyDigit(); c.ph = 'clue'; return render('#cyclue'); }
     cyNext();
   }
-  function cyNext() { const c = run().cy, M = cyM(); if (c.k + 1 < M.steps.length) { c.k++; c.ph = 'step'; cyInit(M.steps[c.k]); render('#cyq'); } else cyOpen(); }
-  function cyOpen() { const r = run(), c = r.cy, F = cyM().free; c.ph = 'open'; r.cyLock[r.ri] = 'open'; if (F && !(c.st[F.id] && c.st[F.id].done)) c.freeTodo = F.id; // MUST 5: the mail for every pair, before the Turbo
-    cyDigit(); r.roomSec[r.ri] = Math.round((now() - r.roomT0) / 1000); v13Snd('open'); render('#cyh2'); }
+  function cyNext() { const c = run().cy, M = cyM(); if (!c.short && c.k + 1 < M.steps.length) { c.k++; c.ph = 'step'; cyInit(M.steps[c.k]); return render('#cyq'); }
+    cyOpen(); }
+  function cyOpen() { const r = run(), c = r.cy; c.ph = 'open'; cyAnim = now(); r.cyLock[r.ri] = 'open'; cyRes(false); cyDigit(); r.roomSec[r.ri] = Math.round((now() - r.roomT0) / 1000); v13Snd('open'); render('#cyh2'); }
   function cyDigit() { const r = run(), i = r.ri, R = cyRoom(); if (r.digits[i] != null) return; r.digits[i] = R.digit; r.roomSec[i] = Math.round((now() - r.roomT0) / 1000); plog('room', { room: R.id, sec: r.roomSec[i] }); LOG.flush(); v13Snd('unlock'); }
   function cyTimeUp() {
     const r = run(), c = r.cy; if (!c || c.timeUp || S.view !== 'mis') return; c.timeUp = true; c.peek = false;
-    if (c.ph === 'open' || c.ph === 'turbo' || c.ph === 'free') c.ph = 'open'; else { cyDigit(); r.cyLock[r.ri] = 'half'; c.ph = 'half'; }
-    const F = cyM().free; if (F && !(c.st[F.id] && c.st[F.id].done)) { c.freeTodo = F.id; c.freeShort = true; } // MUST 5: the mail still comes; after the time as a short read (signs shown)
+    // The pair answered the last task, or holds the note of its only task, and only had to tap on: the lock is open (23 Dec 2026, second round)
+    const N = cyM().steps.length, ready = c.ph === 'step' ? c.k + 1 >= N && cyS(cyStep().id).done : c.ph === 'clue' && (c.short || c.k + 1 >= N); if (ready) { cyDigit(); r.cyLock[r.ri] = 'open'; cyRes(false); c.ph = 'open'; c.last = null; }
+    if (r.cyLock[r.ri] === 'open') { if (c.ph !== 'open') c.last = null; c.ph = 'open'; } else { cyDigit(); r.cyLock[r.ri] = 'half'; cyRes(true); c.ph = 'half'; }
+    c.vast = ''; // after the time no task any more
     v13Snd('time'); render('#cyh2'); cyLive(CYS.halfH);
   }
   function cyToNext() { const r = run(); if (r.ri < L.rooms.length - 1) return cyToBrief(r.ri + 1); r.cy = null; S.view = 'lock'; r.lockVals = null; r.lockErr = false; render('#d0'); }
 
   // ----- answers -----
   function cyPick(v, cardEl) { // one card of Veeg or Kies
-    const c = run().cy, St = cyStep(); if (!St || (St.kind !== 'veeg' && St.kind !== 'kies')) return; const s = cyS(St.id); if (s.done) return;
-    const id = s.queue[s.i], card = St.cards.find(x => x.id === id), ok = v === card.good; if (!card) return;
+    const c = run().cy, St = cyStep(); if (!St) return; const s = cyS(St.id); if (s.done || !cyEen(St, s)) return;
+    const id = s.queue[s.i], card = cyDeck(St).find(x => x.id === id); if (!card) return; const ok = v === card.good;
     if (St.kind === 'veeg') VORM.swipeFly(cardEl || document.getElementById('cycard'), v, ok);
     if (!s.redo) { s.first[id] = ok; s.pick[id] = v; } else if (ok) s.fixed[id] = true;
-    const name = (St.kind === 'veeg' ? [St.left, St.right] : St.buckets).find(b => b[0] === card.good)[1];
-    s.fb = { ok, text: (ok ? '' : `${card.who}: ${name.toLowerCase()}. `) + card.why }; v13Snd(ok ? 'right' : 'wrong'); cyLive((ok ? CYS.ok : CYS.no) + ' ' + s.fb.text);
+    if (St.kind === 'lijn' && ok) s.line.put[id] = v; if (!ok) cyMis(St, s); else if (St.id === cySpijtId && !s.redo) { const r = run(); r.cyTerug = Object.assign({}, r.cyTerug, { [id]: true }); }
+    s.fb = { ok, text: ok ? card.why : cyWaarom(St, id, v, card) }; v13Snd(ok ? 'right' : 'wrong'); cyLive((ok ? CYS.ok : CYS.no) + ' ' + s.fb.text);
     s.i++;
     if (s.i >= s.queue.length) {
-      const wrong = St.cards.filter(x => s.first[x.id] === false).map(x => x.id);
+      const deck0 = cyDeck(St), wrong = deck0.filter(x => s.first[x.id] === false).map(x => x.id);
       if (!s.redo && wrong.length) { s.redo = true; s.queue = wrong; s.i = 0; }
-      else { s.tries = s.redo ? 2 : 1; s.firstChoice = St.cards.map(x => x.id + '-' + s.pick[x.id]).sort(); const right = St.cards.every(x => s.first[x.id] || s.fixed[x.id]);
-        s.fb = { ok: right, text: CYS.firstRight(St.cards.filter(x => s.first[x.id]).length, St.cards.length, s.fb.text) }; cyDone(St, s, right); return cyAfter(St, s); }
+      else { s.tries = s.redo ? 2 : 1; s.firstChoice = s.ids.map(x => x + '-' + s.pick[x]).sort(); const deck = deck0.filter(x => s.ids.includes(x.id)), right = deck.every(x => s.first[x.id] || s.fixed[x.id]);
+        const n1 = deck.filter(x => s.first[x.id]).length; s.fb = { ok: right, text: ((n1 === deck.length ? '' : CYS.firstRight(n1, deck.length)) + (ok ? '' : ' ' + s.fb.text)).trim() }; cyDone(St, s, right); return cyAfter(St, s); }
     }
     render('#cyc', true);
   }
@@ -2898,78 +3389,85 @@ window.E18_LESSON=@@E18_LESSON@@;
     const c = run().cy, M = cyM(); if (c.ph !== 'recall' || c.rc) return; const ok = (v === 'ja') === !!M.recall.ok;
     VORM.swipeFly(cardEl || document.getElementById('cycard'), v, ok); c.rc = v; v13Snd(ok ? 'right' : 'wrong'); render('#cyfb', true);
   }
-  function cyLineCheck() {
+  // Zeker of gok (v1.3): in every mission (cycli.missions[i].conf, since the second round of 23 Dec 2026; before in mission 3 only) the first answer of a
+  // task with Controleer closes with Zeker or Gok in its place, and the feedback says how well that fitted. The same two buttons every time, so there is no
+  // rule to read. Not on swipe cards and not on the fake mail. No points for it and not in the events.
+  const cyCf = () => !!cyM().conf && !(cyStep() || {}).free;
+  function cyConf(St, s, right, conf) { s.extra = ''; if (!cyCf() || s.tries !== 1 || !conf) return; s.extra = `<p class="v13-zm${right ? ' ok' : ''}" id="cyzg">${esc(conf === 'z' ? (right ? CYS.zOk : CYS.zNo) : right ? CYS.gOk : CYS.gNo)}</p>`; }
+  const cyGo = (act, s, off) => s.tries || !cyCf() ? `<button type="button" class="btn esc-go" data-cy="${act}"${off ? ' disabled' : ''}>${CYS.check}</button>`
+    : `<span class="v13-confq${cyKort() ? ' sr' : ''}" id="v13confq">${esc(t('v13ConfQ'))}</span><button type="button" class="btn esc-go" data-cy="${act}" data-conf="z"${off ? ' disabled' : ''}>${esc(t('v13Zeker'))}</button><button type="button" class="btn esc-go v13-gok" data-cy="${act}" data-conf="g"${off ? ' disabled' : ''}>${esc(t('v13Gok'))}</button>`;
+  function cyLineCheck(conf) {
     const St = cyStep(), s = cyS(St.id); if (s.done) return; const ck = VORM.lineCheck(St, s.line);
     if (!ck.all) { s.err = CYS.needAll; return render('#cyerr', true); }
     s.err = ''; s.tries++; if (s.tries === 1) s.firstChoice = St.rows.map(([id]) => id + '-' + s.line.put[id]).sort();
-    if (ck.ok) { s.fb = { ok: true, text: '' }; v13Snd('right'); cyDone(St, s, true); return cyAfter(St, s); }
-    v13Snd('wrong'); s.wrong = ck.wrong;
+    cyConf(St, s, ck.ok, conf); if (ck.ok) { s.fb = { ok: true, text: '' }; v13Snd('right'); cyDone(St, s, true); return cyAfter(St, s); }
+    v13Snd('wrong'); s.wrong = ck.wrong; s.waarom = Object.fromEntries(ck.wrong.map(w => [w, cyWaarom(St, w, s.line.put[w], { why: St.why[w] })])); cyMis(St, s);
     if (s.tries >= 2) { St.rows.forEach(([id]) => { s.line.put[id] = St.correct[id]; }); s.line.pick = ''; s.shown = true; s.fb = { ok: false, text: CYS.lineShown }; cyDone(St, s, false); return render('#cyfb', true); }
     s.fb = { ok: false, text: CYS.lineWrong(ck.wrong.length) }; ck.wrong.forEach(w => { delete s.line.put[w]; }); s.line.pick = ck.wrong[0]; render('#cyfb', true);
   }
-  function cyTikCheck() {
+  function cyTikCheck(conf) {
     const St = cyStep(), s = cyS(St.id); if (s.done) return; if (!s.on.length) { s.err = CYS.needPick; return render('#cyerr', true); }
     s.err = ''; s.tries++; const pick = s.on.slice().sort(); if (s.tries === 1) s.firstChoice = pick;
     const right = pick.length === St.correct.length && St.correct.every(x => pick.includes(x));
-    if (right) { s.fb = { ok: true, text: '' }; v13Snd('right'); cyDone(St, s, true); return St.after ? render('#cyfb', true) : cyAfter(St, s); }
-    v13Snd('wrong');
+    cyConf(St, s, right, conf); if (right) { s.fb = { ok: true, text: '' }; v13Snd('right'); cyDone(St, s, true); return St.after ? render('#cyfb', true) : cyAfter(St, s); }
+    v13Snd('wrong'); cyMis(St, s);
     if (s.tries >= 2) { s.shown = true; s.fb = { ok: false, text: CYS.tikShown }; cyDone(St, s, false); return render('#cyfb', true); }
-    s.fb = { ok: false, text: CYS.tikWrong(St.correct.length) }; render('#cyfb', true);
+    const mis = pick.find(x => !St.correct.includes(x)); s.fb = { ok: false, text: (mis ? cyWaarom(St, mis, '*', { why: '' }) + ' ' : '') + CYS.tikWrong(St.correct.length) }; render('#cyfb', true);
   }
-  function cyChat(v) {
-    const St = cyStep(), s = cyS(St.id); if (s.done || s.tried.includes(v)) return; s.tries++; if (s.tries === 1) s.firstChoice = v;
+  function cyChat(v, conf) {
+    const St = cyStep(), s = cyS(St.id); if (s.done || s.tried.includes(v)) return; if (cyCf() && !s.tries && !conf) { s.sel = v; return render(`[data-cy="chat"][data-v="${CSS.escape(v)}"]`, true); } // the first answer: pick, then Zeker or Gok
+    s.tries++; cyConf(St, s, v === St.correct, conf); if (s.tries === 1) s.firstChoice = v;
     if (v === St.correct) { s.fb = { ok: true, text: '' }; v13Snd('right'); cyDone(St, s, true); return render('#cyfb', true); }
-    v13Snd('wrong'); s.tried.push(v);
+    v13Snd('wrong'); s.tried.push(v); cyMis(St, s);
     if (s.tries >= 2) { s.shown = true; s.fb = { ok: false, text: (St.why[v] || '') + ' ' + CYS.chatShown }; cyDone(St, s, false); return render('#cyfb', true); }
     s.fb = { ok: false, text: (St.why[v] || '') + ' ' + CYS.chatWrong }; render('#cyfb', true);
   }
   const CYSO = () => ({ p: 'cys', act: 'cy-s', label: 'cyqq', T: { less: CYS.sliderLess, more: CYS.sliderMore, mine: CYS.mine, right: CYS.right } });
   function cySlide(v) { const St = cyStep(), s = cyS(St.id); if (s.done) return; s.v = VORM.sliderShow(St, v, CYSO()); }
-  function cySliderCheck() {
+  function cySliderCheck(conf) {
     const St = cyStep(), s = cyS(St.id); if (s.done) return; s.tries++; if (s.tries === 1) s.firstChoice = s.v;
     const g = VORM.sliderGrade(St, s.v);
-    if (g === 'exact') { s.fb = { ok: true, text: St.why }; v13Snd('right'); cyDone(St, s, true); return render('#cyfb', true); }
-    v13Snd('wrong');
+    cyConf(St, s, g === 'exact', conf); if (g === 'exact') { s.fb = { ok: true, text: St.why }; v13Snd('right'); cyDone(St, s, true); return render('#cyfb', true); }
+    v13Snd('wrong'); cyMis(St, s);
     if (s.tries >= 2) { s.shown = true; s.fb = { ok: false, text: St.why }; cyDone(St, s, false); return render('#cyfb', true); }
-    s.fb = { ok: false, text: g === 'near' ? CYS.sliderNear : CYS.sliderOff }; render('#cyfb', true);
+    s.fb = { ok: false, text: g === 'near' ? CYS.sliderNear : ((XC.fout || {})[St.id] || {})[s.v > St.answer ? 'hoog' : 'laag'] || CYS.sliderOff }; render('#cyfb', true);
   }
-  function cyPeek(open) {
+  function cyPeek(open, vrij) { // the cards of the board, one at a time (version 1.2: Even samen kijken, motor/v12.js); vrij: Kort, or a pair that is stuck
     const r = run(), c = r.cy; if (!c) return;
-    if (open) { const St = (c.ph === 'step' || c.ph === 'turbo') ? cyStep() : null; if (St && !c.peeked[St.id] && !cyS(St.id).done) { c.peeked[St.id] = true; r.hints = (r.hints || 0) + 1; } c.peek = true; render('#cypeekh', true); }
-    else { c.peek = false; render('#cypeek', true); }
+    if (open) { const St = c.ph === 'step' ? cyStep() : null; if (!St) return; if (!c.peeked[St.id] && !cyS(St.id).done) { c.peeked[St.id] = vrij ? 'vrij' : true; if (!vrij) r.hints = (r.hints || 0) + 1; } c.peek = true; c.pv = !!vrij; c.pn = 1; c.pi = cyKijkVan(St); render('#cypeekh', true); }
+    else { c.peek = false; c.vast = ''; cyTap(); render('#cypeek', true); }
   }
 
   // ----- views -----
-  const cyFb = fb => fb && (fb.text || fb.ok != null) ? `<p class="cy-fb ${fb.ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><b>${fb.ok ? CYS.ok : CYS.no}</b> ${esc(fb.text || '')}</p>` : '';
+  let cyAnim = 0; // C3: the moment a lock opened; the first render of that screen plays the lock (shackle, sparks, 0.9 s), a later one does not
+  const cyFb = (fb, s) => (fb && (fb.text || fb.ok != null) ? `<p class="cy-fb ${fb.ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><b>${fb.ok ? CYS.ok : CYS.no}</b> ${esc(fb.text || '')}</p>` : '') + (s && s.extra ? s.extra : '');
   function cyHead() {
     const r = run(), c = r.cy, n = L.rooms.length, R = cyRoom(), k = (r.cyLock || []).filter(Boolean).length, mis = S.view === 'mis';
     const locks = L.rooms.map((x, i) => { const st = (r.cyLock || [])[i] || (i === r.ri && mis && c && !c.timeUp ? 'now' : ''); return `<li class="cy-lk ${st}"><span class="sr">${esc(CYS.lk[st])}</span>${st === 'open' || st === 'half' ? LOCK_O : LOCK_C}</li>`; }).join('');
     const left = c && c.endAt ? Math.max(0, Math.ceil((c.endAt - now()) / 1000)) : 0, clock = mis && c && !c.timeUp && c.ph !== 'open' && c.ph !== 'half' ? `<p class="cy-clock${left <= 30 ? ' low' : ''}" id="cyclockw"><span class="sr">${CYS.clockSr}</span><b id="cyclock" role="timer" aria-live="off">${mmssS(left * 1000)}</b></p>` : '';
-    const canPeek = mis && c && !c.timeUp && (c.ph === 'step' || c.ph === 'turbo');
-    return `<header class="cy-top"><div class="cy-tl"><p class="cy-k">${esc(CYS.zaakN(r.ri + 1, n))}</p><h1 id="cyh" tabindex="-1">${esc(R.title)}</h1></div>
-      <ol class="cy-locks" aria-label="${esc(CYS.lockSr(k, n))}">${locks}</ol><p class="cy-stars"><span aria-hidden="true">★</span> <b>${esc(fmtPts(v12Pts(r)))}</b><span class="sr">${CYS.starsSr}</span></p>${clock}
-      ${canPeek ? `<button type="button" class="btn ghost small cy-peekb" data-cy="peek" id="cypeek">${CYS.peek} <small>${CYS.peekCost}</small></button>` : ''}</header>`;
+    const St = mis && c && !c.timeUp && c.ph === 'step' ? cyStep() : null, vast = !!St && c.vast === St.id, kort = cyKort();
+    return `<header class="cy-top${kort ? ' kort' : ''}"><div class="cy-tl"><p class="cy-k">${esc(CYS.zaakN(r.ri + 1, n))}</p><h1 id="cyh" tabindex="-1">${esc(R.title)}</h1></div>
+      <ol class="cy-locks" aria-label="${esc(CYS.lockSr(k, n))}">${locks}</ol>${cyGeredHtml()}${clock}
+      ${St ? `<button type="button" class="btn cy-kijkb" data-cy="kijk" id="cykijk"${vast ? '' : ' hidden'}>${esc(KV.titel)} <small>${esc(KV.gratis)}</small></button>` : ''}</header>`; // on a phone too: only what the pair must see all the time (locks, counter, clock); the buttons stand under the task (cyTools)
   }
   function cyStepper() {
-    const c = run().cy, M = cyM(), it = (M.recall ? [['?', CYS.recallS, 'recall']] : []).concat(M.steps.map((x, i) => [String(i + 1), x.short || x.title, 's' + i])).concat(M.turbo ? [['★', CYS.turboS, 'turbo']] : []);
-    const cur = c.ph === 'recall' ? 'recall' : c.ph === 'turbo' ? 'turbo' : c.ph === 'step' ? 's' + c.k : c.ph === 'clue' ? 's' + c.k : '';
-    const idx = it.findIndex(x => x[2] === cur), past = i => idx >= 0 ? i < idx : (c.ph === 'open' || c.ph === 'half') && it[i][2] !== 'turbo';
-    return `<ol class="cy-steps" aria-label="${CYS.stepsL}">${it.map(([k, x, id], i) => `<li class="${i === idx ? 'now' : past(i) ? 'done' : ''}"><b aria-hidden="true">${esc(k)}</b> ${esc(x)}${i === idx ? `<span class="sr">${CYS.now}</span>` : ''}</li>`).join('')}</ol>`;
+    const c = run().cy, M = cyM(), it = (M.recall && c.ph === 'recall' ? [['?', M.recall.call ? 'Telefoon' : CYS.recallS, 'recall']] : []).concat(M.steps.map((x, i) => [String(i + 1), x.short || x.title, 's' + i]).filter((x, i) => !c.short || i === M.shortStep || (c.tweede && i === c.k)));
+    const cur = c.ph === 'recall' ? 'recall' : c.ph === 'step' ? 's' + c.k : c.ph === 'clue' ? 's' + c.k : '';
+    const idx = it.findIndex(x => x[2] === cur), past = i => idx >= 0 && i < idx;
+    return `<ol class="cy-steps" aria-label="${CYS.stepsL}">${it.map(([k, x, id], i) => `<li class="${i === idx ? 'now' : past(i) ? 'done' : ''}"><b aria-hidden="true">${esc(k)}</b> <span class="${i === idx ? '' : 'sr'}">${esc(x)}</span>${i === idx ? `<span class="sr">${CYS.now}</span>` : ''}</li>`).join('')}</ol>`;
   }
   function cyBriefView() {
-    const r = run(), c = r.cy, i = r.ri, M = cyM(), first = i === 0, P = L.prologue || {};
-    const story = first && Array.isArray(P.story) ? `<div class="cy-story">${P.story.map(x => `<p>${esc(x)}</p>`).join('')}</div>${v13Goals('pro')}` : '';
+    const r = run(), c = r.cy, i = r.ri, M = cyM(), kort = cyKort();
     return cyHead() + `<section class="card cy-watch">${c && c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}
-      <div class="cy-eye" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-      <h2 id="cyh2" tabindex="-1">${CYS.watchH}</h2><p class="cy-big">${CYS.watchLead}</p>${M.watch ? `<p class="cy-cue">${esc(M.watch)}</p>` : ''}${story}
-      ${cyCodeForm(i)}</section>`;
+      <h2 id="cyh2" class="cy-look" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>${CYS.watchH}</h2>
+      ${cyGokHtml(i)}${cyCodeForm(i)}<div class="cy-tools">${cyLeesBtn()}</div>${kort && !cyGok(i) ? '' : `<p class="cy-roles">${esc(CYS.roles[i % 2])}</p>`}${!kort && i === 0 && cyGok(i) ? `<p class="cy-cue">${esc(CYS.briefDate)}</p>` : ''}</section>`;
   }
   function cyKlasBlock() { // MUST 2: which class code this laptop holds, and a way to change it without losing the run
     const r = run(), c = r.cy, k = cySeed(), edit = c.klasEdit || !k;
-    if (!edit) return `<p class="cy-klas" id="cyklas">${esc(CYS.klasIs)}: <b class="t-url" id="cyklasv">${esc(k)}</b> <button type="button" class="btn ghost small" data-cy="klas-edit" id="cyklasedit">${esc(CYS.klasEdit)}</button></p>${c.klasSaved ? `<p class="note" id="cyklassaved" role="status">${esc(CYS.klasSaved(c.klasSaved))}</p>` : ''}`;
+    if (!edit) return `<p class="cy-klas" id="cyklas">${cyKort() ? `<span>${esc(CYS.klasKort)}<span class="sr">${esc(CYS.klasIs.slice(CYS.klasKort.length))}</span>:</span>` : `${esc(CYS.klasIs)}:`} <b class="t-url" id="cyklasv">${esc(k)}</b> <button type="button" class="btn ghost small" data-cy="klas-edit" id="cyklasedit">${esc(CYS.klasEdit)}</button></p>${c.klasSaved ? `<p class="note" id="cyklassaved" role="status">${esc(CYS.klasSaved(c.klasSaved))}</p>` : ''}`;
     return `<form class="cy-klasf" data-cyform="klas" novalidate><label for="cyklasin" class="cy-codel">${esc(CYS.klasL)}</label><p class="note" id="cyklasnote">${esc(k ? CYS.klasNote : CYS.klasNone)}</p>
       <div class="row"><input id="cyklasin" name="cyklasin" class="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(c.klasTyped != null && c.klasTyped !== '' ? c.klasTyped : k)}" aria-describedby="cyklasnote${c.klasErr ? ' cyklaserr' : ''}"${c.klasErr ? ' aria-invalid="true"' : ''}>
-      <button type="submit" class="btn esc-go" id="cyklassave">${esc(CYS.klasSave)}</button>${k ? `<button type="button" class="btn ghost" data-cy="klas-back" id="cyklasback">${esc(CYS.klasBack)}</button>` : ''}</div>${c.klasErr ? `<p class="err" role="alert" id="cyklaserr">${esc(CYS.klasErr)}</p>` : ''}</form>`;
+      <button type="submit" class="btn esc-go" id="cyklassave">${esc(CYS.klasSave)}</button>${k ? `<button type="button" class="btn ghost" data-cy="klas-back" id="cyklasback">${esc(CYS.klasBack)}</button>` : ''}</div>${c.klasErr ? `<p class="err" role="alert" id="cyklaserr">${esc(CYS.klasErr)}</p>` : ''}${c.klasAsk ? `<p class="err cy-twice" role="alert" id="cyklastwice" tabindex="-1">${esc(CYS.klasTwice(c.klasAsk))}</p>` : ''}</form>`;
   }
   function cySkipBlock() { // MUST 3: a code of a later mission asks first
     const r = run(), a = r.cy.skipAsk;
@@ -2980,90 +3478,110 @@ window.E18_LESSON=@@E18_LESSON@@;
   function cyCodeForm(i) {
     const c = run().cy; if (c && c.codeWait && c.codeWait - now() > CY_WAIT * 1000) c.codeWait = now() + CY_WAIT * 1000; // a clock that jumped back never makes the wait longer than 15 s
     const wait = c && c.codeWait && now() < c.codeWait, msg = wait ? CYS.codeWait : c && c.codeMsg;
-    if (c && c.skipAsk) return cyKlasBlock() + cySkipBlock();
-    return cyKlasBlock() + `<form class="cy-code" data-cyform="code" novalidate><label for="cycode" class="cy-codel">${esc(CYS.codeL)}</label><div class="row"><input id="cycode" name="cycode" class="cy-codein" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" spellcheck="false" aria-describedby="cycodenote"${wait ? ' disabled' : ''}>
-      <button type="submit" class="btn esc-go big" id="cystart"${wait ? ' disabled' : ''}>${esc(CYS.start(i + 1))}</button></div>${msg ? `<p class="err" role="alert" id="cycodeerr">${esc(msg)}</p>` : ''}${wait ? `<p class="note cy-waitn" id="cywait">${esc(CYS.codeWaitN('\u0001')).replace('\u0001', `<b id="cywaitn">${cyWaitLeft(c)}</b>`)}</p>` : ''}<p class="note" id="cycodenote">${esc(CYS.codeNote)}</p>
-      ${SPEELTEST ? `<p class="note" id="cycodeplay">${esc(CYS.codePlay(cyCode(cySeed(), i + 1, 0)))}</p>` : ''}</form>`;
+    if (c && c.skipAsk) return cySkipBlock() + cyKlasBlock();
+    const klas = cyKlasBlock(), first = c && (c.klasEdit || !cySeed()); // the class code comes first only while the pair is changing it
+    return (first ? klas : '') + `<form class="cy-code" data-cyform="code" novalidate><label for="cycode" class="cy-codel">${esc(CYS.codeL)}</label><div class="row"><input id="cycode" name="cycode" class="cy-codein" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" spellcheck="false" aria-describedby="cycodenote"${wait ? ' disabled' : ''}>
+      <button type="submit" class="btn esc-go big" id="cystart"${wait ? ' disabled' : ''}>${esc(CYS.start(i + 1))}</button></div>${msg ? `<p class="err" role="alert" id="cycodeerr">${esc(msg)}</p>` : ''}${wait ? `<p class="note cy-waitn" id="cywait">${esc(CYS.codeWaitN('\u0001')).replace('\u0001', `<b id="cywaitn">${cyWaitLeft(c)}</b>`)}</p>` : ''}<p class="note${cyKort() || !cyGok(i) ? ' sr' : ''}" id="cycodenote">${esc(CYS.codeNote)}</p>
+      <p class="cy-late" id="cylate" role="status" hidden>${esc(CYS.lateL)}</p>${SPEELTEST ? `<p class="note" id="cycodeplay">${esc(CYS.codePlay(cyCode(cySeed(), i + 1, 0)))}</p>` : ''}</form>${first ? '' : klas}`;
   }
   const cyCardHead = card => `<p class="cy-who">${card.tag ? `<span class="cy-tag">${esc(card.tag)}</span> ` : ''}<span class="cy-av" aria-hidden="true">${esc(card.who[0])}</span> <b>${esc(card.who)}</b>${card.pre ? ' ' + esc(card.pre) : ''}${card.chip ? ` <span class="cy-chip">${esc(card.chip)}</span>` : ''}</p>${card.sub ? `<p class="cy-sub">${esc(card.sub)}</p>` : ''}
     <h3 class="cy-main" id="cyc" tabindex="-1">${esc(card.main)}</h3>${(card.facts || []).map(([k, v]) => `<p class="cy-fact">${esc(k)}: <span class="cy-chip c2">${esc(v)}</span></p>`).join('')}`;
-  function cyVeegBody(St, s) {
-    const id = s.queue[s.i], card = St.cards.find(x => x.id === id); if (!card) return '';
-    const pos = s.redo ? CYS.redo(s.i + 1, s.queue.length) : CYS.pos(s.i + 1, St.cards.length);
-    const pts = St.points ? `<ol class="cy-points" aria-label="De drie punten">${St.points.map((p, j) => `<li><b aria-hidden="true">${j + 1}</b> ${esc(p)}</li>`).join('')}</ol>` : '';
-    const deck = St.kind === 'veeg' ? VORM.swipeHtml({ id: 'cycard', head: cyCardHead(card), act: 'cy-veeg', left: [St.left[0], St.left[1], '←'], right: [St.right[0], St.right[1], '→'], hint: CYS.swipeHint, hintWide: CYS.swipeWide })
-      : `<div class="vf cy-kies"><div class="vf-deck"><span class="vf-under vf-u2" aria-hidden="true"></span><span class="vf-under vf-u1" aria-hidden="true"></span><div class="vf-card" id="cycard">${cyCardHead(card)}</div></div><p class="vf-hint">${esc(CYS.kiesHint)}</p>
-        <div class="cy-3" role="group" aria-label="${esc(St.lead)}">${St.buckets.map(([v, x], j) => `<button type="button" class="btn esc-go cy-kb" data-act="cy-kies" data-v="${esc(v)}"><span class="cy-kn" aria-hidden="true">${j + 1}</span> ${esc(x)}</button>`).join('')}</div></div>`;
-    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${esc(St.title)}</h2><p class="cy-lead">${esc(St.lead)}</p>${pts}${cyFb(s.fb)}<p class="cy-pos" id="cypos">${esc(pos)}</p>${deck}`;
+  function cyVeegBody(St, s) { // also the time line in Kort: the same rows and dates, one card at a time
+    const id = s.queue[s.i], card = cyDeck(St).find(x => x.id === id), K = cyK(St); if (!card) return '';
+    const pos = s.redo ? CYS.redo(s.i + 1, s.queue.length) : CYS.pos(s.i + 1, s.ids.length), n = s.redo ? s.queue.length : s.ids.length;
+    const pts = St.points && !K ? `<ol class="cy-points" aria-label="De drie punten">${St.points.map((p, j) => `<li><b aria-hidden="true">${j + 1}</b> ${esc(p)}</li>`).join('')}</ol>` : '';
+    const head = (K ? cyKortKaart(K, card) : cyCardHead(card)) + cyBon(St, K, card), B = cyBak(St);
+    const deck = St.kind === 'veeg' ? VORM.swipeHtml({ id: 'cycard', head, act: 'cy-veeg', left: [St.left[0], St.left[1], '←'], right: [St.right[0], St.right[1], '→'], hint: K ? '' : CYS.swipeHint })
+      : `<div class="vf cy-kies"><div class="vf-deck"><span class="vf-under vf-u2" aria-hidden="true"></span><span class="vf-under vf-u1" aria-hidden="true"></span><div class="vf-card" id="cycard">${head}</div></div>${K ? '' : `<p class="vf-hint">${esc(CYS.kiesHint)}</p>`}
+        <div class="cy-3 n${B.length}" role="group" aria-label="${esc(K ? K.doe : St.lead)}">${B.map(([v, x], j) => `<button type="button" class="btn esc-go cy-kb" data-act="cy-kies" data-v="${esc(v)}">${K ? '' : `<span class="cy-kn" aria-hidden="true">${j + 1}</span> `}${esc(x)}</button>`).join('')}</div></div>`;
+    return `${cyKop(St, K)}${pts}${cyTerugFb(St, s) || cyFb(s.fb, s)}${cySteun(St, s)}<p class="cy-pos" id="cypos">${K ? `<span class="sr">${esc(pos)}</span>` + '<i class="cy-dots" aria-hidden="true">' + Array.from({ length: n }, (x, j) => `<i class="${j < s.i ? 'done' : j === s.i ? 'now' : ''}"></i>`).join('') + '</i>' : esc(pos)}</p>${deck}`;
   }
   const cyNextBtn = () => `<button type="button" class="btn esc-go" data-cy="after" id="cyafter">${CYS.next}</button>`;
+  // The bar with Controleer stays in view only when there is something to check: as long as a row, a line or an answer has to be tapped it stands under the task, so it never lies on
+  // a place where the pair must tap (26 Dec 2026: on 1366 x 768 it covered the first place of the time line after a wrong answer).
+  const cyBar = (klaar, html) => `<div class="row cy-stick${klaar ? '' : ' los'}">${html}</div>`, cyVol = (St, s) => St.rows.every(([id]) => s.line.put[id]);
+  const cyBarZet = (St, s) => { const b = app.querySelector('.cy-mis .cy-stick'); if (b) b.classList.toggle('los', !cyVol(St, s)); }; // a row that is placed changes only the line, not the whole screen
   function cyLijnBody(St, s) {
     s.line = VORM.lineState(St, s.line);
-    const whys = (s.wrong || []).map(w => `<li><b>${esc((St.rows.find(x => x[0] === w) || [w, w])[1])}:</b> ${esc(St.why[w])}</li>`).join('');
-    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${esc(St.title)}</h2>${St.situ ? `<p class="cy-mail">${esc(St.situ)}</p>` : ''}${cyFb(s.fb)}${whys ? `<ul class="cy-whys">${whys}</ul>` : ''}
-      ${VORM.lineHtml(St, s.line, { p: 'cyl', act: 'cy-l', T: CYS.lineT })}${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}<div class="row cy-stick">${s.done ? cyNextBtn() : `<button type="button" class="btn esc-go" data-cy="line-ok">${CYS.check}</button>`}</div>`;
+    const whys = (s.wrong || []).map(w => `<li><b>${esc((St.rows.find(x => x[0] === w) || [w, w])[1])}:</b> ${esc((s.waarom || {})[w] || St.why[w])}</li>`).join('');
+    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${esc(St.title)}</h2>${St.situ ? `<p class="cy-mail">${esc(St.situ)}</p>` : ''}${cyFb(s.fb, s)}${cySteun(St, s)}${whys ? `<ul class="cy-whys">${whys}</ul>` : ''}
+      ${VORM.lineHtml(St, s.line, { p: 'cyl', act: 'cy-l', T: CYS.lineT })}${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}${cyBar(s.done || cyVol(St, s), s.done ? cyNextBtn() : cyGo('line-ok', s))}`;
   }
   function cyTikBody(St, s) {
-    const H = St.head || {}, show = s.done, kw = CYS.keyWord[H.kind] || 'Fout', nkw = CYS.noKeyWord[H.kind] || '';
+    const K = cyK(St), H = St.head || {}, show = s.done, kw = CYS.keyWord[H.kind] || 'Fout', nkw = CYS.noKeyWord[H.kind] || '';
     const line = ([id, who, x], j) => { const on = s.on.includes(id), key = St.correct.includes(id), why = show && St.why && St.why[id] && (key || on || nkw) ? (key ? kw : nkw || 'Klopt') + ': ' + St.why[id] : '';
-      return `<li><button type="button" class="cy-line${on ? ' on' : ''}${show && key ? ' key' : ''}${show && on && !key ? ' bad' : ''}" data-cy="tik" data-v="${esc(id)}" aria-pressed="${on}"${show ? ' aria-disabled="true"' : ''}>${St.numbered ? `<span class="cy-ln" aria-hidden="true">${j + 1}</span><span class="sr">Regel ${j + 1}: </span>` : ''}${who ? `<b>${esc(who)}</b> ` : ''}<span class="cy-lt">${esc(x)}</span>${on && !show ? `<span class="cy-mk" aria-hidden="true">${esc(kw.toLowerCase())}?</span>` : ''}${why ? `<small class="cy-why">${esc(why)}</small>` : ''}</button></li>`; };
-    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${esc(St.title)}</h2><p class="cy-lead">${esc(s.short ? CYS.freeSeen : St.lead)}</p>${cyFb(s.fb)}
-      <div class="cy-doc cy-${esc(H.kind || 'notitie')}" role="group" aria-label="${esc(H.title || '')}"><p class="cy-doch">${esc(H.title || '')}</p>${St.stamp ? `<p class="v13-stamp">${esc(St.stamp)}</p>` : ''}<ul>${St.lines.map(line).join('')}</ul></div>
-      ${show ? '' : `<p class="cy-n" id="cytikn" role="status">${esc(CYS.tikN(s.on.length, St.correct.length))}</p>`}${show && St.after ? `<div class="v13-todo"><p><b>${esc(t('v13Todo'))}</b> ${esc(St.after)}</p></div>` : ''}${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}
-      <div class="row cy-stick">${show ? cyNextBtn() : `<button type="button" class="btn esc-go" data-cy="tik-ok">${CYS.check}</button>`}</div>`;
+      return `<li><button type="button" class="cy-line${on ? ' on' : ''}${show && key ? ' key' : ''}${show && on && !key ? ' bad' : ''}" data-cy="tik" data-v="${esc(id)}" aria-pressed="${on}"${show ? ' aria-disabled="true"' : ''}>${St.numbered ? `<span class="cy-ln" aria-hidden="true">${j + 1}</span><span class="sr">Regel ${j + 1}: </span>` : ''}${who ? `<b>${esc(who)}</b> ` : ''}<span class="cy-lt">${esc(K && K.knop && K.knop[id] || x)}</span>${on && !show ? `<span class="cy-mk" aria-hidden="true">${esc(kw.toLowerCase())}?</span>` : ''}${why ? `<small class="cy-why">${esc(why)}</small>` : ''}</button></li>`; };
+    return `${cyKop(St, K)}${cyFb(s.fb, s)}${cySteun(St, s)}
+      <div class="cy-doc cy-${esc(H.kind || 'notitie')}" role="group" aria-label="${esc(H.title || '')}">${K ? '' : `<p class="cy-doch">${esc(H.title || '')}</p>`}${St.stamp ? `<p class="v13-stamp">${esc(St.stamp)}</p>` : ''}<ul>${St.lines.map(line).join('')}</ul></div>
+      ${show ? '' : `<p class="cy-n${K ? ' sr' : ''}" id="cytikn" role="status">${esc(CYS.tikN(s.on.length, St.correct.length))}</p>`}${show && St.after ? `<div class="v13-todo"><p><b>${esc(t('v13Todo'))}</b> ${esc(St.after)}</p></div>` : ''}${s.err ? `<p class="err" role="alert" id="cyerr">${esc(s.err)}</p>` : ''}
+      ${cyBar(show || s.on.length >= St.correct.length, show ? cyNextBtn() : cyGo('tik-ok', s))}`;
   }
   function cyChatBody(St, s) {
-    const txt = v => (St.options.find(o => o[0] === v) || [v, ''])[1];
-    const after = s.done ? `<p class="cy-bub me"><b>${CYS.you}</b> ${esc(txt(St.correct))}</p>` + (St.after || []).map(([who, nm, x]) => `<p class="cy-bub ${who === 'me' ? 'me' : 'them'}"><b>${esc(nm)}</b> ${esc(x)}</p>`).join('') : '';
-    const opts = s.done ? '' : `<p class="cy-pickq" id="cypickq">${CYS.chatPick}</p><div class="cy-opts" role="group" aria-labelledby="cypickq">${St.options.map(([v, x]) => `<button type="button" class="cy-opt" data-cy="chat" data-v="${esc(v)}"${s.tried.includes(v) ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>`;
-    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${esc(St.title)}</h2><div class="cy-chat" role="group" aria-label="${esc(CYS.chatWith(St.name))}"><p class="cy-chath"><span class="cy-av" aria-hidden="true">${esc(St.name[0])}</span> <b>${esc(St.name)}</b> <small>${esc(St.sub || '')}</small></p>${St.msgs.map(x => `<p class="cy-bub them">${esc(x)}</p>`).join('')}${after}</div>
-      ${cyFb(s.fb)}${opts}${s.done ? `<div class="row cy-stick">${cyNextBtn()}</div>` : ''}`;
+    const K = cyK(St), txt = v => K && K.knop && K.knop[v] || (St.options.find(o => o[0] === v) || [v, ''])[1];
+    const after = s.done ? `<p class="cy-bub me"><b>${CYS.you}</b> ${esc(txt(St.correct))}</p>` + (K && K.na ? [['them', St.name, K.na]] : St.after || []).map(([who, nm, x]) => `<p class="cy-bub ${who === 'me' ? 'me' : 'them'}"><b>${esc(nm)}</b> ${esc(x)}</p>`).join('') : '';
+    const opts = s.done ? '' : `<p class="cy-pickq${K ? ' sr' : ''}" id="cypickq">${CYS.chatPick}</p><div class="cy-opts" role="group" aria-labelledby="cypickq">${St.options.map(([v, x]) => `<button type="button" class="cy-opt" data-cy="chat" data-v="${esc(v)}"${s.tried.includes(v) ? ' disabled' : ''}${s.tries || !cyCf() ? '' : ` aria-pressed="${s.sel === v}"`}>${esc(txt(v))}</button>`).join('')}</div>${s.tries || !cyCf() ? '' : cyBar(!!s.sel, cyGo('chat-ok', s, !s.sel))}`;
+    return `${cyKop(Object.assign({}, St, { lead: '' }), K)}<div class="cy-chat" role="group" aria-label="${esc(CYS.chatWith(St.name))}">${K ? '' : `<p class="cy-chath"><span class="cy-av" aria-hidden="true">${esc(St.name[0])}</span> <b>${esc(St.name)}</b> <small>${esc(St.sub || '')}</small></p>`}${(K && K.kaart ? [K.kaart] : St.msgs).map(x => `<p class="cy-bub them" data-w>${esc(x)}</p>`).join('')}${after}</div>
+      ${cyFb(s.fb, s)}${s.done ? '' : cySteun(St, s)}${opts}${s.done ? `<div class="row cy-stick">${cyNextBtn()}</div>` : ''}`;
   }
   function cySchuifBody(St, s) {
-    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${esc(St.title)}</h2><p class="cy-mail">${esc(St.situ)}</p><p class="cy-sq" id="cyqq"><b>${esc(St.q)}</b></p>${cyFb(s.fb)}
-      ${VORM.sliderHtml(St, s.v, CYSO())}${s.done ? VORM.sliderReveal(St, s.v, CYSO()) : ''}<div class="row">${s.done ? cyNextBtn() : `<button type="button" class="btn esc-go" data-cy="slider-ok">${CYS.check}</button>`}</div>`;
+    const K = cyK(St);
+    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${esc(K ? K.titel : St.title)}</h2>${K ? '' : `<p class="cy-mail">${esc(St.situ)}</p>`}<p class="cy-sq" id="cyqq"><b>${esc(K ? K.doe : St.q)}</b></p>${cyFb(s.fb, s)}
+      ${VORM.sliderHtml(St, s.v, CYSO())}${s.done ? VORM.sliderReveal(St, s.v, CYSO()) : ''}<div class="row">${s.done ? cyNextBtn() : cyGo('slider-ok', s)}</div>`;
   }
-  function cyTask(St) { const s = cyInit(St); return St.kind === 'veeg' || St.kind === 'kies' ? cyVeegBody(St, s) : St.kind === 'lijn' ? cyLijnBody(St, s) : St.kind === 'tik' ? cyTikBody(St, s) : St.kind === 'chat' ? cyChatBody(St, s) : cySchuifBody(St, s); }
-  const cyLast = c => c.last ? `<p class="cy-fb ${c.last.ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><b>${c.last.ok ? CYS.ok : CYS.no}</b> ${esc(c.last.text || '')}${c.last.free ? '' : ` <span class="cy-star">${esc((c.last.bonus ? CYS.bonusStar : CYS.star)(c.last.star))}</span>`}</p>` : '';
+  function cyTask(St) { const s = cyInit(St); return cyEen(St, s) && !s.done ? cyVeegBody(St, s) : St.kind === 'lijn' ? cyLijnBody(St, s) : St.kind === 'tik' ? cyTikBody(St, s) : St.kind === 'chat' ? cyChatBody(St, s) : cySchuifBody(St, s); }
+  const cyLast = c => c.last ? `<p class="cy-fb ${c.last.ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><b>${c.last.ok ? CYS.ok : CYS.no}</b> ${esc(c.last.text || '')} <span class="cy-star">${esc(c.last.ex != null ? (c.last.ex === 'ja' ? CYS.extraOk : c.last.ex === 'vol' ? CYS.extraVol : CYS.extraNo) : CYS.star(c.last.star))}</span></p>${c.last.extra || ''}` : '';
   function cyRecallBody() {
-    const c = run().cy, M = cyM(), R = M.recall;
+    const c = run().cy, M = cyM(), R = M.recall; if (R.call) return cyCallBody(c);
     if (c.rc) { const ok = (c.rc === 'ja') === !!R.ok; return `<h2 class="cy-h2" id="cyq" tabindex="-1">${CYS.recallS}</h2><p class="cy-rcs">${esc(R.s)}</p><div class="cy-fb ${ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><p><b>${ok ? CYS.recallOk : CYS.recallNo}</b> ${esc(R.ok ? t('v13Klopt') : t('v13KloptNiet'))}. ${esc(R.fix)}</p></div>
       <div class="row"><button type="button" class="btn esc-go" data-cy="rc-next" id="cyrcnext">${esc(CYS.toStep(1))}</button></div>`; }
-    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${CYS.recallS}</h2><p class="cy-lead">${CYS.recallSub}</p>${VORM.swipeHtml({ id: 'cycard', head: `<p class="cy-who">${CYS.recallQ}</p><h3 class="cy-main" id="cyc" tabindex="-1">${esc(R.s)}</h3>`, act: 'cy-rc', left: ['nee', t('v13KloptNiet'), '✗'], right: ['ja', t('v13Klopt'), '✓'], hint: CYS.swipeHint, hintWide: CYS.swipeWide })}`;
+    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${CYS.recallS}</h2>${cyKort() ? '' : `<p class="cy-lead">${CYS.recallSub}</p>`}${VORM.swipeHtml({ id: 'cycard', head: `<p class="cy-who">${CYS.recallQ}</p><h3 class="cy-main" id="cyc" tabindex="-1" data-w>${esc(R.s)}</h3>`, act: 'cy-rc', left: ['nee', t('v13KloptNiet'), '✗'], right: ['ja', t('v13Klopt'), '✓'], hint: cyKort() ? '' : CYS.swipeHint })}`;
+  }
+  // The phone calls of v1.3 (v13.call of the case): one question about an earlier case. No star, no penalty, nothing sent.
+  function cyCall(v) { const c = run().cy; if (c.ph !== 'recall' || c.rc) return; c.rc = v; v13Snd(v === cyRoom().v13.call.correct ? 'right' : 'wrong'); render('#cyfb', true); }
+  function cyCallBody(c) {
+    const C = cyRoom().v13.call, a = c.rc, ok = a === C.correct;
+    return `<div class="v13-callh"><span class="v13-ph${a ? '' : ' ring'}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3l3 4.2-1.9 2.2c1.2 2.7 3.2 4.7 5.9 5.9l2.2-1.9 4.2 3-1 4c-9 .9-17.3-7.4-16.4-16.4z"/></svg></span><div>${cyKort() ? '' : `<p class="eyebrow">${esc(t('v13CallK', C.zaak))}</p>`}<h2 class="cy-h2" tabindex="-1" id="cyq" data-w>${esc(t('v13CallH', C.who))}</h2>${cyKort() ? '' : `<p class="note">${esc(C.sub || '')}</p>`}</div></div>
+      <p class="v13-say" data-w>${esc(C.say)}</p><div class="cy-opts" role="group" aria-label="${t('answers')}">${ordered({ id: 'call-' + cyRoom().id, options: C.options }).map(([id, x]) => `<button type="button" class="cy-opt${a && id === C.correct ? ' v13-good' : ''}" data-cy="call" data-v="${esc(id)}"${a ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>
+      ${a ? `<div class="cy-fb ${ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><p><b>${esc(ok ? t('v13CallOk') : CYS.no)}</b> ${esc(ok ? C.fix : cyBelFout(a, C))}</p></div><div class="row"><button type="button" class="btn esc-go" data-cy="rc-next" id="cyrcnext">${esc(t('v13CallNext'))}</button></div>` : ''}`;
+  }
+  // Spoedzaken (v13.spoed): for a pair with time after the Turbo, one or two per mission, each with two rules from different cases. Not in the events.
+  const cySpoedNext = c => { const X = (X13.spoed || {}).items || [], id = (cyM().spoed || []).find(x => !(c.sp || {})[x]); return id ? X.find(x => x.id === id) : null; };
+  function cySpoed(a, v, conf) {
+    const r = run(), c = r.cy; if (c.ph !== 'spoed') return; const it = X13.spoed.items.find(x => x.id === c.spi);
+    if (a === 'spoed-pick' && !c.spa) { const ok = v === it.correct; c.spsel = v; c.spa = { ok, ex: cyExWin(ok) }; c.sp = Object.assign({}, c.sp, { [it.id]: ok ? 'ok' : 'no' }); v13Snd(ok ? 'right' : 'wrong'); return render('#cyfb', true); }
+    if (a === 'spoed-next' && c.spa) { c.ph = 'open'; return render('#cyh2'); }
+  }
+  function cySpoedBody() {
+    const c = run().cy, it = X13.spoed.items.find(x => x.id === c.spi), A = c.spa; if (!it) return '';
+    return `<h2 class="cy-h2" id="cyq" tabindex="-1">${esc(it.q)}</h2><p class="cy-mail">${esc(it.situ)}</p><div class="cy-opts" role="group" aria-label="${t('answers')}">${ordered(it).map(([id, x]) => `<button type="button" class="cy-opt${A && id === it.correct ? ' v13-good' : ''}" data-cy="spoed-pick" data-v="${esc(id)}"${A ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>
+      ${A ? `<div class="cy-fb ${A.ok ? 'ok' : 'no'}" id="cyfb" tabindex="-1"><p><b>${esc(A.ok ? CYS.ok : CYS.no)}</b> ${esc(A.ok ? it.why : cyWaarom(it, '', c.spsel, it))}${A.ex === 'ja' ? ` <span class="cy-star">${esc(CYS.extraOk)}</span>` : ''}</p></div><div class="row"><button type="button" class="btn esc-go" data-cy="spoed-next" id="cyspnext">${esc(CYS.next)}</button></div>` : ''}`;
   }
   function cyClueBody() {
-    const c = run().cy, M = cyM(), R = cyRoom(), more = c.k + 1 < M.steps.length;
+    const c = run().cy, M = cyM(), R = cyRoom(), more = !c.short && c.k + 1 < M.steps.length;
     return cyLast(c) + `<div class="v12-note cy-note stamp" id="cyclue" tabindex="-1" role="img" aria-label="${esc(CYS.clueSr(R.digit, M.clue))}">${icon(R.icon)}<b class="v12-dg" aria-hidden="true">${esc(R.digit)}</b><p aria-hidden="true"><small>${CYS.clueK}</small><br>${esc(M.clue)}</p></div>
       <p class="cy-do">${CYS.clueDo}</p><div class="row"><button type="button" class="btn esc-go" data-cy="clue-next" id="cygo">${esc(more ? CYS.toStep(c.k + 2) : CYS.toOpen)}</button></div>`;
   }
   function cyOpenBody(half) {
     const r = run(), c = r.cy, R = cyRoom(), M = cyM(), i = r.ri, last = i === L.rooms.length - 1, remText2 = R.remember || '';
     const h = half ? CYS.halfH : c.timeUp ? CYS.timeOpen(i + 1) : CYS.openH(i + 1);
-    const turbo = !half && !c.timeUp && !c.freeTodo && M.turbo && c.turbo !== 'done' ? `<section class="cy-turbo"><p>${CYS.turboLead}</p><button type="button" class="btn esc-go" data-cy="turbo" id="cyturbo">${CYS.turboGo}</button></section>` : '';
-    const free = c.freeTodo ? `<section class="cy-turbo cy-free"><p>${esc(half ? CYS.freeTodoShort : CYS.freeTodo)}</p><button type="button" class="btn esc-go" data-cy="free" id="cyfree">${esc(CYS.freeGo)}</button></section>` : '';
-    const talk = (R.discuss || [])[0], coach = !half && c.turbo === 'done' && !c.timeUp ? `<section class="cy-coach" id="cycoach" aria-labelledby="cycoachh"><p class="cy-k">${esc(CYS.coachK)}</p><h3 id="cycoachh">${esc(CYS.coachH)}</h3><ul><li>${esc(CYS.coachHelp)}</li>${talk ? `<li>${esc(CYS.coachTalk)} <b>${esc(talk)}</b></li>` : ''}<li>${esc(CYS.coachMake)}</li></ul></section>` : '';
-    return (c.ph === 'open' ? cyLast(c) : '') + `<div class="cy-lockbig ${half ? 'half' : 'open'}" aria-hidden="true">${LOCK_O}</div><h2 id="cyh2" tabindex="-1">${esc(h)}</h2>
-      <p class="cy-big">${half ? esc(CYS.halfLead) : esc(CYS.digitLine)} <b class="cy-digit">${esc(R.digit)}</b>${half ? '' : ` <span class="cy-pts">· ${esc(CYS.starsHere)} ${esc(fmtPts(c.pts || 0))}</span>`}</p>
-      ${free}${v13NoteGoal(R)}${remText2 ? `<div class="cy-keep"><p class="cy-k">${CYS.remember}</p><p>${esc(remText2)}</p></div>` : ''}${turbo}${coach}
-      <p class="cy-wait">${esc(last ? CYS.waitKast : CYS.wait(i + 2))}</p>${free ? '' : `<div class="row"><button type="button" class="btn ${turbo ? 'ghost' : 'esc-go'}" data-cy="next" id="cynext">${esc(last ? CYS.toKast : CYS.toNext(i + 2))}</button></div>`}`;
+    const later = !half && c.short && !c.timeUp ? cyLaterHtml(c) : '', more = !half && !c.timeUp ? cyVoorHtml(c) : '';
+    return (c.ph === 'open' ? cyLast(c) : '') + `<div class="cy-lockbig ${half ? 'half' : 'open'}${!half && now() - cyAnim < 900 ? ' anim' : ''}" aria-hidden="true">${LOCK_O}${half ? '' : '<i></i>'.repeat(8)}</div><h2 id="cyh2" tabindex="-1">${esc(h)}</h2>
+      <p class="cy-big">${half ? esc(CYS.halfLead) : esc(CYS.digitLine)} <b class="cy-digit">${esc(R.digit)}</b></p>
+      ${cyRedHtml(c, half)}${remText2 && !(more && (cyKort() || c.exn)) ? `<div class="cy-keep"><p class="cy-k">${CYS.remember}</p><p>${esc(remText2)}</p></div>` : ''}${later}${more}
+      <p class="cy-wait">${esc(last ? CYS.waitKast : CYS.wait(i + 2))}</p><div class="row"><button type="button" class="btn ${more ? 'ghost' : 'esc-go'}" data-cy="next" id="cynext">${esc(last ? CYS.toKast : CYS.toNext(i + 2))}</button></div>`;
   }
-  function cyPeekHtml() {
-    const M = cyM(), P = M.sum || { rows: [] };
-    return `<div class="cy-dlg" id="cydlg"><div class="cy-dlgbox" role="dialog" aria-modal="true" aria-labelledby="cypeekh"><h2 id="cypeekh" tabindex="-1">${CYS.peekH}</h2><p class="cy-k">${CYS.peekK}</p><p class="cy-sumh">${esc(P.head || '')}</p>
-      <ul class="cy-sum">${P.rows.map(([k, tags, note], j) => `<li class="${j === P.gap ? 'gap' : ''}"><b>${esc(k)}</b> <span>${tags.map(x => `<span class="cy-tg${j >= P.gap ? ' alt' : ''}">${esc(x)}</span>`).join(' ')}${note ? `<small>${esc(note)}</small>` : ''}</span></li>`).join('')}</ul>
-      <p class="note">${CYS.peekUsed}</p><button type="button" class="btn esc-go" data-cy="peek-close" id="cypeekx">${CYS.peekClose}</button></div></div>`;
+  // B2: a pair in the short form skips Weet je nog? at the start of the mission. It comes back here, on the open lock, while the pair waits for the board:
+  // so it never costs time of the mission. One tap, then the rule. No star, nothing sent.
+  function cyLaterHtml(c) {
+    const M = cyM(), R = M.recall; if (!R) return ''; const C = R.call ? cyRoom().v13.call : null, good = C ? C.correct : R.ok ? 'ja' : 'nee', opts = C ? ordered({ id: 'call-' + cyRoom().id, options: C.options }) : [['ja', t('v13Klopt')], ['nee', t('v13KloptNiet')]], a = c.rc;
+    return `<section class="cy-turbo cy-later" id="cylater"><p><b>${esc(CYS.rcLater)}</b> ${esc(C ? `${C.who} vraagt: ${C.say}` : R.s)}</p><div class="cy-opts" role="group" aria-label="${t('answers')}">${opts.map(([v, x]) => `<button type="button" class="cy-opt${a && v === good ? ' v13-good' : ''}" data-cy="later" data-v="${esc(v)}"${a ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>
+      ${a ? `<div class="cy-fb ${a === good ? 'ok' : 'no'}" id="cylaterfb" tabindex="-1"><p><b>${esc(a === good ? CYS.recallOk : CYS.recallNo)}</b> ${esc(C ? a === good ? C.fix : cyBelFout(a, C) : R.fix)}</p></div>` : ''}</section>`;
   }
   function cyMisView() {
     const r = run(), c = r.cy; if (!c) return '';
-    const body = c.ph === 'recall' ? cyRecallBody() : c.ph === 'step' ? (c.k > 0 || (cyM().recall && c.rc) ? cyLast(c) : '') + cyTask(cyStep()) : c.ph === 'clue' ? cyClueBody() : c.ph === 'open' ? cyOpenBody(false) : c.ph === 'half' ? cyOpenBody(true)
-      : c.ph === 'turbo' ? `<p class="cy-turbok">${CYS.turboK}</p>` + cyTask(cyStep()) : c.ph === 'free' ? `<p class="cy-turbok">${esc(CYS.freeK)}</p>` + cyTask(cyStep()) : '';
-    return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${c.ph === 'half' || c.ph === 'open' || c.ph === 'free' ? '' : cyStepper()}${body}</section>${c.peek ? cyPeekHtml() : ''}`;
-  }
-  // MUST 3: the goals to tick on step 2 of the end screen (in v1.3 they are on step 1), so step 1 is short: rank, the feedback taps, the checks
-  function cyGoalsCard(r) {
-    const G = X13.goals || [], tk = r.v13tick || {}; if (!G.length) return '';
-    return `<section class="card esc-wide v13-tickcard" aria-labelledby="v13tickh"><h2 class="h3" id="v13tickh">${esc(t('v13TickH'))}</h2><ul class="v13-ticks">${G.map((g, i) => { const done = v13GoalDone(g, r), ix = (g.rooms || []).map(id => L.rooms.findIndex(R => R.id === id)), got = ix.filter(k => k >= 0 && r.digits[k] != null).map(k => k + 1).join(' en ');
-      return `<li><label class="v13-tk"><input type="checkbox" data-v13tick="${esc(g.id || String(i))}"${tk[g.id || String(i)] ? ' checked' : ''}><span><b>${esc(g.text)}</b><small class="${done ? 'ok' : ''}">${esc(done ? t('v13Practiced', got) : got ? t('v13Part', got) : t('v13NotPracticed'))}</small></span></label></li>`; }).join('')}</ul></section>`;
+    const body = c.ph === 'recall' ? cyRecallBody() : c.ph === 'step' ? ((c.k > 0 || (cyM().recall && c.rc)) && !(cyS(cyStep().id).fb) ? cyLast(c) : '') + cyTask(cyStep()) : c.ph === 'clue' ? cyClueBody() : c.ph === 'spoed' ? cyExKop(c, CYS.spoedK) + cySpoedBody() : c.ph === 'extra' ? cyGenHtml(c) : c.ph === 'open' ? cyOpenBody(false) : c.ph === 'half' ? cyOpenBody(true)
+      : c.ph === 'turbo' ? cyExKop(c, CYS.turboK) + cyTask(cyStep()) : c.ph === 'free' ? cyExKop(c, CYS.freeK) + cyTask(cyStep()) : '';
+    return cyHead() + `<section class="card cy-mis cy-ph-${c.ph}">${c.banner ? `<p class="cy-banner" id="cybanner" role="status" tabindex="-1">${esc(c.banner)}</p>` : ''}${['half', 'open', 'free', 'turbo', 'spoed', 'extra'].includes(c.ph) || cyKort() ? '' : cyStepper()}${cyGokRegel(c)}${body}${cyTools(c)}</section>${c.peek ? cyKijkHtml() : ''}`;
   }
   // afwijking 18: one button for the next class, first on the teacher screen (the same t-new that stood far below), and the question when the screen
   // opens, or comes back into view, with a class code that is finished. No code, link or start code to copy before the answer. Nothing is sent.
@@ -3071,9 +3589,11 @@ window.E18_LESSON=@@E18_LESSON@@;
   const cyAskBlock = () => `<section class="t-stop cy-ask" id="task" aria-labelledby="taskh"><h2 id="taskh" tabindex="-1">${esc(CYS.askH)}</h2><p>${CYS.askText(esc(T.code), T.askAt ? hhmm(new Date(T.askAt)).replace(':', '.') : '')}</p>
       <div class="row"><button class="btn esc-go big" data-act="t-new" id="tasknew">${esc(CYS.askNew)}</button><button class="btn ghost" data-act="t-same" id="tasksame">${esc(CYS.askSame)}</button></div><p class="note">${esc(CYS.askWhy)}</p></section>`;
   document.addEventListener('visibilitychange', () => { if (CY && document.visibilityState === 'visible' && (S.view === 'teacher' || S.view === 'proj') && !T.ask && cyOld()) { T.ask = true; T.askAt = tsAt(); render('#taskh'); } });
+  // afwijking 21: a teacher screen that stays open and in view (no visibilitychange) asks too, but only on another day, so never within a lesson
+  if (CY) setInterval(() => { if ((S.view === 'teacher' || S.view === 'proj') && !T.ask && cyOld() && new Date(tsAt()).toDateString() !== new Date(now()).toDateString()) { T.ask = true; T.askAt = tsAt(); render('#taskh'); } }, 1000);
   const cyKlasTag = () => cySeed() ? `<p class="cy-klastag">${t('klasLabel')} <b>${esc(cySeed())}</b></p>` : ''; // on the start check and the end check; the brief screens have cyKlasBlock
   function cyTeacherCard() {
-    return `<section class="t-card cy-tcard" id="cybord">${cyNextBlock()}<h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p><div class="row"><a class="btn esc-go" href="${esc(cyBoardHref())}" target="_blank" rel="noopener" id="cybordlink">${esc(CYS.tBoardBtn)}</a>
+    return `<section class="t-card cy-tcard" id="cybord">${cyNextBlock()}<h2>${esc(CYS.tBoardH)}</h2><p>${esc(CYS.tBoardText)}</p>${T.code ? '' : `<p class="note" id="cybordeerst"><b>${esc(CYS.tBoardEerst)}</b></p>`}<div class="row">${cyBordKnop('btn esc-go', 'cybordlink')}
       <a class="btn ghost" href="docent-a4.pdf" target="_blank" rel="noopener">${esc(CYS.tBoardA4)}</a><a class="btn ghost" href="voorleesscript.html" target="_blank" rel="noopener">${esc(CYS.tBoardScript)}</a></div><p class="note">${esc(CYS.tBoardNote)}</p>
       ${cyTeacherCodes()}</section>`;
   }
@@ -3082,7 +3602,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function cyTeacherCodes() {
     const own = T.code && LOG.validCode(T.code) ? String(T.code).toUpperCase() : '', typed = cyTK.v && !cyTK.err ? cyTK.v : '', k = typed || own;
     const list = k ? `${esc(CYS.tCodesFor(k))} ${XC.missions.map((M, i) => `missie ${i + 1}: <b>${cyCode(k, i + 1, 0)}</b>`).join(' · ')}` : esc(CYS.tCodesNone);
-    return `<p class="note" id="cycodes">${list}</p><form class="cy-tk" data-cyform="tcodes" novalidate><label for="cytklas" class="note">${esc(CYS.tKlasL)}</label> <input id="cytklas" name="cytklas" class="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(cyTK.v || own)}"${cyTK.err ? ' aria-invalid="true" aria-describedby="cytklaserr"' : ''}>
+    return `<p class="cy-tcodes" id="cycodes">${list}</p><form class="cy-tk" data-cyform="tcodes" novalidate><label for="cytklas" class="note">${esc(CYS.tKlasL)}</label> <input id="cytklas" name="cytklas" class="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(cyTK.v || own)}"${cyTK.err ? ' aria-invalid="true" aria-describedby="cytklaserr"' : ''}>
       <button type="submit" class="btn ghost small" id="cytkgo">${esc(CYS.tKlasGo)}</button>${cyTK.err ? `<p class="err" role="alert" id="cytklaserr">${esc(CYS.tKlasErr)}</p>` : ''}</form>`;
   }
   function cyWaitTick() { // MUST 1: the visible countdown of the lock, and the unlock at its end
@@ -3090,8 +3610,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     const el = document.getElementById('cywaitn'), n = String(cyWaitLeft(c)); if (el && el.textContent !== n) el.textContent = n;
   }
   function cyPost(v) { // after a render: the slider and its reveal need their positions (CSSOM; no inline style attributes under the CSP)
-    if (v === 'brief') cyArmWait();
-    if (v === 'mis') VORM.sliderPlace(app);
+    if (v === 'check' && S.phase === 'end' && S.run && !S.run.cyLeft) S.run.cyLeft = now(); // see cyBossEnd
+    cyPost12(v); if (v === 'brief') cyArmWait();
+    if (v === 'mis') { VORM.sliderPlace(app); if (S.run && S.run.cy && S.run.cy.peek) app.querySelectorAll('.cy-top,.cy-mis').forEach(x => { x.inert = true; }); }
   }
 
   // ----- input: taps, keys, the swipe and the drag (the drag handlers are the boss's, see VORM.swipeInit and VORM.lineInit) -----
@@ -3101,32 +3622,30 @@ window.E18_LESSON=@@E18_LESSON@@;
     const a = b.dataset.cy || b.dataset.act, v = b.dataset.v, c = run().cy; if (!c) return;
     if (S.view === 'brief') { // the start code screen: change the class code, confirm or cancel a skip
       if (a === 'klas-edit') { c.klasEdit = true; c.klasSaved = ''; c.klasErr = false; c.klasTyped = ''; return render('#cyklasin', true); }
-      if (a === 'klas-back') { c.klasEdit = false; c.klasErr = false; c.klasTyped = ''; return render('#cycode', true); }
+      if (a === 'klas-back') { c.klasEdit = false; c.klasErr = false; c.klasAsk = ''; c.klasTyped = ''; return render('#cycode', true); }
       if (a === 'skip-yes') return cySkip(true);
       if (a === 'skip-no') return cySkip(false);
       return;
     }
     if (S.view !== 'mis') return;
-    if (a === 'peek') return cyPeek(true);
+    if (a === 'peek') return cyPeek(true, cyKort());
     if (a === 'peek-close') return cyPeek(false);
     if (a === 'cy-rc') return cyRecall(v);
+    if (a === 'later' && c.ph === 'open' && !c.rc) { const R = cyM().recall; c.rc = v; v13Snd(v === (R.call ? cyRoom().v13.call.correct : R.ok ? 'ja' : 'nee') ? 'right' : 'wrong'); return render('#cylaterfb', true); }
     if (a === 'rc-next' && c.ph === 'recall') { c.ph = 'step'; c.k = 0; c.last = null; cyInit(cyM().steps[0]); return render('#cyq'); }
     if (a === 'cy-veeg' || a === 'cy-kies') return cyPick(v);
     if (a === 'cy-l-pick' || a === 'cy-l-put') { const St = cyStep(), s = cyS(St.id); if (s.done) return; const mv = VORM.lineAct(St, s.line, a === 'cy-l-put' ? 'put' : 'pick', v); if (!mv) return;
-      VORM.lineUpdate(St, s.line, { p: 'cyl', act: 'cy-l', T: CYS.lineT }, mv); if (mv.to) { cyTone(1300, .04); cyLive(`${(St.rows.find(x => x[0] === mv.row) || [, ''])[1]}: ${(St.buckets.find(x => x[0] === mv.to) || [, ''])[1]}`); }
+      VORM.lineUpdate(St, s.line, { p: 'cyl', act: 'cy-l', T: CYS.lineT }, mv); cyBarZet(St, s); if (mv.to) { cyTone(1300, .04); cyLive(`${(St.rows.find(x => x[0] === mv.row) || [, ''])[1]}: ${(St.buckets.find(x => x[0] === mv.to) || [, ''])[1]}`); }
       const nx = s.line.pick ? document.getElementById('cylc-' + s.line.pick) : app.querySelector('[data-cy="line-ok"]'); if (nx && mv.to) nx.focus(); saveRun(); return; }
-    if (a === 'line-ok') return cyLineCheck();
+    if (a === 'line-ok') return cyLineCheck(b.dataset.conf);
     if (a === 'tik') { const St = cyStep(), s = cyS(St.id); if (s.done) return; s.on = s.on.includes(v) ? s.on.filter(x => x !== v) : s.on.concat(v); s.err = ''; cyTone(s.on.includes(v) ? 1100 : 700, .05); return render(`[data-cy="tik"][data-v="${CSS.escape(v)}"]`, true); }
-    if (a === 'tik-ok') return cyTikCheck();
-    if (a === 'chat') return cyChat(v);
+    if (a === 'tik-ok') return cyTikCheck(b.dataset.conf);
+    if (a === 'chat') return cyChat(v); if (a === 'chat-ok') return cyStep() && cyS(cyStep().id).sel ? cyChat(cyS(cyStep().id).sel, b.dataset.conf) : undefined;
+    if (a === 'call') return cyCall(v); if (a.startsWith('spoed')) return cySpoed(a, v, b.dataset.conf);
     if (a === 'cy-s-step') { const St = cyStep(), s = cyS(St.id); return cySlide(VORM.sliderStep(St, s.v, Number(v) || 0)); }
-    if (a === 'slider-ok') return cySliderCheck();
+    if (a === 'slider-ok') return cySliderCheck(b.dataset.conf);
     if (a === 'after') { const St = cyStep(), s = cyS(St.id); if (s.done) return cyAfter(St, s); return; }
-    if (a === 'clue-next' && c.ph === 'clue') return cyNext();
-    if (a === 'turbo' && c.ph === 'open' && !c.timeUp) { c.ph = 'turbo'; c.last = null; cyInit(cyM().turbo); return render('#cyq'); }
-    if (a === 'free' && (c.ph === 'half' || c.ph === 'open') && c.freeTodo) { c.ph = 'free'; c.last = null; const St = cyStep(), s2 = cyInit(St);
-      if (c.freeShort) { s2.done = true; s2.shown = true; s2.on = St.correct.slice(); s2.fb = null; s2.short = true; } // after the time: the signs shown, read and go
-      return render('#cyq'); }
+    if (a === 'clue-next' && c.ph === 'clue') { c.last = null; return cyNext(); }
     if (a === 'next' && (c.ph === 'open' || c.ph === 'half')) return cyToNext();
   });
   document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-cyform]'); if (!f || !CY) return; const k = f.dataset.cyform;
@@ -3138,31 +3657,450 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (!CY || S.view !== 'mis' || !S.run || !run().cy) return; const c = run().cy;
     if (c.peek) { if (e.key === 'Escape') { e.preventDefault(); cyPeek(false); } return; }
     if (e.target && e.target.closest && e.target.closest('input,textarea,select')) return;
-    const St = c.ph === 'step' || c.ph === 'turbo' ? cyStep() : null;
+    const St = c.ph === 'step' || c.ph === 'turbo' ? cyStep() : null, een = St && cyEen(St, cyS(St.id)) && !cyS(St.id).done;
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && (c.ph === 'recall' && !c.rc || (St && St.kind === 'veeg' && !cyS(St.id).done))) {
       e.preventDefault(); const L0 = c.ph === 'recall' ? ['nee', 'ja'] : [St.left[0], St.right[0]]; const v = e.key === 'ArrowLeft' ? L0[0] : L0[1]; return c.ph === 'recall' ? cyRecall(v) : cyPick(v); }
-    if (St && St.kind === 'kies' && !cyS(St.id).done && /^[1-9]$/.test(e.key)) { const B = St.buckets[Number(e.key) - 1]; if (B) { e.preventDefault(); cyPick(B[0]); } }
+    if (een && St.kind !== 'veeg' && /^[1-9]$/.test(e.key)) { const B = St.buckets[Number(e.key) - 1]; if (B) { e.preventDefault(); cyPick(B[0]); } }
   });
   function cySwipe(v, card) { const c = run() && run().cy; if (!c) return; if (c.ph === 'recall') return cyRecall(v, card); return cyPick(v, card); }
-  function cyLineDrop(row, bucket) { const St = cyStep(), s = cyS(St.id); if (!St || St.kind !== 'lijn' || s.done) return; s.line.pick = row; const mv = VORM.lineAct(St, s.line, 'put', bucket); if (mv) { VORM.lineUpdate(St, s.line, { p: 'cyl', act: 'cy-l', T: CYS.lineT }, mv); cyTone(1300, .04); saveRun(); } }
+  function cyLineDrop(row, bucket) { const St = cyStep(), s = cyS(St.id); if (!St || St.kind !== 'lijn' || s.done) return; s.line.pick = row; const mv = VORM.lineAct(St, s.line, 'put', bucket); if (mv) { VORM.lineUpdate(St, s.line, { p: 'cyl', act: 'cy-l', T: CYS.lineT }, mv); cyBarZet(St, s); cyTone(1300, .04); saveRun(); } }
   // the mission clock: the text only (no render, so a tap or focus is never lost); a tick in the last 10 seconds; at 0:00 the time-up screen
   let cyLastSec = -1;
   function cyCut() { // MUST 3: when the board starts the end check, every pair still before the cabinet goes there (Tijd!, the lock event of We stoppen)
     const r = S.run; if (!CY || !r || !r.t0 || r.timeOut || r.kastSec != null || !['brief', 'mis', 'lock'].includes(S.view)) return;
     const at = cyCutAt(); if (!at || now() < at) return;
-    if (r.cy) r.cy.peek = false; r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; S.view = 'stop'; render('#stoph'); v13Snd('time');
+    if (r.cy) r.cy.peek = false; r.timeOut = true; r.stopAsk = false; r.prevView = S.view; r.lockErr = false; r.lockVals = null; r.cyLeft = now(); S.view = 'stop'; render('#stoph'); v13Snd('time');
   }
   function cyTick() {
-    cyCut(); cyWaitTick();
+    cyCut(); cyWaitTick(); { const e = document.getElementById('cylate'); if (e && e.hidden && S.view === 'brief' && S.run && S.run.t0 && !S.run.cyM4End && now() > cyPlanEnd()) e.hidden = false; } // the board may be at the end check already: say what to tap
     if (!CY || S.view !== 'mis' || !S.run || !run().cy) return; const c = run().cy; if (!c.endAt || c.timeUp || c.ph === 'open' || c.ph === 'half') { if (c.endAt && !c.timeUp && now() >= c.endAt) cyTimeUp(); return; }
     const left = Math.max(0, Math.ceil((c.endAt - now()) / 1000)), el = document.getElementById('cyclock');
-    if (el && el.textContent !== mmssS(left * 1000)) { el.textContent = mmssS(left * 1000); const w = document.getElementById('cyclockw'); if (w) w.classList.toggle('low', left <= 30); }
+    cyVastTick(c); if (el && el.textContent !== mmssS(left * 1000)) { el.textContent = mmssS(left * 1000); const w = document.getElementById('cyclockw'); if (w) w.classList.toggle('low', left <= 30); }
     if (left <= 10 && left > 0 && left !== cyLastSec) cyTone(left <= 3 ? 1400 : 1000, .05); cyLastSec = left;
     if (left <= 0) cyTimeUp();
   }
   if (CY) setInterval(cyTick, 250);
-  window.E18_CYCLI = CY ? Object.freeze({ state: () => S.run && JSON.parse(JSON.stringify({ view: S.view, ri: S.run.ri, cy: S.run.cy, digits: S.run.digits, lock: S.run.cyLock, first: S.run.first, half: S.run.half, done: S.run.done, std: S.run.std, bstars: S.run.bstars, hints: S.run.hints, m4End: S.run.cyM4End || 0, cutAt: cyCutAt(), bossEnd: cyBossEnd() })), missions: XC.missions, code: (n, slot, seed) => cyCode(seed == null ? cySeed() : seed, n, slot || 0), find: c => cyFind(c), seed: () => cySeed() }) : undefined; // tests and screenshots only; nothing is sent
+  window.E18_CYCLI = CY ? Object.freeze({ state: () => S.run && JSON.parse(JSON.stringify({ view: S.view, ri: S.run.ri, cy: S.run.cy, digits: S.run.digits, lock: S.run.cyLock, first: S.run.first, half: S.run.half, done: S.run.done, std: S.run.std, bstars: S.run.bstars, hints: S.run.hints, lees: S.run.lees, extraSec: S.run.cyX || 0, m4End: S.run.cyM4End || 0, cutAt: cyCutAt(), bossEnd: cyBossEnd() })), missions: XC.missions, code: (n, slot, seed) => cyCode(seed == null ? cySeed() : seed, n, slot || 0), find: c => cyFind(c), ronde: () => cyRondeStand(), seed: () => cySeed() }) : undefined; // tests and screenshots only; nothing is sent
   // ===== Route 18 cycli end =====
+  // ===== Route 18 cycli v1.1 begin (concept-afwijking 13, versie 1.1, 23 Dec 2026): only with the lesson fields named below =====
+  // ----- Doe het nu (cycli.doe): step 3 of the end screen in this lesson. Version 1.3 has the same idea in 8 minutes (four forms per pupil, v13Step3); here
+  // the lesson has 4 minutes for the pair, so each pupil answers with single taps: route (also tussenjaar and weet ik nog niet, which v1.3 lacks), numerus
+  // fixus, exam year, the own last day from memory, one action on an official site, then Gedaan or a day. The dates and the past-date rules (v13Reg), the
+  // calendar helpers (v13IcsE, v13Fold, v13Day), the QR code and the card are those of v1.3. Nothing is sent or logged: the answers are in run.doe, in
+  // this tab only (endSave).
+  const DOE = CY && XC.doe && Array.isArray(XC.doe.routes) ? XC.doe : null;
+  const DOES = {
+    again: 'Opnieuw kiezen', chips: 'Gekozen', year: y => `examen in ${y}`, fix: { ja: 'numerus fixus', nee: 'geen numerus fixus', weet: 'numerus fixus: weet ik niet' },
+    lastDay: d => d, ok: 'Goed!', no: 'Niet helemaal.', calAgain: 'Maak het bestand opnieuw', calDone: 'Gemaakt. Open mijn-stap.ics: dan staat het in je agenda.',
+    calHelp: 'Een bestand zonder je naam, met een melding vooraf.', qr: 'Liever op je telefoon? Toon de QR-code',
+    done: 'Gedaan!', found: 'Dag gevonden', later: 'Ik doe het later', pick: 'Welke dag?', other: 'Of kies zelf een dag', dayL: 'Dag', timeL: 'Hoe laat? (mag leeg)', placeL: 'Waar? (mag leeg)', put: 'Op mijn kaart', need: 'Kies de dag die je vond.', cardN: 'Kaart van leerling 1', dayText: 'Kijk op de site of je je vooraf moet aanmelden.', today: 'vandaag',
+    late: d => `Let op: dat is na jouw laatste dag (${d}).`, past: 'Die dag is al voorbij. Kies vandaag of later.', cardH: 'Mijn stap', cardDone: 'in de les', cardStep: 'Dag van mijn stap:', cardLast: d => `Aanmelden: uiterlijk ${d}`, cardFirst: d => `Eerste aanmelddatum: ${d}`, cardAlt: d => `Andere bachelor, zonder numerus fixus: uiterlijk ${d}`, home: 'Laat deze kaart thuis zien.', homeGo: 'Laat deze kaart thuis zien. Wie gaat er mee?',
+    next: 'Nu je maatje', edit: 'Aanpassen', slip: 'Geen tijd meer? Schrijf je stap en je dag op je papieren strookje.', slip2: 'Schrijf je stap en je dag ook op je papieren strookje.', newTab: ' (opent in een nieuw tabblad)', calBtn: 'Zet in mijn agenda', result: 'Uitslag', letter: 'Jullie letter:', fbH: 'Hoe was het?', dank: 'Bedankt!', geredH: g => `Jullie hielden ${g} bij de leerlingen.`
+  };
+  const doeSt = () => { const r = run(); return r.doe || (r.doe = { n: 0, a: [{}, {}] }); }, doeA = () => { const d = doeSt(); return d.a[d.n] || (d.a[d.n] = {}); };
+  const doeStudy = a => a.route === 'hbo' || a.route === 'uni', doeStep = a => DOE.steps[doeStudy(a) && a.fix === 'ja' ? 'fix' : doeStudy(a) && a.fix === 'weet' ? 'weet' : a.route];
+  // the day of the own step (grade 1.3b, bug 6): the day of the open day that the pupil found, or the day chosen for the step; never the last day to apply
+  const doeZelf = a => a.state === 'gedaan' && doeStep(a).go ? a.day : a.when;
+  const doeAsk = a => !a.route ? 'route' : doeStudy(a) && !a.fix ? 'fix' : !a.year ? 'year' : (a.route === 'mbo' || (doeStudy(a) && a.fix !== 'weet')) && !a.date ? 'date' : '';
+  // The own date: { tr (mbo, fix or bach), when, past, today, cal (the day for the calendar, never past, or null), kind }
+  function doeInfo(a) {
+    const X = X13.transfer || {}, D = X.dates || [], K = X.key || {}, y = Number(a.year), td = v13Today(); if (!y) return null;
+    const key = a.route === 'mbo' ? 'mbo' : doeStudy(a) ? (a.fix === 'nee' ? 'bach' : 'fix') : '';
+    if (key) { const g = v13Reg({ route: key, year: y }); if (!g) return null;
+      if (a.fix === 'weet' && doeStudy(a) && g.past && g.alt) return { tr: 'bach', when: g.alt, past: false, today: +g.alt.dt === +td, cal: g.alt, kind: 'softPast' };
+      return { tr: key, when: g.when, past: g.past, today: g.today, cal: !g.past ? g.when : key === 'fix' ? g.next : null, g, kind: a.fix === 'weet' && doeStudy(a) ? 'soft' : 'own' }; }
+    const Y = y + (a.route === 'gap' ? 1 : 0), of = k => Object.keys(K).find(x => K[x] === k), all = D.map(d => ({ tr: of(d[0]), w: v13Ymd(Y, d[2]) })).sort((p, q) => p.w.dt - q.w.dt), f = all.find(x => !(x.w.dt < td)) || { tr: all[0].tr, w: v13Ymd(Y + 1, D.find(d => K[all[0].tr] === d[0])[2]) };
+    return { tr: f.tr, when: f.w, past: false, today: +f.w.dt === +td, cal: f.w, kind: a.route };
+  }
+  const doeDay = dt => v13Ymd(dt.getFullYear(), [dt.getMonth() + 1, dt.getDate()]), doeIsoDay = iso => { const [y, m, d] = String(iso).split('-').map(Number); return v13Ymd(y, [m, d]); };
+  // ----- the calendar file: the own last day (never one that is past; two weeks and two days before at four in the afternoon) and the day of the step (the
+  // day before and the day itself at four). All-day events, no name, no class code; a reminder that would already be past is left out. -----
+  function doeEvents(a) {
+    const s = doeStep(a), f = doeInfo(a), td = v13Today(), out = []; if (f && f.cal && !(f.cal.dt < td)) { const open = f.kind === 'gap' || f.kind === 'nog';
+      out.push({ dt: f.cal.dt, title: (open ? DOE.calOpen : DOE.cal)[f.tr], text: DOE.why[f.tr] + ' Controleer de dag bij de opleiding.', al: [['-P13DT8H', 13], ['-P1DT8H', 1]] }); }
+    if (a.state === 'gedaan' && s.go && a.day) { const d = doeIsoDay(a.day).dt; // the day the pupil found: with a time a normal appointment of an hour, else a whole day
+      if (!(d < td)) out.push({ dt: d, time: a.time || '', place: a.place || '', title: s.go, text: DOES.dayText + ' ' + doeUrl(s), al: a.time ? [['-P7D', 6], ['-P1D', 0], ['-PT2H', -1]] : [['-P6DT8H', 6], ['-PT8H', 0]] }); }
+    if ((a.state === 'dag' || a.state === 'al' || (a.state === 'gedaan' && !s.go)) && a.when) { const d = doeIsoDay(a.when).dt, al = a.state === 'al'; if (!(d < td)) out.push({ dt: d, title: 'Mijn stap: ' + (al ? DOE.al.card : a.state === 'gedaan' ? s.next : s.card), text: al ? DOE.al.card : (a.state === 'gedaan' ? s.next + '.' : s.do) + ' ' + doeUrl(s), al: [['-PT8H', 0], ['PT16H', -1]] }); }
+    return out;
+  }
+  const doeWhen = x => x.time ? ['DTSTART:' + v13Ymdt(v13Iso(x.dt), x.time), 'DTEND:' + v13End1(v13Iso(x.dt), x.time)] : ['DTSTART;VALUE=DATE:' + v13Day(x.dt), 'DTEND;VALUE=DATE:' + v13Day(new Date(x.dt.getFullYear(), x.dt.getMonth(), x.dt.getDate() + 1))];
+  function cyIcs(a) {
+    const ev = doeEvents(a); if (!ev.length) return null; const uid = a.uid || (a.uid = LOG.newSession().toLowerCase()), st = new Date(now()).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), td = v13Today();
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Escape 18//Route 18//NL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'].concat(...ev.map((x, i) => { const left = Math.round((x.dt - td) / 864e5);
+      return ['BEGIN:VEVENT', `UID:${uid}-${i}@escape18`, 'DTSTAMP:' + st, ...doeWhen(x), 'SUMMARY:' + v13IcsE(x.title), ...(x.place ? ['LOCATION:' + v13IcsE(x.place)] : []), 'DESCRIPTION:' + v13IcsE(x.text), 'TRANSP:TRANSPARENT']
+        .concat(...x.al.filter(([, d]) => left > d + 1 || (d < 0 && left > 0)).map(([tr]) => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + v13IcsE(x.title), 'TRIGGER:' + tr, 'END:VALARM']), ['END:VEVENT']); }), ['END:VCALENDAR']).map(v13Fold).join('\r\n') + '\r\n';
+  }
+  function doeSave() {
+    const a = doeA(), ics = cyIcs(a); if (!ics) return; const u = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })), x = document.createElement('a');
+    x.href = u; x.download = 'mijn-stap.ics'; x.hidden = true; document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000); a.cal = true; v13Snd('unlock'); render('#cydcal', true); cyLive(DOES.calDone);
+  }
+  function doeQr(a) { const x = doeEvents(a).slice(-1)[0]; if (!x || !QR) return ''; const M = QR.qr(['BEGIN:VEVENT', 'SUMMARY:' + v13IcsE(x.title), ...doeWhen(x), ...(x.place ? ['LOCATION:' + v13IcsE(x.place)] : []), 'END:VEVENT'].join('\n')), n = M ? M.length + 8 : 0;
+    return M ? `<details class="cy-more" id="cydqr"><summary>${esc(DOES.qr)}</summary><div class="v13-qr"><svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(t('v13QrL'))}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${QR.qrPath(M)}" fill="#000"/></svg></div></details>` : ''; }
+  // ----- the view -----
+  const doeUrl = s => String(s.url || '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  function doeCard(a, who) {
+    const s = doeStep(a), f = doeInfo(a), R = DOE.routes.find(x => x[0] === a.route) || [, ''], open = f && (f.kind === 'gap' || f.kind === 'nog');
+    return `<div class="plan-out v13-card cy-doecard" id="cydcard${who}" tabindex="-1"><p class="v13-card-k"><span class="mark" aria-hidden="true">18</span>${esc(DOES.cardH)} · ${esc(R[1])}</p><p class="v13-card-a"><b>${esc(a.state === 'al' ? DOE.al.card : a.state !== 'gedaan' ? s.card : s.go ? s.go : s.next)}</b></p>
+      <p class="v13-card-d" id="cydstap"><small>${esc(DOES.cardStep)}</small> ${esc(a.state === 'gedaan' && s.go ? doeIsoDay(a.day).txt + (a.time ? ', ' + a.time.replace(':', '.') + ' uur' : '') : doeIsoDay(a.when).txt)}</p>${a.state === 'gedaan' && !s.go ? `<p class="v13-card-x">✓ ${esc(s.done)}, ${esc(DOES.cardDone)}</p>` : ''}${a.state === 'gedaan' && s.go && a.place ? `<p class="v13-card-d cy-place">${esc(a.place)}</p>` : ''}${f && f.cal ? `<p class="v13-card-x">${esc((open ? DOES.cardFirst : DOES.cardLast)(f.cal.txt))}${open ? ` (${esc(DOE.short[f.tr])})` : ''}</p>` : ''}${f && f.past && f.g && f.g.alt ? `<p class="v13-card-x" id="cydalt">${esc(DOES.cardAlt(f.g.alt.txt))}</p>` : ''}${a.state === 'al' ? '' : `<p class="v13-card-x cy-url">${esc(doeUrl(s))}</p>`}<p class="v13-card-h${a.seen ? ' cy-gezien' : ''}">${a.seen ? '✓ ' + esc(DOE.zien.gezien) : esc(s.go ? DOES.homeGo : DOES.home)}</p></div>`;
+  }
+  function doeDate(a) {
+    const f = doeInfo(a), P = (X13.transfer || {}).past || {}, K = (X13.transfer || {}).key || {}; if (!f) return '';
+    const hint = f.today ? ' ' + t('v13TrToday') : f.when.we && !f.past ? ' ' + t('v13TrWeekend') : '', big = `<p class="cy-doeday"><b>${esc(f.when.txt)}</b>${esc(hint)}</p>`;
+    if (f.kind !== 'own') return `<div class="cy-doedate" id="cyddate" tabindex="-1"><p>${esc({ soft: DOE.softH, softPast: DOE.softPast, gap: DOE.gapH, nog: DOE.nogH }[f.kind])}</p>${big}${f.kind === 'gap' || f.kind === 'nog' ? `<p>${esc(DOE.why[f.tr])}</p>` : ''}</div>`;
+    const ok = a.date === K[f.tr], fb = `<p><b>${esc(ok ? DOES.ok : DOES.no)}</b> ${esc(DOE.why[f.tr])}</p>`;
+    return `<div class="cy-doedate ${ok && !f.past ? 'ok' : 'no'}" id="cyddate" tabindex="-1">${fb}${!f.past ? `<p class="cy-doeday"><b>${esc(DOES.lastDay(f.when.txt))}</b>${esc(hint)}</p>`
+      : `<p class="cy-doeday"><b>${esc(v13Fill(P.h, { d: f.when.txt }))}</b></p><p>${esc(v13Fill(P[f.tr], { n: f.g.next.txt }))}${f.g.alt && P.alt ? ' ' + esc(v13Fill(P.alt, { m: f.g.alt.txt })) : ''}</p>`}</div>`;
+  }
+  const doeOpts = (k, opts, cur, small) => `<div class="cy-doeopts${small ? ' small' : ''}">${opts.map(([v, x]) => `<button type="button" class="cy-opt" data-doe="${k}" data-v="${esc(v)}"${cur == null ? '' : ` aria-pressed="${String(cur) === String(v)}"`}>${esc(x)}</button>`).join('')}</div>`;
+  function doePicks(a) { // quick days, none after the own last day
+    const td = v13Today(), f = doeInfo(a), last = f && f.kind === 'own' && !f.past ? f.when.dt : null, add = n => new Date(td.getFullYear(), td.getMonth(), td.getDate() + n), sat = (6 - td.getDay() + 7) % 7 || 7;
+    const D = [...new Set(a.state === 'dag' ? [0, sat, sat === 7 ? 3 : 7] : [1, sat, 7])].map(add), op = D.filter(d => !last || d <= last); // a next step is not for today,
+    if (last && !op.length) op.push(add(0)); // except when today is the own last day
+    return (op.length ? op : D).map(d => [v13Iso(d), +d === +td ? DOES.today : doeDay(d).txt.replace(/ \d{4}$/, '')]);
+  }
+  function doeBody(a) {
+    const X = X13.transfer || {}, q = doeAsk(a);
+    if (q) return `<h2 class="cy-doeq" id="cydq" tabindex="-1">${esc({ route: DOE.qRoute, fix: DOE.qFix, year: DOE.qYear, date: DOE.qDate }[q])}</h2>${q === 'fix' ? `<p class="cy-sub">${esc(DOE.fixHelp)}</p>` : ''}${doeOpts(q, q === 'route' ? DOE.routes : q === 'fix' ? DOE.fix : q === 'year' ? (X.years || []).map(y => [String(y), String(y)]) : (X.dates || []).map(d => [d[0], d[1]]))}`;
+    const s = doeStep(a);
+    const na = a.state === 'gedaan' && !s.go, days = a.state === 'dag' || a.state === 'al' || na ? `<div class="cy-doepick"><p id="cydpick" tabindex="-1">${na ? `${esc(DOE.zien.volgende)} <b>${esc(s.next)}.</b><br>` : ''}<b>${esc(a.state === 'al' ? DOE.al.h : a.kies ? DOE.zien.kies : na ? DOE.zien.dag : DOES.pick)}</b></p>${doeOpts('when', doePicks(a), a.when || '', true)}<label class="cy-doeown" for="cydwhen">${esc(DOES.other)} <input type="date" id="cydwhen" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(a.when || '')}" autocomplete="off"></label>${a.err ? `<p class="err" role="alert" id="cyderr" tabindex="-1">${esc(DOES.past)}</p>` : ''}</div>` : '';
+    const found = s.go && a.state === 'gedaan' ? `<form class="cy-doepick cy-found" data-doeform="day" novalidate><p id="cydpick" tabindex="-1"><b>${esc(DOES.pick)}</b></p><label class="cy-doeown" for="cydday">${esc(DOES.dayL)} <input type="date" id="cydday" min="${v13Iso(v13Today())}" max="2030-12-31" value="${esc(a.day || '')}" autocomplete="off"></label>
+      <label class="cy-doeown" for="cydtime">${esc(DOES.timeL)} <input type="time" id="cydtime" value="${esc(a.time || '')}" autocomplete="off"></label><label class="cy-doeown" for="cydplace">${esc(DOES.placeL)} <input type="text" id="cydplace" maxlength="60" autocomplete="off" spellcheck="false" value="${esc(a.place || '')}"></label>${a.err ? `<p class="err" role="alert" id="cyderr" tabindex="-1">${esc(a.err === 'past' ? DOES.past : DOES.need)}</p>` : ''}<div class="row"><button type="submit" class="btn esc-go" id="cydput">${esc(DOES.put)}</button></div></form>` : '';
+    return `<ol class="cy-doe"><li><h2>${esc(DOE.calH)}</h2>${doeDate(a)}</li>
+      <li><h2>${esc(DOE.doH)}</h2><p class="cy-doedo">${esc(s.do)}</p><p class="cy-url"><a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" id="cydurl">${esc(doeUrl(s))}<span class="sr">${esc(DOES.newTab)}</span></a></p></li>
+      <li><h2>${esc(DOE.okH)}</h2>${doeOpts('state', [['gedaan', s.go ? DOES.found : DOES.done], ['dag', DOES.later], ['al', DOE.al.knop]], a.state || '')}${days}${found}</li></ol>`;
+  }
+  function cyDoeView(r) {
+    const d = doeSt(), a = doeA(), q = doeAsk(a), made = a.made && !q, chips = [a.route ? (DOE.routes.find(x => x[0] === a.route) || [, ''])[1] : '', a.fix && doeStudy(a) ? DOES.fix[a.fix] : '', a.year ? DOES.year(a.year) : ''].filter(Boolean);
+    const other = d.a.map((x, i) => x && x.made && i !== d.n ? made ? doeCard(x, i + 1) : `<details class="cy-more"><summary>${esc(DOES.cardN)}</summary>${doeCard(x, i + 1)}</details>` : '').join(''); // the card of the other pupil: folded while this one works, open again next to the own card
+    const f = made ? doeInfo(a) : null, day = made && doeZelf(a), late = made && day && f && f.kind === 'own' && !f.past && day > v13Iso(f.when.dt);
+    const nx = !r.solo && d.n === 0 && !(d.a[1] || {}).made, ev = made && doeEvents(a).length;
+    const main = made ? `${a.seen ? '' : `<div class="cy-maatje" id="cymaatje" role="group" aria-labelledby="cymaatjeq"><p id="cymaatjeq"><b>${esc(DOE.zien.h)}</b> ${esc(DOE.zien.vraag)} <small>${esc(DOE.zien.let)}</small></p><button type="button" class="btn esc-go" data-doe="seen" id="cyseen">${esc(DOE.zien.ja)}</button><button type="button" class="btn ghost" data-doe="noday" id="cynoday">${esc(DOE.zien.nee)}</button></div>`}${late ? `<p class="cy-doelate" id="cydlate"><b>${esc(DOES.late(f.when.txt))}</b></p>` : ''}${ev ? `<div class="row"><button type="button" class="btn${a.cal ? ' ghost' : ' esc-go'}" data-doe="cal" id="cydcal">${esc(a.cal ? DOES.calAgain : DOES.calBtn)}</button>${nx ? `<button type="button" class="btn${a.cal ? ' esc-go' : ''}" data-doe="next" id="cydnext">${esc(DOES.next)}</button>` : ''}</div><p class="note" id="cydcaln">${a.cal ? '✓ ' + esc(DOES.calDone) : esc(DOES.calHelp)}</p>${doeQr(a)}` : nx ? `<div class="row"><button type="button" class="btn esc-go" data-doe="next" id="cydnext">${esc(DOES.next)}</button></div>` : ''}
+      <div class="row"><button class="btn ghost small" data-act="print-plan">${esc(t('v13PlanPrint'))}</button><button type="button" class="btn ghost small" data-doe="edit">${esc(DOES.edit)}</button></div>`
+      : `${chips.length && !q ? `<p class="cy-doechips"><span class="sr">${esc(DOES.chips)}: </span>${chips.map(x => `<span>${esc(x)}</span>`).join('')}<button type="button" class="btn ghost small" data-doe="again">${esc(DOES.again)}</button></p>` : ''}${doeBody(a)}`;
+    const take = `<details class="card esc-wide esc-take v13-take"><summary>${esc(t('v13TakeH'))}</summary><ul>${L.rooms.filter(R => remText(R)).map(R => `<li>${esc(remText(R))}</li>`).join('')}</ul></details>`;
+    return `<h1 class="esc-won v13-steph" tabindex="-1" id="v13endh">${esc(DOE.h)}</h1>${r.solo ? `<p class="cy-doewho">${!made ? esc(DOE.leadSolo) : ''}</p>` : `${d.n || made ? '' : cyEindHtml()}${cyLetter() ? `<p class="cy-letter" id="cyletter">${esc(DOES.letter)} <b>${cyLetter()}</b></p>` : ''}<p class="cy-doewho"><b id="cydwho">${esc(DOE.who[d.n])}</b> ${!made ? esc(DOE.lead[d.n]) : ''}</p>`}
+      <section class="card esc-wide print-me cy-doebox" aria-labelledby="v13endh">${made ? doeCard(a, d.n + 1) + main + other : main + other}</section><p class="note" id="cydslip">${esc(made ? DOES.slip2 : DOES.slip)}</p><p class="note v13-local">${esc(t('v13Local'))}</p>${take}${logActive() || r.solo ? '' : `<div class="row"><button class="btn ghost" data-act="restart">${t('restart')}</button></div>`}${SPEELTEST && !r.solo ? playCard(r) : ''}`;
+  }
+  function doeMade() { const a = doeA(), id = '#cydcard' + (doeSt().n + 1); a.err = ''; a.cal = false; a.kies = false; a.seen = false; a.made = true; v13Snd('unlock'); render(id, true); inView(id); } // one tap on Gedaan or on a day finishes the step
+  document.addEventListener('click', e => {
+    if (!DOE || S.view !== 'win' || !S.run) return; const b = e.target.closest && e.target.closest('[data-doe]'); if (!b) return; const k = b.dataset.doe, v = b.dataset.v, d = doeSt(), a = doeA();
+    if (k === 'cal') return doeSave();
+    if (k === 'seen') { a.seen = true; v13Snd('unlock'); render('#cydcard' + (d.n + 1), true); return cyLive(DOE.zien.gezien); }
+    if (k === 'noday') { a.made = false; a.state = a.state || 'dag'; a.when = ''; a.day = ''; a.kies = true; render('#cydpick', true); return inView('.cy-doepick'); }
+    if (k === 'again') { d.a[d.n] = {}; // also the exam year
+       return render('#cydq', true); }
+    if (k === 'next') { d.n = 1; if (!d.a[1].year && d.a[0].year) d.a[1].year = d.a[0].year; /* the same class, so the same exam year; Opnieuw kiezen changes it */ render('#v13endh'); return inView('#cydwho'); }
+    if (k === 'edit') { a.made = false; return render('#cyddate', true); }
+    if (k === 'state') { a.state = v; a.err = ''; if (v !== 'dag') a.when = ''; a.kies = false; render('#cydpick', true); return inView('.cy-doepick'); }
+    if (k === 'when') { a.when = v; return doeMade(); }
+    if (['route', 'fix', 'year', 'date'].includes(k)) { a[k] = v; if (k === 'date') v13Snd(v === ((X13.transfer || {}).key || {})[(doeInfo(a) || {}).tr] ? 'right' : 'wrong'); const q = doeAsk(a); render(q ? '#cydq' : '#cyddate', true); return inView(q ? '#cydq' : '#cyddate'); }
+  });
+  document.addEventListener('change', e => { const x = e.target; if (!DOE || S.view !== 'win' || !S.run || !x || x.id !== 'cydwhen') return; const a = doeA(), v = String(x.value || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+    if (v < v13Iso(v13Today())) { a.when = ''; a.err = 'past'; return render('#cyderr', true); } a.when = v; doeMade(); });
+  // Bug 6: the day the pupil found (date; time and place may stay empty). Only in this tab, on the card and in the calendar file.
+  document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-doeform]'); if (!f || !DOE || S.view !== 'win' || !S.run) return; e.preventDefault(); const a = doeA(), g = q => String((f.querySelector(q) || {}).value || '').trim();
+    const v = g('#cydday'), tm = g('#cydtime'); a.time = /^\d{2}:\d{2}$/.test(tm) ? tm : ''; a.place = g('#cydplace').replace(/\s+/g, ' ').slice(0, 60); a.day = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+    if (!a.day || a.day < v13Iso(v13Today())) { a.err = a.day ? 'past' : 'need'; a.day = ''; return render('#cyderr', true); } doeMade(); });
+  // ----- step 1 of the end screen, after the class round (version 1.2): the two feedback taps and Verstuur, 45 seconds before the debrief; the result of the pair is folded
+  // under it. The parts are those of v1.3. -----
+  // the boss stops with the number of pupils helped and the rank (grade 1.3b, bug 4); the number stays on the feedback screen
+  const cyHielp = n => n === 1 ? '1 leerling' : `${n} leerlingen`;
+  const cyTijd = X => `<section class="card bx-end cy-tijd" data-boss="end"><p class="eyebrow">${esc(BOSS.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(X.helped ? `Tijd! Jullie hielpen ${cyHielp(X.helped)}.` : 'Tijd! De eindbaas stopt.')}</h1><div class="bx-result"><p class="bx-rank" id="bossrank"><span class="sr">${t('bxRankSr')} </span>${esc(X.rank)}</p></div><p>Nu de klasronde.</p></section>`;
+  const cyBaasLijn = r => r.helped ? `<p class="cy-baasn" id="cybaas">Eindbaas: <b>${cyHielp(r.helped)}</b> geholpen${r.cyRang ? ` <span class="cy-rang">${esc(r.cyRang)}</span>` : ''}</p>` : '';
+  // the learning gain, open on the screen after Verstuur (grade 1.3b, bug 7). Never a loss as a failure: when the end check is not higher, the line says what the pair
+  // had right. The questions of form A and B have the same subject on the same place (groei.weet). Nothing new is sent.
+  function cyGroei(r) { const A = r.chk.start, Z = r.chk.end, G = XC.groei; if (!G || !A || !Z) return '';
+    const f = (s, x) => esc(s.replace('{a}', A.score).replace('{z}', Z.score).replace(/\{m\}/g, Z.max)), weet = formQs(Z.form).filter(Q => !Q.control).map((Q, i) => Z.ans[Q.id] === Q.correct ? G.weet[i] : '').filter(Boolean);
+    if (Z.score > A.score || Z.score === Z.max) return `<p class="cy-groei" id="cygroei">${f(G.meer).split(/(?<=\.) /).map(x => `<span>${x}</span>`).join(' ')}</p>`;
+    return weet.length ? `<div class="cy-groei" id="cygroei"><p>${esc(G.zeker)}</p><ul>${weet.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : `<p class="cy-groei" id="cygroei">${esc(G.nul)}</p>`; }
+  function cyStep1(r) {
+    const full = v13Step1(r), box = document.createElement('div'); box.innerHTML = full; const take = q => { const e = box.querySelector(q); if (!e) return ''; e.remove(); return e.outerHTML; };
+    const fb = take('.v13-fb'), g = cyWat(cyGered()); take('#v13klas'); take('h1'); take('#stopnote');
+    return `<h1 class="esc-won v13-steph${fb && !r.fb.sent ? ' sr' : ''}" tabindex="-1" id="v13endh">${esc(fb && !r.fb.sent ? DOES.fbH : g ? DOES.geredH(g) : fb ? DOES.dank : t('won'))}</h1>${cyBaasLijn(r)}${fb || ''}${fb && !r.fb.sent ? '' : cyGroei(r)}<details class="card esc-wide cy-uitslag" id="cyuitslag"><summary>${esc(DOES.result)}</summary>${box.innerHTML}</details>`;
+  }
+  // ----- the sprint of the boss (v1.3: v13Dbl): in this lesson a wrong answer in the sprint also costs what a right one would give, so a guess never pays:
+  // true or false by chance is right half the time, and then the points cancel out while the clock still loses 15 seconds. The score never goes below 0. -----
+  function cyLose() { BS.streak++; const m = bossMult(); BS.streak--; const x = v13Dbl() ? Math.min(BS.score, (BOSS.points || 10) * m * 2) : 0; BS.score -= x; BS.lost = x; } // m: the bonus that a right answer would have had now
+  // The rules of the boss in short lines (the engine has more; a slow pair needs a minute and a half to read them)
+  const CYB = { bxRuleCap: a => `Goed: ${a} seconden erbij en punten.`, bxRules: (a, b, c) => ['', `Fout: ${b} of ${c} seconden eraf. Gokken loont niet.`, ''], bxRuleForms: 'Onderweg: een nepmail, een tijdlijn en een schuif.', bxCalc: (b, p, x, tot) => `${tot} seconden: ${b}, plus ${p} per ster${run().cyX ? `, plus ${run().cyX} voor extra zaken` : ''}${cyGokSom(run()) ? `, ${cyGokSom(run()) > 0 ? 'plus' : 'min'} ${Math.abs(cyGokSom(run()))} voor jullie gokken` : ''}.`, bxNoRec: '', bxSkip: () => BS && BS.plays ? 'De tijd is om. Jullie score blijft staan.' : 'De tijd is om. Door naar het eindscherm.', bxOpenLine: () => 'Eerst de eindcheck. Daarna de eindbaas.', v13ShortL: 'Nu eerst één puzzel.', pfbTitle: 'Jullie mening', v12Kast: 'Op de kast:',
+    v13DblRule: s => `Eindsprint, de laatste ${s} seconden: goed telt dubbel. Fout? Dan gaan die punten eraf.` };
+  const cyT11 = t1 => (k, ...a) => Object.prototype.hasOwnProperty.call(CYB, k) ? (typeof CYB[k] === 'function' ? CYB[k](...a) : CYB[k]) : t1(k, ...a);
+  if (CY) t = cyT11(t);
+  // B5 and C6: the queue of the boss. A pair that played mission 4 short gets the short questions first (eight and more in the time it has); every pair
+  // meets the two-rule question (cycli.eindbaas.regel2) among its first three on the first play. The pools, the balance and the seed are those of v1.3.
+  function cyOrder() { const E = XC.eindbaas, x = (run().cyRes || [])[XC.missions.length - 1]; if (E) BOSS.order = !x || x.half || x.short ? E.kort : E.std; }
+  function cySeq(q) { const E = XC.eindbaas, it = E && BOSS.items.find(x => x.id === E.regel2); if (!CY || !it || (BS && BS.plays)) return q; let at = q.findIndex(x => x.id === it.id);
+    if (at < 0) { at = q.findIndex(x => x.type === it.type && x.answer === it.answer); if (at < 0) return q; q[at] = it; }
+    if (at > 2) { const j = [1, 2, 0].find(i => q[i] && q[i].type === it.type); if (j != null) { const k = q[j]; q[j] = q[at]; q[at] = k; } } return q; }
+  // C3: the teacher's one button for sound on the laptops stands on the board (Klaarzetten). It puts geluid=1 in the QR code and the link: then the sounds of
+  // this page start on. The pair can still switch them off with Geluid. Without it: off, as before.
+  if (CY && params.get('geluid') === '1') v13SndOn = true;
+  // ----- the teacher screen (bug 4): no second class timer and no text that says the screens do not stop by themselves -----
+  function cyTimerBlock() {
+    return `<section class="t-card cy-tclock" id="cytclock" aria-labelledby="cytclockh"><h2 id="cytclockh">${esc(CYS.tClockH)}</h2>${CYS.tClockText.map(x => `<p>${esc(x)}</p>`).join('')}
+      ${T.code && T.share === true ? `<div class="row"><button class="btn ghost" data-act="t-stop" id="tstop" aria-pressed="${T.stopped}">${esc(T.stopped ? CYS.tResUndo : CYS.tResBtn)}</button></div>` : ''}</section>`;
+  }
+  if (CY) window.E18_CYCLI11 = Object.freeze({ doe: () => JSON.parse(JSON.stringify((S.run && S.run.doe) || null)), info: a => { const f = DOE && doeInfo(a); return f && { tr: f.tr, kind: f.kind, past: f.past, when: f.when.txt, cal: f.cal ? v13Iso(f.cal.dt) : null }; }, ics: a => DOE ? cyIcs(Object.assign({}, a)) : null, klasOk: k => cyKlasOk(k), makeKlas: nee => cyMakeKlas(nee ? LOG.newNoLogCode : LOG.newClassCode), snd: () => v13SndOn, seq: () => BS && BS.seq ? BS.seq.map(x => [x.type, x.id || '']) : null, dbl: () => v13Dbl(), helped: () => S.run ? S.run.helped || 0 : null }); // tests only; nothing is sent
+  // ===== Route 18 cycli v1.1 end =====
+  // ===== Route 18 cycli v1.2 begin (concept-afwijking 13, versie 1.2, 23 Dec 2026): only with the lesson fields named below; nothing new is sent =====
+  // ----- K4: Kort or Gewoon (cycli.kort.keuze and .taken). The pair chooses on the start screen, before the start check; the checks never change. Kort shows the same
+  // task, cards, options and ids with fewer words (at most 20 before the first tap); a time line comes one card at a time. run().lees holds the choice; not sent. -----
+  const KT = (CY && XC.kort) || {}, KV = KT.vast || { sec: 40 }, KTK = KT.taken || {}, KZ = KT.keuze || {};
+  const cyKort = () => !!(S.run && S.run.lees === 'kort'), cyK = St => (cyKort() && St && KTK[St.id]) || null;
+  const cyDeck = St => St.kind === 'lijn' ? St.rows.map(([id, x]) => ({ id, who: '', main: x, good: St.correct[id], why: St.why[id] })) : St.cards || [];
+  const cyBak = St => St.kind === 'veeg' ? [St.left, St.right] : St.buckets || [];
+  const cyEen = (St, s) => St.kind === 'veeg' || St.kind === 'kies' || (St.kind === 'lijn' && !!s.km); // one card at a time
+  // ----- the letter of this device (26 Dec 2026): a opens the lesson in Kort, b in Gewoon, nothing else is different. Drawn once by chance and kept in this tab, so a
+  // reload keeps it and nothing stays behind when the tab closes; a pair keeps the letter it started with (run().letter, also in a new tab within the hour). It is the last part of the version of every pupil event (plog: ...-81aa899-a), no new
+  // field. ?letter=a or ?letter=b sets it (a teacher or a test); then it is not drawn and not kept. Read by tools/structuur-proef/vergelijk_letters.py. -----
+  const CY_LETTER = (() => {
+    if (!CY || cySolo) return ''; const ok = x => x === 'a' || x === 'b', f = String(params.get('letter') || '').toLowerCase(); if (ok(f)) return f;
+    const v = ss.get('letter'); if (ok(v)) return v;
+    const u = new Uint8Array(1); crypto.getRandomValues(u); const n = u[0] & 1 ? 'b' : 'a'; ss.set('letter', n); return n;
+  })();
+  const cyLetter = () => (S.run && S.run.letter) || CY_LETTER, cyStand = () => CY_LETTER === 'a' ? 'kort' : 'gewoon';
+  function cyKeuze() { // Start opens the level of the letter; the small button under it starts in the other one. Enter in the field of the class code is Start.
+    const k = cyStand(), o = k === 'kort' ? 'gewoon' : 'kort', w = x => `${esc(KZ[x][1])}${KZ[x][2] ? `<span class="cy-zegt">, ${esc(KZ[x][2])}</span>` : ''}`;
+    return `<div class="cy-keuze"><button type="submit" class="cy-kz" data-lees="${k}" id="cy${k}"><b>${esc(KZ.start)}</b><span>${esc(KZ[k][0])}: ${w(k)}</span></button>
+      <p class="cy-kzo"><button type="submit" class="btn ghost" data-lees="${o}" id="cy${o}"><span>${esc(KZ.of)} <b>${esc(KZ[o][0])}</b>: ${w(o)}</span></button></p><p class="note">${esc(KZ.zin)}</p></div>`;
+  }
+  document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('form[data-form="start"]'); if (f && CY) S.lees = (e.submitter && e.submitter.dataset.lees) || cyStand(); }, true);
+  const cyKop = (St, K) => `<h2 class="cy-h2" id="cyq" tabindex="-1" data-w>${esc(K ? K.titel : St.title)}</h2>${K ? `<p class="cy-doe1" data-w>${esc(K.doe)}</p>` : St.lead ? `<p class="cy-lead">${esc(St.lead)}</p>` : ''}`;
+  // A card in Kort: a diploma and a goal with an arrow, or one short line per sentence. The whole sentence is there for the voice and for a screen reader.
+  function cyKortKaart(K, card) {
+    const z = String((K.kaart || {})[card.id] || card.main), f = card.chip && (card.facts || [])[0];
+    if (f) return `<div class="cy-kk"><h3 class="sr" id="cyc" tabindex="-1" data-w>${esc(z)}</h3><p class="cy-who" aria-hidden="true"><span class="cy-av">${esc(card.who[0])}</span> <b>${esc(card.who)}</b></p><p class="cy-pijl" aria-hidden="true"><span class="cy-chip">${esc(card.chip)}</span><svg viewBox="0 0 48 24"><path d="M2 12h40M32 3l11 9-11 9"/></svg><span class="cy-chip c2">${esc(f[1].replace('hbo-bachelor', 'hbo'))}</span></p><p class="cy-kw" aria-hidden="true">${esc(card.main.replace(/^wil naar /, ''))}</p></div>`;
+    const q = z.match(/^([^:']+): '(.+)'$/), L1 = q ? [q[1] + ':', ...cyZinnen(q[2])] : cyZinnen(z);
+    return `<h3 class="cy-main cy-km${L1.length > 1 ? ' multi' : ''}" id="cyc" tabindex="-1" data-w>${L1.map((x, i) => `<span${q && !i ? ' class="wie"' : ''}>${esc(x)}</span>`).join(' ')}</h3>`;
+  }
+  const cyZinnen = x => String(x).match(/[^.?!]+[.?!]+(?=\s|$)|[^.?!]+$/g).map(y => y.trim()).filter(Boolean);
+  // ----- help: support words after the first mistake, and "Even samen kijken" (one card at a time) for a pair that is stuck: no tap for 40 seconds, or two
+  // mistakes in one task. In Kort the same cards are always free (Steun); in Gewoon looking before you are stuck costs the star (Terugkijken). -----
+  function cyMis(St, s) { s.miss = (s.miss || 0) + 1; const c = run().cy; if (s.miss >= 2 && c.ph === 'step' && !c.peeked[St.id]) c.vast = St.id; }
+  function cySteun(St, s) {
+    const K = KTK[St.id]; if (!K || !s.miss || s.done || run().cy.ph !== 'step') return ''; const per = s.redo && K.steunBij && K.steunBij[s.queue[s.i]], L1 = per ? [per] : !cyKort() && K.steunGewoon ? K.steunGewoon : K.steun || [];
+    return L1.length ? `<ul class="cy-steun" id="cysteun">${L1.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  }
+  const cyKaarten = St => { const R = (cyM().sum || { rows: [] }).rows, K = KTK[St.id] || {}; return (K.kijk || R.map((x, i) => i)).map(x => typeof x === 'number' ? R[x] : x).filter(Boolean); };
+  function cyKijkVan(St) { const K = KTK[St.id] || {}, s = cyS(St.id); return K.bij && s.queue ? K.bij[s.queue[s.i]] || 0 : 0; }
+  function cyKijkHtml() {
+    const c = run().cy, St = cyStep(), A = St ? cyKaarten(St) : [], i = Math.min(c.pi || 0, A.length - 1), X = A[i]; if (!X) return '';
+    const seen = c.pn || 1, last = seen >= A.length;
+    return `<div class="cy-dlg" id="cydlg"><div class="cy-dlgbox cy-kijk" role="dialog" aria-modal="true" aria-labelledby="cypeekh"><h2 id="cypeekh" tabindex="-1">${esc(KV.titel)}</h2><p class="cy-kijkz"><span class="cy-dots" aria-hidden="true">${A.map((x, j) => `<i class="${j === i ? 'now' : ''}"></i>`).join('')}</span> ${esc(KV.zin)}${c.pv ? '' : ' ' + CYS.peekUsed}</p>
+      <div class="cy-kijkk" id="cykijkk" tabindex="-1" data-w2><b>${esc(X[0])}</b><p>${X[1].map(x => `<span class="cy-tg">${esc(x)}</span>`).join(' ')}</p>${X[2] ? `<p class="cy-kijkn">${esc(X[2])}</p>` : ''}</div>
+      <div class="row">${cyZeg(true)}${last ? '' : `<button type="button" class="btn" data-cy="kijk-next" id="cykijkn">${esc(KV.knop)}</button>`}<button type="button" class="btn esc-go" data-cy="peek-close" id="cypeekx">${CYS.peekClose}</button></div></div></div>`;
+  }
+  let cyLastTap = 0; const cyTap = () => { cyLastTap = now(); };
+  ['pointerdown', 'keydown', 'input'].forEach(k => document.addEventListener(k, cyTap, true));
+  function cyVastTick(c) { // from cyTick, 4 times a second: shows the button in the header without a render, so the focus stays where it is
+    if (c.ph !== 'step' || c.peek || c.vast) return; const St = cyStep(), s = cyS(St.id); if (s.done || c.peeked[St.id] || now() - Math.max(cyLastTap, s.t0 || 0) < KV.sec * 1000) return;
+    c.vast = St.id; const b = document.getElementById('cykijk'), p = document.getElementById('cypeek'); if (b) { b.hidden = false; if (document.activeElement === p) b.focus({ preventScroll: true }); } if (p) p.hidden = true; cyLive(KV.titel); saveRun();
+  }
+  // ----- the voice: only a Dutch voice that lives on this device (localService); without one every button and the words about it are gone (html.cy-stem) -----
+  const cyStem = (() => {
+    const Y = window.speechSynthesis; let v = null, on = false;
+    const pick = () => { try { v = Y ? Y.getVoices().find(x => /^nl/i.test(x.lang) && x.localService) || null : null; } catch (e) { v = null; } document.documentElement.classList.toggle('cy-stem', !!v); };
+    const label = () => document.querySelectorAll('.cy-zeg span').forEach(b => { b.textContent = on ? CYS.zegStop : CYS.zeg; });
+    const stop = () => { if (!on) return; on = false; try { Y.cancel(); } catch (e) { /* no voice */ } label(); };
+    const say = x => { if (!Y || !v) return; if (on) return stop(); const A = String(x).match(/[^.?!]+[.?!]*/g) || []; if (!A.length) return; try { Y.cancel(); on = true; label();
+      A.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p.trim()); u.voice = v; u.lang = v.lang; u.rate = .9; if (i === A.length - 1) { u.onend = stop; u.onerror = stop; } Y.speak(u); }); } catch (e) { on = false; label(); } };
+    if (CY && Y) { pick(); try { if (Y.addEventListener) Y.addEventListener('voiceschanged', pick); else Y.onvoiceschanged = pick; } catch (e) { /* no voices here */ } setTimeout(pick, 1500); window.addEventListener('pagehide', stop); }
+    return { say, stop, on: () => on, has: () => !!v };
+  })();
+  const cyZeg = K => K ? `<button type="button" class="cy-zeg" data-cy="zeg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>${CYS.zeg}</span></button>` : '';
+  // the row under a task: read aloud (Kort), the help button and the switch Kort
+  const cyLeesBtn = () => `<button type="button" class="btn ghost small cy-lees" data-cy="lees" id="cylees" aria-pressed="${cyKort()}" title="${esc(CYS.leesTip)}">${CYS.leesL}</button>`;
+  function cyTools(c) {
+    const St = c.ph === 'step' && !c.timeUp ? cyStep() : null, vast = St && c.vast === St.id, open = (St && !cyS(St.id).done) || (c.ph === 'recall' && !c.rc) || ((c.ph === 'turbo' || c.ph === 'free') && !cyS(cyStep().id).done);
+    return `<div class="cy-tools">${open ? cyZeg(cyKort()) : ''}${St ? `<button type="button" class="btn ghost small cy-peekb" data-cy="peek" id="cypeek"${vast ? ' hidden' : ''}>${cyKort() ? CYS.peekKort : `${CYS.peek} <small>${CYS.peekCost}</small>`}</button>` : ''}${cyLeesBtn()}</div>`;
+  }
+  function cyZegTekst() { // the card in the dialog, else the task and its answers
+    const D = document.querySelector('#cydlg [data-w2]'), dot = x => /[.?!:]$/.test(x) ? x : x + '.', cl = e => dot(e.textContent.replace(/\s+/g, ' ').trim());
+    if (D) return [...D.querySelectorAll('b,.cy-tg,.cy-kijkn')].map(cl).join(' ');
+    const M = app.querySelector('.cy-mis'); if (!M) return ''; const o = [...M.querySelectorAll('.cy-opt:not([disabled]),.cy-lt')].map((e, i) => `${i + 1}: ${cl(e)}`), v = [...M.querySelectorAll('.cy-kb')].map(cl);
+    return [...M.querySelectorAll('[data-w]')].map(cl).concat(o, v).join(' ');
+  }
+  // ----- "Jullie liggen voor" (cycli.extra): one reward for a pair with time left after its lock. One row of extra work (the fake mail of mission 2, the Turbo, the
+  // two-rule cases, then pupils that the page makes), no rules in view, and always the same prize: 5 seconds more for the boss for each one that is right
+  // at once, at most 15 per mission. Replaces the separate blocks of 1.1. The Turbo sends its answer as before (its star is the 5 seconds); the rest sends nothing. -----
+  const EX = CY && XC.extra ? XC.extra : null, GEN = EX ? EX.gen : null;
+  function cyExWin(ok, star) { const r = run(), c = r.cy; c.exn = (c.exn || 0) + 1; if (!ok) return 'nee'; if ((c.exs || 0) >= EX.cap && !star) return 'vol'; c.exs = (c.exs || 0) + EX.sec; if (!star) r.cyX = (r.cyX || 0) + EX.sec; return 'ja'; }
+  const cyExNext = c => { const M = cyM(), F = M.free; return c.short ? 'gen' : F && !(c.st[F.id] && c.st[F.id].done) ? 'free' : M.turbo && c.turbo !== 'done' ? 'turbo' : cySpoedNext(c) ? 'spoed' : 'gen'; };
+  function cyVoorHtml(c) {
+    if (!EX || (c.endAt && c.endAt - now() < EX.minSec * 1000)) return ''; const M = cyM();
+    if (c.short && c.tweede !== 'done') { const k = M.steps.findIndex((x, i) => i !== M.shortStep); if (k >= 0 && c.endAt - now() >= 60000) return `<section class="cy-turbo cy-voor" id="cyvoor"><p><b>${esc(CYS.tweedeQ)}${k + 1}.</b></p><button type="button" class="btn esc-go" data-cy="tweede" id="cytweede">${esc(CYS.tweedeGo)}</button></section>`; }
+    if (c.short && c.tweede !== 'done') return ''; // a pair in the short form is not ahead
+    return `<section class="cy-turbo cy-voor" id="cyvoor"><p>${c.exn ? `${cyExN(c)}${(c.exs || 0) >= EX.cap ? ` ${esc(EX.vol)}` : ''}<small>${esc(EX.maatje)}</small>` : `<b>${esc(EX.titel)}</b> ${esc(EX.zin)}`}</p><button type="button" class="btn esc-go" data-cy="extra" id="cyextra">${esc(c.exn ? EX.nog : EX.knop)}</button></section>`;
+  }
+  const cyExN = c => `<b class="cy-exn" id="cyexn">+${c.exs || 0} s</b> <span class="cy-exl">voor de eindbaas</span>`, cyExKop = (c, x) => `<p class="cy-turbok"><span>${esc(x)}</span>${cyExN(c)}</p>`;
+  function cyExtra() {
+    const c = run().cy, k = cyExNext(c); if (c.ph !== 'open' || c.timeUp) return; c.last = null; c.ph = k === 'gen' ? 'extra' : k;
+    if (k === 'free' || k === 'turbo') cyInit(cyStep()); else if (k === 'spoed') { c.spi = cySpoedNext(c).id; c.spsel = ''; c.spa = null; } else c.gen = { it: genMake(), hold: false, last: null };
+    render('#cyq');
+  }
+  // the pupils of the last kind: after case 1 and 2 only the rule about diplomas (two buttons), later diploma and date (five); every answer is about as often right
+  function genMake(prev) {
+    const X = GEN, kort = run().ri < 2, K = X.kort, pick = a => a[Math.floor(Math.random() * a.length)], A = kort ? K.answers : X.answers, G = kort ? X.goals.filter(g => K.goals.includes(g[0])) : X.goals, want = pick(A)[0]; let it = null;
+    for (let i = 0; i < 400; i++) { const dip = pick(X.dips), g = pick(G), dt = pick(X.dates), D = ((X13.transfer || {}).dates || []).find(x => x[0] === g[2]); if (X.skip.some(([a, b]) => a === dip[0] && b === g[0]) || !D) continue;
+      const fits = g[3].includes(dip[0]), late = dt[1][0] > D[2][0] || (dt[1][0] === D[2][0] && dt[1][1] > D[2][1]), a = !fits ? 'om' : kort ? 'ja' : late ? 'laat' : g[2], who = pick(X.names);
+      it = { a, who, dip: dip[0], q: `${who} ${dip[1]}. ${who} kiest ${kort ? K.text[g[0]] : g[1]}. ${kort ? K.q : `Vandaag is het ${dt[0]}.`}`, why: a === 'om' ? X.why.om[dip[0]] || '' : kort ? K.why[dip[0]] : X.why[g[2]], kort };
+      if (a === want && (!prev || who !== prev.who)) break; }
+    return it;
+  }
+  const genOpts = (w, act) => `<div class="cy-opts" role="group" aria-label="${t('answers')}">${(w.it.kort ? GEN.kort.answers : GEN.answers).map(([v, x]) => `<button type="button" class="cy-opt${w.hold && v === w.it.a ? ' v13-good' : ''}" ${act}="gen" data-v="${esc(v)}"${w.hold ? ' disabled' : ''}>${esc(x)}</button>`).join('')}</div>`;
+  function genAns(v) { const c = run().cy, w = c.gen; if (c.ph !== 'extra' || !w || w.hold) return; const ok = w.it.a === v, ex = cyExWin(ok); w.last = { ok, why: ok ? w.it.why : cyGenFout(w.it, v), v, ex }; v13Snd(ok ? 'right' : 'wrong'); if (ok) w.it = genMake(w.it); else w.hold = true; render(ok ? '#cyq' : '#cygennext', true); if (!ok) inView('#cygennext'); }
+  function cyGenHtml(c) {
+    const w = c.gen, it = w.it, fb = w.last ? `<div class="cy-fb ${w.last.ok ? 'ok' : 'no'}" id="cyfb" role="status"><p><b>${esc(w.last.ok ? CYS.ok : CYS.no)}</b> ${esc(w.last.why)}${w.last.ex === 'ja' ? ` <span class="cy-star">${esc(CYS.extraOk)}</span>` : ''}</p></div>` : '';
+    return `${cyExKop(c, CYS.genK)}${w.last && w.last.ok ? fb : ''}<h2 class="cy-h2 cy-genq" id="cyq" tabindex="-1">${esc(it.q)}</h2>${genOpts(w, 'data-cy')}
+      ${w.hold ? fb : ''}<div class="row">${w.hold ? `<button type="button" class="btn esc-go" data-cy="gen-next" id="cygennext">${esc(CYS.next)}</button>` : ''}<button type="button" class="btn ghost" data-cy="gen-stop" id="cygenstop">${esc(EX.stop)}</button></div>${it.kort ? '' : `<p class="note">${esc(GEN.note)}</p>`}`;
+  }
+  // ----- Gok eerst per pair (cycli.gok, 26 Dec 2026): the question of the board stands on Kijk naar het bord. The pair picks 1 or 2, then Zeker or Gok, and then the guess
+  // stays. The start code comes after the answer on the board, so the result shows on the first screen of the mission: seconds more or less for the boss. Being
+  // sure pays from a chance of 5 in 8; together it never costs more than `bodem`. Nothing is sent: in `answer` a guess would count as an answer to a puzzle. -----
+  const GK = (CY && XC.gok) || null, cyGok = i => ((S.run && S.run.gok) || [])[i] || null, cyGokSom = r => ((r && r.gok) || []).reduce((x, g) => x + ((g && g.s) || 0), 0);
+  function cyGokHtml(i) {
+    const c = run().cy, Q = cyM().guess, g = cyGok(i); if (!GK || !Q || !c) return '';
+    if (g) return `<p class="cy-gokt" id="cygok" tabindex="-1">${esc(GK.ligt)} <b>${g.a + 1}, ${esc(Q.a[g.a])}</b> (${esc((g.z === 'z' ? GK.zeker : GK.gokt)[0].toLowerCase())}). <small>${esc(GK.straks)}</small></p>${i === 0 && GE ? `<p class="cy-cue" id="cygeredr">${esc(GE.vooraf)}</p>` : ''}`; // the rule of the counter, before the first mission, while the pair waits
+    return `<div class="cy-gok" id="cygok" role="group" aria-labelledby="cygokq"><p id="cygokq" tabindex="-1"><b>${esc(GK.kop)}</b> ${esc(cyKort() ? Q.kort : Q.q)}</p>
+      <div class="cy-gok2">${Q.a.map((x, j) => `<button type="button" class="cy-opt" data-cy="gok-a" data-v="${j}" aria-pressed="${c.ga === j}"><b class="cy-gn">${j + 1}</b> ${esc(x)}</button>`).join('')}</div>
+      <div class="cy-gok2 zg">${[['z', GK.zeker], ['g', GK.gokt]].map(([z, [b, x]]) => `<button type="button" class="btn esc-go${z === 'g' ? ' v13-gok' : ''}" data-cy="gok-z" data-v="${z}"${c.ga == null ? ' disabled' : ''}>${esc(b)} <small>${esc(x)}<span class="sr"> ${esc(GK.voet)}</span></small></button>`).join('')}</div></div>`;
+  }
+  function cyGokTik(a, v) {
+    const r = run(), c = r.cy; if (!GK || c.ph !== 'watch' || cyGok(r.ri)) return;
+    if (a === 'gok-a') { c.ga = Number(v) ? 1 : 0; return render(`[data-cy="gok-a"][data-v="${c.ga}"]`, true); }
+    if (c.ga == null) return; (r.gok = r.gok || [])[r.ri] = { a: c.ga, z: v === 'z' ? 'z' : 'g' }; cyTone(990, .06); render('#cygok', true); cyLive(GK.straks);
+  }
+  function cyGokUit() { // the mission starts (cyBegin): the board gave the answer
+    const r = run(), g = cyGok(r.ri); if (!GK || !g || g.s != null) return;
+    g.ok = g.a === cyM().guess.right; g.s = g.ok ? (g.z === 'z' ? GK.goed : GK.gok) : g.z === 'z' ? -Math.max(0, Math.min(GK.fout, GK.bodem + cyGokSom(r))) || 0 : 0; r.cy.gz = true;
+  }
+  function cyGokRegel(c) { // on the first screen of the mission, until the first answer
+    const g = c.gz && cyGok(run().ri); if (!g) return ''; const s = c.ph === 'step' && !c.rc && c.k === (c.short ? cyM().shortStep || 0 : 0) ? cyS(cyStep().id) : null;
+    if (!(c.ph === 'recall' && !c.rc) && !(s && !s.i && !s.tries && !s.redo && !s.done)) return '';
+    return `<p class="cy-gokuit ${g.ok ? 'ok' : 'no'}" id="cygokuit" role="status">${g.s ? `<b class="cy-gs">${g.s > 0 ? '+' : '−'}${Math.abs(g.s)} s</b> ` : ''}${esc(GK.uit[(g.z === 'z' ? 'z' : 'g') + (g.ok ? 'g' : 'f')])}</p>`;
+  }
+  // ----- taps of this block (the others are in cycli.js) -----
+  document.addEventListener('click', e => {
+    if (!CY || !S.run || (S.view !== 'brief' && S.view !== 'mis')) return; const b = e.target.closest && e.target.closest('[data-cy]'), c = run().cy; if (!b || b.disabled || !c) return; const a = b.dataset.cy, v = b.dataset.v;
+    if (a === 'lees') { const r = run(); r.lees = cyKort() ? 'gewoon' : 'kort'; S.lees = r.lees; Object.entries(c.st || {}).forEach(([id, s]) => { if ('km' in s && !s.done && !s.tries && !Object.keys(s.first).length && !Object.keys((s.line || {}).put || {}).length) s.km = cyKort(); }); return render('#cylees', true); }
+    if (S.view === 'brief' && (a === 'gok-a' || a === 'gok-z')) return cyGokTik(a, v);
+    if (S.view !== 'mis') return;
+    if (a === 'zeg') return cyStem.say(cyZegTekst());
+    if (a === 'kijk') return cyPeek(true, true);
+    if (a === 'kijk-next') { const n = cyKaarten(cyStep()).length; c.pi = ((c.pi || 0) + 1) % n; c.pn = (c.pn || 1) + 1; return render('#cykijkk', true); }
+    if (a === 'extra') return cyExtra();
+    if (a === 'tweede' && c.ph === 'open' && c.short && !c.timeUp) { const M = cyM(); c.k = M.steps.findIndex((x, i) => i !== M.shortStep); c.tweede = 'nu'; if (run().cyRes && run().cyRes[run().ri]) run().cyRes[run().ri].begon = true; c.ph = 'step'; c.last = null; cyInit(M.steps[c.k]); return render('#cyq'); }
+    if (a === 'gen') return genAns(v);
+    if (a === 'gen-next' && c.ph === 'extra' && c.gen.hold) { c.gen = { it: genMake(c.gen.it), hold: false, last: null }; return render('#cyq', true); }
+    if (a === 'gen-stop' && c.ph === 'extra') { c.ph = 'open'; return render('#cyh2'); }
+  });
+  function cyPost12(v) { cyStem.stop(); if (v === 'brief' || v === 'mis') cyRol(); } // after every render: a new screen never keeps reading the old one
+  // ----- K2: the counter Gered (cycli.gered) and De spijtbalie (mission 4, cycli.spijt). The counter is worked out from what the pair did, never added up. Since 26 Dec 2026
+  // it pays for the first try, not for a lock that opened in time (somebody who taps without reading opens every lock): in mission 1 to 3 each task is worth its share of the
+  // case, all of it right at once, a half after one mistake, nothing after more; in mission 4 every student it sent back to the right day at once. A task that the pair did
+  // not get to is nothing, a skipped mission too. test/sim-gered.mjs reads cyDeel from this file and plays a guesser, a middle and a strong pair with it. -----
+  const GE = (CY && XC.gered) || null, SP = (CY && XC.spijt) || null, cySpijtId = SP ? XC.missions[3].steps[0].id : '', cyEuro = n => '€ ' + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+  function cyDeel(St, s) { // the share of one task: from the first answer (firstChoice, as in the event), so a second round changes nothing
+    const f = [].concat(s.firstChoice === undefined ? [] : s.firstChoice), goed = St.cards ? St.cards.map(x => x.id + '-' + x.good) : St.rows ? St.rows.map(([id]) => id + '-' + St.correct[id]) : [].concat(St.correct), mis = f.filter(x => !goed.includes(x)).length;
+    // every place holds one row (the route of Lina): two rows in each other's place are one mistake. Tik: a wrong line, or a line too few. One answer (chat): a second try is a mistake, more is nothing.
+    const n = !f.length ? 9 : St.rows && St.rows.length === St.buckets.length ? Math.ceil(mis / 2) : St.kind === 'tik' ? Math.max(mis, goed.length - (f.length - mis)) : St.kind === 'chat' ? (s.right ? s.tries - 1 : 9) : mis;
+    return n === 0 ? 1 : n === 1 ? .5 : 0;
+  } // end cyDeel
+  function cyDeelZet(St, s) { const r = run(), c = r.cy; if (!GE || c.ph !== 'step' || c.tweede) return; const D = r.cyDeel = r.cyDeel || {}, X = D[r.ri] = D[r.ri] || { van: c.short ? 1 : cyM().steps.length, q: {} }; X.q[St.id] = cyDeel(St, s); }
+  const cyZaakDeel = (r, i) => { const X = (r.cyDeel || {})[i]; return X ? Object.values(X.q).reduce((a, b) => a + b, 0) / X.van : 0; };
+  function cyGered() { const r = S.run, o = { euro: 0, jaar: 0, n: 0 }; if (!GE || !r) return o; o.n = Object.keys(r.cyTerug || {}).length;
+    GE.zaken.forEach((z, i) => { const k = z.perKaart ? o.n : cyZaakDeel(r, i); o.euro += z.euro * k; o.jaar += z.jaar * k; }); o.euro = Math.round(o.euro); return o; }
+  const cyJaar = x => { const h = Math.floor(x), q = ['', '¼', '½', '¾'][Math.round((x - h) * 4)] || ''; return `${h || !q ? h : ''}${q} jaar`; };
+  const cyWat = g => [g.euro ? cyEuro(g.euro) : '', g.jaar ? cyJaar(g.jaar) : ''].filter(Boolean).join(' en ');
+  const cyGeredHtml = () => { if (!GE) return ''; const g = cyGered(); return `<p class="cy-gered" id="cygered"><small>${esc(GE.teller)}</small><b id="cyge">${cyEuro(g.euro)}</b><b id="cygj">${cyJaar(g.jaar)}</b></p>`; };
+  // the moment on the lock: one price tag with what this case saved, and the rule when it was not everything. Nothing saved: no tag, only how it does count (not on a half lock)
+  function cyRedHtml(c, half) {
+    const r = run(), i = r.ri, z = GE && GE.zaken[i]; if (!z) return ''; const s = c.st[cySpijtId], n = z.perKaart ? cyGered().n : 0, m = s && s.ids ? s.ids.length : n, k = z.perKaart ? n : cyZaakDeel(r, i), vol = z.perKaart ? n > 0 && n === m : k === 1;
+    if (!k) return half ? '' : `<div class="cy-red" id="cyred"><p class="cy-redr" id="cyredr">${esc(GE.niets)}</p></div>`;
+    return `<div class="cy-red" id="cyred"><p class="cy-kaartje">${esc(v13Fill(GE.op, { wat: cyWat({ euro: z.euro * k, jaar: z.jaar * k }) }))}</p>${half && !z.perKaart ? '' : `<p>${esc(v13Fill(z.wie, { n, m }))}</p>`}<p class="cy-redr" id="cyredr">${esc(vol ? GE.alles : z.perKaart ? GE.regelKaart : GE.regel)}</p></div>`;
+  }
+  const cyBon = (St, K, card) => SP && St.id === cySpijtId && !K ? `<p class="cy-bon"><span>${esc(SP.wanneer)}. Rekening van ${esc(card.who)}:</span> <b>${esc(SP.rekening)}</b></p>` : '';
+  const cyTerugFb = (St, s) => SP && St.id === cySpijtId && s.fb && s.fb.ok ? `<p class="cy-fb ok cy-terug" id="cyfb" tabindex="-1"><b class="cy-toen">${esc(SP.toen)}</b> ${esc(s.fb.text)}</p>` : '';
+  function cyRol() { // the counter rolls from what the screen showed last to what it is now
+    const r = S.run, e = document.getElementById('cyge'), j = document.getElementById('cygj'); if (!r || !e || !GE) return; const g = cyGered(), was = r.cyToon || { euro: 0, jaar: 0 }; if (was.euro === g.euro && was.jaar === g.jaar) return; r.cyToon = { euro: g.euro, jaar: g.jaar };
+    const P0 = document.getElementById('cygered'); if (RM()) return; P0.classList.add('pop'); if (was.euro === g.euro) return; const t0 = performance.now(), van = was.euro; e.textContent = cyEuro(van);
+    const step = x => { const k = Math.min(1, Math.max(0, (x - t0) / 700)); if (!e.isConnected) return; e.textContent = cyEuro(van + (g.euro - van) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); setTimeout(() => { if (e.isConnected) e.textContent = cyEuro(g.euro); }, 900);
+  }
+  // the end line above the own step: what the pair saved, then the pupil
+  const cyEindHtml = () => { if (!GE) return ''; const w = cyWat(cyGered()); return `<p class="cy-eind" id="cyeind">${esc(w ? v13Fill(GE.eind, { wat: w }) : GE.eindNul)}</p>`; };
+  // ----- K8: the explanation after a mistake belongs to the wrong answer that was chosen (cycli.fout), in every mission, extra and in the boss -----
+  const FO = (CY && XC.fout) || {};
+  function cyWaarom(St, id, v, card) { const spoed = !id && FO.spoed && FO.spoed[St.id], X = spoed || (FO[St.id] || {})[id] || {}, x = X[v] || X['*'] || card.why; return SP && St.id === cySpijtId && card.who && !cyS(St.id).redo ? `${x} ${card.who} komt zo terug.` : x; }
+  const cyBelFout = (v, C) => ((FO.bel || {})[cyRoom().id] || {})[v] || C.fix;
+  function cyGenFout(it, v) { const X = FO.extra || {}, a = it.a, k = it.kort ? (v === 'om' ? X.omNee : X.ja) : a === 'om' ? X.diploma : v === 'om' ? X.om : a === 'laat' ? X.voorbij : v === 'laat' ? X.laat : X[v]; return `${k || ''} ${it.why}`.trim(); }
+  function cyBaasFix(it) { // the first wrong choice in the order of the question; nothing wrong chosen, but something missed: the fix of the question
+    const X = (FO.baas || {})[it.id]; if (!X || !BS) return it.fix; if (it.type === 'tap') { const v = (BS.sel.tap || []).find(x => !it.correct.includes(x)); return (v && X[v]) || it.fix; }
+    const put = it.type === 'line' ? (BS.sel.line || {}).put || {} : BS.sel.sort || {}, r = it.rows.find(([id]) => put[id] !== it.correct[id]); return (r && (X[r[0]] || {})[put[r[0]]]) || it.fix;
+  }
+  // ----- K3: the class round (cycli.klasronde). Board and laptops have no connection: everybody taps on NU together, then every screen works out by itself which message
+  // is there (krStand is the same function as on the board). The clock is performance.now(), so a change of the computer's clock does not matter; after a reload it goes
+  // on from the time of day. It stands between the boss and the end screen (view 'win', run().kr); a pair still in the boss goes there by itself (after.bossEndSec).
+  // Nothing is sent; the answers stay in this tab. -----
+  const KR = (CY && XC.klasronde) || null, KRV = KR ? KR.leesSec + KR.uitSec : 15, KRN = KR ? KR.vragen.length : 0, KP = Object.assign({ klasronde: 2010, eindscherm: 2115, nabespreken: 2160, strook: 2310, laatzien: 2610, einde: 2700, baasVoor: 4 }, XC.plan || {});
+  const krStand = sec => sec < 0 ? { k: -1, fase: 'wacht' } : sec >= KRV * KRN ? { k: KRN, fase: 'klaar' } : { k: Math.floor(sec / KRV), fase: sec % KRV < KR.leesSec ? 'lees' : 'uit', over: Math.max(0, KR.leesSec - sec % KRV) };
+  const cyPlanAt = k => cyBossEnd() + (KP[k] - KP.klasronde + KP.baasVoor) * 1000; // the moment of the board's plan on this laptop's clock
+  let krPerf = null, krWas = ''; const krS = () => { const r = run(); return r.kr || (r.kr = { t0: 0, van: 0, keus: [] }); };
+  const krSec = () => { const x = krS(); if (!x.t0) return null; if (krPerf == null) krPerf = performance.now() - (now() - x.t0); return (performance.now() - krPerf) / 1000; };
+  const cyRondeOn = r => !!KR && !!r && !r.krKlaar && !r.solo, cyRondeStand = () => { if (!S.run || S.view !== 'win' || !cyRondeOn(S.run)) return null; const s = krSec(); return s == null ? { k: -1, fase: 'start' } : krStand(s); };
+  const KRT = { ding: 'Doen', niet: 'Niet doen', goed: 'Goed! Klap op tafel.', fout: 'Deze keer niet.', laat: 'Te laat. Volgende!', wachtH: 'Straks: de klasronde.', wacht: 'Kijk naar het bord. Tik pas als daar NU staat.', bord: 'Kijk naar het bord.', terug: 'Te vroeg getikt? Terug naar NU', voorbij: 'Is de klasronde voorbij? Ga door', loopt: 'De klasronde loopt al.', kai: 'Kai', daar: 'Daar komt bericht', bezig: 'Kies samen.', gen: 'Nog tijd? Help een nieuwe leerling', genWeg: 'Straks gaat dit scherm vanzelf naar de klasronde.' };
+  // a message that the pair missed (came in late, or no answer in time) is not right and costs nothing: only a wrong answer costs Kai money
+  function krTel(n) { const x = krS(); let goed = 0, fout = 0; for (let i = x.van; i < Math.min(n, KRN); i++) { if (x.keus[i] === KR.vragen[i].a) goed++; else if (x.keus[i]) fout++; } return { goed, fout, van: KRN - x.van, saldo: KR.saldo - KR.foutKost * fout }; }
+  function cyRondeView(r) {
+    const sec = krSec(), st = sec == null ? null : krStand(sec), x = krS(), T1 = krTel(!st ? 0 : st.fase === 'lees' ? st.k : st.fase === 'uit' ? st.k + 1 : KRN), kop = `<header class="cy-top cy-krkop"><h1 id="v13endh" tabindex="-1">Klasronde</h1><p class="cy-gered" id="krsaldo"><small>${KRT.kai}</small><b>${cyEuro(T1.saldo)}</b></p></header>`;
+    const nrs = (van, lab) => `<div class="kr-nrs" role="group" aria-label="${esc(KR.start.laat)}">${KR.vragen.map((q, i) => i < van ? '' : `<button type="button" class="kr-nr" data-n="${i}">${i + 1}</button>`).join('')}</div>`;
+    let body = '';
+    if (!st && r.wg && now() < cyBossEnd() - 1000) body = krGenHtml(r.wg);
+    else if (!st) { const los = now() < cyBossEnd() - 1000, laat = now() > cyPlanAt('klasronde') + 25000, g = cyWat(cyGered());
+      body = `<section class="card kr kr-start"><h2 id="krq" tabindex="-1">${esc(laat ? KRT.loopt : KR.start.kop)}</h2><p>${esc(los ? KRT.wacht : laat ? KR.start.laat : KR.start.zin)}</p><button type="button" class="kr-nu" id="nu">${esc(KR.start.knop)}</button>${laat ? nrs(0) : `<p class="note">${esc(KR.start.laat)}</p>${nrs(1)}`}${los && g ? `<p class="note">Gered: ${esc(g)}.</p>` : ''}${los && GEN && cyBossEnd() - now() > 20000 ? `<button type="button" class="btn esc-go" data-kr="gen" id="krgen">${esc(KRT.gen)}</button>` : ''}
+        <button type="button" class="btn ghost small" data-kr="door" id="krdoor"${now() > cyPlanAt('klasronde') + 60000 ? '' : ' hidden'}>${esc(KRT.voorbij)}</button></section>`; }
+    else if (st.fase === 'wacht') body = `<section class="card kr mid"><h2 id="krq" tabindex="-1">${esc(KRT.daar)} 1</h2></section>`;
+    else if (st.fase === 'klaar') body = `<section class="card kr mid${T1.goed * 2 > T1.van ? ' win' : ''}"><h2 id="krq" tabindex="-1">${esc(KR.laptopSlot.replace('€ {saldo}', cyEuro(T1.saldo)).replace('{goed}', T1.goed).replace('van de ' + KRN, 'van de ' + T1.van))}</h2><p class="kr-bord">${esc(KRT.bord)}</p></section>`;
+    else { const q = KR.vragen[st.k], k = x.keus[st.k], ok = k === q.a, pt = `<ol class="kr-pt" aria-hidden="true">${KR.vragen.map((y, i) => `<li class="${i === st.k && st.fase === 'lees' ? 'nu' : i < x.van || i > st.k || !x.keus[i] ? '' : x.keus[i] === y.a ? 'ok' : 'no'}">${i + 1}</li>`).join('')}</ol>`;
+      body = st.fase === 'lees' ? `<section class="card kr kr-msg">${pt}<div class="kr-tik" aria-hidden="true"><i id="krtik"></i></div><div class="kr-post kr-${esc(q.app || 'chat')}"><p class="kr-van">${esc(q.van)}</p><h2 id="krq" tabindex="-1">${esc((cyKort() && KT.ronde && KT.ronde[st.k]) || q.tekst)}</h2></div><div class="kr-2" role="group" aria-label="${esc(KRT.bezig)}"><button type="button" class="kr-k" data-a="1" aria-pressed="${k === 1}">${KRT.ding}</button><button type="button" class="kr-k" data-a="2" aria-pressed="${k === 2}">${KRT.niet}</button></div></section>`
+        : `<section class="card kr kr-uit ${ok ? 'win' : 'mis'}">${pt}<h2 id="krq" tabindex="-1">${esc(ok ? KRT.goed : k ? KRT.fout : KRT.laat)}</h2><p class="kr-ant"><b>${q.a === 1 ? KRT.ding : KRT.niet}.</b> ${esc(q.zin)}</p></section>`; }
+    return kop + body + (st && st.fase !== 'klaar' ? `<p class="kr-terug"><button type="button" class="btn ghost small" data-kr="terug" id="krterug">${esc(KRT.terug)}</button></p>` : '');
+  }
+  // a pair that is done before the class round: the same new pupils as after a mission, until the board calls; no prize, nothing sent
+  function krGenHtml(w) { const fb = w.last ? `<div class="cy-fb ${w.last.ok ? 'ok' : 'no'}" id="cyfb" role="status"><p><b>${esc(w.last.ok ? CYS.ok : CYS.no)}</b> ${esc(w.last.why)}</p></div>` : '';
+    return `<section class="card kr kr-gen"><p class="cy-turbok"><span>${esc(CYS.genK)}</span><b class="cy-exn" id="krgenn">${w.n}</b> <span class="cy-exl">geholpen</span></p>${w.last && w.last.ok ? fb : ''}<h2 class="cy-genq" id="krq" tabindex="-1">${esc(w.it.q)}</h2>${genOpts(w, 'data-kr')}${w.hold ? fb + `<button type="button" class="btn esc-go" data-kr="gen-next" id="krgennext">${esc(CYS.next)}</button>` : ''}<p class="note">${esc(GEN.note)} ${esc(KRT.genWeg)}</p></section>`; }
+  function krGen(a, v) { const r = run(), w = r.wg; if (a === 'gen' && v == null) { r.wg = { it: genMake(), hold: false, last: null, n: 0 }; return render('#krq'); } if (!w) return;
+    if (a === 'gen' && !w.hold) { const ok = w.it.a === v; w.last = { ok, why: ok ? w.it.why : cyGenFout(w.it, v) }; v13Snd(ok ? 'right' : 'wrong'); if (ok) { w.n++; w.it = genMake(w.it); } else w.hold = true; return render(ok ? '#krq' : '#krgennext', true); }
+    if (a === 'gen-next' && w.hold) { w.hold = false; w.last = null; w.it = genMake(w.it); return render('#krq', true); } }
+  function krZet(k) { const x = krS(); x.t0 = now() - KR.reactieMs - k * KRV * 1000; krPerf = performance.now() - KR.reactieMs - k * KRV * 1000; if (!x.keus.length) x.van = k; else x.van = Math.min(x.van, k); krWas = ''; krTick(); }
+  function krKies(a) { const s = krSec(); if (s == null) return; const st = krStand(s); if (st.fase !== 'lees') return; krS().keus[st.k] = a; cyTone(a === 1 ? 1100 : 800, .05); render(`[data-a="${a}"]`, true); krBalk(st); }
+  const krBalk = st => { const b = document.getElementById('krtik'); if (b && st.over != null) b.style.transform = `scaleX(${(st.over / KR.leesSec).toFixed(3)})`; };
+  function krWeg() { const r = run(); r.krKlaar = true; krPerf = null; r.v13end = 1; render('#v13endh'); }
+  function krTick() { // 10 times a second: a new screen only when the message or its phase changes
+    if (S.view !== 'win' || !S.run || !cyRondeOn(S.run)) return; const s = krSec();
+    if (s == null) { const key = 'start' + (now() < cyBossEnd() - 1000) + (now() > cyPlanAt('klasronde') + 25000); if (now() >= cyPlanAt('nabespreken')) return krWeg(); const d = document.getElementById('krdoor'); if (d && d.hidden && now() > cyPlanAt('klasronde') + 60000) d.hidden = false; if (key !== krWas) { const eerst = !krWas; krWas = key; if (!eerst) render('#krq'); } return; }
+    const st = krStand(s); if (s >= KP.eindscherm - KP.klasronde - 15) return krWeg(); // NU comes 15 seconds after the start of the round, so this is the end screen on the board
+    const key = st.k + st.fase; if (key !== krWas) { krWas = key; const ok = st.k >= 0 && st.k < KRN && krS().keus[st.k] === KR.vragen[st.k].a; if (st.fase === 'uit') v13Snd(ok ? 'right' : krS().keus[st.k] ? 'wrong' : 'tick'); else if (st.fase === 'lees') v13Snd('ping'); else if (st.fase === 'klaar') v13Snd('win'); render('#krq'); if (st.fase === 'uit') cyLive((ok ? KRT.goed : krS().keus[st.k] ? KRT.fout : KRT.laat) + ' ' + KR.vragen[st.k].zin); } krBalk(st);
+  }
+  function cyEndTick() { // the boss gives way to the class round, also from its first and last screen; then the end screen follows the plan of the board
+    if (!CY || !S.run) return; if (S.view === 'boss' && BS && BS.phase !== 'play' && now() >= cyBossEnd()) { bossClear(); S.view = 'win'; return render('#v13endh'); }
+    if (S.view !== 'win' || cyRondeOn(S.run) || S.run.solo) return; const r = run(); if ((r.v13end || 1) === 3) { if (now() >= cyPlanAt('laatzien') && !(r.auto || {}).laatzien) { r.auto = Object.assign({}, r.auto, { laatzien: 1 }); const m = document.getElementById('cymaatje'); if (m) { m.classList.add('nu'); inView('#cymaatje'); } } return; }
+    const st = r.v13end || 1, klaar = r.fb.sent || !logActive(); // a pair that did not send its feedback stays there: it can go on with the button
+    for (const [k, n] of [['strook', 3], ['nabespreken', 2]]) if (now() >= cyPlanAt(k) && st < n && !(r.auto || {})[k]) { if (st === 1 && !klaar) return; r.auto = Object.assign({}, r.auto, { [k]: 1 }, k === 'strook' ? { nabespreken: 1 } : {}); r.v13end = n; return render('#v13endh'); }
+  }
+  if (CY) { setInterval(krTick, 100); setInterval(cyEndTick, 250); }
+  // the ticks of a check stay after a reload (grade 1.3b, bug 10): the same draft that an incomplete form keeps, only in this browser; it goes when the form is sent
+  if (CY) document.addEventListener('change', e => { const x = e.target, m = x && x.closest && x.closest('form[data-form="check"]') && /^([ck])-(.+)$/.exec(x.name || ''); if (!m || S.view !== 'check' || !S.run) return; const r = run();
+    if (m[1] === 'c') r.chkDraft = Object.assign({}, r.chkDraft, { [m[2]]: x.value }); else r.confDraft = Object.assign({}, r.confDraft, { [m[2]]: parseInt(x.value, 10) }); saveRun(); });
+  document.addEventListener('click', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || !e.target.closest) return; const b = e.target.closest('#nu,[data-n],[data-a],[data-kr]'); if (!b) return;
+    if (b.id === 'nu') return krZet(0); if (b.dataset.n) return krZet(+b.dataset.n); if (b.dataset.a) return krKies(+b.dataset.a);
+    if (/^gen/.test(b.dataset.kr)) return krGen(b.dataset.kr, b.dataset.v); if (b.dataset.kr === 'terug') { const x = krS(); x.t0 = 0; x.van = 0; x.keus = []; krPerf = null; krWas = ''; return render('#nu'); } if (b.dataset.kr === 'door') return krWeg(); });
+  document.addEventListener('keydown', e => { if (S.view !== 'win' || !S.run || !cyRondeOn(S.run) || e.ctrlKey || e.metaKey || e.altKey) return; const a = e.key === 'ArrowLeft' || e.key === '1' ? 1 : e.key === 'ArrowRight' || e.key === '2' ? 2 : 0; if (a && krSec() != null && krStand(krSec()).fase === 'lees') { e.preventDefault(); krKies(a); } });
+  // ----- K12: Van Kai naar jou (cycli.doe). Two pupils at the same time: one on the laptop, one on the own phone with ?stap=1 (the QR code of the board) or on paper.
+  // On the phone there is no class code, no pair and no log-in: this page makes a run of its own that never sends (klas GEEN) and that a reload finds back in this tab. -----
+  function cySoloGo(back) { if (back && back.run && back.run.solo) return endRestore(back); S.klas = ''; S.resume = null; S.phase = 'end'; S.run = Object.assign(freshRun(), { klas: 'GEEN', solo: true, krKlaar: true, v13end: 3 }); S.view = 'win'; render('#v13endh'); }
+  const cySoloView = r => `<header class="top">${brand()}</header><section class="esc-win v13-win v13-st3 cy-solo">${cyDoeView(r)}</section>`;
+  if (CY) window.E18_CYCLI12 = Object.freeze({ kort: () => cyKort(), letter: () => cyLetter(), gok: () => S.run && { nu: cyGok(S.run.ri), alle: JSON.parse(JSON.stringify(S.run.gok || [])), som: cyGokSom(S.run) }, stem: () => cyStem.has(), zegt: () => cyZegTekst(), extra: () => S.run && S.run.cy && S.run.cy.gen ? S.run.cy.gen.it.a : null, extraSec: () => (S.run && S.run.cyX) || 0, gered: () => cyGered(), ronde: () => S.run && S.run.kr ? Object.assign({ klaar: !!S.run.krKlaar }, S.run.kr, krTel(KRN)) : null, wacht: () => S.run && S.run.wg ? S.run.wg.it.a : null, planAt: k => cyPlanAt(k), bossStart: () => S.run ? bossBase(S.run) : 0 }); // tests only; nothing is sent
+  // ===== Route 18 cycli v1.2 end =====
   // ----- shared pieces -----
   const brand = () => `<a class="brand" href="../${lang === 'nl' ? '' : '?lang=' + lang}"><span class="mark" aria-hidden="true">18</span><span><b>Escape 18</b><small>${esc(L.title)}</small></span></a>`;
   const langSwitch = () => LESSON_LANGS.length < 2 ? '' : `<div class="langs" role="group" aria-label="${t('langLabel')}"><span class="lab" aria-hidden="true">${t('langLabel')}</span>${LESSON_LANGS.map(x => `<button data-act="lang" data-v="${x}" lang="${x}" aria-pressed="${x === lang}">${esc(I.TABLE[x].langName)}</button>`).join('')}</div>`;
@@ -3216,7 +4154,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function rankCard(r, anim) {
     const rk = rankOf(r.first, r.done); if (!rk) return '';
     const half = V12 ? (r.half || 0) : 0, pts = V12 ? v12Pts(r) : r.first;
-    const stars = Array.from({ length: r.done }, (_, i) => i < r.first ? `<i class="on">${starSvg + starSvg}</i>` : i < r.first + half ? `<i class="on half">${starSvg + starSvg}</i>` : `<i>${starSvg}</i>`).join('');
+    const stars = Array.from({ length: r.done }, (_, i) => i < r.first + (r.jk || 0) ? `<i class="on">${starSvg + starSvg}</i>` : i < r.first + (r.jk || 0) + half ? `<i class="on half">${starSvg + starSvg}</i>` : `<i>${starSvg}</i>`).join('');
     return `<section class="esc-rank r18-${rk}${anim ? ' anim' : ''}" id="rankcard" aria-labelledby="rankh"><p class="esc-rank-top"><span class="mark" aria-hidden="true">18</span>${esc(r.stopped ? 'Escape 18' : t('accRankKicker'))}</p>
       <h2 class="esc-rank-title" id="rankh">${esc(L.title)}</h2><div class="r18-award" aria-hidden="true"><i class="r18-rays"></i><div class="r18-medal">${medalSvg()}<b><i></i></b></div></div><p class="r18-rk" id="rankname"><span class="sr">${t('accRankH')}: </span>${esc(t('accRank')[rk])}</p>
       <p class="esc-rank-line" id="rankline"><span class="r18-cnt" aria-hidden="true"></span><span class="r18-n">${V12 ? fmtPts(pts) : r.first}</span>${esc(t(r.stopped ? 'accRankLineStop' : 'accRankLine', pts, r.done).slice(String(V12 ? fmtPts(pts) : r.first).length))}</p><p class="esc-rank-stars" aria-hidden="true">${stars}</p>
@@ -3236,7 +4174,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function viewStart() {
     const consent = `<p class="consent">${t('consentChoice')}${logActive() ? ' ' + t('consent') : ''} <a href="${privacyHref()}">${t('privacyMore')}</a></p>`;
     const klas = S.klas && S.klasTyped == null ? `<p>${t('klasIs')}: <b class="t-url">${esc(S.klas)}</b></p>`
-      : `<label class="field" for="klas">${t('klasLabel')} <small>${t('klasHelp')}</small><input id="klas" name="klas" class="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(S.klasTyped || '')}" ${S.klasErr ? 'aria-invalid="true" aria-describedby="klaserr"' : ''}></label>${S.klasErr ? `<p class="err" id="klaserr" role="alert">${t('klasErr')}</p>` : ''}`;
+      : `<label class="field" for="klas">${t('klasLabel')} <small>${t('klasHelp')}</small><input id="klas" name="klas" class="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(S.klasTyped || '')}" ${S.klasErr ? 'aria-invalid="true" aria-describedby="klaserr"' : ''}></label>${S.klasErr ? `<p class="err" id="klaserr" role="alert">${t('klasErr')}</p>` : ''}${CY && S.klasAsk && !S.klasErr ? `<p class="err cy-twice" id="klastwice" role="alert" tabindex="-1">${esc(CYS.klasTwice(S.klasAsk))}</p>` : ''}`;
     const map = L.rooms.map((R, i) => `<li><span class="esc-mapn" aria-hidden="true">${i + 1}</span><span>${esc(R.title)}</span></li>`).join('');
     const nt = lang !== 'nl' && !I.hasLang(RAW, lang) ? `<p class="note" lang="${lang}">${t('notTranslated')}</p>` : '';
     const resume = S.resume ? `<section class="card esc-resume" id="resume" aria-labelledby="resumeh"><h2 class="h3" id="resumeh" tabindex="-1">${t('resumeH')}</h2><p>${esc(t('resumeText', resumeWhere(S.resume)))}</p>
@@ -3245,7 +4183,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       <section class="esc-intro"><div class="esc-intro-l"><p class="eyebrow">${t('eyebrowStart', L.rooms.length, esc(L.minutes))}</p><h1 class="esc-title${String(L.title).length > 28 ? ' long' : ''}" tabindex="-1">${esc(L.title)}</h1><p class="esc-lead">${esc(L.lead)}</p></div>
       <ol class="esc-map" aria-label="${t('roomsList')}">${map}<li><span class="esc-mapn" aria-hidden="true">#</span><span>${t('lockItem', lockCode().length)}</span></li></ol></section>
       <div class="esc-startrow"><section class="card esc-rules">${V13 ? v13Goals('start') : ''}<h2 class="h3">${t('howTitle')}</h2><ul>${(ACC ? t('accRules', READ_S) : t('rules')).concat(L.rulesExtra || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="esc-fic">${esc(L.fictional)}</p></section>
-      <form class="card esc-startf" data-form="start" novalidate>${klas}${consent}<div class="row"><button class="btn esc-go big" type="submit">${t('start')}</button></div></form></div>${teacherRoute() ? '' : `<p class="esc-thint" id="thint">${t('teacherHint')}</p>`}`;
+      <form class="card esc-startf" data-form="start" novalidate>${klas}${CY ? cyKeuze() : ''}${consent}${CY ? '' : `<div class="row"><button class="btn esc-go big" type="submit">${t('start')}</button></div>`}</form></div>${teacherRoute() ? '' : `<p class="esc-thint" id="thint">${t('teacherHint')}</p>`}`;
   }
 
   function viewCheck(phase) {
@@ -3259,7 +4197,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       + ordered(Q).map(([id, x]) => `<label class="opt"><input type="radio" name="c-${esc(Q.id)}" value="${esc(id)}" ${mine[Q.id] === id ? 'checked' : ''}><span>${esc(x)}</span></label>`).join('') + `</div>${confRow(Q)}</fieldset>`).join('');
     return `<header class="top">${brand()}${CY ? cyKlasTag() : ''}</header>
       <section class="esc-a"><p class="eyebrow">${phase === 'start' ? t('checkStart') : t('checkEnd')}</p><h1 class="t2" tabindex="-1">${phase === 'start' ? t('checkStartH') : t('checkEndH')}</h1>
-      <p class="lead">${phase === 'start' ? t('checkStartLead') : t(hasB() ? 'checkEndLeadB' : 'checkEndLead')}</p>${V12 && phase === 'start' && L.startLine ? `<p class="v12-startline" id="startline">${esc(L.startLine)}</p>` : ''}</section>
+      <p class="lead">${phase === 'start' ? t('checkStartLead') : t(hasB() ? 'checkEndLeadB' : 'checkEndLead')}</p>${V13 && phase === 'end' && r.spoedLate ? `<p class="v13-pace v13-warn" id="spoedlate">${esc(t('v13SpLate'))}</p>` : ''}${V12 && phase === 'start' && L.startLine ? `<p class="v12-startline" id="startline">${esc(L.startLine)}</p>` : ''}</section>
       <form data-form="check" data-phase="${phase}" data-f="${form}" class="esc-b" novalidate>${body}${r.chkErr ? `<p class="err" role="alert" id="chkerr" tabindex="-1">${t('chkErr')}</p>` : ''}<div class="row"><button class="btn esc-go" type="submit">${t('done')}</button></div></form>`;
   }
 
@@ -3280,7 +4218,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const R = room(); let P = stageParts(R, null, null); if (V13) P = v13Stage(R, null, [], false, P);
     if (V12 && run().rcq === 'ask' && R.recall) return v12RecallAsk(R);
     const fx = V12 && run().fx === 'intro' ? ' v12-enter' : '', rd = V12 ? v12Reader(run().ri) : null;
-    const html = hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}${fx}"><section class="esc-a card">${V12 && R.recall ? v12RecallDone(R) : ''}<p class="eyebrow">${t('roomN', run().ri + 1)}</p>${V12 ? v12Prog(run().ri) : ''}<h2 tabindex="-1" id="rt">${esc(R.title)}</h2><p class="esc-cluetext">${esc(R.intro)}</p>${V13 ? v13Intro(R) : ''}<p class="esc-swap"><b>${V12 ? (run().ri === 0 ? t('v12Roles1') : t('v12Swap', rd[0], rd[1])) : t('swap')}</b></p></section>
+    const html = hud() + `<div class="esc-stage${P.docs ? '' : ' nodocs'}${fx}"><section class="esc-a card">${V12 && R.recall ? v12RecallDone(R) : ''}<p class="eyebrow">${t('roomN', run().ri + 1)}</p>${V12 ? v12Prog(run().ri) : ''}<h2 tabindex="-1" id="rt">${esc(R.title)}</h2><p class="esc-cluetext">${esc(R.intro)}</p>${V13 && v13Short(R) ? `<p class="v13-shortl" id="v13short">${esc(t('v13ShortL'))}</p>` : ''}${V13 ? v13Intro(R) : ''}<p class="esc-swap"><b>${V12 ? (run().ri === 0 ? t('v12Roles1') : t('v12Swap', rd[0], rd[1])) : t('swap')}</b></p></section>
       ${P.docs ? `<div class="esc-docs">${P.docs}</div>` : ''}<div class="esc-b">${P.left}<div class="row"><button class="btn esc-go" data-act="go-q">${t('firstQ')}</button></div></div></div>`;
     if (V12) run().fx = ''; // the entry animation plays once, not on a later render of the same screen
     return html;
@@ -3302,7 +4240,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const accNudge = (Q, q, point, showBtn) => { const ready = readReady(q);
     return `<div class="esc-nudge" id="nudge" tabindex="-1" data-read="${ready ? 'ok' : 'wait'}"><p><b>${t('notGood')}</b> ${V12 && q.tally ? `<span class="v12-tally">${esc(q.tally)}</span> ` : ''}${esc(Q.retry)}</p>${V12 && Q.consequence ? `<p class="v12-cons"><b>${t('v12Cons')}</b> ${esc(Q.consequence)}</p>` : ''}`
       + `<div class="r18-read${ready ? ' ok' : ''}"><span class="r18-ring" aria-hidden="true">${ready ? '' : '<span class="esc-readbar"><i></i><i></i></span><b id="readsec"></b>'}</span><p class="esc-readwait" id="readwait" role="status" aria-live="polite">${ready ? t('accReadGo') : esc(t('accRead', READ_S))}</p></div>`
-      + (point ? `<div class="row esc-spotrow"><button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>${q.spot ? '' : `<small>${t(v12Kind(Q) ? 'v12ShowCost' : 'accSpotCost')}</small>`}</div>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : '') + '</div>'; };
+      + (point ? `<div class="row esc-spotrow"><button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>${q.spot ? '' : `<small>${t(v12Kind(Q) ? 'v12ShowCost' : 'accSpotCost')}</small>`}</div>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : '') + (V13 ? v13Nudge(q) : '') + '</div>'; };
   function readOpen() {
     const n = document.getElementById('nudge'); if (n) n.dataset.read = 'ok';
     const w = document.getElementById('readwait'); if (w) w.textContent = t('accReadGo');
@@ -3351,17 +4289,17 @@ window.E18_LESSON=@@E18_LESSON@@;
     const jump = P.n ? `<div class="esc-jump"><button class="btn ghost small" data-act="to-docs" id="todocs">${t('toDocs', P.n)}</button></div>` : '';
     let b = '';
     if (q.state === 'done') {
-      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${ACC && q.right && (q.tries > 1 || q.hint) ? '<svg class="r18-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.6 3.6 7.2-7.4"/></svg>' : ''}${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint ? `<p class="esc-star-got" id="stargot">${V12 ? BURST : ''}${starTxt} ${t('accStarGot')}</p>` : V12 && q.halfStar ? `<p class="esc-star-got half" id="stargot">${BURST}${halfTxt} ${t('v12HalfGot')}</p>` : ''}
+      b = `<section class="card esc-fb ${q.right ? 'ok' : 'no'}" id="fb" tabindex="-1"><h2>${ACC && q.right && (q.tries > 1 || q.hint) ? '<svg class="r18-ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.6 12.4l3.6 3.6 7.2-7.4"/></svg>' : ''}${q.right ? (q.tries === 1 ? t('good') : t('goodNow')) : t('rightAns')}</h2>${ACC && q.right && q.tries === 1 && !q.hint ? `<p class="esc-star-got" id="stargot">${V12 ? BURST : ''}${starTxt} ${t('accStarGot')}</p>` : V12 && q.halfStar ? `<p class="esc-star-got half" id="stargot">${BURST}${halfTxt} ${t('v12HalfGot')}</p>` : V13 && q.jstar ? `<p class="esc-star-got" id="stargot">${BURST}${starTxt} ${esc(t('v13JokerGot'))}</p>` : ''}${V13 ? v13FbExtra(Q, q) : ''}
         ${q.right || v12Kind(Q) ? '' : `<p class="esc-right"><b>${ansHtml(Q, Q.correct)}</b></p>`}${v12Kind(Q) && (q.tries > 1 || !q.right) ? v12Result(Q, q) : ''}${V12 && Q.after ? v12After(Q) : ''}<p class="esc-explain">${esc(Q.explain)}</p>${V12 ? v12Src(Q) : srcLine(Q)}
-        <div class="row"><button class="btn esc-go" data-act="next-q">${V12 && Q.bonus ? t('v12BonusBack') : last ? t('toDigit') : t('nextQ')}</button></div></section>`;
+        ${V13 && last && !Q.bonus && v13WhyOf(R) ? v13Why(R) : `<div class="row"><button class="btn esc-go" data-act="next-q">${V12 && Q.bonus ? t('v12BonusBack') : last ? t('toDigit') : t('nextQ')}</button></div>`}</section>`;
     } else {
       const nudge = q.state === 'gate' ? gateNudge(Q, q, point, showBtn) : q.state === 'retry' && ACC ? accNudge(Q, q, point, showBtn) : q.state === 'retry' ? `<div class="esc-nudge" id="nudge" tabindex="-1"><p><b>${t('notGood')}</b> ${esc(Q.retry)}</p>${point ? `<button class="btn small ghost" data-act="show-line" data-id="${esc(point.id)}">${showBtn}</button>` : Q.pointNone ? `<p class="esc-src">${esc(Q.pointNone)}</p>` : ''}</div>` : '';
       const hint = q.hint ? `<p class="esc-hint" id="hint" tabindex="-1"><b>${t('hint')}</b> ${esc(Q.hint)}</p>` : `<div class="row"><button class="btn ghost" data-act="hint">${t('hintBtn')}</button></div>${ACC && q.tries === 0 ? `<p class="note esc-hintcost">${t('accHintCost')}</p>` : ''}`;
       let ans = '';
       if (Q.type === 'single') ans = `<div class="esc-cards" role="group" aria-label="${t('answers')}">` + ordered(Q).map(([id, x]) => { const tried = q.tried.includes(id);
-        return `<button class="esc-card${tried ? ' tried' : ''}" data-act="pick" data-v="${esc(id)}" ${tried ? 'disabled' : lock ? 'aria-disabled="true"' : ''}><span class="esc-card-t">${tried ? `<span class="sr">${t('tried')}</span>` : ''}${esc(x)}</span></button>`; }).join('') + '</div>';
+        return `<button class="esc-card${tried ? ' tried' : ''}" data-act="pick" data-v="${esc(id)}" ${v13Ask(q) ? `aria-pressed="${q.sel === id}" ` : ''}${tried ? 'disabled' : lock ? 'aria-disabled="true"' : ''}><span class="esc-card-t">${tried ? `<span class="sr">${t('tried')}</span>` : ''}${esc(x)}</span></button>`; }).join('') + '</div>' + (v13Ask(q) && q.sel ? v13Conf('single-ok', lock) : '');
       if (Q.type === 'multi') ans = `<div class="esc-cards" role="group" aria-label="${t('answersMulti')}">` + ordered(Q).map(([id, x]) => `<button class="esc-card tog" data-act="tog" data-v="${esc(id)}" aria-pressed="${q.picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="box" aria-hidden="true"></span><span class="esc-card-t">${esc(x)}</span></button>`).join('')
-        + `</div>${q.multiErr ? `<p class="err" role="alert">${t('multiErr')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="multi-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
+        + `</div>${q.multiErr ? `<p class="err" role="alert">${t('multiErr')}</p>` : ''}${v13Ask(q) ? v13Conf('multi-ok', lock) : `<div class="row"><button class="btn esc-go" data-act="multi-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`}`;
       if (Q.type === 'number') ans = `<form data-form="num" class="esc-num" novalidate><label for="num" class="h3">${t('yourAnswer')}${Q.unit && Q.unit !== '€' ? t('inUnit', esc(Q.unit)) : ''}</label><div class="esc-numrow">${Q.unit === '€' ? '<span aria-hidden="true">€</span>' : ''}<input id="num" inputmode="decimal" autocomplete="off" value="${esc(q.raw || '')}" ${lock ? 'disabled' : ''} ${q.numErr ? 'aria-invalid="true" aria-describedby="numerr"' : ''}><button class="btn esc-go" type="submit">${t('check')}</button></div>${q.numErr ? `<p class="err" id="numerr" role="alert">${t('numErr')}</p>` : ''}</form>`;
       if (Q.type === 'sort') ans = v12Sort(Q, q, lock);
       if (Q.type === 'spot') ans = v12Spot(Q, q, lock);
@@ -3416,7 +4354,8 @@ window.E18_LESSON=@@E18_LESSON@@;
       x = Q.bonus ? t('v12NextBonus') : q && q.state === 'done' ? (last ? t('v12NextDone2', i) : t('v12NextDone1', i)) : (r.qi === 0 ? t('v12NextQ1', i) : t('v12NextQ2', i)); }
     else if (v === 'clue') x = r.ri === n - 1 ? t('v12NextNoteLast') : t('v12NextNote', i, n, L.rooms[r.ri + 1].title);
     else if (v === 'lock') x = t('v12NextLock');
-    return x ? `<p class="v12-next" id="v12next">${withRole ? role : ''}<span>${esc(x)}</span>${V13 ? v13Clock() : ''}</p>${V13 ? v13Pace() : ''}` : '';
+    else if (v === 'call') { x = t('v13NextCall'); withRole = true; }
+    return x ? `<p class="v12-next" id="v12next">${withRole ? role + (V13 ? v13JokerChip(r) : '') : ''}<span>${esc(x)}</span>${V13 ? v13Clock() : ''}</p>${V13 ? v13Pace() : ''}` : '';
   }
   const v12Prog = k => `<div class="v12-prog" role="img" aria-label="${esc(t('v12ProgSr', k, L.rooms.length))}">${L.rooms.map((x, i) => `<i class="${i < k ? 'done' : ''}${i === k - 1 && run().fx === 'intro' ? ' new' : ''}"></i>`).join('')}</div>`;
   const v12Kind = Q => V12 && (Q.type === 'sort' || Q.type === 'spot');
@@ -3435,10 +4374,11 @@ window.E18_LESSON=@@E18_LESSON@@;
     return { wrong, found, target: (Q.type === 'sort' ? 'si-' : 'sl-') + at };
   }
   function v12Sort(Q, q, lock) {
-    const cls = (Q.layout === 'kalender' ? ' v12-kal' : Q.layout === 'kaarten' ? ' v12-cards' : '') + (Q.layout !== 'kaarten' && Q.items.every(it => String(it[1]).length <= (V13 ? 56 : 40)) ? ' v12-rows' : ''), M = v12Marks(Q, q);
+    const form = v13Form(Q, q, lock); if (form) return form; // v1.3: swipe cards or the time line for the first answer; the rows below to check or correct it
+    const cls = (Q.layout === 'kalender' || Q.layout === 'lijn' ? ' v12-kal' : Q.layout === 'kaarten' ? ' v12-cards' : '') + (Q.layout !== 'kaarten' && Q.items.every(it => String(it[1]).length <= (V13 ? (Q.layout === 'veeg' ? 80 : 56) : 40)) ? ' v12-rows' : ''), M = v12Marks(Q, q);
     const items = Q.items.map(([id, x], n) => `<fieldset class="v12-item${M && M.wrong.has(id) ? ' no' : ''}" id="si-${esc(id)}" tabindex="-1"><legend>${Q.layout === 'kaarten' ? `<b>${n + 1}</b>` : ''}${esc(x)}${M && M.wrong.has(id) ? `<span class="v12-res">${t('v12NotYet')}</span>` : ''}</legend><div class="opts">`
       + Q.buckets.map(([b, lab]) => { const on = (q.sorted || {})[id] === b; return `<label class="opt${on ? ' on' : ''}"><input type="radio" name="s-${esc(id)}" value="${esc(b)}" data-sort="${esc(id)}" ${on ? 'checked' : ''} ${lock ? 'disabled' : ''}><span>${esc(lab)}</span></label>`; }).join('') + '</div></fieldset>').join('');
-    return `<div class="v12-sort${cls}" role="group" aria-label="${esc(Q.prompt)}">${items}</div>${q.sortErr ? `<p class="err" role="alert" id="sorterr">${t('v12SortNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="sort-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
+    return `${V13 && Q.layout === 'veeg' && v13Ask(q) ? `<p class="v13-rev" id="v13rev" tabindex="-1">${esc(t('v13VeegRev'))}</p>` : ''}<div class="v12-sort${cls}" role="group" aria-label="${esc(Q.prompt)}">${items}</div>${q.sortErr ? `<p class="err" role="alert" id="sorterr">${t('v12SortNeed')}</p>` : ''}${v13Ask(q) ? v13Conf('sort-ok', lock) : `<div class="row"><button class="btn esc-go" data-act="sort-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`}`;
   }
   const docHead = D => `<div class="v12-doc-h"><h3>${esc(D.title)}</h3>${D.from ? `<span>${esc(D.from)}</span>` : ''}</div>`;
   // The spot puzzle: the document's lines are toggle buttons (aria-pressed) with their number; the number of errors is always in view.
@@ -3447,7 +4387,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const mk = id => !M ? ['', ''] : M.wrong.has(id) ? [' no', t('v12NotErr2')] : M.found.has(id) ? [' ok', t('v12Found')] : ['', ''];
     const lines = Q.lines.map(([id, x], i) => { const [c, m] = mk(id); return `<button class="v12-line${c}" id="sl-${esc(id)}" data-act="spot" data-v="${esc(id)}" aria-pressed="${picked.includes(id)}" ${lock ? 'aria-disabled="true"' : ''}><span class="v12-ln">${i + 1}</span><span class="v12-tx">${esc(x)}${m ? `<span class="v12-res">${m}</span>` : ''}</span></button>`; }).join('');
     return `<section class="v12-doc v12-${esc(D.kind || 'doc')}" aria-label="${esc(D.title || Q.prompt)}">${D.title ? docHead(D) : ''}<div class="v12-spot" role="group" aria-label="${esc(Q.prompt)}">${lines}</div>`
-      + `<p class="v12-count" id="spotn" role="status">${esc(t('v12SpotN', picked.length, n))}</p></section>${q.spotErr ? `<p class="err" role="alert" id="spoterr">${t('v12SpotNeed')}</p>` : ''}<div class="row"><button class="btn esc-go" data-act="spot-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`;
+      + `<p class="v12-count" id="spotn" role="status">${esc(t('v12SpotN', picked.length, n))}</p></section>${q.spotErr ? `<p class="err" role="alert" id="spoterr">${t('v12SpotNeed')}</p>` : ''}${v13Ask(q) ? v13Conf('spot-ok', lock) : `<div class="row"><button class="btn esc-go" data-act="spot-ok" ${lock ? 'disabled' : ''}>${t('check')}</button></div>`}`;
   }
   // After the answer: every item or line with its result (right first time, right later or shown after two wrong answers).
   function v12Result(Q, q) {
@@ -3482,10 +4422,10 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // The end of a case: the note (digit, drawing, line), "Dit neem je mee" and, for a pair ahead of the guide time, the bonus puzzle.
   function viewNote() {
-    const r = run(), R = room(), i = r.ri, last = i === L.rooms.length - 1, b = r.bonus[i];
-    const note = `<div class="v12-note${r.fx === 'note' ? ' stamp' : ''}" id="briefje" role="img" aria-label="${esc(t('v12Note') + ': ' + t('v12Digit', R.digit) + '. ' + R.note)}">${icon(R.icon)}<b class="v12-dg" aria-hidden="true">${esc(R.digit)}</b><p aria-hidden="true">${esc(R.note)}</p></div>`;
+    const r = run(), R = room(), i = r.ri, last = i === L.rooms.length - 1, b = r.bonus[i], noteT = (v13Short(R) && (R.v13 || {}).noteShort) || R.note;
+    const note = `<div class="v12-note${r.fx === 'note' ? ' stamp' : ''}" id="briefje" role="img" aria-label="${esc(t('v12Note') + ': ' + t('v12Digit', R.digit) + '. ' + noteT)}">${icon(R.icon)}<b class="v12-dg" aria-hidden="true">${esc(R.digit)}</b><p aria-hidden="true">${esc(noteT)}</p></div>`;
     const offer = b === 'offer' ? `<section class="card v12-bonus" id="bonus" aria-labelledby="bonush"><h2 class="h3" id="bonush">${t('v12BonusH')}</h2><p>${t('v12BonusText')}</p><div class="row"><button class="btn esc-go" data-act="bonus-go" id="bonusgo">${t('v12BonusGo')}</button><button class="btn ghost" data-act="bonus-skip">${t('v12BonusSkip')}</button></div></section>` : '';
-    const html = hud() + `<div class="esc-stage nodocs${r.fx === 'note' ? ' v12-enter' : ''}"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${V13 ? v13NoteGoal(R) : ''}${R.remember ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${V13 ? v13ScamCard(R) : ''}${V13 && v13ScamOpen(R) ? '' : offer}
+    const html = hud() + `<div class="esc-stage nodocs${r.fx === 'note' ? ' v12-enter' : ''}"><section class="esc-a card v12-closed"><p class="esc-open" tabindex="-1" id="ct">${t('roomDone')}</p>${note}${V13 ? v13Said(R) + v13NoteGoal(R) : ''}${R.remember ? `<p class="esc-plain"><b>${t('remember')}</b>${esc(R.remember)}</p>` : ''}${V13 ? v13ScamCard(R) : ''}${V13 && v13ScamOpen(R) ? '' : offer}
       ${b === 'offer' || (V13 && v13ScamOpen(R)) ? '' : `<div class="row"><button class="btn esc-go" data-act="next-room" id="nextroom">${last ? t('toLock') : t('nextRoom')}</button></div>`}</section></div>`;
     r.fx = ''; return html;
   }
@@ -3561,8 +4501,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (ACC) { const r = run(), rk = rankOf(r.first, r.done) || 'brons', play = !RM() && fxFor !== r.openAt && now() - (r.openAt || 0) < 600;
       const lock = play && /^\d{1,6}$/.test(code) ? `<div class="r18-lock" aria-hidden="true"><svg class="r18-shk" viewBox="0 0 200 240" fill="none"><path d="M56 122V76a44 44 0 0 1 88 0v46" stroke="#8e9ca2" stroke-width="21"/><path d="M50 118V76a50 50 0 0 1 50-50" stroke="#fff8" stroke-width="4"/></svg><div class="r18-dial">${('<i><b>' + [...'●◆▲■✦●◆▲■✦●◆▲■✦●★●'].join('\n') + '</b></i>').repeat(code.length)}</div></div>` : '';
       return `<header class="top">${brand()}</header><section class="esc-win esc-opened esc-accopen r18-open ${play ? 'play' : 'done'}" id="r18scene"><div class="r18-vault r18-${rk}"><i class="r18-glow"></i>
-        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>${V13 ? v13Reveal(r) : ''}${bossOK(r) ? `<p class="bx-openline" id="bossopen">${esc(bossFix(r) < bossSec('minSec', 30) ? t('bxOpenSkip') : t('bxOpenLine', bossFix(r)))}</p>` : ''}
-        <div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${t('pStopSkip')}</button></div><p class="sr" role="status" id="rankann"></p></div></section>`; }
+        <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><div class="r18-stack">${lock}${play ? '<b class="r18-fx" aria-hidden="true"></b>' : ''}${rankCard(r, play)}</div><p class="lead">${t('accOpenLead')}</p>${V13 && !CY ? v13Reveal(r) : ''}${bossOK(r) ? `<p class="bx-openline" id="bossopen">${esc(bossFix(r) < bossSec('minSec', 30) ? t('bxOpenSkip') : t('bxOpenLine', bossFix(r)))}</p>` : ''}
+        ${v13SpoedOn(r) ? `<div class="v13-spo"><p><b>${esc(X13.spoed.h)}!</b> ${esc(X13.spoed.lead)}</p></div>` : ''}<div class="row">${v13SpoedOn(r) ? `<button class="btn esc-go big" data-act="spoed-go" id="spoedgo" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${esc(X13.spoed.go)}</button>` : ''}<button class="btn ${v13SpoedOn(r) ? 'ghost' : 'esc-go big'}" data-act="open-next" id="opennext" ${now() - (r.openAt || 0) >= openMs() ? '' : 'hidden'}>${t('pStopSkip')}</button></div><p class="sr" role="status" id="rankann"></p></div></section>`; }
     return `<header class="top">${brand()}</header><section class="esc-win esc-opened"><div class="esc-lockbig" aria-hidden="true">${code.split('').map(x => `<i>${esc(x)}</i>`).join('')}</div>
       <h1 class="esc-open-h" id="openh" tabindex="-1">${t('won')}</h1><p class="lead">${t('openLead')}</p><div class="row"><button class="btn esc-go big" data-act="open-next" id="opennext">${t('pStopSkip')}</button></div></section>`;
   }
@@ -3571,7 +4511,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     clearTimeout(annT); annT = setTimeout(() => { const a = $('rankann'), k = rankOf(r.first, r.done); if (a && k) a.textContent = t('accRankSay', t('accRank')[k].toLowerCase(), V12 ? v12Pts(r) : r.first, r.done); }, RM() ? 400 : 1300);
     if (b && b.hidden) { clearTimeout(openTimer); openTimer = setTimeout(openShow, Math.max(0, openMs() - (now() - (r.openAt || 0)))); }
   }
-  function openShow() { const x = $('opennext'); if (S.view !== 'open' || !x || !x.hidden) return; x.hidden = false; x.focus({ preventScroll: true }); if (x.getBoundingClientRect().bottom > innerHeight) x.scrollIntoView({ block: 'nearest' }); }
+  function openShow() { const x = $('opennext'); if (S.view !== 'open' || !x || !x.hidden) return; x.hidden = false; const sp = $('spoedgo'); if (sp) sp.hidden = false; (sp || x).focus({ preventScroll: true }); if (x.getBoundingClientRect().bottom > innerHeight) x.scrollIntoView({ block: 'nearest' }); }
   // fx: only transform and opacity move, nothing loops; with prefers-reduced-motion nothing moves.
   const RM = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), SCENE_MS = 3450, openMs = () => OPEN_MS_ACC != null ? OPEN_MS_ACC : RM() ? 1500 : SCENE_MS, $ = id => document.getElementById(id);
   let fx = null, fxFor = 0, annT = 0;
@@ -3585,7 +4525,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     sc.querySelectorAll('.esc-rank-stars .on').forEach((x, i) => { x.style.animationDelay = 2280 + 58 * i + 'ms'; });
     let hh = 0; sc.addEventListener('animationstart', e => { if (e.animationName !== 'r18star' || !cnt) return; if (e.target.closest('.half') && ++hh % 2) return; cnt.style.setProperty('--n', ++n); }); // v1.2: two half stars count one up
     burst(sc); f.t.push(setTimeout(() => { fxStop(); fxFor = r.openAt; sc.querySelectorAll('.r18-lock, .r18-fx').forEach(x => x.remove()); }, SCENE_MS));
-    f.skip = e => { if (fx !== f || (e.key && !['Enter', ' ', 'Escape'].includes(e.key)) || (e.target.closest && e.target.closest('#opennext'))) return; e.preventDefault(); sceneDone(); }; // no mousedown: the focus stays on the button
+    f.skip = e => { if (fx !== f || (e.key && !['Enter', ' ', 'Escape'].includes(e.key)) || (e.target.closest && e.target.closest('#opennext, #spoedgo'))) return; e.preventDefault(); sceneDone(); }; // no mousedown: the focus stays on the button
     ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, f.skip));
   }
   function sceneDone() { // the end state at once
@@ -3712,16 +4652,17 @@ window.E18_LESSON=@@E18_LESSON@@;
       };
       root.addEventListener('pointerup', up); root.addEventListener('pointercancel', up);
     }
-    // swipeFly(card, v, ok): the card leaves to the side of the button with value v, from where it is now, with a sign for right or wrong. A copy
+    // swipeFly(card, v, ok): the card leaves to the side of the button with value v, from where it is now, with a sign for right or wrong (ok null: no sign, the answer
+    // comes later, as in a puzzle of Route 18 v1.3). A copy
     // outside the app flies, so the next render does not cut it. Nothing with reduced motion.
     function swipeFly(card, v, ok) {
       if (!card || RMv()) return;
       const vf = card.closest('.vf'), br = vf && vf.querySelector('.vf-br'), right = !!br && br.dataset.v === String(v), r = card.getBoundingClientRect();
       const g = bare(card.cloneNode(true)); g.removeAttribute('data-vf-card'); g.classList.remove('vf-drag', 'vf-back', 'vf-armL', 'vf-armR');
-      g.classList.add('vf-ghost', right ? 'vf-goR' : 'vf-goL', ok ? 'vf-ok' : 'vf-no');
+      g.classList.add('vf-ghost', right ? 'vf-goR' : 'vf-goL', ok == null ? 'vf-plain' : ok ? 'vf-ok' : 'vf-no');
       g.style.left = r.left + 'px'; g.style.top = r.top + 'px'; g.style.width = r.width + 'px'; g.style.height = r.height + 'px';
       g.style.setProperty('--vf-from', card.style.transform || 'translateX(0)');
-      g.insertAdjacentHTML('beforeend', `<span class="vf-badge">${ok ? '✓' : '✗'}</span>`);
+      if (ok != null) g.insertAdjacentHTML('beforeend', `<span class="vf-badge">${ok ? '✓' : '✗'}</span>`);
       document.body.appendChild(g); setTimeout(() => g.remove(), 650);
     }
 
@@ -3852,19 +4793,19 @@ window.E18_LESSON=@@E18_LESSON@@;
   const BOSS = V12 && RAW.boss && Array.isArray(RAW.boss.items) && RAW.boss.mail ? RAW.boss : null;
   const BOSS_REC = 'e18-boss-best-' + RAW.slug;
   let BS = null;
-  const bossOK = r => !!(BOSS && r && r.kastSec != null && !r.stopped);
-  const bossBase = r => { const B = BOSS, p = r && r.score ? r.score.pts : v12Pts(r); return Math.min(B.maxStartSec || 120, Math.round((B.baseSec || 60) + (B.perStarSec || 5) * (p || 0))); };
+  const bossOK = r => !!(BOSS && r && (CY || (r.kastSec != null && !r.stopped))); // cycli: every pair plays the boss, also without the cabinet
+  const bossBase = r => { const B = BOSS, p = r && r.score ? r.score.pts : v12Pts(r); return Math.min(B.maxStartSec || 120, Math.round((B.baseSec || 60) + (B.perStarSec || 5) * (p || 0) + (CY && r ? (r.cyX || 0) + cyGokSom(r) : 0))); };
   const bossSec = (k, d) => (BOSS && Number(BOSS[k]) > 0 ? Number(BOSS[k]) : d);
-  const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? (cyBossEnd() - r.t0) / 1000 : LIMIT_MIN * 60) - (r.kastSec || 0))); // cycli: the boss ends with the board's end screen (cyBossEnd) // the start time, fixed at the open cabinet
+  const bossFix = r => r.bossSec != null ? r.bossSec : Math.max(0, Math.min(bossBase(r), (CY ? (cyBossStop() - r.t0) / 1000 : LIMIT_MIN * 60) - (r.kastSec || 0))); // cycli: the boss stops with the board (cyBossStop) // the start time, fixed at the open cabinet
   // MOET 1: the window after the end check is the class time left at the open cabinet (the uitloop is the end check time, at most graceSec)
   const kastAt = r => r.openAt || (r.t0 + (r.kastSec || 0) * 1000);
-  const classEndAt = () => { const r = S.run; if (CY) return cyBossEnd(); /* cycli: no uitloop, the board's end screen; the first play still gets its whole start time */ if (!r || !r.t0) return now() + LIMIT_MIN * 60000; const fin = (BS && BS.finAt) || now();
+  const classEndAt = () => { const r = S.run; if (CY) return cyBossStop(); /* cycli: no uitloop, the board's plan; the first play still gets its whole start time */ if (!r || !r.t0) return now() + LIMIT_MIN * 60000; const fin = (BS && BS.finAt) || now();
     return r.t0 + LIMIT_MIN * 60000 + Math.min(Math.max(0, fin - kastAt(r)), bossSec('graceSec', 180) * 1000); };
   const isTf = it => !!it && (it.type === 'tf' || it.type === 'ptf'), wrongOf = it => isTf(it) ? bossSec('wrongTfSec', 15) : bossSec('wrongSec', 5);
   const beatMin = () => bossSec('beatMin', 12);
   // Review 20 Dec 2026, point 1: with capDropSec the most the clock can hold drops by that many seconds per pupil in the queue (never above the
   // start time, never below minSec). A pair near the top feels the clock drain; a pair that is low on time is under it and plays as before.
-  const bossCap = () => { const d = Number(BOSS.capDropSec) || 0; return !d ? BS.cap : Math.max(bossSec('minSec', 30), Math.min(BS.cap, bossSec('maxStartSec', 120) - d * (BS.i || 0))); };
+  const bossCap = () => { const d = Number(BOSS.capDropSec) || 0; return !d ? BS.cap : Math.max(bossSec('minSec', 30), Math.min(BS.cap, (CY ? BS.cap : bossSec('maxStartSec', 120)) - d * (BS.i || 0))); };
   const bossForms = () => (BOSS.order || []).some(k => k === 'line' || k === 'slider');
   const bossLineO = () => ({ p: 'bl', act: 'boss-l', T: { turn: x => t('bxLineTurn', x), pickOne: t('bxLinePick'), all: t('bxLineAll'), tray: t('bxLineTray'), trayEmpty: t('bxLineTrayEmpty'), line: t('bxLineL'), here: t('bxLineHere'), move: t('bxLineMove') } });
   const bossSlO = () => ({ p: 'bs', act: 'boss-s', label: 'bq', T: { less: t('bxLess'), more: t('bxMore'), mine: t('bxMine'), right: t('bxRightV') } });
@@ -3874,19 +4815,19 @@ window.E18_LESSON=@@E18_LESSON@@;
     let a; if (typeof window.E18_BOSS_SEED === 'number') a = window.E18_BOSS_SEED >>> 0; else { const u = new Uint32Array(1); crypto.getRandomValues(u); a = u[0]; }
     return () => { a = (a + 0x6D2B79F5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
   }
-  function bossSeq() { // every slot of `order` takes the next item of its type from a shuffled pool; the mail is one slot
+  function bossSeq() { if (CY) cyOrder(); // every slot of `order` takes the next item of its type from a shuffled pool; the mail is one slot
     const R = bossRng(), pools = {}, mix = p => { for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const k = p[i]; p[i] = p[j]; p[j] = k; } return p; };
     BOSS.items.forEach(x => { (pools[x.type] = pools[x.type] || []).push(x.type === 'tap' ? Object.assign({}, x, { options: x.options.slice() }) : x); });
     Object.values(pools).forEach(mix); (pools.tap || []).forEach(x => mix(x.options));
     if (BOSS.balanceTf && pools.tf) {
       const n = (BOSS.order || []).filter(k => k === 'tf').length, yes = pools.tf.filter(x => x.answer), no = pools.tf.filter(x => !x.answer), a = R() < 0.5;
       pools.tf = mix(yes.slice(0, a ? Math.ceil(n / 2) : Math.floor(n / 2)).concat(no.slice(0, a ? Math.floor(n / 2) : Math.ceil(n / 2)))); }
-    return (BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean);
+    return cySeq((BOSS.order || []).map(k => k === 'mail' ? Object.assign({ type: 'mail' }, BOSS.mail) : (pools[k] || []).shift()).filter(Boolean));
   }
   function bossInit(r) {
     if (!BS) BS = { finAt: now() };
     const prev = BS || {}, base = bossBase(r), fix = bossFix(r), first = !prev.plays, room = Math.floor(((first ? classEndAt() : prev.deadline || classEndAt()) - now()) / 1000), min = bossSec('minSec', 30);
-    const start = first && !CY ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossEnd
+    const start = first && CY ? Math.max(0, Math.min(fix, room)) : first ? fix : Math.max(0, Math.min(fix, room)); // cycli: never past cyBossStop, because the class round comes then
     BS = { phase: 'intro', base, fix, start, capped: fix < base || start < fix, short: first && room < fix + bossSec('introSec', 60), skip: start < min || (!first && room < 2 * min),
       finAt: prev.finAt || now(), deadline: prev.deadline || 0, plays: prev.plays || 0, best: prev.best || 0, rec: bossRecRead(), last: prev.last || null };
   }
@@ -3902,7 +4843,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossBegin(auto) { // auto: little class time left, so no intro to read; a banner above the first item says it
     const first = !(BS && BS.plays); bossInit(run()); if (BS.skip) { render('#bossh'); return; }
     const t0 = now(), fin = BS.finAt + bossSec('introSec', 60) * 1000;
-    Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0, endAt: t0 + BS.start * 1000, cap: BS.start, deadline: first && !CY ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),
+    Object.assign(BS, { phase: 'play', seq: bossSeq(), i: 0, t0, endAt: t0 + BS.start * 1000, cap: BS.start, deadline: first && CY ? classEndAt() : first ? Math.max(classEndAt(), Math.min(t0, fin) + BS.start * 1000) : BS.deadline || classEndAt(),
       left: 0, paused: false, mail: null, score: 0, streak: 0, maxStreak: 0, right: 0, wrong: 0, helped: 0, fixes: [], sel: {}, res: null, swiped: 0, said: {}, fx: 'in', fb: null, plays: BS.plays + 1, banner: !!auto });
     if (auto) BS.say = t('bxBanner', BS.start, bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15));
     render('#bq'); bossFx();
@@ -3914,14 +4855,14 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function bossHit(ok, sec, wrongS) { // one answer or one tap; returns the points (BS.added: the seconds added)
     BS.added = 0;
-    if (ok) { BS.streak++; BS.maxStreak = Math.max(BS.maxStreak, BS.streak); BS.right++; const p = (BOSS.points || 10) * bossMult(); BS.score += p; if (sec) BS.added = bossTime(sec); return p; }
-    BS.streak = 0; BS.wrong++; bossTime(-(wrongS || bossSec('wrongSec', 5))); return 0;
+    if (ok) { BS.streak++; BS.maxStreak = Math.max(BS.maxStreak, BS.streak); BS.right++; const p = (BOSS.points || 10) * bossMult() * (v13Dbl() ? 2 : 1); BS.score += p; if (sec) BS.added = bossTime(sec); return p; }
+    if (CY) cyLose(); BS.streak = 0; BS.wrong++; bossTime(-(wrongS || bossSec('wrongSec', 5))); return 0;
   }
   function bossAnswer(ok, rv) { // rv: the reveal of a slider answer, shown above the next item in place of the fix
     const it = bossItem(); if (!it) return; const w = wrongOf(it), was = bossMult(), p = bossHit(ok, bossSec('rightSec', 15), w);
-    if (ok) BS.helped++; else BS.fixes.push(it.fix);
-    BS.fb = { ok, p, up: ok && bossMult() > was, w }; BS.res = { k: ok ? 'ok' : 'no', p, w, s: BS.streak, m: bossMult(), up: BS.fb.up, fix: ok ? '' : it.fix, rv: !ok && rv ? rv : null };
-    BS.say = ok ? t('bxSayOk', BS.added, BS.streak, bossMult()) : t('bxSayNo', w, it.fix);
+    const fx = ok ? '' : CY ? cyBaasFix(it) : it.fix; if (ok) BS.helped++; else BS.fixes.push(fx);
+    BS.fb = { ok, p, up: ok && bossMult() > was, w }; BS.res = { k: ok ? 'ok' : 'no', lost: CY && !ok ? BS.lost || 0 : 0, p, w, s: BS.streak, m: bossMult(), up: BS.fb.up, fix: fx, rv: !ok && rv ? rv : null };
+    BS.say = ok ? t('bxSayOk', BS.added, BS.streak, bossMult()) : t('bxSayNo', w, fx);
     if (isTf(it)) BS.swiped = (BS.swiped || 0) + 1;
     bossNextItem();
   }
@@ -3929,7 +4870,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function bossSlider(it, v) {
     const g = VORM.sliderGrade(it, v), rv = { id: it.id, v, g };
     if (g !== 'near') return bossAnswer(g === 'exact', rv);
-    const p = Math.round((BOSS.points || 10) * bossMult() / 2); BS.score += p; BS.fixes.push(it.fix); BS.added = 0; BS.tchip = 0;
+    const p = Math.round((BOSS.points || 10) * bossMult() * (v13Dbl() ? 2 : 1) / 2); BS.score += p; BS.fixes.push(it.fix); BS.added = 0; BS.tchip = 0;
     BS.fb = { ok: true, near: true, p, up: false, w: 0 }; BS.res = { k: 'near', p, fix: it.fix, rv }; BS.say = t('bxSayNear', p, it.fix);
     bossNextItem();
   }
@@ -3991,8 +4932,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (!BS || BS.phase !== 'play') return;
     const left = Math.max(0, bossLeft()), bonus = reason === 'beaten' ? Math.floor(left / 1000) : 0;
     BS.score += bonus; BS.phase = 'end'; BS.mail = null; BS.paused = false; BS.party = reason === 'beaten';
-    const was = BS.rec; BS.newRec = BS.score > was; if (BS.newRec) { BS.rec = BS.score; bossRecWrite(BS.score); }
-    const rank = bossRank(BS.score, BS.right, BS.wrong); if (BS.score >= (BS.best || 0)) { BS.best = BS.score; BS.bestRank = rank; }
+    if (V13) run().helped = Math.max(run().helped || 0, BS.helped); const was = BS.rec; BS.newRec = BS.score > was; if (BS.newRec) { BS.rec = BS.score; bossRecWrite(BS.score); }
+    const rank = bossRank(BS.score, BS.right, BS.wrong); if (CY && BS.score >= (BS.best || 0)) run().cyRang = rank; if (BS.score >= (BS.best || 0)) { BS.best = BS.score; BS.bestRank = rank; }
     BS.last = { score: BS.score, rank, right: BS.right, wrong: BS.wrong, helped: BS.helped, items: BS.seq.length, done: Math.min(BS.i, BS.seq.length),
       maxStreak: BS.maxStreak, beaten: reason === 'beaten', reason, bonus, startSec: BS.start, sec: Math.round((now() - BS.t0) / 1000) };
     try { window.E18_BOSS_SCORE = Object.freeze(Object.assign({}, BS.last, { best: BS.best, deviceBest: BS.rec, plays: BS.plays })); } catch (e) { /* read-only window: the end screen has it */ }
@@ -4061,15 +5002,15 @@ window.E18_LESSON=@@E18_LESSON@@;
       <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
     return `<section class="card bx-intro" data-boss="intro"><p class="eyebrow">${esc(B.kicker)}</p><h1 id="bossh" tabindex="-1">${esc(B.title)}</h1><p>${esc(B.story)}</p><p class="bx-goal">${esc(B.goal)}</p>
       <div class="bx-startbox"><h2 class="h3">${t('bxStartH')}</h2><p class="bx-big">${BS.start} <small>${t('bxSec')}</small></p><div class="bx-bar" aria-hidden="true"><i id="bossstartbar"></i></div><p>${esc(t('bxCalc', B.baseSec || 60, B.perStarSec || 5, p, BS.base, B.maxStartSec || 120))}</p>${BS.capped ? `<p class="bx-goal">${esc(t('bxCapped', BS.start))}</p>` : ''}</div>
-      <ul class="bx-rules">${t('bxRules', bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15), beatMin(), (B.order || []).length).map((x, i) => `<li>${esc(i === 2 && bossForms() ? t('bxRuleForms') : i === 0 && BOSS.capDropSec ? t('bxRuleCap', bossSec('rightSec', 15), BOSS.capDropSec) : x)}</li>`).join('')}</ul><p>${BS.rec ? t('bxRec', BS.rec) : t('bxNoRec')}</p>
+      <ul class="bx-rules">${t('bxRules', bossSec('rightSec', 15), bossSec('wrongSec', 5), bossSec('wrongTfSec', 15), beatMin(), (B.order || []).length).map((x, i) => `<li>${esc(i === 2 && bossForms() ? t('bxRuleForms') : i === 0 && BOSS.capDropSec ? t('bxRuleCap', bossSec('rightSec', 15), BOSS.capDropSec) : x)}</li>`).join('')}${V13 && BOSS.doubleSec ? `<li>${esc(t('v13DblRule', BOSS.doubleSec, BOSS.doubleLast || 0))}</li>` : ''}</ul><p>${BS.rec ? t('bxRec', BS.rec) : t('bxNoRec')}</p>
       <div class="row"><button class="btn esc-go big" data-act="boss-go" id="bossgo">${t('bxGo')}</button><button class="btn ghost" data-act="boss-done" id="bossskip">${t('bxSkipBtn')}</button></div></section>`;
   }
   function bossHudHtml() {
     const B = BOSS, n = BS.seq.length, q = (B.combo || [3])[0], w = !!BS.mail;
-    return `<header class="bx-hud" aria-label="${t('bxHudL')}"><div class="bx-ht"><p class="esc-kicker">${esc(B.kicker)} · ${esc(t('bxQueue', Math.min(BS.i + 1, n), n))}</p><h1 class="bx-h1" tabindex="-1" id="bossh">${esc(B.title)}</h1></div>
+    return `<header class="bx-hud${v13Dbl() ? ' v13-sprint' : ''}" aria-label="${t('bxHudL')}"><div class="bx-ht"><p class="esc-kicker">${esc(B.kicker)} · ${esc(t('bxQueue', Math.min(BS.i + 1, n), n))}</p><h1 class="bx-h1" tabindex="-1" id="bossh">${esc(B.title)}</h1></div>
       <div class="bx-sc"><p class="bx-pts" id="bosspts"><b>${BS.score}</b><small>${t('bxPts')}</small></p><p class="bx-combo${BS.streak >= q ? ' hot' : ''}" id="bosscombo">${esc(t('bxCombo', BS.streak, bossMult()))}</p></div>
       <button class="btn bx-pausebtn" data-act="${BS.paused ? 'boss-resume' : 'boss-pause'}" id="bosspause">${BS.paused ? t('bxResume') : t('bxPause')}</button>
-      <div class="bx-time${w ? ' wait' : ''}" id="bosstime"><p><span class="sr">${t('bxTimeSr')} </span><b id="bossclock">${mmssS(bossLeft())}</b>${w ? `<small>${t('bxWait')}</small>` : ''}</p><div class="bx-bar" aria-hidden="true"><i id="bossbar"></i>${BOSS.capDropSec ? '<b class="bx-lat" id="bosslat"></b>' : ''}</div></div></header>`;
+      <div class="bx-time${w ? ' wait' : ''}" id="bosstime"><p><span class="sr">${t('bxTimeSr')} </span><b id="bossclock">${mmssS(bossLeft())}</b>${w ? `<small>${t('bxWait')}</small>` : ''}</p><div class="bx-bar" aria-hidden="true"><i id="bossbar"></i>${BOSS.capDropSec ? '<b class="bx-lat" id="bosslat"></b>' : ''}</div></div>${V13 && BOSS.doubleSec ? `<p class="v13-dbl" id="v13dbl" ${v13Dbl() ? '' : 'hidden'}>${BOLT}${esc(t('v13Dbl'))}</p>` : ''}</header>`;
   }
   // The result of the last answer (review 20 Dec 2026, points 2 and 4): one line above the next item, in the flow, so it never covers the item.
   // Right: "Goed! +20" and the streak. Wrong: "-15 s", "Niet goed." and one line of why (the fix of the item, from its sources). Slider: the
@@ -4079,7 +5020,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const pop = BS.fx === 'in' && !RM() ? ' pop' : '', it = R.rv && BOSS.items.find(x => x.id === R.rv.id);
     if (R.k === 'ok') { const x = t('bxResStreak', R.s, R.m, R.up); return `<div class="bx-res ok${pop}" id="bossres"><p><b class="bx-stamp ok">${t('bxResOk', R.p)}</b>${x ? ` <span>${esc(x)}</span>` : ''}</p></div>`; }
     const why = (it ? t(R.k === 'near' ? 'bxRevNear' : 'bxRevOff', VORM.sliderFmt(it, R.rv.v), VORM.sliderFmt(it, it.answer)) + ' ' : '') + R.fix;
-    return `<div class="bx-res ${R.k}${pop}" id="bossres"><p><b class="bx-stamp ${R.k}">${R.k === 'near' ? t('bxResNear', R.p) : '−' + R.w + ' s'}</b> ${R.k === 'no' ? `<b>${t('bxResNo')}</b> ` : ''}<span id="bossprev">${esc(why)}</span></p>${it ? VORM.sliderReveal(it, R.rv.v, bossSlO()) : ''}</div>`;
+    return `<div class="bx-res ${R.k}${pop}" id="bossres"><p><b class="bx-stamp ${R.k}">${R.k === 'near' ? t('bxResNear', R.p) : '−' + R.w + ' s' + (R.lost ? ', −' + R.lost + ' punten' : '')}</b> ${R.k === 'no' ? `<b>${t('bxResNo')}</b> ` : ''}<span id="bossprev">${esc(why)}</span></p>${it ? VORM.sliderReveal(it, R.rv.v, bossSlO()) : ''}</div>`;
   }
   function bossItemHtml() {
     const it = bossItem(), fx = BS.fx === 'in' ? ' v12-enter' : ''; BS.fx = '';
@@ -4125,7 +5066,8 @@ window.E18_LESSON=@@E18_LESSON@@;
       <p class="bx-mcount" id="bossmailn" role="status">${t('bxFound', M.found.length, n)}</p><div class="row"><button class="btn ghost" data-act="boss-maildone" id="bossmaildone">${t('bxMailDone')}</button></div></section>`;
   }
   function bossEndView() {
-    const X = BS.last, nx = bossNextRank(X.score, X.right, X.wrong), again = (BS.deadline || classEndAt()) - now() >= 2 * bossSec('minSec', 30) * 1000;
+    const X = BS.last, nx = bossNextRank(X.score, X.right, X.wrong), again = (BS.deadline || classEndAt()) - now() >= 2 * bossSec('minSec', 30) * 1000 + (CY ? 15000 : 0); // cycli: 15 s to decide, else the second play is refused right after the button
+    if (CY && X.reason === 'class') return cyTijd(X);
     const won = X.reason === 'beaten'; // review 20 Dec 2026, point 3: beating the boss is the peak, in the style of the open cabinet
     return `<section class="card bx-end${won ? ' bx-won' + (BS.party && !RM() ? ' play' : '') : ''}" data-boss="end">${won ? `<i class="bx-glow" aria-hidden="true"></i><b class="bx-fx" aria-hidden="true"></b>` : ''}<p class="eyebrow">${esc(BOSS.kicker)} · ${esc(BOSS.title)}</p>${won ? BX_TROPHY : ''}<h1 id="bossh" tabindex="-1">${t('bxEndH', X.reason)}</h1>${won && BOSS.won ? `<p class="bx-wonstory">${esc(BOSS.won)}</p>` : ''}<p class="lead">${esc(t('bxEndLead', X.reason, X.helped, X.items, beatMin()))}</p>
       <div class="bx-result"><p class="bx-final"><b id="bossfinal">${RM() ? X.score : 0}</b> <span>${t('bxPts')}</span></p><p class="bx-rank" id="bossrank"><span class="sr">${t('bxRankSr')} </span>${esc(X.rank)}</p></div>
@@ -4573,7 +5515,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const Q = T.qs, steps = t('qsSteps'), n = steps.filter(x => Q.done.has(x[0])).length;
     const act = id => id === 'print' ? `<button class="btn ghost small" data-act="qs-do" data-v="print">${t('print')}</button>` : id === 'paper' ? `<button class="btn ghost small" data-act="qs-do" data-v="print-paper">${t('paperBtn')}</button><button class="btn ghost small" data-act="qs-do" data-v="print-paper-key">${t('paperKeyBtn')}</button>${BB() ? `<button class="btn ghost small" data-act="qs-do" data-v="print-bblad">${bbBtn()}</button>` : ''}`
       : id === 'link' ? `<a class="btn ghost small" href="${esc(baseLink() + '?log=0' + (lang === 'nl' ? '' : '&lang=' + lang))}" target="_blank" rel="noopener" data-qs-link="1">${t('qsOpenPupil')}</a>`
-      : id === 'board' ? (CY ? `<a class="btn ghost small" href="${esc(cyBoardHref())}" target="_blank" rel="noopener">${esc(CYS.tBoardBtn)}</a>` : `<button class="btn ghost small" data-act="proj">${t('qsToProj')}</button>`) : '';
+      : id === 'board' ? (CY ? cyBordKnop('btn ghost small') : `<button class="btn ghost small" data-act="proj">${t('qsToProj')}</button>`) : '';
     const status = Q.fin ? t('qsFin', qsMin()) : t('qsStatus', n, steps.length);
     return `<section class="t-card qs" id="tqs" aria-labelledby="qs-h"><div class="qs-top"><div><h2 id="qs-h" tabindex="-1">${t('qsH')}</h2><p>${t('qsLead')}</p></div>
       <div class="qs-clock"><p class="t-k" id="qs-k">${t('qsTimeK')}</p><p class="qs-time"><span id="qstime" role="timer" aria-labelledby="qs-k">${mmss(qsMs() / 1000)}</span></p><p class="note" id="qsstatus">${esc(status)}</p>
@@ -4677,8 +5619,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     const allKey = `<details class="t-key t-secret" id="tans">${keySum}${keyBody(`<p class="note">${t('keyWarnLong')}</p><h3 class="h3">${t('allAnswersH')}</h3><p class="t-lockcode">${t('lockCode')} <b class="t-url">${esc(lockCode())}</b></p>${AS() ? ansTable(null) + ansAfter() : ''}${checkKey()}`)}</details>`;
     const anyDiscuss = L.rooms.some(R => R.discuss && R.discuss.length);
     return `<div class="t-view"><header class="t-head"><div><p class="eyebrow">${t('forTeacher')}</p><h1 class="t2" tabindex="-1">${esc(L.title)}</h1><p class="t-sub">${esc(t('tSub', total || 45, TP.level))}</p></div>
-      <div class="row">${langSwitch()}<button class="btn" data-act="proj" id="tproj">${t('projBtn')}</button><button class="btn ghost" data-act="goto-prob">${t('probBtn')}</button><button class="btn ghost" data-act="pupil">${t('toPupil')}</button></div></header>
-      ${CY && !T.ask ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}${T.ask ? cyAskBlock() : `<div class="t-top${T.code ? ' started' : ''}"><section class="t-card t-startc">${T.code && !T.stopped ? `<div class="t-joinfirst" id="tjoin">${joinBlock()}</div>` : ''}${steps}${start}</section>${timerBlock()}</div>`}
+      <div class="row">${langSwitch()}${CY ? cyBordKnop('btn', 'tproj') : `<button class="btn" data-act="proj" id="tproj">${t('projBtn')}</button>`}<button class="btn ghost" data-act="goto-prob">${t('probBtn')}</button><button class="btn ghost" data-act="pupil">${t('toPupil')}</button></div></header>
+      ${CY && !T.ask ? cyTeacherCard() : ''}${T.code ? '' : lookLine() + audienceBlock(TP)}${T.ask ? cyAskBlock() : `<div class="t-top${T.code ? ' started' : ''}"><section class="t-card t-startc">${T.code && !T.stopped ? `<div class="t-joinfirst" id="tjoin">${joinBlock()}</div>` : ''}${steps}${start}</section>${CY ? cyTimerBlock() : timerBlock()}</div>`}
       ${careTop(TP)}${T.code ? audienceBlock(TP) : ''}${pendLine()}${resBlock()}${qsBlock()}
       <section class="t-card"><h2>${t('planH')}</h2>${TP.goal ? `<p><b>${t('goal')}</b> ${esc(TP.goal)}</p>` : ''}<div class="esc-tscroll" role="region" tabindex="0" aria-label="${esc(t('planH'))}">${planTable(plan, 't-plan')}</div>
         ${planExtras(TP, true)}<div class="row"><button class="btn ghost" data-act="print">${t('print')}</button><button class="btn ghost" data-act="print-paper">${t('paperBtn')}</button><button class="btn ghost" data-act="print-paper-key">${t('paperKeyBtn')}</button>${BB() ? `<button class="btn ghost" data-act="print-bblad">${bbBtn()}</button>` : ''}${L.slip ? `<button class="btn ghost" data-act="print-slips">${esc(L.slip.button || t('slipBtn'))}</button>` : ''}</div><p class="note">${t('paperNote')}</p>${BB() ? `<p class="note" id="bbnote">${esc(BB().note || t('bbNote', BB().button || t('bbBtn')))}</p>` : ''}${L.slip ? `<p class="note" id="slipnote">${SLIPS_N() === 1 ? t('slipNote1', L.slip.button || t('slipBtn'), 30) : t('slipNote', SLIPS_N(), Math.ceil(30 / SLIPS_N()))}</p>` : ''}</section>
@@ -4717,7 +5659,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if ((S.view === 'teacher' || S.view === 'proj') && !teacherRoute()) S.view = 'start'; // R3: no teacher screen, board or answers without #docent or #bord
     const v = S.view;
     const html = v === 'brief' ? cyBriefView() : v === 'mis' ? cyMisView() : v === 'start' ? viewStart() : v === 'check' ? viewCheck(S.phase) : v === 'intro' ? viewRoomIntro() : v === 'q' ? viewQuestion() : v === 'pro' ? viewPro()
-      : v === 'clue' ? viewClue() : v === 'lock' ? viewLock() : v === 'open' ? viewOpen() : v === 'stop' ? viewStop() : v === 'win' ? viewWin() : v === 'boss' ? viewBoss() : v === 'proj' ? viewProj() : viewTeacher();
+      : v === 'clue' ? viewClue() : v === 'lock' ? viewLock() : v === 'open' ? viewOpen() : v === 'stop' ? viewStop() : v === 'win' ? viewWin() : v === 'boss' ? viewBoss() : v === 'call' ? viewCall() : v === 'spoed' ? viewSpoed() : v === 'proj' ? viewProj() : viewTeacher();
     app.innerHTML = (outdated() ? `<p class="banner" role="note" id="outdated">${esc(L.staleText || t('outdated'))}</p>` : '') + html + (ESCAPE_VIEWS.includes(v) && S.run ? stopBar() : '');
     keepEuro(app); pointCheck(); gateTick(); readTick(); openTick(); if (v !== 'q') document.querySelectorAll('.r18-fly').forEach(x => x.remove()); if (v === 'boss') bossUi();
     if (V13) v13After(v);
@@ -4741,7 +5683,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   // Mid-escape (start check to end check): leaving the page asks first. A reload restores the run (saveRun), but Back or a tap on the logo leaves the lesson.
   // Also on the teacher screen and the board while the timer runs: a reload keeps it (saveT), and since 1 Dec 2026 (R10) a closed tab too, for 3 hours.
-  const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'boss', 'brief', 'mis']; // boss: a reload comes back to the boss (bossSave), but asks first, as mid-escape
+  const MID_VIEWS = ['check', 'intro', 'q', 'clue', 'lock', 'open', 'stop', 'pro', 'boss', 'call', 'spoed', 'brief', 'mis']; // boss: a reload comes back to the boss (bossSave), but asks first, as mid-escape
   window.addEventListener('beforeunload', e => { if ((S.run && MID_VIEWS.includes(S.view)) || ((S.view === 'teacher' || S.view === 'proj') && T.running)) { e.preventDefault(); e.returnValue = ''; return ''; } });
 
   // ----- pupil actions -----
@@ -4750,10 +5692,10 @@ window.E18_LESSON=@@E18_LESSON@@;
     clearRun(); // a new start: the old record goes
     BS = null; bossClear(); endClear(); // eindbaas: a new pair starts without the last play (the record on this device stays); v1.3: nor its end screen
     S.run = Object.assign(freshRun(), { forms: hasB() && coin[0] & 1 ? ['B', 'A'] : ['A', hasB() ? 'B' : 'A'] });
-    plog('start', { variant: L.variant || 'basis', lang });
+    plog('start', { variant: L.variant || 'basis', lang }); if (CY && S.run) { S.run.checkAt = now(); S.run.lees = S.lees || 'gewoon'; S.run.letter = CY_LETTER; }
     if (L.check) { S.view = 'check'; S.phase = 'start'; render(); } else enterRoom(0);
   }
-  function enterRoom(i) { const r = run(); if (!r.t0) r.t0 = now(); r.ri = i; r.qi = 0; r.roomT0 = now(); S.view = 'intro'; if (V12) { r.fx = 'intro'; r.rcq = v12RecallOn(i) ? 'ask' : null; r.rcAt = r.rcq ? now() : 0; } render('#rt'); }
+  function enterRoom(i) { const r = run(); if (!r.t0) r.t0 = now(); r.ri = i; r.qi = 0; r.roomT0 = now(); if (V13) v13EnterRoom(i); S.view = 'intro'; if (V12) { r.fx = 'intro'; r.rcq = v12RecallOn(i) ? 'ask' : null; r.rcAt = r.rcq ? now() : 0; } render('#rt'); }
   function showQ(i) { const r = run(); if (V12) r.fx = 'q'; r.qi = i; r.q = { t0: now(), tries: 0, first: undefined, hint: false, state: 'ask', right: false, tried: [], picked: [], raw: '', numErr: false, multiErr: false, sorted: {} }; S.view = 'q'; render('#qp'); firstSpot(); }
   // Chromebook fold (stem G4 E5): at 1366 x 768 a long rule box or document can end below the screen, so the line a question needs is cut off. On the
   // first view of a question with a pointer to a rule or document line, the page scrolls just enough to bring that line (all of them for a list) into
@@ -4782,14 +5724,15 @@ window.E18_LESSON=@@E18_LESSON@@;
     const r = run(), q = r.q, Q = ques(), R = room();
     if (q.state === 'done' || q.state === 'gate' || !readReady(q)) return; // v1.1: no new choice during the read time
     q.tries++; if (q.tries === 1) q.first = v;
-    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) { r.first++; if (V12 && Q.bonus) r.bstars = (r.bstars || 0) + 1; } else if (V12 && q.tries === 2 && !hintOf(q)) { q.halfStar = true; r.half = (r.half || 0) + 1; if (Q.bonus) r.bhalf = (r.bhalf || 0) + 1; } } // "In één keer goed": first try and no hint (stem G4 E4)
+    if (isRight(Q, v)) { q.state = 'done'; q.right = true; if (q.tries === 1 && !q.hint) { r.first++; if (V12 && Q.bonus) r.bstars = (r.bstars || 0) + 1; } else if (V13 && q.tries === 2 && q.joker) { q.jstar = true; r.jk = (r.jk || 0) + 1; if (Q.bonus) r.bstars = (r.bstars || 0) + 1; } else if (V12 && q.tries === 2 && !hintOf(q)) { q.halfStar = true; r.half = (r.half || 0) + 1; if (Q.bonus) r.bhalf = (r.bhalf || 0) + 1; } } // "In één keer goed": first try and no hint (stem G4 E4)
     else if (q.tries === 1) { q.state = 'retry'; if (Q.type === 'single') q.tried.push(v); if (ACC) q.readAt = now(); if (V12) q.tally = v12Tally(Q, q, v); }
     else { q.state = 'gate'; q.right = false; q.gateAt = now(); q.spotSeen = false; q.noSpot = false; } // E18-GATE: read before the answer shows
     if (q.state === 'done') { r.done++; if (V12 && !Q.bonus) r.std = (r.std || 0) + 1; }
+    if (V13) v13Answered(Q, q);
     if (q.state === 'done') { const big = typeof q.first === 'number' && !(Math.abs(q.first) <= 10000000); // privacy item 7: a typed number above 10,000,000 (a phone number?) is never sent
       plog('answer', Object.assign({ room: R.id, q: Q.id }, big ? {} : { choice: q.first }, { first: q.right && q.tries === 1, tries: q.tries, hint: hintOf(q), sec: Math.round((now() - q.t0) / 1000), right: q.right === true })); }
     render(q.state === 'done' ? '#fb' : '#nudge', true); inView(q.state === 'done' ? '#fb' : '#nudge');
-    if (ACC && !RM()) { if (q.state !== 'done') shake(Q, v); else if ((q.tries === 1 && !q.hint) || q.halfStar) requestAnimationFrame(starFly); }
+    if (ACC && !RM()) { if (q.state !== 'done') shake(Q, v); else if ((q.tries === 1 && !q.hint) || q.halfStar || q.jstar) requestAnimationFrame(starFly); if (V13 && q.cel && q.state === 'done' && q.right) setTimeout(v13First, 60); }
   }
   function reveal() { // E18-GATE: the right answer after the reading time
     const r = run(), q = r.q, Q = ques(), R = room();
@@ -4813,7 +5756,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (r.digits[i] == null) { r.digits[i] = R.digit; r.roomSec[i] = Math.round((now() - r.roomT0) / 1000); plog('room', { room: R.id, sec: r.roomSec[i] }); LOG.flush();
       if (bonusIdx(R) >= 0 && r.bonus[i] == null) r.bonus[i] = v12Ahead() ? 'offer' : 'none'; }
     S.view = 'clue'; render('#ct'); }
-  function nextQ() { const r = run(); if (V12) { const R = room(), Q = ques(); if (Q.bonus) { r.bonus[r.ri] = 'done'; toNote(); } else if (r.qi < stdQs(R).length - 1) showQ(r.qi + 1); else toNote(); return; }
+  function nextQ() { const r = run(); if (V12) { const R = room(), Q = ques(); if (Q.bonus) { r.bonus[r.ri] = 'done'; toNote(); } else if (V13 && v13CallDue()) v13CallGo(); else if (r.qi < stdQs(R).length - 1) showQ(r.qi + 1); else toNote(); return; }
     if (r.qi < room().questions.length - 1) showQ(r.qi + 1); else { r.clue = { tries: 0, state: 'ask', right: false, raw: '' }; S.view = 'clue'; render('#ct'); } }
   function clueTry(raw) {
     const R = room(), c = run().clue, v = String(raw || '').replace(/\s/g, '');
@@ -4845,8 +5788,8 @@ window.E18_LESSON=@@E18_LESSON@@;
     plog('lock', { opened: false, sec: elapsed() }); r.endSec = elapsed();
     if (L.check) { S.view = 'check'; S.phase = 'end'; r.chkDraft = {}; render(); } else finish();
   }
-  const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0', pro: '#proh', brief: '#cyh2', mis: '#cyh' };
-  function finish() { const r = run(); r.endSec = elapsed(); plog('end', { sec: r.endSec }); LOG.flush(); clearRun(); if (bossOK(r)) { bossInit(r); S.view = 'boss'; if (BS.short && !BS.skip) bossBegin(true); else render('#bossh'); return; } S.view = 'win'; render(); } // eindbaas: after the end event, nothing logged
+  const FOCUS = { intro: '#rt', q: '#qp', clue: '#ct', lock: '#d0', pro: '#proh', call: '#callh', brief: '#cyh2', mis: '#cyh' };
+  function finish() { const r = run(); r.endSec = elapsed(); plog('end', { sec: r.endSec }); LOG.flush(); clearRun(); if (bossOK(r)) { bossInit(r); if (CY && BS.skip) { S.view = 'win'; render('#v13endh'); return; } S.view = 'boss'; if (BS.short && !BS.skip) bossBegin(true); else render('#bossh'); return; } S.view = 'win'; render(); } // eindbaas: after the end event, nothing logged
   function checkDone(form) {
     const r = run(), phase = form.dataset.phase, f = form.dataset.f, qs = formQs(f), ans = {};
     let all = true;
@@ -4872,7 +5815,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     T.startAt = now(); tst.set('startat', T.startAt); tlog('teacher_start', { variant: L.variant || 'basis', rooms: L.rooms.length, lang }); LOG.flush();
   }
   function teacherStart() {
-    T.code = T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session = LOG.newSession(); tst.set('code', T.code); tst.set('session', T.session);
+    T.code = CY ? cyMakeKlas(T.share === true ? LOG.newClassCode : LOG.newNoLogCode) : T.share === true ? LOG.newClassCode() : LOG.newNoLogCode(); T.session = LOG.newSession(); tst.set('code', T.code); tst.set('session', T.session);
     resReset();
     tlog('teacher_start', { variant: L.variant || 'basis', rooms: L.rooms.length, lang }); devReuse(); LOG.flush();
     render('#tcode', true); try { document.getElementById('tcode').scrollIntoView({ block: 'start' }); } catch (e) { /* old browser */ }
@@ -4951,7 +5894,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       const c = document.getElementById('spotn'); if (c) c.textContent = t('v12SpotN', q.picked.length, ques().correct.length); saveRun(); }
     else if (act === 'spot-ok') { const q = r.q; if (!q.picked.length) { q.spotErr = true; render('[data-act="spot-ok"]', true); return; } answer(q.picked.slice().sort()); }
     else if (act === 'sort-ok') { const q = r.q, Q = ques(); if (Q.items.some(([i]) => !(q.sorted || {})[i])) { q.sortErr = true; render('[data-act="sort-ok"]', true); return; } q.sortErr = false; answer(sortVal(q)); }
-    else if (act === 'pick') answer(b.dataset.v);
+    else if (act === 'pick') { if (r && v13Ask(r.q)) v13Pick(b.dataset.v); else answer(b.dataset.v); }
     else if (act === 'tog') { const q = r.q, v = b.dataset.v; if (q.state !== 'gate' && readReady(q)) q.picked = q.picked.includes(v) ? q.picked.filter(x => x !== v) : q.picked.concat(v); q.multiErr = false; b.setAttribute('aria-pressed', q.picked.includes(v)); saveRun(); }
     else if (act === 'resume') { if (S.resume) restoreRun(S.resume); }
     else if (act === 'resume-no') { clearRun(); render(); }
@@ -5021,14 +5964,14 @@ window.E18_LESSON=@@E18_LESSON@@;
   app.addEventListener('change', e => { const x = e.target; if (!x || !x.dataset || !x.dataset.bsort || !bossLive()) return; BS.sel.sort = Object.assign({}, BS.sel.sort, { [x.dataset.bsort]: x.value });
     x.closest('.opts').querySelectorAll('.opt').forEach(l => l.classList.toggle('on', l.contains(x))); const er = document.getElementById('bosserr'); if (er) er.hidden = true; BS.err = ''; });
   if (BOSS && (BOSS.swipe || bossForms())) { // eindbaas forms (concept-afwijking 11): drag on a card, drag onto the time line, the slider, the arrow keys
-    VORM.swipeInit(app, (v, card) => { if (CY && S.view === 'mis') return cySwipe(v, card); if (!BOSS.swipe || !bossLive() || !isTf(bossItem())) return; const ok = (v === '1') === !!bossItem().answer; VORM.swipeFly(card, v, ok); bossAnswer(ok); });
-    VORM.lineInit(app, (row, bucket) => { if (CY && S.view === 'mis') return cyLineDrop(row, bucket); if (!bossLive() || bossItem().type !== 'line') return; const st = BS.sel.line = VORM.lineState(bossItem(), BS.sel.line); st.pick = row; bossLine('put', bucket); });
+    VORM.swipeInit(app, (v, card) => { if (CY && S.view === 'mis') return cySwipe(v, card); if (V13 && S.view === 'q') return v13Swipe(v, card); if (!BOSS.swipe || !bossLive() || !isTf(bossItem())) return; const ok = (v === '1') === !!bossItem().answer; VORM.swipeFly(card, v, ok); bossAnswer(ok); });
+    VORM.lineInit(app, (row, bucket) => { if (CY && S.view === 'mis') return cyLineDrop(row, bucket); if (V13 && S.view === 'q' && run().q.ln) { run().q.ln.pick = row; v13Line('put', bucket); return; } if (!bossLive() || bossItem().type !== 'line') return; const st = BS.sel.line = VORM.lineState(bossItem(), BS.sel.line); st.pick = row; bossLine('put', bucket); });
     app.addEventListener('input', e => { const x = e.target; if (x && x.dataset && x.dataset.vs && bossLive() && bossItem().type === 'slider') BS.sel.slider = VORM.sliderShow(bossItem(), x.value, bossSlO()); });
     app.addEventListener('change', e => { const x = e.target; if (x && x.dataset && x.dataset.vs && bossLive()) bossSave(); });
     document.addEventListener('keydown', e => { // Veeg with the arrow keys: one press is one answer (a held key does not repeat it)
-      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || !BOSS.swipe || !bossLive() || !isTf(bossItem())) return;
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return; const zv = V13 && v13VeegOn(); if (!zv && (!BOSS.swipe || !bossLive() || !isTf(bossItem()))) return;
       const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
-      e.preventDefault(); const v = e.key === 'ArrowRight' ? '1' : '0', ok = (v === '1') === !!bossItem().answer; VORM.swipeFly(document.getElementById('bosscard'), v, ok); bossAnswer(ok);
+      e.preventDefault(); if (zv) { v13Swipe(ques().buckets[e.key === 'ArrowRight' ? 1 : 0][0]); return; } const v = e.key === 'ArrowRight' ? '1' : '0', ok = (v === '1') === !!bossItem().answer; VORM.swipeFly(document.getElementById('bosscard'), v, ok); bossAnswer(ok);
     });
   }
   app.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.pb) { if (d.open) T.pbOpen.add(d.dataset.pb); else T.pbOpen.delete(d.dataset.pb); } }, true);
@@ -5038,7 +5981,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const k = f.dataset.form, r = run();
     if (k === 'start') {
       const el = f.querySelector('#klas');
-      if (el) { const v = el.value.trim().toUpperCase(); S.klasTyped = v; if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; } S.klasErr = false; S.klas = v; }
+      if (el) { const v = el.value.trim().toUpperCase(); S.klasTyped = v; if ((v && !LOG.validCode(v)) || (CY && !v)) { S.klasErr = true; render('#klas', true); return; } if (CY && !cyKlasOk(v) && S.klasAsk !== v) { S.klasAsk = v; S.klasErr = false; render('#klastwice', true); return; } S.klasAsk = ''; S.klasErr = false; S.klas = v; }
       startRun();
     } else if (k === 'check') checkDone(f);
     else if (k === 'num') { const raw = f.querySelector('#num').value, n = parseNum(raw); r.q.raw = raw; if (n == null) { r.q.numErr = true; render('#num', true); return; } r.q.numErr = false; answer(n); }
@@ -5085,7 +6028,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   // L-HASH (4 Dec 2026): #docent or #bord typed behind an open lesson opens the teacher screen or the board, as on a fresh load; without the
   // hash the R3 guard in render() goes back to the start screen. Never in a pupil link (?klas=).
   window.addEventListener('hashchange', () => { if (urlCode) return; if (location.hash === '#docent') { if (S.view !== 'teacher') { S.view = 'teacher'; render(); } } else if (location.hash === '#bord') { if (S.view !== 'proj') { S.view = 'proj'; render(); } } else if (S.view === 'teacher' || S.view === 'proj') render(); });
-  if (bossBack && S.view === 'start') bossRestore(bossBack); else if (endBack && S.view === 'start') endRestore(endBack); else render();
+  if (CY && cySolo) cySoloGo(endBack); else if (bossBack && S.view === 'start') bossRestore(bossBack); else if (endBack && S.view === 'start') endRestore(endBack); else render();
 })();
 
 /* E18-READAID leeshulp (4 Dec 2026), E18-READAID2 (5 Dec 2026, audit): three sizes; read aloud with a voice on this device only, options included. */
