@@ -497,7 +497,7 @@
      ],
      [
       "r3",
-      "Betaal je meer? Vraag de verhuurder eerst om minder huur. Lukt dat niet? Dan kun je naar de Huurcommissie."
+      "Betaal je meer? Vraag de verhuurder eerst om minder huur. Lukt dat niet? Dan kun je naar de Huurcommissie. Wil je geld terug vanaf het begin? Ga dan binnen 6 maanden na de start van je huur."
      ],
      [
       "r4",
@@ -610,8 +610,8 @@
     "7": "Dat is de huur nu. Hoeveel is het verschil?"
    },
    "remember": "Punten bepalen het soort huur en de maximale huur. Te hoog? Vraag eerst je verhuurder, dan de Huurcommissie.",
-   "teacherNote": "Laat de huurprijscheck van de Huurcommissie op het bord zien. Gespreksvraag, goed antwoord: angst voor ruzie met de verhuurder, of niet weten dat het kan.",
-   "teacherDetail": "Sinds 1 juli 2024 (Wet betaalbare huur): tot en met 143 punten sociale huur, 144 tot en met 186 punten middenhuur, beide met een maximale huur volgens de punten; vanaf 187 punten vrije sector zonder maximale huur (Volkshuisvesting Nederland, Over de Wet betaalbare huur). Het maximum bij middenhuur geldt voor contracten die op of na 1 juli 2024 zijn getekend. Voor kamers (onzelfstandige woonruimte) is er een eigen puntenstelsel en een eigen huurprijscheck. Is de huur te hoog? Vraag eerst de verhuurder om verlaging. Werkt die niet mee, dan kan de Huurcommissie de huurprijs beoordelen. Ook de gemeente kan helpen en een boete geven (Rijksoverheid, Hoeveel huur betaal ik maximaal voor mijn woning?). De 120 punten en de € 690 zijn verzonnen; de echte bedragen per punt veranderen elk jaar. Bij middenhuur kan voor nieuwbouw een opslag gelden; dat speelt hier niet.",
+   "teacherNote": "Toon de huurprijscheck van de Huurcommissie. Geld terug vanaf het begin van de huur kan alleen in de eerste 6 maanden. Gespreksvraag, goed antwoord: angst voor ruzie, of niet weten dat het kan.",
+   "teacherDetail": "Sinds 1 juli 2024 (Wet betaalbare huur): tot en met 143 punten sociale huur, 144 tot en met 186 punten middenhuur, beide met een maximale huur volgens de punten; vanaf 187 punten vrije sector zonder maximale huur (Volkshuisvesting Nederland, Over de Wet betaalbare huur). Het maximum bij middenhuur geldt voor contracten die op of na 1 juli 2024 zijn getekend. Voor kamers (onzelfstandige woonruimte) is er een eigen puntenstelsel en een eigen huurprijscheck. Is de huur te hoog? Vraag eerst de verhuurder om verlaging. Werkt die niet mee, dan kan de Huurcommissie de huurprijs beoordelen. Vraagt de huurder dat in de eerste 6 maanden en is de huur te hoog? Dan krijgt de huurder de te veel betaalde huur terug. Na die 6 maanden gaat de huur pas omlaag vanaf de datum in het voorstel aan de verhuurder, minstens 2 maanden later. Ook de gemeente kan helpen en een boete geven (Rijksoverheid, Hoeveel huur betaal ik maximaal voor mijn woning?). De 120 punten en de € 690 zijn verzonnen; de echte bedragen per punt veranderen elk jaar. Bij middenhuur kan voor nieuwbouw een opslag gelden; dat speelt hier niet.",
    "discuss": [
     "Waarom gaat niet iedereen naar de Huurcommissie, ook als de huur te hoog is?"
    ]
@@ -1371,7 +1371,7 @@
   "roMaxHuur": {
    "name": "Rijksoverheid, Hoeveel huur betaal ik maximaal voor mijn woning?",
    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/hoeveel-huur-betaal-ik-maximaal-voor-mijn-woning",
-   "checked": "2026-11-19",
+   "checked": "2026-12-27",
    "until": "Re-check each 1 July"
   },
   "hcCheckZ": {

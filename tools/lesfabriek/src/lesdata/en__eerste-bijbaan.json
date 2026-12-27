@@ -813,7 +813,7 @@
     }
    },
    "rules": {
-    "title": "Rules if you are younger than 18",
+    "title": "Rules if you are 16 or 17",
     "lines": [
      [
       "r1",
@@ -963,8 +963,8 @@
     "rules"
    ],
    "digit": "2",
-   "remember": "Under 18 you never work after 23:00. School and work together: at most 9 hours per day. Do you work more than 4.5 hours? Then you get a half-hour break.",
-   "teacherNote": "The rules apply to 16- and 17-year-olds. Under 16 stricter rules apply; they are not in this lesson. 23:00 is the latest end time, but you also need 12 hours of rest in a row. School time counts as work time. Does school start at 08:30 the next day? Then work must end at 20:30. Also: at most 45 hours per week and on average 40 hours per week over 4 weeks, school included. Break: at least half an hour, if needed as two breaks of a quarter of an hour (Arbeidstijdenwet (Working Hours Act), article 5:4 paragraph 1). The Rijksoverheid mentions a collective arrangement for this; the law does not do that for 16- and 17-year-olds."
+   "remember": "Are you 16 or 17? Then you never work after 23:00. School and work together: at most 9 hours per day. Do you work more than 4.5 hours? Then you get a half-hour break. Are you 15? Then the rules are stricter: at most 2 hours of work on a school day, and usually not after 19:00.",
+   "teacherNote": "The rules apply to 16- and 17-year-olds. For 15-year-olds they are stricter: at most 2 hours on a school day, 12 hours in a school week, and work between 7:00 and 19:00, in the holidays until 21:00 (Rijksoverheid). The questions are not about that. 23:00 is the latest end time, but you also need 12 hours of rest in a row. School time counts as work time. Does school start at 08:30 the next day? Then work must end at 20:30. Also: at most 45 hours per week and on average 40 hours per week over 4 weeks, school included. Break: at least half an hour, if needed as two breaks of a quarter of an hour (Arbeidstijdenwet (Working Hours Act), article 5:4 paragraph 1). The Rijksoverheid mentions a collective arrangement for this; the law does not do that for 16- and 17-year-olds."
   },
   {
    "id": "belasting",
@@ -1487,7 +1487,12 @@
   "rUren1617": {
    "name": "Rijksoverheid, how many hours may I work at age 16 or 17 (in Dutch)",
    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-uur-werken-16-17-jaar",
-   "checked": "2026-11-06"
+   "checked": "2026-12-27"
+  },
+  "rUren15": {
+   "name": "Rijksoverheid, how many hours may I work at age 15 (in Dutch)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-uur-werken-15-jaar",
+   "checked": "2026-12-27"
   },
   "atw53": {
    "name": "Arbeidstijdenwet (Working Hours Act) art. 5:3 para. 1 (in Dutch)",

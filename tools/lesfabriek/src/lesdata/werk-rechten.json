@@ -271,10 +271,15 @@
        "g3",
        "Wachtdagen",
        "Bij Groenvink zijn er geen wachtdagen."
+      ],
+      [
+       "g4",
+       "Vakantie-uren",
+       "Je krijgt de wettelijke vakantie-uren. Extra uren zijn er niet."
       ]
      ],
      "note": "Korter gemaakt en verzonnen.",
-     "plain": "Leidinggevende: je baas op de werkvloer. Wachtdag: een ziektedag zonder loon. Cao: afspraken voor alle werknemers in een bedrijf of branche."
+     "plain": "Leidinggevende: je baas op de werkvloer. Wachtdag: een ziektedag zonder loon. Cao: afspraken voor alle werknemers in een bedrijf of branche. Wettelijk: wat de wet je minstens geeft."
     },
     "chat": {
      "type": "chat",
@@ -303,7 +308,7 @@
       ]
      ],
      "note": "Verzonnen.",
-     "plain": "Vakantiedag: een vrije dag die je opbouwt. Instemmen: zeggen dat je het goed vindt. Extra vakantiedagen: dagen bovenop het minimum van de wet."
+     "plain": "Vakantiedag: een vrije dag die je opbouwt. Extra vakantie-uren: uren bovenop het minimum van de wet."
     }
    },
    "rules": {
@@ -315,7 +320,7 @@
      ],
      [
       "r2",
-      "Bij ziekte krijg je minstens 70% van je loon. Het eerste jaar minstens het minimumloon."
+      "Bij ziekte krijg je minstens 70% van je loon. Het eerste jaar minstens het minimumloon. Ben je oproepkracht? Dan hangt het van je contract af of je loon krijgt. Soms betaalt UWV."
      ],
      [
       "r3",
@@ -323,7 +328,7 @@
      ],
      [
       "r4",
-      "Je werkgever mag een ziektedag niet zomaar als vakantiedag boeken. Dat kan alleen met extra vakantiedagen, en alleen als jij instemt."
+      "Een ziektedag mag nooit van je wettelijke vakantie-uren af, ook niet als jij ja zegt. Van extra uren mag het wel, als jij ja zegt of als het al in je contract staat."
      ]
     ]
    },
@@ -388,6 +393,7 @@
      "sources": [
       "jlZiek",
       "roZiekLoon",
+      "roZiekOproep",
       "bw7"
      ]
     },
@@ -396,9 +402,10 @@
      "short": "Ziek als vakantie",
      "type": "single",
      "docs": [
+      "gids",
       "chat"
      ],
-     "prompt": "Esra wil de ziektedag als vakantiedag boeken. Mag dat zomaar?",
+     "prompt": "Esra wil de ziektedag als vakantiedag boeken. Mag dat?",
      "options": [
       [
        "b",
@@ -406,24 +413,30 @@
       ],
       [
        "d",
-       "Nee, niet zonder dat Lina instemt"
+       "Nee, Lina heeft alleen wettelijke uren"
       ],
       [
        "a",
-       "Ja, want dan krijgt Lina meer loon"
+       "Ja, als Lina het goed vindt"
       ],
       [
        "c",
-       "Nee, ziek zijn en vakantie gaan nooit samen"
+       "Nee, dat mag pas vanaf de tweede ziektedag"
       ]
      ],
      "correct": "d",
-     "pointTo": {
-      "rule": "r4"
-     },
-     "retry": "Lees regel 4. Wie moet het goedvinden?",
-     "hint": "Lees wat Lina om 07:55 terugschrijft.",
-     "explain": "Een ziektedag telt alleen als vakantiedag als Lina instemt. Ze mag dus nee zeggen.",
+     "pointTo": [
+      {
+       "rule": "r4"
+      },
+      {
+       "doc": "gids",
+       "line": "g4"
+      }
+     ],
+     "retry": "Lees regel 4. Welke vakantie-uren heeft Lina?",
+     "hint": "Lees in de personeelsgids bij 'Vakantie-uren'.",
+     "explain": "Lina heeft alleen wettelijke vakantie-uren. Daar mag een ziektedag nooit van af, ook niet als ze ja zegt.",
      "sources": [
       "roZiekVakantie",
       "jlZiek",
@@ -443,8 +456,8 @@
     "5": "Het is meer dan de helft."
    },
    "remember": "Meld je ziek volgens de regels van je werk. Je krijgt minstens 70% van je loon.",
-   "teacherNote": "Vraag niet wie zelf ziek thuis bleef. Gespreksvraag: een appje is snel, maar je werkgever wil je spreken. Dan kan hij de dag regelen.",
-   "teacherDetail": "Bij ziekte betaalt de werkgever minstens 70% van het loon door, tot 2 jaar. Het eerste jaar is dat minstens het minimumloon (Rijksoverheid, Hoe lang krijg ik loon doorbetaald als ik ziek ben?; BW 7:629). Wachtdagen: hooguit 2, en alleen als de cao of het contract dat zegt (UWV, Wachtdagen; BW 7:629). De regels voor ziekmelden staan in het contract, de cao of het verzuimbeleid van de werkgever. Wettelijke vakantiedagen mag de werkgever bij ziekte niet inhouden. Alleen bovenwettelijke (extra) dagen kunnen tegen ziektedagen worden geruild: met toestemming van de werknemer, of als dat vooraf schriftelijk is afgesproken (Rijksoverheid, Moet ik vakantiedagen inleveren tegen ziektedagen?; Juridisch Loket, Rechten en plichten bij ziekteverzuim; BW 7:637). Lina heeft in het verhaal alleen wettelijke uren. De personeelsgids van Groenvink is verzonnen. Veel cao's geven meer dan 70%. Verdient iemand het minimumloon, dan is 70% in het eerste jaar te weinig: het minimumloon is dan de ondergrens. Wie binnen 4 weken opnieuw ziek wordt, heeft geen nieuwe wachtdagen.",
+   "teacherNote": "Vraag niet wie zelf ziek thuis bleef. Let op bij de laatste vraag: Lina heeft alleen wettelijke vakantie-uren. Daar mag een ziektedag nooit van af, ook niet als ze ja zegt. Gespreksvraag: een appje is snel, maar je werkgever wil je spreken. Dan kan hij de dag regelen.",
+   "teacherDetail": "Bij ziekte betaalt de werkgever minstens 70% van het loon door, tot 2 jaar. Het eerste jaar is dat minstens het minimumloon (Rijksoverheid, Hoe lang krijg ik loon doorbetaald als ik ziek ben?; BW 7:629). Bij een oproepkracht bepaalt het contract of de werkgever het loon doorbetaalt of dat er een Ziektewet-uitkering van UWV komt (Rijksoverheid, Wordt mijn loon doorbetaald als ik ziek word?). Wachtdagen: hooguit 2, en alleen als de cao of het contract dat zegt (UWV, Wachtdagen; BW 7:629). De regels voor ziekmelden staan in het contract, de cao of het verzuimbeleid van de werkgever. Wettelijke vakantiedagen mag de werkgever bij ziekte nooit inhouden, ook niet als de werknemer ja zegt. Alleen bovenwettelijke (extra) dagen kunnen tegen ziektedagen worden geruild: met toestemming van de werknemer, of als dat vooraf schriftelijk is afgesproken (Rijksoverheid, Moet ik vakantiedagen inleveren tegen ziektedagen?; Juridisch Loket, Rechten en plichten bij ziekteverzuim; BW 7:637). Lina heeft in het verhaal alleen wettelijke uren (zie de personeelsgids). Bij haar mag het dus niet. De personeelsgids van Groenvink is verzonnen. Veel cao's geven meer dan 70%. Verdient iemand het minimumloon, dan is 70% in het eerste jaar te weinig: het minimumloon is dan de ondergrens. Wie binnen 4 weken opnieuw ziek wordt, heeft geen nieuwe wachtdagen.",
    "discuss": [
     "Waarom wil een werkgever dat je belt in plaats van appt?"
    ]
@@ -495,7 +508,7 @@
      ],
      [
       "r2",
-      "Vakantiegeld is minstens 8% van je brutoloon. Een cao kan iets anders regelen. Je krijgt het meestal in mei of juni."
+      "Vakantiegeld is minstens 8% van je brutoloon. Een cao kan iets anders regelen. Je krijgt het meestal in mei of juni. Stopt je baan? Dan moet je baas het vakantiegeld uitbetalen dat je nog krijgt."
      ],
      [
       "r3",
@@ -601,7 +614,7 @@
    },
    "remember": "Je krijgt minstens 4 keer je weekuren aan vakantie. En minstens 8% vakantiegeld.",
    "teacherNote": "Extra vraag: hoeveel vakantie-uren bouwt Lina op in een half jaar? (30 uur). Gespreksvraag: zet de laatste dag van je oude uren in je agenda.",
-   "teacherDetail": "Iedere werknemer bouwt per jaar minstens 4 keer de arbeidsduur per week aan vakantie op, ook met weinig uren of een oproepcontract (Rijksoverheid, Op hoeveel vakantiedagen heb ik recht?; BW 7:634). Vakantiegeld (vakantiebijslag) is minstens 8% van het brutoloon. Uitzonderingen: een cao kan het anders regelen (dan minstens 108% van het minimumloon) en bij meer dan 3 keer het minimumloon mag schriftelijk minder worden afgesproken. Het wordt meestal in mei of juni betaald (Rijksoverheid, Hoe hoog is mijn vakantiegeld?; Wml art. 15). Wettelijke vakantiedagen vervallen 6 maanden na het jaar van opbouw, tenzij de werknemer ze redelijkerwijs niet kon opnemen. Bovenwettelijke dagen verjaren na 5 jaar. Werkgever en werknemer kunnen een langere termijn afspreken, hooguit 5 jaar (Ondernemersplein, Vakantierecht; BW 7:640a en 7:642). De bedragen in de app zijn verzonnen.",
+   "teacherDetail": "Iedere werknemer bouwt per jaar minstens 4 keer de arbeidsduur per week aan vakantie op, ook met weinig uren of een oproepcontract (Rijksoverheid, Op hoeveel vakantiedagen heb ik recht?; BW 7:634). Vakantiegeld (vakantiebijslag) is minstens 8% van het brutoloon. Uitzonderingen: een cao kan het anders regelen (dan minstens 108% van het minimumloon) en bij meer dan 3 keer het minimumloon mag schriftelijk minder worden afgesproken. Het wordt meestal in mei of juni betaald (Rijksoverheid, Hoe hoog is mijn vakantiegeld?; Wml art. 15). Stopt de baan? Dan moet de werkgever het opgebouwde vakantiegeld uitbetalen (Wml art. 17 lid 3). Wettelijke vakantiedagen vervallen 6 maanden na het jaar van opbouw, tenzij de werknemer ze redelijkerwijs niet kon opnemen. Bovenwettelijke dagen verjaren na 5 jaar. Werkgever en werknemer kunnen een langere termijn afspreken, hooguit 5 jaar (Ondernemersplein, Vakantierecht; BW 7:640a en 7:642). De bedragen in de app zijn verzonnen.",
    "discuss": [
     "Waarom is het slim om je vakantie-uren in een app bij te houden?"
    ]
@@ -1124,7 +1137,7 @@
    "De les is gecontroleerd op 4 december 2026. Het verhaal speelt van februari tot juni 2027. In 2028 veranderen de regels voor oproepcontracten. Gebruik de les tot en met 31 augustus 2027.",
    "Deze les is de volgende stap na 'Je eerste bijbaan'. Die les gaat over contract, uurloon, rooster en belasting. Deze les gaat over ziek zijn, vakantie, oproepwerk en hulp."
   ],
-  "goal": "Leerdoelen. 1. De leerling weet hoe je je ziek meldt volgens de regels van je werkgever, dat je minstens 70% loon krijgt en dat een ziektedag alleen met instemming een vakantiedag wordt. 2. De leerling kan het minimum aan vakantie-uren en vakantiegeld uitrekenen en weet wanneer wettelijke vakantie-uren vervallen. 3. De leerling weet dat een oproepkracht na 12 maanden een aanbod voor vaste uren krijgt, kan die uren uitrekenen en weet dat weigeren mag. 4. De leerling kent het verschil in pauzeregels tussen 16 en 17 jaar en 18 jaar en ouder, en weet waar je meldt (Nederlandse Arbeidsinspectie) en gratis advies krijgt (Juridisch Loket). Aansluiting: LOB (loopbaancompetentie werkexploratie: weten wat werken inhoudt, ook je rechten en plichten als werknemer) en Nibud-leerdoelen en -competenties (thema Voldoende inkomsten verwerven). Bij economie past het onderwerp arbeidsmarkt en de positie van werknemers, zonder verwijzing naar examenstof. De les bouwt voort op de nieuwe kerndoelen mens en maatschappij van de onderbouw (financiële educatie: inkomen, uitgaven, sparen, schulden en financiële risico's). Die kerndoelen gelden voor po en onderbouw vo, niet voor de bovenbouw of het mbo. De les claimt geen kerndoel en geen examenonderdeel. Burgerschap (voorstel): de les kan bijdragen aan de burgerschapsopdracht van de school, het deel over sociale en maatschappelijke competenties, want leerlingen leren hun rechten en plichten als werknemer. Financiële educatie zelf staat in de kerndoelen mens en maatschappij van de onderbouw; de school bepaalt of ze de les ook voor burgerschap inzet.",
+  "goal": "Leerdoelen. 1. De leerling weet hoe je je ziek meldt volgens de regels van je werkgever, dat je minstens 70% loon krijgt en dat een ziektedag nooit van je wettelijke vakantie-uren af mag. 2. De leerling kan het minimum aan vakantie-uren en vakantiegeld uitrekenen en weet wanneer wettelijke vakantie-uren vervallen. 3. De leerling weet dat een oproepkracht na 12 maanden een aanbod voor vaste uren krijgt, kan die uren uitrekenen en weet dat weigeren mag. 4. De leerling kent het verschil in pauzeregels tussen 16 en 17 jaar en 18 jaar en ouder, en weet waar je meldt (Nederlandse Arbeidsinspectie) en gratis advies krijgt (Juridisch Loket). Aansluiting: LOB (loopbaancompetentie werkexploratie: weten wat werken inhoudt, ook je rechten en plichten als werknemer) en Nibud-leerdoelen en -competenties (thema Voldoende inkomsten verwerven). Bij economie past het onderwerp arbeidsmarkt en de positie van werknemers, zonder verwijzing naar examenstof. De les bouwt voort op de nieuwe kerndoelen mens en maatschappij van de onderbouw (financiële educatie: inkomen, uitgaven, sparen, schulden en financiële risico's). Die kerndoelen gelden voor po en onderbouw vo, niet voor de bovenbouw of het mbo. De les claimt geen kerndoel en geen examenonderdeel. Burgerschap (voorstel): de les kan bijdragen aan de burgerschapsopdracht van de school, het deel over sociale en maatschappelijke competenties, want leerlingen leren hun rechten en plichten als werknemer. Financiële educatie zelf staat in de kerndoelen mens en maatschappij van de onderbouw; de school bepaalt of ze de les ook voor burgerschap inzet.",
   "plan": [
    {
     "from": 0,
@@ -1198,7 +1211,7 @@
   "faq": [
    {
     "q": "Krijg je bij ziekte altijd 70%?",
-    "a": "Minstens 70%, tot 2 jaar lang. Het eerste jaar is het ook minstens het minimumloon. Veel cao's geven meer, soms 100%. Dat staat dan in je cao of contract."
+    "a": "Minstens 70%, tot 2 jaar lang. Het eerste jaar is het ook minstens het minimumloon. Veel cao's geven meer, soms 100%. Dat staat dan in je cao of contract. Bij een oproepkracht bepaalt het contract of de werkgever betaalt. Soms komt er een Ziektewet-uitkering van UWV."
    },
    {
     "q": "Wat zijn wachtdagen?",
@@ -1210,7 +1223,7 @@
    },
    {
     "q": "Bouw je vakantie op als je oproepkracht bent?",
-    "a": "Ja. Ook een oproepkracht bouwt vakantie op: minstens 4 keer de uren per week, naar rato van de gewerkte uren. Vakantiegeld krijg je ook."
+    "a": "Ja. Ook een oproepkracht bouwt vakantie op: minstens 4 keer de uren per week, naar rato van de gewerkte uren. Vakantiegeld krijg je ook. Stopt de baan? Dan moet de werkgever het vakantiegeld uitbetalen dat nog openstaat."
    },
    {
     "q": "Wanneer vervallen bovenwettelijke vakantiedagen?",
@@ -1254,7 +1267,7 @@
     [
      "1",
      "Ziek als vakantie",
-     "Nee, niet zonder dat Lina instemt"
+     "Nee, Lina heeft alleen wettelijke uren"
     ],
     [
      "1",
@@ -1369,7 +1382,13 @@
   "roZiekLoon": {
    "name": "Rijksoverheid, Hoe lang krijg ik loon doorbetaald als ik ziek ben? (2 jaar, wachtdagen)",
    "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/ziekteverzuim-van-het-werk/hoe-lang-krijg-ik-loon-doorbetaald-als-ik-ziek-ben",
-   "checked": "2026-11-19",
+   "checked": "2026-12-27",
+   "until": "Re-check each January"
+  },
+  "roZiekOproep": {
+   "name": "Rijksoverheid, Wordt mijn loon doorbetaald als ik ziek word? (ook voor oproepkrachten)",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/ziekteverzuim-van-het-werk/wordt-mijn-loon-doorbetaald-als-ik-ziek-word",
+   "checked": "2026-12-27",
    "until": "Re-check each January"
   },
   "roZiekMelden": {
@@ -1393,7 +1412,7 @@
   "roZiekVakantie": {
    "name": "Rijksoverheid, Moet ik vakantiedagen inleveren tegen ziektedagen of bijzonder verlof?",
    "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/mag-mijn-werkgever-mij-vragen-om-ziektedagen-of-bijzonder-verlof-in-te-ruilen-tegen-vakantiedagen",
-   "checked": "2026-11-19",
+   "checked": "2026-12-27",
    "until": "Re-check each January"
   },
   "roVakDagen": {
@@ -1405,7 +1424,7 @@
   "roVakGeld": {
    "name": "Rijksoverheid, Hoe hoog is mijn vakantiegeld?",
    "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-hoog-is-mijn-vakantiegeld",
-   "checked": "2026-11-19",
+   "checked": "2026-12-27",
    "until": "Re-check each January"
   },
   "roVakOpnemen": {
@@ -1423,13 +1442,13 @@
   "bw7": {
    "name": "Burgerlijk Wetboek Boek 7 (art. 7:628a, 7:629, 7:634, 7:637, 7:640a)",
    "url": "https://wetten.overheid.nl/BWBR0005290",
-   "checked": "2026-11-19",
+   "checked": "2026-12-27",
    "until": "Re-check before 1 January 2028 (Wet meer zekerheid flexwerkers)"
   },
   "wml": {
-   "name": "Wet minimumloon en minimumvakantiebijslag (art. 15 vakantiebijslag)",
+   "name": "Wet minimumloon en minimumvakantiebijslag (art. 15 en 17 vakantiebijslag)",
    "url": "https://wetten.overheid.nl/BWBR0002638",
-   "checked": "2026-11-19",
+   "checked": "2026-12-27",
    "until": "Re-check each January"
   },
   "roMin2027": {

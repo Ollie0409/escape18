@@ -63,3 +63,48 @@ test('build stamp: docent.pdf, pilot pack and checklist belong to the live lesso
     }
   }
 });
+
+// Added 27 Dec 2026: rules corrected after rereading the sources. Row by row: the sentence the pupil reads, the teacher text and, for the sick
+// day (Burgerlijk Wetboek 7:637), the answer key, the goals and the printed sheets. The old rule may not come back in any copy.
+const lesdata = s => JSON.parse(fs.readFileSync(`${REPO}/tools/lesfabriek/src/lesdata/${s}.json`, 'utf8'));
+const flat = f => pdfText(REPO + '/' + f).replace(/\s+/g, ' ');
+
+test('werk-rechten: a sick day never comes off the legal holiday hours, in every copy', () => {
+  const L = lesdata('werk-rechten'), R = L.rooms.find(r => r.id === 'ziek'), Q = R.questions.find(q => q.id === 'vakantiedag');
+  expect(R.rules.lines.find(l => l[0] === 'r4')[1]).toContain('nooit van je wettelijke vakantie-uren af, ook niet als jij ja zegt');
+  expect(R.docs.gids.articles.map(a => a[2]).join(' '), 'the pair can read that Lina has no extra hours').toContain('Extra uren zijn er niet.');
+  const right = Q.options.find(o => o[0] === Q.correct)[1];
+  expect(right).toBe('Nee, Lina heeft alleen wettelijke uren');
+  expect(Q.options.filter(o => o[1].startsWith('Nee')).length).toBe(2);
+  expect(L.teacher.answers.rows.find(r => r[1] === Q.short)[2]).toBe(right);
+  const files = ['werk-rechten/index.html', 'les/werk-rechten.html', 'lessons.json', 'docenten/leerdoelenkaart-werk-rechten.html', 'tools/lesfabriek/src/leerdoelen/werk-rechten.json'];
+  for (const f of files) expect(fs.readFileSync(REPO + '/' + f, 'utf8'), f).not.toMatch(/alleen met instemming|niet zonder dat Lina instemt|alleen als jij instemt/);
+  for (const f of ['werk-rechten/docent.pdf', 'pilotpakket/werk-rechten.pdf', 'docenten/leerdoelenkaart-werk-rechten.pdf']) {
+    expect(flat(f), f).not.toMatch(/alleen met instemming|niet zonder dat Lina instemt|alleen als jij instemt/);
+    expect(flat(f), f).toMatch(/nooit van je wettelijke vakantie- ?uren af/);
+  }
+});
+
+test('conditions added on 27 Dec 2026 stand in the pupil text and in the teacher text', () => {
+  const room = (s, id) => lesdata(s).rooms.find(r => r.id === id), rules = r => r.rules.lines.map(l => l[1]).join(' ');
+  const faq = s => lesdata(s).teacher.faq.map(f => f.a).join(' ');
+  expect(rules(room('werk-rechten', 'vakantie'))).toContain('Stopt je baan? Dan moet je baas het vakantiegeld uitbetalen dat je nog krijgt.');
+  expect(rules(room('werk-rechten', 'ziek'))).toContain('Ben je oproepkracht? Dan hangt het van je contract af of je loon krijgt. Soms betaalt UWV.');
+  for (const s of ['vakantiegeld uitbetalen dat nog openstaat', 'Bij een oproepkracht bepaalt het contract']) expect(faq('werk-rechten')).toContain(s);
+  expect(fs.readFileSync(REPO + '/klopt-mijn-loon/index.html', 'utf8')).toContain('Stopt je baan? Dan moet je werkgever het vakantiegeld uitbetalen dat je nog krijgt.');
+  expect(flat('klopt-mijn-loon/docent.pdf')).toContain('het vakantiegeld uitbetalen dat nog openstaat');
+  const huur = room('huurder-rechten', 'punten');
+  expect(rules(huur)).toContain('Ga dan binnen 6 maanden na de start van je huur.');
+  expect(huur.teacherNote).toContain('alleen in de eerste 6 maanden');
+  const club = room('je-eerste-contract', 'opzeggen');
+  expect(club.remember).toContain('bij een sportclub (vereniging) gelden de regels van de club');
+  expect(club.teacherNote).toContain('niet voor een lidmaatschap van een sportclub');
+  for (const [s, title, rest, note] of [['eerste-bijbaan', 'Regels als je 16 of 17 bent', 'Ben je 15? Dan zijn de regels strenger: op een schooldag hooguit 2 uur werk, en meestal niet na 19:00 uur.', '12 uur per schoolweek'],
+    ['en__eerste-bijbaan', 'Rules if you are 16 or 17', 'Are you 15? Then the rules are stricter: at most 2 hours of work on a school day, and usually not after 19:00.', '12 hours in a school week']]) {
+    const r = room(s, 'rooster');
+    expect(r.rules.title).toBe(title); expect(r.remember).toContain(rest); expect(r.teacherNote).toContain(note);
+  }
+  const later = lesdata('nu-kopen-later-betalen');
+  expect(rules(later.rooms[0])).toContain('Dat vragen de aanbieders. Een wet hierover komt waarschijnlijk in 2027.');
+  expect(later.rooms[0].teacherDetail).toContain('Op 27 december 2026 had de Eerste Kamer nog niet gestemd');
+});
