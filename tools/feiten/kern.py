@@ -12,7 +12,7 @@ THEMAS = {'zorg': 'Zorgverzekering', 'loon': 'Werk en loon', 'studie': 'Studie e
           'geldzorgen': 'Rekeningen, lenen en kopen', 'digid': 'DigiD en post', 'stemmen': 'Stemmen', 'hulp': 'Gratis hulp'}
 VERPLICHT = ('id', 'thema', 'titel', 'zin', 'waarde', 'eenheid', 'geldig_van', 'geldig_tot', 'voor_wie', 'bron', 'citaat', 'gelezen',
              'volgende_check', 'risico', 'zoek', 'gebruikt')
-MAG_OOK = ('eerder', 'letop', 'land')
+MAG_OOK = ('eerder', 'letop', 'uitzondering', 'land')
 RISICO = {'hoog': 3, 'midden': 2, 'laag': 1}
 MAX_CITAAT = 14
 
@@ -75,6 +75,9 @@ def schemafouten(feiten):
                 fout(f'citaat ontbreekt of is langer dan {MAX_CITAAT} woorden')
         if re.search('[\u2013\u2014]', ' '.join(str(f.get(k, '')) for k in ('titel', 'zin', 'voor_wie', 'letop'))):
             fout('geen gedachtestreepjes in de tekst')
+        u = f.get('uitzondering')
+        if u is not None and not (u.get('naam') and u.get('citaat') and str(u.get('url', '')).startswith('https://')):
+            fout('uitzondering heeft een naam, een https-link en een citaat nodig')
         for e in f.get('eerder', []):
             if not {'waarde', 'van', 'tot', 'citaat', 'url'} <= set(e) or _datumfout(e.get('van'), True) or _datumfout(e.get('tot')):
                 fout('eerder: elke oude waarde heeft waarde, van, tot, citaat en url')

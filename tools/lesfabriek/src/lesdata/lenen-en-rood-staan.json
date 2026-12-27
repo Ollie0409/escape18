@@ -437,7 +437,7 @@
    },
    "remember": "Rood staan is lenen. Je betaalt rente over het bedrag dat je rood staat.",
    "teacherNote": "Rekenmachine mag. Goed antwoord op de gespreksvraag: er komt geen rekening, de rente gaat stil van je saldo af.",
-   "teacherDetail": "Rood staan is een vorm van krediet: een doorlopend krediet op je betaalrekening (BKR, Rood staan). Over het bedrag dat je rood staat betaal je rente (Rijksoverheid, risico's van een lening). De bank beslist of je rood mag staan en hoeveel; de les noemt geen leeftijdsregel. De 9% is verzonnen. Het wettelijke maximum is sinds 1 januari 2026 12%: de wettelijke rente (4%) plus 8 procentpunt (Rijksoverheid, Wat is de maximale rente die ik betaal voor een lening?). De wettelijke rente kan elk half jaar veranderen; controleer het maximum voor 2027 op rijksoverheid.nl. Bij meer dan € 250 limiet meldt de bank de roodstand bij BKR. Echte banken rekenen soms per dag; de les rekent met een hele maand om het simpel te houden. Alle bedragen zijn verzonnen.",
+   "teacherDetail": "Rood staan is een vorm van krediet: een doorlopend krediet op je betaalrekening (BKR, Rood staan). Over het bedrag dat je rood staat betaal je rente (Rijksoverheid, risico's van een lening). De bank beslist of je rood mag staan en hoeveel; de les noemt geen leeftijdsregel. De 9% is verzonnen. Het wettelijke maximum is de wettelijke rente plus 8 procentpunt. In 2026 is dat 12% (4% plus 8), vanaf 1 januari 2027 is het 13% (5% plus 8) (Rijksoverheid, Wat is de maximale rente die ik betaal voor een lening?). De wettelijke rente kan elk half jaar veranderen; kijk vóór gebruik op rijksoverheid.nl. Bij meer dan € 250 limiet meldt de bank de roodstand bij BKR. Echte banken rekenen soms per dag; de les rekent met een hele maand om het simpel te houden. Alle bedragen zijn verzonnen.",
    "discuss": [
     "Waarom merk je rood staan soms minder dan een gewone lening?"
    ]
@@ -666,7 +666,7 @@
    },
    "remember": "Vergelijk leningen met het JKP en de totale kosten, niet alleen het bedrag per maand.",
    "teacherNote": "Gespreksvraag: een laag bedrag per maand voelt goedkoop, maar je betaalt langer. Leendak kost € 48, Ankerkrediet € 120. Let op: met een veel langere looptijd kan een lening met een lager JKP toch meer kosten in totaal.",
-   "teacherDetail": "Het jaarlijks kostenpercentage (JKP) geeft de totale kosten van een krediet per jaar als percentage. Aanbieders moeten het noemen, zodat je aanbiedingen kunt vergelijken (Your Europe, Consumentenkredieten en leningen; Rijksoverheid, risico's van een lening). Reclame voor krediet moet de waarschuwing 'Let op! Geld lenen kost geld' tonen (Ondernemersplein, Reclame voor financiële producten; AFM, Rapport kredietwaarschuwing). Voor de rente op consumptief krediet geldt een wettelijk maximum, de maximale kredietvergoeding (Rijksoverheid, Wat is kredietvergoeding). Het percentage kan veranderen; daarom noemt de les het niet. De JKP's in deze kamer zijn berekend uit de verzonnen bedragen en liggen onder 10%, dus onder het maximum van 12% dat sinds 1 januari 2026 geldt.",
+   "teacherDetail": "Het jaarlijks kostenpercentage (JKP) geeft de totale kosten van een krediet per jaar als percentage. Aanbieders moeten het noemen, zodat je aanbiedingen kunt vergelijken (Your Europe, Consumentenkredieten en leningen; Rijksoverheid, risico's van een lening). Reclame voor krediet moet de waarschuwing 'Let op! Geld lenen kost geld' tonen (Ondernemersplein, Reclame voor financiële producten; AFM, Rapport kredietwaarschuwing). Voor de rente op consumptief krediet geldt een wettelijk maximum, de maximale kredietvergoeding (Rijksoverheid, Wat is kredietvergoeding). Het percentage kan veranderen; daarom noemt de les het niet. De JKP's in deze kamer zijn berekend uit de verzonnen bedragen en liggen onder 10%, dus onder het wettelijke maximum (12% in 2026, 13% vanaf 1 januari 2027).",
    "discuss": [
     "Waarom kiezen mensen soms toch het laagste bedrag per maand?"
    ]
@@ -1274,11 +1274,11 @@
    },
    {
     "q": "Wat is het wettelijke maximum voor de rente?",
-    "a": "Dat heet de maximale kredietvergoeding: de wettelijke rente plus 8 procentpunt. Sinds 1 januari 2026 is dat 12% (was 14%). Controleer het percentage voor 2027 op rijksoverheid.nl. De wettelijke rente kan elk half jaar veranderen, dus het maximum ook. Daarom noemt de leerlingtekst geen percentage. Kijk voor 2027 op rijksoverheid.nl."
+    "a": "Dat heet de maximale kredietvergoeding: de wettelijke rente plus 8 procentpunt. In 2026 is dat 12%, vanaf 1 januari 2027 is het 13% (Rijksoverheid). De wettelijke rente kan elk half jaar veranderen, dus het maximum ook. Daarom noemt de leerlingtekst geen percentage. Kijk vóór gebruik op rijksoverheid.nl."
    },
    {
     "q": "Waarom rekent de les met 9%?",
-    "a": "Dat is een verzonnen, rond percentage onder het wettelijke maximum (12% sinds 1 januari 2026). Zo blijft het rekenen simpel. Echte banken rekenen vaak per dag; de les rekent met een hele maand."
+    "a": "Dat is een verzonnen, rond percentage onder het wettelijke maximum (12% in 2026, 13% vanaf 1 januari 2027). Zo blijft het rekenen simpel. Echte banken rekenen vaak per dag; de les rekent met een hele maand."
    },
    {
     "q": "Wat is het JKP precies?",
@@ -1429,7 +1429,7 @@
    "until": "Re-check when a new reglement is published"
   },
   "roKv": {
-   "name": "Rijksoverheid, Wat is de maximale rente die ik betaal voor een lening? (12% per 1 januari 2026)",
+   "name": "Rijksoverheid, Wat is de maximale rente die ik betaal voor een lening? (12% in 2026, 13% vanaf 1 januari 2027)",
    "url": "https://www.rijksoverheid.nl/onderwerpen/bescherming-van-consumenten/vraag-en-antwoord/wat-is-kredietvergoeding-en-wat-is-het-maximale-kredietvergoedingspercentage",
    "checked": "2026-11-19",
    "until": "Re-check in January and July 2027; the maximum follows the wettelijke rente"

@@ -113,6 +113,7 @@ Voeg alleen feiten toe die echt op een pagina staan. `python3 tools/feiten/zoek.
 | `risico` | **hoog**: kost geld, een recht of een plek op school. **midden**: verwarrend, te herstellen. **laag**: achtergrond |
 | `eerder` | Oude waarden, met `van`, `tot`, `citaat` en `url`. Zo herkent het programma een oud bedrag |
 | `letop` | Wat een lezer ook moet weten (mag weg) |
+| `uitzondering` | De bron van een uitzondering die in `zin`, `voor_wie` of `letop` staat: `naam`, `url` en letterlijk `citaat` (mag weg). Zoek bij elk feit voor wie het níét geldt: leeftijd, kind, handicap, partner, eerste dag van een kwartaal |
 | `zoek.patronen` | Hoe het feit in een zin staat. `{euro}`, `{procent}`, `{getal}`, `{datum}`, `{dag}` en `{tel}` staan voor de waarde, `{..}` voor een paar woorden ertussen |
 | `zoek.context` | Woord dat in de buurt moet staan. `zoek.ook_goed`: andere waarden die ook kloppen |
 | `gebruikt` | Vult `zoek.py --schrijf` in: bestand en veld (of regel) |

@@ -332,7 +332,7 @@
      ],
      [
       "r2",
-      "Roept je baas je minder dan 4 dagen van tevoren op? Dan hoef je niet te komen."
+      "Roept je baas je minder dan 4 dagen van tevoren op? Dan hoef je niet te komen. In een cao kan die termijn korter zijn."
      ],
      [
       "r3",
@@ -456,7 +456,7 @@
    ],
    "digit": "3",
    "remember": "Duurt je contract 6 maanden of korter? Dan hoort er geen proeftijd in. Een oproep minder dan 4 dagen van tevoren mag je weigeren.",
-   "teacherNote": "In een cao kan de oproeptermijn korter zijn, maar nooit korter dan 24 uur. Een te late oproep mag je ook gewoon aannemen. Bij een oproepcontract krijg je per oproep minstens 3 uur loon, ook als je korter werkt. Dat geldt ook voor de diensten van 2 uur in kamer 1 en kamer 3. Vanaf 1 januari 2028 verdwijnt het nulurencontract voor de meeste werknemers. Een oproepcontract mag dan nog wel voor jongeren onder de 18, scholieren en studenten met een bijbaan en mensen met AOW (Ondernemersplein)."
+   "teacherNote": "In een cao kan de oproeptermijn korter zijn, maar niet korter dan 1 dag. Alleen voor seizoenswerk kan een cao afspreken dat er geen termijn is. Een te late oproep mag je ook gewoon aannemen. Bij een oproepcontract krijg je per oproep minstens 3 uur loon, ook als je korter werkt. Dat geldt ook voor de diensten van 2 uur in kamer 1 en kamer 3. Vanaf 1 januari 2028 verdwijnt het nulurencontract voor de meeste werknemers. Een oproepcontract mag dan nog wel voor jongeren onder de 18, scholieren en studenten met een bijbaan en mensen met AOW (Ondernemersplein)."
   },
   {
    "id": "uurloon",
@@ -783,7 +783,7 @@
     "9": "Dat is het cijfer na de komma. Neem het cijfer ervoor."
    },
    "remember": "Kijk je loonstrook altijd na. Zoek het minimumloon voor jouw leeftijd op bij de Rijksoverheid. Krijg je te weinig? Spreek je werkgever aan. Helpt dat niet? Meld het dan bij de Nederlandse Arbeidsinspectie. Let op: dit verhaal speelt in 2026. Vanaf 1 januari 2027 zijn de bedragen hoger.",
-   "teacherNote": "Vanaf je verjaardag krijg je het minimumloon voor je nieuwe leeftijd. Sam heeft vanaf 20 oktober 2026 recht op minstens € 5,92 per uur. Wachten tot januari mag niet. Op 1 januari 2027 gaat het minimumjeugdloon omhoog. Per uur: 15 jaar € 4,59; 16 jaar € 6,12; 17 jaar € 7,65; 18 jaar € 9,56; 19 jaar € 11,47; 20 jaar € 13,38; 21 jaar en ouder € 15,29 (Rijksoverheid, Bedragen minimumloon 2027, bijgewerkt op 6 november 2026). De link staat bij de bronnen. De vragen gaan over november 2026, dus de antwoorden blijven goed. Noem de nieuwe bedragen bij het nabespreken. Het 2027-overzicht staat bij de start van deze kamer naast de tabel van 2026 en hoort niet bij de vragen: wie in 2027 speelt, antwoordt nog steeds voor november 2026. Op een loonstrook staan onder meer je gewerkte uren, je brutoloon, de belastingen en premies, en je nettoloon (Ondernemersplein, loon en loonstrookje). In deze kamer rekent niemand: het tweetal zoekt de rij die niet klopt, en zegt waarom."
+   "teacherNote": "Vanaf je verjaardag krijg je het minimumloon voor je nieuwe leeftijd. Sam heeft vanaf 20 oktober 2026 recht op minstens € 5,92 per uur. Wachten tot januari mag niet. Op 1 januari 2027 gaat het minimumjeugdloon omhoog. Per uur: 15 jaar € 4,59; 16 jaar € 6,12; 17 jaar € 7,65; 18 jaar € 9,56; 19 jaar € 11,47; 20 jaar € 13,38; 21 jaar en ouder € 15,29 (Rijksoverheid, Bedragen minimumloon 2027, bijgewerkt op 6 november 2026). Uitzondering: voor een werknemer met een Wajong-uitkering kan de werkgever bij UWV toestemming krijgen om minder te betalen (loondispensatie). De link staat bij de bronnen. De vragen gaan over november 2026, dus de antwoorden blijven goed. Noem de nieuwe bedragen bij het nabespreken. Het 2027-overzicht staat bij de start van deze kamer naast de tabel van 2026 en hoort niet bij de vragen: wie in 2027 speelt, antwoordt nog steeds voor november 2026. Op een loonstrook staan onder meer je gewerkte uren, je brutoloon, de belastingen en premies, en je nettoloon (Ondernemersplein, loon en loonstrookje). In deze kamer rekent niemand: het tweetal zoekt de rij die niet klopt, en zegt waarom."
   },
   {
    "id": "rooster",

@@ -4,7 +4,7 @@
       "id": "eigen-risico",
       "thema": "zorg",
       "titel": "Verplicht eigen risico",
-      "zin": "Het verplicht eigen risico is € 400 per jaar.",
+      "zin": "Het verplichte eigen risico is in 2027 € 400 per jaar. Je betaalt het vanaf 18 jaar.",
       "waarde": 400,
       "eenheid": "euro per jaar",
       "geldig_van": "2027-01-01",
@@ -17,7 +17,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["verplichte? eigen risico(?: \\([^)]*\\))?(?: (?:voor|in|is|van|hiervan|in 2027|2027))* {euro}", "compulsory eigen risico(?: \\([^)]*\\))?{..}{euro}", "eigen risico is(?: het)? {euro}", "een eigen risico: {euro}", "vanaf 2027 (?:is het |is dat )?{euro}", "eigen risico{..}en {euro} vanaf 2027", "{euro}, h(?:aar|et|is) (?:verplicht|compulsory)", "na een eigen risico van {euro}"]},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 159", "regel 374"]},
+        {"bestand": "18-check.html", "velden": ["regel 159", "regel 376"]},
         {"bestand": "gereedschap/begrippen.html", "velden": ["regel 60"]},
         {"bestand": "tools/lesfabriek/src/lesdata/eerste-bijbaan-mbo.json", "velden": ["check.A[4].options[2][1]"]},
         {"bestand": "tools/lesfabriek/src/lesdata/en__verzekerd.json", "velden": ["check.A[2].prompt", "check.B[2].prompt", "rooms[2].rules.lines[1][1]", "rooms[2].teacherNote", "teacher.audience[1]", "teacher.faq[0].a"]},
@@ -49,6 +49,7 @@
       "risico": "midden",
       "zoek": {"patronen": ["(?P<w>een deel) van (?:de € 400|het eigen risico)", "(?P<w>een deel) ervan"]},
       "gebruikt": [
+        {"bestand": "18-check.html", "velden": ["regel 160"]},
         {"bestand": "tools/lesfabriek/src/lesdata/g__rotterdam__verzekerd.json", "velden": ["rooms[2].teacherDetail", "teacher.faq[4].a"]},
         {"bestand": "tools/lesfabriek/src/lesdata/verzekerd-v11.json", "velden": ["rooms[2].teacherDetail", "teacher.faq[4].a"]},
         {"bestand": "tools/lesfabriek/src/lesdata/verzekerd.json", "velden": ["rooms[3].teacherDetail", "teacher.faq[4].a"]}
@@ -71,8 +72,8 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?P<w>maand (?:na|nadat) je 18e? (?:verjaardag|bent geworden|wordt))", "(?P<w>month after your 18th birthday)"], "ook_goed": ["maand nadat je 18 bent geworden", "maand nadat je 18 wordt", "month after your 18th birthday", "maand na je 18 bent geworden"]},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 158", "regel 357"]},
-        {"bestand": "docenten/leerdoelenkaart-zorgpremie-achterstand.html", "velden": ["regel 41"]},
+        {"bestand": "18-check.html", "velden": ["regel 158", "regel 359"]},
+        {"bestand": "docenten/leerdoelenkaart-zorgpremie-achterstand.html", "velden": ["regel 42"]},
         {"bestand": "eerste-maand/index.html", "velden": ["regel 1100", "regel 1101", "regel 1102", "regel 1104", "regel 1105", "regel 1108"]},
         {"bestand": "je-eerste-maand-a2/index.html", "velden": ["regel 1101", "regel 1102", "regel 1103", "regel 1105", "regel 1106", "regel 1109", "regel 1887"]},
         {"bestand": "je-eerste-maand-vmbo/index.html", "velden": ["regel 1100", "regel 1101", "regel 1102", "regel 1104", "regel 1105", "regel 1108"]},
@@ -105,7 +106,7 @@
       "risico": "hoog",
       "zoek": {"patronen": ["(?:zorgverzekering|regel dit){..}binnen {getal} maand na je (?:18e )?verjaardag", "within {getal} month (?:of|after) your (?:18th )?birthday"]},
       "gebruikt": [
-        {"bestand": "18-check.html", "velden": ["regel 172", "regel 357"]}
+        {"bestand": "18-check.html", "velden": ["regel 173", "regel 359"]}
       ]
     },
     {
@@ -135,7 +136,7 @@
       "id": "zorgtoeslag-inkomen",
       "thema": "zorg",
       "titel": "Zorgtoeslag: hoogste inkomen",
-      "zin": "Zorgtoeslag kan tot een inkomen van € 43.017 per jaar als je geen toeslagpartner hebt.",
+      "zin": "Zorgtoeslag kan in 2027 tot een inkomen van € 43.017 per jaar als je geen toeslagpartner hebt.",
       "waarde": 43017,
       "eenheid": "euro per jaar",
       "geldig_van": "2027-01-01",
@@ -198,10 +199,12 @@
       "zoek": {"patronen": ["CAK{..}(?:als je|bij een achterstand van) {getal} maanden", "na {getal} maanden{..}CAK", "{getal} maanden{..}aan bij het CAK"]},
       "gebruikt": [
         {"bestand": "blijf-aan-de-lijn/index.html", "velden": ["regel 161", "regel 167"]},
-        {"bestand": "docenten/leerdoelenkaart-zorgpremie-achterstand.html", "velden": ["regel 41"]},
+        {"bestand": "docenten/leerdoelenkaart-zorgpremie-achterstand.html", "velden": ["regel 42"]},
         {"bestand": "les/zorgpremie-achterstand.html", "velden": ["regel 63"]},
         {"bestand": "tools/lesfabriek/src/lesdata/zorgpremie-achterstand.json", "velden": ["rooms[2].docs.brief6.plain", "rooms[2].remember", "teacher.goal"]}
-      ]
+      ],
+      "letop": "Ben je het niet eens met de schuld en zeg je dat op tijd? Dan wacht je verzekeraar nog met aanmelden.",
+      "uitzondering": {"naam": "Zorgverzekeringswet, artikel 18c", "url": "https://wetten.overheid.nl/BWBR0018450/2026-01-01", "citaat": "De melding geschiedt niet: (...) in geval van tijdige betwisting als bedoeld in artikel 18b, eerste lid"}
     }
   ]
 }

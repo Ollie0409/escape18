@@ -14,7 +14,7 @@ import { REPO } from '../lib/servers.mjs';
 
 const J = JSON.parse(fs.readFileSync(path.join(REPO, 'lessons.json'), 'utf8'));
 const TITLE = Object.fromEntries(J.lessons.map(l => [l.slug, l.title]));
-const OFFICIAL = /^https:\/\/((www\.)?(rijksoverheid|belastingdienst|toeslagen|digid)\.nl|(www\.)?duo\.nl|(ondernemersplein|wetten)\.overheid\.nl|(www\.)?wijzeringeldzaken\.nl)\//;
+const OFFICIAL = /^https:\/\/((www\.)?(rijksoverheid|belastingdienst|toeslagen|digid)\.nl|(www\.)?duo\.nl|(ondernemersplein|wetten)\.overheid\.nl|www\.zorginstituutnederland\.nl|(www\.)?wijzeringeldzaken\.nl)\//;
 const ids = (page, sel) => page.$$eval(sel + ' li.ck-item', els => els.map(e => e.getAttribute('data-id')));
 
 for (const [name, p] of Object.entries(PROFILES)) {
@@ -64,6 +64,7 @@ test('18-check: dates and amounts come out right (april profile)', async ({ page
   expect(await t('tegemoetkoming')).toContain('31 juli');
   expect(await t('ouders-kinderbijslag')).toContain('1 juli 2027');
   expect(await t('eigen-risico')).toContain('€ 385 in 2026 en € 400 vanaf 2027');
+  expect(await t('eigen-risico')).toContain('In het jaar dat je 18 wordt, betaal je er maar een deel van.');
   expect(await t('minimumloon')).toContain('50%');
   expect(await t('minimumloon')).toContain('62,5%');
   expect(await t('stemmen')).toContain('nog geen 18');
@@ -219,7 +220,7 @@ test('18-check: no request to another host, nothing sent to Google, nothing stor
   // the page has no third-party script or host and a strict CSP
   const html = fs.readFileSync(path.join(REPO, '18-check.html'), 'utf8');
   expect(html).not.toMatch(/<script[^>]+src=/i);
-  expect(html).not.toMatch(/(src|href)="https?:\/\/(?!ollie0409\.github\.io|www\.(digid|toeslagen|belastingdienst|rijksoverheid)\.nl|duo\.nl|www\.duo\.nl|ondernemersplein\.overheid\.nl|wetten\.overheid\.nl|www\.wijzeringeldzaken\.nl)/);
+  expect(html).not.toMatch(/(src|href)="https?:\/\/(?!ollie0409\.github\.io|www\.(digid|toeslagen|belastingdienst|rijksoverheid)\.nl|duo\.nl|www\.duo\.nl|ondernemersplein\.overheid\.nl|wetten\.overheid\.nl|www\.zorginstituutnederland\.nl|www\.wijzeringeldzaken\.nl)/);
   expect(html).toContain("connect-src 'none'");
   expect(html).toContain("form-action 'none'");
   const theme = await page.locator('#themebtn').count();
