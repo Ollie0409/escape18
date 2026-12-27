@@ -105,7 +105,7 @@
       {"id": "s1", "van": "school", "t": "Aanmelden: uiterlijk 1 april, via onze eigen site.", "waarom": "Dit klopt. Zo staat het op de site van de school."},
       {"id": "s2", "van": "mentor", "t": "Mbo? Let op: 1 april. Regel het bij de school zelf.", "waarom": "Dit klopt nog: de goede dag en de goede plek."},
       {"id": "s3", "van": "thijs", "t": "mbo = 1 april. gewoon via studielink", "fout": true, "waarom": "De dag klopt nog. De plek niet: het mbo gaat niet via Studielink."},
-      {"id": "s4", "van": "zoe", "t": "oke dus alles gaat via studielink", "waarom": "Klopt niet, maar Zoë deed alleen Thijs na. Bij hem ging het mis."}],
+      {"id": "s4", "van": "zoe", "t": "oke dus alles gaat via studielink", "waarom": "Zoë deed alleen Thijs na. Bij hem ging het mis."}],
      "goed": "Thijs veranderde één woord. Mbo: bij de school zelf.",
      "tweeling": {"id": "a2-bron-t", "soort": "antwoord", "kern": "plek:mbo", "bron": ["roMboAanmelden"], "sit": "Liv wil naar het mbo.", "van": "dani", "app": "studielink. is voor alles hetzelfde", "vraag": "Waar meldt Liv zich aan?",
       "opties": [{"id": "a", "t": "in Studielink, zoals bij het hbo", "waarom": "Studielink is voor hbo en uni. Niet voor het mbo."}, {"id": "b", "t": "bij de school zelf", "goed": true}, {"id": "c", "t": "bij DUO", "waarom": "DUO gaat over geld, niet over aanmelden."}], "goed": "Mbo: bij de school zelf."}}
@@ -259,7 +259,7 @@
       {"id": "s1", "van": "hogeschool", "t": "Fysiotherapie: vast aantal plekken. Uiterlijk 15 januari, in Studielink.", "waarom": "Dit klopt. Zo staat het op de site van de hogeschool."},
       {"id": "s2", "van": "decaan", "t": "Fysio? 15 januari is echt de laatste dag. Via Studielink.", "waarom": "Dit klopt nog: de goede dag en de goede plek."},
       {"id": "s3", "van": "tess", "t": "fysio = 15 jan. ff aanmelden bij de school zelf", "fout": true, "waarom": "De dag klopt nog. De plek niet: hbo gaat via Studielink."},
-      {"id": "s4", "van": "cas", "t": "voor hbo moet je dus gewoon langs bij de school", "waarom": "Klopt niet, maar Cas deed alleen Tess na. Bij haar ging het mis."}],
+      {"id": "s4", "van": "cas", "t": "voor hbo moet je dus gewoon langs bij de school", "waarom": "Cas deed alleen Tess na. Bij haar ging het mis."}],
      "goed": "Tess veranderde één stukje. Hbo en uni: via Studielink.",
      "tweeling": {"id": "b2-bron-t", "soort": "antwoord", "kern": "plek:hbo", "bron": ["skAanmelden", "roAanmelden"], "sit": "Cas wil HBO-ICT doen.", "van": "cas", "app": "ik loop wel ff langs bij de school. klaar", "vraag": "Waar meldt Cas zich aan?",
       "opties": [{"id": "a", "t": "bij de school zelf", "waarom": "Dat geldt voor het mbo. Hbo en uni gaan via Studielink."}, {"id": "b", "t": "in Studielink", "goed": true}, {"id": "c", "t": "in Mijn DUO", "waarom": "DUO gaat over geld, niet over aanmelden."}], "goed": "Hbo en uni: via Studielink."}}

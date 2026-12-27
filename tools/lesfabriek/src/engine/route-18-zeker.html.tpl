@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-7FOd9PAmOCSnCbrkjtlV/VMFTjV2p7o1yZiAnYQmCu4=' 'sha256-O2PKARPTUrLf60OCpll0Bx/X2CKT08Atwj/Ln5MZO8Y=' 'sha256-AWtINgfBFokZ1yXLVCpBGsJCqRVI4bUvHHcpVUN5EBY=' 'sha256-yy5FjtAYvDuk2JMsqL6FsFEwLzaRwFuq5WV0c/dAIyo='; font-src data:; img-src data: blob:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-YCzXadPf29iyXJbu+Pmoo9qL51tiw0NT4gjCaurQuN0=' 'sha256-O2PKARPTUrLf60OCpll0Bx/X2CKT08Atwj/Ln5MZO8Y=' 'sha256-AWtINgfBFokZ1yXLVCpBGsJCqRVI4bUvHHcpVUN5EBY=' 'sha256-yy5FjtAYvDuk2JMsqL6FsFEwLzaRwFuq5WV0c/dAIyo='; font-src data:; img-src data: blob:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -24,7 +24,7 @@ button:disabled{cursor:default}
 a{color:var(--geel)}
 :focus-visible{outline:4px solid var(--geel);outline-offset:3px}
 [tabindex="-1"]:focus{outline:none}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sr{position:absolute!important;margin:0!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 .ic .vol{fill:currentColor}
 .hoop{position:absolute;left:0;top:0;pointer-events:none}
@@ -969,7 +969,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     zet(chat(c, { tag: keer === 2 ? 'Tweede keer. Wisselen mag.' : 'Samen met het bord' }) + `</div><p class="vraag" id="vr">${esc(c.vraag)}</p><div class="opties vier" role="group" aria-labelledby="vr">${volgorde(c).map((p, i) => `<button type="button" class="optie" data-k="${p.id}" aria-pressed="${!!was && was.k === p.id}"><span class="nr" aria-hidden="true">${i + 1}</span><span>${esc(p.t)}</span></button>`).join('')}</div><div id="onder" class="onder"></div>`);
     let gek = was ? was.k : ''; const vraag = () => vraagHoe($('onder'), z => { S.stem[n] = { k: gek, z: z ? 1 : 0, eerst: keer === 2 && was ? was.k : gek }; inh.querySelectorAll('.optie').forEach(x => { x.disabled = true; }); G.stuur(); bewaar(); straks(() => { if (n === 2 && keer === 1) gaStap('praat'); else gaStap(n === 2 ? 'b2' : 'b3'); }, 350); }, 'zo zet je het straks in de groep');
     op('.optie', b => { gek = b.dataset.k; inh.querySelectorAll('.optie').forEach(x => x.setAttribute('aria-pressed', x === b)); G.kies(); if (!$('onder').firstChild) vraag(); }); if (was) vraag(); }
-  function stemUitslag(c, o) { const n = S.ronde, st = S.stem[n], u = uit(c.id); if (u.k && !u.g) return tweedeKans(c, c.tweeling, u, o); if (!st) { u.af = 1; u.over = 1; return verder(); } if (!u.t0) u.t0 = nu(); schermAt = performance.now(); gevolg(c, o, u, st.k, !!st.z); }
+  function stemUitslag(c, o) { const n = S.ronde, st = S.stem[n], u = uit(c.id); if (u.k && !u.g) return tweedeKans(c, c.tweeling, u, o); if (!st) { u.af = 1; u.over = 1; return verder(); } if (!u.t0) u.t0 = nu(); schermAt = performance.now(); $('voet').innerHTML = ''; voet(); gevolg(c, o, u, st.k, !!st.z); }
 
   // ---------- kijk naar het bord ----------
   const rondes = (t) => `<div class="tikronde"><p>${t}</p><div class="chips" role="group" aria-label="Ronde op het bord">${[1, 2, 3, 4].map(n => `<button type="button" class="chip" data-ronde="${n}">ronde ${n}</button>`).join('')}<button type="button" class="chip" data-ronde="5">het slot</button></div></div>`;
