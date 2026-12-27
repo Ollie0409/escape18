@@ -40,7 +40,7 @@
   const kort = () => H.basis().replace(/^https?:\/\//, '').replace(/\/$/, '');
   const woord = () => K.woorden(S.klas)[S.plan];
   function toonwoord(a) { $('bwoord').hidden = !a; if (a) $('bwoord').innerHTML = `Startwoord <b>${woord()}</b>`; }
-  const tw = () => S.staan ? { dicht: 'Sta op.', open: 'Blijf zitten.', los: 'Ga zitten.', tel: 'Zit je? Tel hardop: hoeveel staan er?', wie: 'Wie staat er nog?', bamK: 'Iedereen staat.', bam: 'Klopt het niet? Plof op drie op je stoel.' } : { dicht: 'Klap je laptop half dicht.', open: 'Laat je laptop open.', los: 'Klap hem open.', tel: 'Open? Tel hardop: hoeveel zijn er dicht?', wie: 'Wie is er nog dicht?', bamK: 'Handen boven de tafel.', bam: 'Klopt het niet? Op drie: hand plat op tafel.' };
+  const tw = () => S.staan ? { dicht: 'Sta op.', open: 'Blijf zitten.', blijf: 'Zeg niks. Blijf staan.', samen: 'Op drie:<br>allemaal zitten.', tel: 'Zit je? Tel hardop: hoeveel staan er?', bamK: 'Iedereen staat.', bam: 'Klopt het niet? Plof op drie op je stoel.' } : { dicht: 'Klap je laptop half dicht.', open: 'Laat je laptop open.', blijf: 'Zeg niks. Laat hem zo.', samen: 'Op drie:<br>allemaal open.', tel: 'Open? Tel hardop: hoeveel zijn er dicht?', bamK: 'Handen boven de tafel.', bam: 'Klopt het niet? Op drie: hand plat op tafel.' };
 
   // ---------- het draaiboek ----------
   // k: naam. na: seconden tot de volgende stap (getal of functie), leeg = wacht op de docent. b: hier begint een blok (pijl links). tip: wat de docent doet.
@@ -59,17 +59,18 @@
       { k: 'open', na: 4.2, doe() { bij(pil('Bron: iemand.')); bij(pil('Het Gerucht zit nu in deze groep')); hoop.praat(2.4); G.spraak(2, .6); } },
       { k: 'open', na: 4.6, stem: 'v02-regels', doe() { zet('<p class="bk">Weet je het zeker, en klopt het niet?</p><h2>Dan stuur jij het door.</h2>'); groei(165); } },
       { k: 'open', na: 4.6, doe() { zet('<p class="bk">Weet je het zeker, en klopt het?</p><h2>Dan stopt het bij jou.</h2>'); krimp(60); } },
-      { k: 'open', na: 5, doe() { zet('<p class="bk">Twijfel je? Zeg dat.</p><h2>Dan gaat het nergens heen.</h2>'); maat(60); hoop.schok(); } },
+      { k: 'open', na: 5, doe() { zet('<p class="bk">Twijfel je? Zeg dat.</p><h2>Dan gaat het nergens heen.</h2><p class="bp">Maar echt stoppen doe je alleen met Zeker.</p>'); maat(60); hoop.schok(); } },
       { k: 'open', na: 6.4, stem: 'v03-slot', doe() { maat(100); zet('<h2>Vier rondes. Vier cijfers. Eén slot.</h2><p class="bp">Het laatste cijfer krijg je alleen als de halve klas iets echts doet.</p>'); } },
       { k: 'login', b: 1, balk: 270, tip: 'Startcheck: geen hulp. Spatie als bijna iedereen klaar is.', knop: 'klaar', zonder: 1, doe() { zet(`<div class="login"><div><p class="bk">Eén laptop per tweetal. Ga naar</p><p class="blink">${esc(kort()).replace(/\//g, '/<wbr>')}</p><p class="bk">Klascode</p><p class="bcode">${esc(S.klas)}</p><p class="bp">Dan vier korte vragen en een extra. Zonder hulp, zonder cijfer.</p></div><div class="bqr">${H.qr(link(), 'QR-code naar de les')}</div></div>`, 'breed'); } },
-      { k: 'drie', b: 1, na: 4, stem: stemmen + drie[0].van, doe() { maat(90); zet(chatkop('vandaag') + '<div class="chat groep"></div>'); bij(bericht(drie[0].van, drie[0].app)); G.binnen(); } },
+      { k: 'drie', b: 1, na: 4, tip: 'Wacht tot iedereen kijkt? Druk op P.', doe() { G.gong(); maat(90); zet('<h2>Laptop half dicht.<br>Kijk even mee.</h2>'); } },
+      { k: 'drie', na: 4, stem: stemmen + drie[0].van, doe() { maat(90); zet(chatkop('vandaag') + '<div class="chat groep"></div>'); bij(bericht(drie[0].van, drie[0].app)); G.binnen(); } },
       { k: 'drie', na: 4.4, stem: stemmen + drie[1].van, doe() { bij(bericht(drie[1].van, drie[1].app)); G.binnen(); maat(110); } },
       { k: 'drie', na: 7, stem: stemmen + drie[2].van, doe() { bij(bericht(drie[2].van, drie[2].app, { spraak: drie[2].spraak })); G.binnen(); maat(140); } },
       { k: 'drie', na: 11, stem: 'v04-hoeveel', tip: 'Vingers omhoog: 0, 1, 2 of 3. Verklap niets.', doe() { inh.insertAdjacentHTML('beforeend', `<p class="bk">Hoeveel kloppen er? Vingers op.</p><div class="handen">${[0, 1, 2, 3].map(n => `<span>${hand(n)}</span>`).join('')}</div>`); inh.classList.add('vol'); G.gong(); } },
       { k: 'drie', na: 3.6, doe() { zet('<h2>Onthoud je getal.</h2><p class="bp">Aan het eind weten jullie het.</p>'); } },
       { k: 'r1', f: 1, b: 1, balk: 1, na: P('r1'), tip: 'Loopt vanzelf. Loop rond. Te laat? Laat ze "ronde 1" tikken.', doe() { if (!S.gekozen) { S.plan = K.kiesPlan(S.begin ? (nu() - S.begin) / 1000 : 0, S.les * 60); S.gekozen = 1; } maat(100); zet(`<p class="bk">Laptop open. Startwoord:</p><p class="startwoord">${woord()}</p>`); G.gong(); }, op: [[42, () => { toonwoord(true); zet(`<h2>Jullie telefoon gaat.</h2><p class="bp">Links tikt. Rechts vraagt: weet je het zeker?</p>`); }], [110, () => { zet('<h2>Zeker? In de groep.<br>Twijfel? Eerst navragen.</h2>'); hoop.praat(1.5); }]] },
       { k: 'b1', f: 1, b: 1, na: 9, doe() { toonwoord(false); G.gong(); maat(90); zet(`<h2>${esc(BD.omweg.kop)}</h2><div class="omweg"><p>${esc(BD.omweg.van)}</p><i></i><p>Jaar 1 van het hbo</p><i class="later"></i><p class="later">Uni</p></div>`); } },
-      { k: 'b1', f: 1, na: 11, doe() { krimp(75); zet(`<h2>${esc(BD.omweg.uit)}</h2><div class="omweg klaar"><p>${esc(BD.omweg.van)}</p><i></i><p>Jaar 1 van het hbo</p><i></i><p>Uni</p></div><p class="bp">Vraag het vooraf na bij de uni. Vaak vragen ze extra vakken.</p>`); } },
+      { k: 'b1', f: 1, na: 11, doe() { krimp(75); zet(`<h2>${esc(BD.omweg.uit)}</h2><div class="omweg klaar"><p>${esc(BD.omweg.van)}</p><i></i><p>Jaar 1 van het hbo</p><i></i><p>Uni</p></div><p class="bp">${esc(BD.omweg.prijs)}</p>`); } },
       { k: 'b1', f: 1, na: 6, doe() { cijfer('kiezen', 4); } },
       { k: 's2a', f: 2, b: 1, balk: 1, na: P('s2a'), stem: stemmen + m2.van, doe() { maat(100); G.gong(); zet(sit(m2) + '<div class="repost"></div>' + opdracht('Kies op je laptop.')); }, op: reposts(BD.reposts2, 100, 132, 44) },
       { k: 'praat', f: 2, balk: 1, na: P('praat'), stem: 'v05-buren', tip: 'Twee tweetallen praten met elkaar. U loopt rond.', doe() { zet('<h2>Draai je om.</h2><p class="bk">Vraag je buren: waarom denken jullie dat?</p><p class="bp">Praten helpt. Kijk maar.</p>'); }, op: [6, 14, 22, 30, 38].map((t, i) => [t, () => { maat(124 - i * 11); hoop.schok(); }]) },
@@ -83,13 +84,15 @@
       { k: 'b2c', f: 2, na: P('b2c'), doe() { cijfer('aanmelden', 7); } },
       { k: 's3', f: 3, b: 1, balk: 1, na: P('s3'), stem: stemmen + m3.van, doe() { maat(80); G.gong(); zet(sit(m3) + '<div class="repost"></div>' + opdracht(esc(m3.vraag) + ' Kies op je laptop.')); }, op: reposts(BD.reposts3, 85, 125, 50) },
       { k: 'b3', f: 3, b: 1, na: 12, stem: 'v06-dicht', tip: S.staan ? 'Wie niet kan staan, steekt een hand op.' : 'Half dicht is genoeg: de laptop blijft aan.', doe() { G.gong(); zet(`<h2>Koos je Zeker?<br>${W.dicht}</h2><p class="bp">Koos je Twijfel? ${W.open} Ook goed.</p>`); } },
-      { k: 'b3', f: 3, na: 9, doe() { zet(`<h2>Kijk eens rond.</h2><p class="bk">${W.tel}</p>`); } },
-      { k: 'b3', f: 3, na: 10, doe() { maat(140); hoop.praat(1); zet(lijst4(O.eerst.weg) + `<p class="bk">${esc(O.eerst.t)}</p>${opdracht(W.los)}`); } },
-      { k: 'b3', f: 3, na: 5, doe() { zet('<p class="bk">Nog twee groepen.</p>' + lijst4(O.eerst.weg)); } },
+      { k: 'b3', f: 3, na: 9, tip: 'Niemand, of juist iedereen? Vraag één tweetal: waarom?', doe() { zet(`<h2>Kijk eens rond.</h2><p class="bk">${W.tel}</p><p class="bp">Niemand? Of juist iedereen? Kan allebei.</p>`); } },
+      // niemand hoeft als laatste of als enige open: er vallen antwoorden af, de laptops blijven zoals ze zijn, en op drie gaat alles tegelijk open
+      { k: 'b3', f: 3, na: 9, doe() { maat(140); hoop.praat(1); zet(lijst4(O.eerst.weg) + `<p class="bk">${esc(O.eerst.t)}</p><p class="bp">${W.blijf}</p>`); } },
+      { k: 'b3', f: 3, na: 5, doe() { zet('<p class="bk">Nog twee over. Welke is het?</p>' + lijst4(O.eerst.weg)); } },
       { k: 'b3', f: 3, na: 7, stem: stemmen + 'nacht', tip: 'Zeg niets.', doe() { nacht(true); G.hartAan(); hoop.strak(true); zet(`<p class="bstil">${esc(O.nacht)}</p>`); } },
       { k: 'b3', f: 3, na: 10, tip: 'Zeg niets.', doe() { nacht(true); G.hartUit(); zet(`<p class="bk">${esc(O.bedragKop)}</p><p class="bedrag" id="bd">${euro(0)}</p><p class="bvoet">${esc(O.voet)}</p>`); telop('bd', O.bedrag, 1.6); } },
-      { k: 'b3', f: 3, na: 10, doe() { nacht(false); hoop.strak(false); groei(180); zet(lijst4(O.dag.weg) + `<p class="bk">${esc(O.dag.t)}</p>${opdracht(W.los)}`); } },
-      { k: 'b3', f: 3, na: 6, doe() { zet(`<h2>${W.wie}</h2>${lijst4(O.dag.weg, true)}<p class="bp">Jullie hebben het goed.</p>`); } },
+      { k: 'b3', f: 3, na: 3, tip: 'Allemaal tegelijk.', doe() { nacht(false); maat(180); zet(`<h2>${W.samen}</h2>`); } },
+      { k: 'b3', f: 3, na: 3.6, doe() { tel(); } },
+      { k: 'b3', f: 3, na: 10.4, doe() { telUit(); hoop.strak(false); hoop.praat(1.2); zet(lijst4(O.dag.weg, true) + `<p class="bk">${esc(O.dag.t)}</p>`); } },
       { k: 'b3', f: 3, b: 1, na: 15, doe() { maat(170); zet(`<p class="bk">${esc(D.regel.kop)}</p><ol class="punten">${D.regel.punten.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="bvoet">${esc(D.regel.voet)}</p>`); }, op: [[4, () => inh.classList.add('p2')], [8, () => inh.classList.add('p3')]] },
       { k: 'b3', f: 3, b: 1, na: 12, stem: stemmen + 'tweede', doe() { inh.classList.remove('p2', 'p3'); zet(`<p class="bk">${W.bamK}</p><div class="chat">${bericht(T2.van, T2.app)}</div>${opdracht(S.staan ? 'Op drie. Klopt het? Hand omhoog.<br>Klopt het niet? Ga zitten.' : 'Op drie. Klopt het? Hand omhoog.<br>Klopt het niet? Hand plat op tafel.')}`); G.binnen(); } },
       { k: 'b3', f: 3, na: 4, doe() { tel(); } },

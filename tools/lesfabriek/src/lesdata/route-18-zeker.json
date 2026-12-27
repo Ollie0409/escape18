@@ -650,7 +650,7 @@
      },
      {
       "van": "papa",
-      "app": "Maak je jaar nou maar af schat. Wie stopt betaalt álles terug. Kus papa",
+      "app": "Maak je jaar af. Wie stopt betaalt álles terug. Kus papa",
       "klopt": false,
       "waar": "Op tijd gestopt? Dan kan je beurs een gift worden.",
       "bron": [
@@ -672,7 +672,7 @@
        "skPropedeuse",
        "roToelating"
       ],
-      "sit": "Lina zit in havo 5. Ooit wil ze Informatica doen aan de uni.",
+      "sit": "Lina, havo 5, wil ooit naar de uni.",
       "van": "jesse",
       "app": "havo en dan uni?? bro vergeet het. kan echt nooit",
       "aan": "lina",
@@ -680,25 +680,25 @@
       "opties": [
        {
         "id": "a",
-        "t": "klopt, met havo kan dat nooit",
+        "t": "klopt, kan nooit",
         "na": "oke. dan niet",
         "waarom": "Het kan soms wel, met een omweg: eerst het hbo."
        },
        {
         "id": "b",
-        "t": "kan meteen, met een paar extra vakken",
+        "t": "kan meteen, met extra vakken",
         "na": "mei|ik kom er niet in. eerst jaar 1 van het hbo, zeggen ze",
         "waarom": "Niet meteen. Eerst haal je jaar 1 van het hbo. Daarna vragen ze vaak ook nog extra vakken."
        },
        {
         "id": "c",
-        "t": "soms wel, na jaar 1 van het hbo",
+        "t": "soms, na jaar 1 hbo",
         "goed": true,
         "na": "wacht echt?? dan begin ik daar"
        },
        {
         "id": "d",
-        "t": "kan, maar pas als je 21 bent",
+        "t": "pas als je 21 bent",
         "na": "vier jaar wachten? laat maar",
         "waarom": "Vanaf 21 mag je soms een toelatingsonderzoek doen. Maar via het hbo kan het eerder."
        }
@@ -747,7 +747,7 @@
        "roMboNiveaus",
        "skToelatingseisen"
       ],
-      "sit": "Er komen er drie binnen. Stuur je het door of stop je het?",
+      "sit": "Drie berichten. Stuur je het door of stop je het?",
       "kaarten": [
        {
         "id": "k1",
@@ -802,10 +802,10 @@
        "roDiplomas",
        "skPropedeuse"
       ],
-      "sit": "Sami haalt dit jaar mbo 4.",
+      "sit": "Sami haalt mbo 4.",
       "van": "sami",
       "app": "oke hoe kom ik dan wél op de uni",
-      "taak": "Maak je bericht goed. Tik op de gele stukken.",
+      "taak": "Maak het af. Tik op geel.",
       "aan": "sami",
       "na": "top. ik ga ff bellen met de uni of het bij mij kan",
       "delen": [
@@ -925,7 +925,7 @@
        "kmAanmelden",
        "roDeadline"
       ],
-      "sit": "20 april. Yara wil naar het mbo. Ze heeft nog niks geregeld.",
+      "sit": "20 april. Yara wil nog naar het mbo.",
       "van": "noor",
       "app": "relax joh. aanmelden kan tot 1 mei. voor alles",
       "aan": "yara",
@@ -933,27 +933,27 @@
       "opties": [
        {
         "id": "a",
-        "t": "doe het vóór 1 mei, in Studielink",
+        "t": "vóór 1 mei, in Studielink",
         "na": "29 april|mijn opleiding staat niet eens in studielink??",
         "waarom": "Het mbo gaat niet via Studielink. En de laatste dag was 1 april."
        },
        {
         "id": "b",
-        "t": "te laat, maar bel die mbo-school",
+        "t": "te laat, maar bel ze",
         "goed": true,
         "na": "21 april|gebeld!! ze hadden nog plek"
        },
        {
         "id": "c",
-        "t": "te laat, volgend jaar weer",
+        "t": "te laat, volgend jaar",
         "na": "september|hoor ik nu dat er in april nog plek was. lekker dan",
         "waarom": "Bel eerst. De school mag nee zeggen, maar soms lukt het nog."
        },
        {
         "id": "d",
-        "t": "geen stress, met havo moeten ze je nemen",
+        "t": "ze moeten je nemen",
         "na": "2 mei|nee dus. 'u bent te laat'",
-        "waarom": "Te laat? Dan heb je meestal geen recht meer op een plek. Ook niet met havo."
+        "waarom": "Te laat? Dan heb je meestal geen recht meer op een plek. Ook niet met het juiste diploma."
        }
       ],
       "goed": "Mbo: uiterlijk 1 april, bij de school zelf. Daarna mag de school nee zeggen. Soms is er nog plek.",
@@ -965,7 +965,7 @@
         "roDeadline",
         "roAanmelden"
        ],
-       "sit": "10 mei. Sami vergat zich aan te melden voor HBO-ICT.",
+       "sit": "10 mei. Sami is niet aangemeld voor HBO-ICT.",
        "van": "neef",
        "app": "jammer joh. te laat is te laat",
        "vraag": "Wat app jij Sami?",
@@ -977,12 +977,12 @@
         },
         {
          "id": "b",
-         "t": "bel de opleiding, soms kan het nog",
+         "t": "bel, soms kan het nog",
          "goed": true
         },
         {
          "id": "c",
-         "t": "je hebt mbo 4, ze moeten je nemen",
+         "t": "ze moeten je nemen, met mbo 4",
          "waarom": "Na 1 mei mag de opleiding je weigeren, ook met het juiste diploma."
         }
        ],
@@ -1000,7 +1000,7 @@
        "roDeadline",
        "skAanmelden"
       ],
-      "sit": "Vier mensen tegelijk: 'wanneer is mijn laatste dag?'",
+      "sit": "Vier mensen: 'wanneer is mijn laatste dag?'",
       "kaarten": [
        {
         "id": "k1",
@@ -1135,31 +1135,31 @@
        "roMboAanmelden",
        "kmAanmelden"
       ],
-      "sit": "Zo ging dit bericht rond. Bij wie werd het een gerucht?",
+      "sit": "Bij wie werd dit een gerucht?",
       "keten": [
        {
         "id": "s1",
         "van": "school",
-        "t": "Aanmelden: uiterlijk 1 april, via onze eigen site.",
+        "t": "Mbo: uiterlijk 1 april aanmelden, op onze site.",
         "waarom": "Dit klopt. Zo staat het op de site van de school."
        },
        {
         "id": "s2",
         "van": "mentor",
-        "t": "Mbo? Let op: 1 april. Regel het bij de school zelf.",
+        "t": "1 april. Regel het bij de school zelf.",
         "waarom": "Dit klopt nog: de goede dag en de goede plek."
        },
        {
         "id": "s3",
         "van": "thijs",
-        "t": "mbo = 1 april. gewoon via studielink",
+        "t": "mbo = 1 april. via studielink",
         "fout": true,
         "waarom": "De dag klopt nog. De plek niet: het mbo gaat niet via Studielink."
        },
        {
         "id": "s4",
         "van": "zoe",
-        "t": "oke dus alles gaat via studielink",
+        "t": "oke dus alles via studielink",
         "waarom": "Zoë deed alleen Thijs na. Bij hem ging het mis."
        }
       ],
@@ -1208,9 +1208,9 @@
        "skFeb",
        "wsf510"
       ],
-      "sit": "Fenna (havo) zit in jaar 1 van het hbo. Haar eerste beurs, plus een lening. Ze stopt per 1 januari en gaat werken.",
+      "sit": "Fenna (havo), jaar 1 hbo. Eerste beurs, plus lening. Stopt per 1 januari, gaat werken.",
       "van": "papa",
-      "app": "Maak je jaar nou maar af schat. Wie stopt betaalt álles terug. Kus papa",
+      "app": "Maak je jaar af. Wie stopt betaalt álles terug. Kus papa",
       "aan": "fenna",
       "vraag": "Wat betaalt Fenna terug?",
       "opties": [
@@ -1348,9 +1348,9 @@
        "fhEmail",
        "roPhishing"
       ],
-      "sit": "Fenna stuurt een screenshot: 'moet ik hier inloggen??'",
-      "taak": "Omcirkel de 3 tekens van nep.",
-      "stempel": "Oefening: dit is een nepmail. DUO heeft hem niet gestuurd.",
+      "sit": "Fenna: 'moet ik hier inloggen??'",
+      "taak": "Omcirkel 3 tekens van nep.",
+      "stempel": "Oefening: dit is een nepmail.",
       "regels": [
        {
         "id": "van",
@@ -1362,13 +1362,13 @@
        {
         "id": "kop",
         "k": "kop",
-        "t": "Onderwerp: Je stopt met je studie",
+        "t": "Onderwerp: Je stopt",
         "waarom": "Kan in een echte mail ook staan."
        },
        {
         "id": "haast",
         "k": "",
-        "t": "Regel het vandaag nog. Anders krijg je een boete.",
+        "t": "Regel het vandaag. Anders krijg je een boete.",
         "nep": true,
         "waarom": "Haast en dreigen. Zo krijgen ze je aan het klikken."
        },
@@ -1382,7 +1382,7 @@
        {
         "id": "groet",
         "k": "",
-        "t": "Met vriendelijke groet, DUO",
+        "t": "Groet, DUO",
         "waarom": "Een groet kan iedereen typen."
        }
       ],
@@ -1398,7 +1398,7 @@
        "skFeb",
        "wsf510"
       ],
-      "sit": "Drie eerstejaars, van havo of vwo: 'wordt mijn beurs een gift?'",
+      "sit": "Eerstejaars (havo of vwo). Wordt de beurs een gift?",
       "kaarten": [
        {
         "id": "k1",
@@ -1417,13 +1417,13 @@
        {
         "id": "k2",
         "van": "mo",
-        "t": "eerste beurs, gestopt per 1 december. in februari begin ik weer op het hbo, met beurs",
+        "t": "eerste beurs. gestopt per 1 december. in februari weer hbo, met beurs",
         "a": "weer",
         "w": "Februari is hetzelfde studiejaar. Dan geldt de regel niet.",
         "terug": {
          "id": "k2t",
          "van": "romy",
-         "t": "eerste beurs, gestopt per 1 november. in februari ga ik naar de uni, met beurs",
+         "t": "eerste beurs. gestopt per 1 november. in februari naar de uni, met beurs",
          "a": "weer",
          "w": "Weer een beurs in hetzelfde studiejaar: dan geldt de regel niet."
         }
@@ -1461,13 +1461,13 @@
       "opties": [
        {
         "id": "a",
-        "t": "lekker, je mag er tot de zomer mee reizen",
+        "t": "lekker, mag tot de zomer",
         "na": "later|brief van duo. ik heb een schuld",
-        "waarom": "Zonder studie heb je er geen recht meer op. Reis je toch, dan krijg je een schuld."
+        "waarom": "Zonder studie heb je er geen recht meer op. Te laat stopgezet? Dan kun je een schuld krijgen."
        },
        {
         "id": "b",
-        "t": "zet het zelf stop, anders krijg je schuld",
+        "t": "zet hem zelf stop",
         "goed": true,
         "na": "oei. waar is zo'n ophaalautomaat"
        },
@@ -1583,7 +1583,12 @@
      "omweg": {
       "van": "Havo",
       "kop": "Jesse zei: nooit.",
-      "uit": "Het is: soms."
+      "uit": "Het is: soms.",
+      "prijs": "Vraag het vooraf na. Een route die niet kan, kost je zo een jaar.",
+      "bron": [
+       "skPropedeuse",
+       "roDeadline"
+      ]
      },
      "jaar": {
       "nu": [
@@ -1603,7 +1608,7 @@
       ],
       "uit": {
        "kop": "Yara is te laat.",
-       "goed": "te laat, maar bel die mbo-school",
+       "goed": "te laat, maar bel ze",
        "p": "De school mag nu nee zeggen. Soms is er nog plek. Vragen kan altijd."
       }
      },
@@ -1625,7 +1630,7 @@
         "d",
         "c"
        ],
-       "t": "'Alleen de beurs' of 'niks'? Een lening betaal je altijd terug."
+       "t": "Een lening betaal je altijd terug. Dus die twee vallen af."
       },
       "over": [
        "a",
@@ -1641,7 +1646,7 @@
         "c",
         "a"
        ],
-       "t": "'Beurs en lening'? Ze stopt per 1 januari: op tijd. Haar beurs wordt een gift."
+       "t": "Ze stopt per 1 januari: op tijd. Haar beurs wordt een gift."
       },
       "bron": [
        "duoEerstejaars",
@@ -1665,7 +1670,7 @@
     "drie": [
      {
       "van": "milan",
-      "app": "fun fact: na mbo 4 kan je soms alsnog naar de uni. via het hbo",
+      "app": "fun fact: na mbo 4 kan je soms naar de uni. via hbo",
       "klopt": true,
       "waar": "Klopt. Na jaar 1 van het hbo kan het soms.",
       "bron": [
@@ -1675,7 +1680,7 @@
      },
      {
       "van": "dewi",
-      "app": "hbo is gewoon tot 1 mei. ook als er maar 200 plekken zijn",
+      "app": "hbo is tot 1 mei. ook met maar 200 plekken",
       "klopt": false,
       "waar": "Vast aantal plekken? Dan is het 15 januari.",
       "bron": [
@@ -1685,7 +1690,7 @@
      },
      {
       "van": "mama",
-      "app": "Jaar 1 is om te proberen lieverd. Stop je dan betaal je niks terug. Kus mama",
+      "app": "Probeer maar. Stop je? Dan betaal je niks terug. Kus mama",
       "klopt": false,
       "waar": "Alleen je beurs, en alleen als je op tijd stopt.",
       "bron": [
@@ -1706,33 +1711,33 @@
        "roDiplomas",
        "skPropedeuse"
       ],
-      "sit": "Bilal doet mbo 4. Ooit wil hij Informatica doen aan de uni.",
+      "sit": "Bilal, mbo 4, wil ooit naar de uni.",
       "van": "milan",
-      "app": "fun fact: na mbo 4 kan je soms alsnog naar de uni. via het hbo",
+      "app": "fun fact: na mbo 4 kan je soms naar de uni. via hbo",
       "aan": "bilal",
       "vraag": "Wat app jij Bilal?",
       "opties": [
        {
         "id": "a",
-        "t": "onzin, dan moet je vwo hebben",
+        "t": "onzin, alleen met vwo",
         "na": "oke. dan niet",
         "waarom": "Niet altijd. Met jaar 1 van het hbo op zak kan het soms ook."
        },
        {
         "id": "b",
-        "t": "beter nog: mag meteen, zonder hbo",
+        "t": "mag meteen",
         "na": "mei|ik kom er niet in. eerst jaar 1 van het hbo, zeggen ze",
         "waarom": "Met mbo 4 mag je naar het hbo, nog niet naar de uni."
        },
        {
         "id": "c",
-        "t": "klopt, soms, na jaar 1 van het hbo",
+        "t": "klopt, na jaar 1 hbo",
         "goed": true,
         "na": "wacht echt?? dan begin ik daar"
        },
        {
         "id": "d",
-        "t": "bijna: eerst het hele hbo afmaken",
+        "t": "eerst het hele hbo",
         "na": "vier jaar extra? laat maar",
         "waarom": "Het kan soms eerder: na jaar 1 van het hbo, je propedeuse."
        }
@@ -1781,7 +1786,7 @@
        "roMboNiveaus",
        "skToelatingseisen"
       ],
-      "sit": "Er komen er drie binnen. Stuur je het door of stop je het?",
+      "sit": "Drie berichten. Stuur je het door of stop je het?",
       "kaarten": [
        {
         "id": "k1",
@@ -1836,10 +1841,10 @@
        "roDiplomas",
        "skPropedeuse"
       ],
-      "sit": "Roos haalt dit jaar havo.",
+      "sit": "Roos haalt havo.",
       "van": "roos",
       "app": "oke hoe kom ik dan wél op de uni",
-      "taak": "Maak je bericht goed. Tik op de gele stukken.",
+      "taak": "Maak het af. Tik op geel.",
       "aan": "roos",
       "na": "top. ik ga ff bellen met de uni of het bij mij kan",
       "delen": [
@@ -1958,38 +1963,38 @@
        "roFixus",
        "roDeadline"
       ],
-      "sit": "20 januari. Noah wil fysio op het hbo. Numerus fixus: een vast aantal plekken.",
+      "sit": "20 januari. Noah wil fysio op het hbo.",
       "van": "dewi",
-      "app": "hbo is gewoon tot 1 mei. ook als er maar 200 plekken zijn",
+      "app": "hbo is tot 1 mei. ook met maar 200 plekken",
       "aan": "noah",
-      "vraag": "Wat app jij Noah?",
+      "vraag": "Wat app jij?",
       "opties": [
        {
         "id": "a",
-        "t": "doe het vóór 1 mei, in Studielink",
+        "t": "kan tot 1 mei",
         "na": "april|fysio is al sinds januari dicht??",
-        "waarom": "1 mei geldt zonder numerus fixus. Hier was het 15 januari."
+        "waarom": "Fysio heeft een vast aantal plekken, een numerus fixus. Dan is het 15 januari."
        },
        {
         "id": "b",
-        "t": "te laat, maar een andere hbo-studie kan nog",
+        "t": "te laat, kies iets anders",
         "goed": true,
         "na": "oke balen. dan kijk ik naar iets met sport"
        },
        {
         "id": "c",
-        "t": "te laat, het hele hbo is nu dicht",
+        "t": "het hele hbo is dicht",
         "na": "september|had ik gewoon nog iets anders kunnen kiezen. thanks",
         "waarom": "Alleen de studies met een numerus fixus zijn dicht. Voor de andere heeft hij tot 1 mei."
        },
        {
         "id": "d",
-        "t": "bel de school, dan lukt fysio vast nog wel",
+        "t": "bel ze, lukt nog wel",
         "na": "'nee, volgend jaar weer.' dat was het gesprek",
         "waarom": "Bij een numerus fixus kan het pas weer voor het jaar erna."
        }
       ],
-      "goed": "Numerus fixus: uiterlijk 15 januari. Andere bachelor: uiterlijk 1 mei.",
+      "goed": "Vast aantal plekken (numerus fixus): uiterlijk 15 januari. De rest van het hbo: uiterlijk 1 mei.",
       "tweeling": {
        "id": "b2-dewi-t",
        "soort": "antwoord",
@@ -2000,7 +2005,7 @@
        ],
        "sit": "5 april. Roos wil Sport en bewegen doen, mbo 4.",
        "van": "broer",
-       "app": "morgen ff in studielink. ben je er nog lekker op tijd bij",
+       "app": "morgen ff in studielink. lekker op tijd",
        "vraag": "Wat app jij Roos?",
        "opties": [
         {
@@ -2010,12 +2015,12 @@
         },
         {
          "id": "b",
-         "t": "bel de mbo-school, soms kan het nog",
+         "t": "bel de school, soms kan het nog",
          "goed": true
         },
         {
          "id": "c",
-         "t": "te laat, dit jaar kan er echt niks meer",
+         "t": "dit jaar kan er niks meer",
          "waarom": "De school mag nee zeggen, maar soms lukt het nog."
         }
        ],
@@ -2033,7 +2038,7 @@
        "roDeadline",
        "skAanmelden"
       ],
-      "sit": "Vier mensen tegelijk: 'wanneer is mijn laatste dag?'",
+      "sit": "Vier mensen: 'wanneer is mijn laatste dag?'",
       "kaarten": [
        {
         "id": "k1",
@@ -2168,31 +2173,31 @@
        "roFixus",
        "roAanmelden"
       ],
-      "sit": "Zo ging dit bericht rond. Bij wie werd het een gerucht?",
+      "sit": "Bij wie werd dit een gerucht?",
       "keten": [
        {
         "id": "s1",
         "van": "hogeschool",
-        "t": "Fysiotherapie: vast aantal plekken. Uiterlijk 15 januari, in Studielink.",
+        "t": "Fysio: uiterlijk 15 januari, via Studielink.",
         "waarom": "Dit klopt. Zo staat het op de site van de hogeschool."
        },
        {
         "id": "s2",
         "van": "decaan",
-        "t": "Fysio? 15 januari is echt de laatste dag. Via Studielink.",
+        "t": "15 januari is echt de laatste dag. Studielink.",
         "waarom": "Dit klopt nog: de goede dag en de goede plek."
        },
        {
         "id": "s3",
         "van": "tess",
-        "t": "fysio = 15 jan. ff aanmelden bij de school zelf",
+        "t": "fysio = 15 jan. bij de school zelf",
         "fout": true,
         "waarom": "De dag klopt nog. De plek niet: hbo gaat via Studielink."
        },
        {
         "id": "s4",
         "van": "cas",
-        "t": "voor hbo moet je dus gewoon langs bij de school",
+        "t": "hbo dus gewoon langs bij school",
         "waarom": "Cas deed alleen Tess na. Bij haar ging het mis."
        }
       ],
@@ -2243,9 +2248,9 @@
        "wsf510",
        "duoGift"
       ],
-      "sit": "Jamal (vwo) zit in jaar 1 van de uni. Zijn eerste beurs, plus een lening. Hij stopt per 1 maart en gaat werken.",
+      "sit": "Jamal (vwo), jaar 1 uni. Eerste beurs, plus lening. Stopt per 1 maart, gaat werken.",
       "van": "mama",
-      "app": "Jaar 1 is om te proberen lieverd. Stop je dan betaal je niks terug. Kus mama",
+      "app": "Probeer maar. Stop je? Dan betaal je niks terug. Kus mama",
       "aan": "jamal",
       "vraag": "Wat betaalt Jamal terug?",
       "opties": [
@@ -2283,9 +2288,9 @@
         "duoEerstejaars",
         "skFeb"
        ],
-       "sit": "Rik (havo) stopt per 1 april met het hbo. Het is zijn eerste beurs.",
+       "sit": "Rik (havo) stopt per 1 april met hbo. Eerste beurs.",
        "van": "rik",
-       "app": "vóór 1 mei dus netjes op tijd. beurs is een gift",
+       "app": "vóór 1 mei dus op tijd. beurs is een gift",
        "vraag": "Klopt dat?",
        "opties": [
         {
@@ -2295,12 +2300,12 @@
         },
         {
          "id": "b",
-         "t": "nee, het moest vóór 1 februari",
+         "t": "nee, moest vóór 1 februari",
          "goed": true
         },
         {
          "id": "c",
-         "t": "nee, een beurs wordt nooit een gift",
+         "t": "een beurs wordt nooit gift",
          "waarom": "Soms wel: als je op tijd stopt, of binnen 10 jaar een diploma haalt."
         }
        ],
@@ -2384,14 +2389,14 @@
        "fhEmail",
        "roPhishing"
       ],
-      "sit": "Jamal stuurt een screenshot: 'yes ik krijg geld'",
-      "taak": "Omcirkel de 3 tekens van nep.",
-      "stempel": "Oefening: dit is een nepmail. DUO heeft hem niet gestuurd.",
+      "sit": "Jamal: 'yes ik krijg geld'",
+      "taak": "Omcirkel 3 tekens van nep.",
+      "stempel": "Oefening: dit is een nepmail.",
       "regels": [
        {
         "id": "kop",
         "k": "kop",
-        "t": "Onderwerp: Je uitbetaling van maart",
+        "t": "Onderwerp: Je uitbetaling",
         "waarom": "Kan in een echte mail ook staan."
        },
        {
@@ -2434,18 +2439,18 @@
        "skFeb",
        "wsf510"
       ],
-      "sit": "Drie studenten, van havo of vwo: 'wordt mijn beurs een gift?'",
+      "sit": "Studenten (havo of vwo). Wordt de beurs een gift?",
       "kaarten": [
        {
         "id": "k1",
         "van": "nadia",
-        "t": "had vorig jaar al een beurs op de uni. doe nu hbo. ik stop per 1 december",
+        "t": "vorig jaar al beurs op de uni. ik stop per 1 december",
         "a": "eerder",
         "w": "De regel is voor je eerste beurs. Nadia had er vorig jaar al een.",
         "terug": {
          "id": "k1t",
          "van": "luuk",
-         "t": "zit in jaar 2, had vorig jaar ook al beurs. ik stop per 1 oktober",
+         "t": "vorig jaar ook al beurs. ik stop per 1 oktober",
          "a": "eerder",
          "w": "Zijn eerste beurs was vorig jaar."
         }
@@ -2529,17 +2534,17 @@
        "opties": [
         {
          "id": "a",
-         "t": "mag gewoon, je hebt hem toch nog op zak",
+         "t": "mag, je hebt hem nog",
          "waarom": "Zonder studie heb je er geen recht meer op."
         },
         {
          "id": "b",
-         "t": "niet doen, dan krijg je een schuld",
+         "t": "niet doen, dat wordt schuld",
          "goed": true
         },
         {
          "id": "c",
-         "t": "kan niet, die stopt vanzelf",
+         "t": "kan niet, stopt vanzelf",
          "waarom": "Het stopt niet vanzelf. Jij zet het stop bij een ophaalautomaat."
         }
        ],
@@ -2619,7 +2624,12 @@
      "omweg": {
       "van": "Mbo 4",
       "kop": "Milan zei: soms.",
-      "uit": "En dat klopt."
+      "uit": "En dat klopt.",
+      "prijs": "Vraag het vooraf na. Een route die niet kan, kost je zo een jaar.",
+      "bron": [
+       "skPropedeuse",
+       "roDeadline"
+      ]
      },
      "jaar": {
       "nu": [
@@ -2639,7 +2649,7 @@
       ],
       "uit": {
        "kop": "Noah is te laat voor fysio.",
-       "goed": "te laat, maar een andere hbo-studie kan nog",
+       "goed": "te laat, kies iets anders",
        "p": "Fysio kan pas weer voor het jaar erna. De rest van het hbo is open tot 1 mei."
       }
      },
@@ -2661,7 +2671,7 @@
         "d",
         "a"
        ],
-       "t": "'Alleen de beurs' of 'niks'? Een lening betaal je altijd terug."
+       "t": "Een lening betaal je altijd terug. Dus die twee vallen af."
       },
       "over": [
        "b",
@@ -2677,7 +2687,7 @@
         "a",
         "b"
        ],
-       "t": "'Alleen de lening'? Dat was zo als hij vóór 1 februari stopte. Eén maand eerder."
+       "t": "Vóór 1 februari was zijn beurs een gift. Hij was één maand te laat."
       },
       "bron": [
        "duoEerstejaars",
@@ -2705,15 +2715,15 @@
    ],
    [
     "laat",
-    "nee, te laat gestopt"
+    "nee, te laat"
    ],
    [
     "eerder",
-    "nee, al eerder een beurs"
+    "nee, al eerder beurs"
    ],
    [
     "weer",
-    "nee, dit studiejaar weer een beurs"
+    "nee, dit jaar weer beurs"
    ]
   ],
   "regel": {
@@ -2723,12 +2733,13 @@
     "hij stopt vóór 1 februari",
     "je dit studiejaar niet opnieuw een beurs krijgt"
    ],
-   "voet": "Voor hbo en uni. Met een mbo-diploma geldt een ruimere regel: kijk op DUO.nl.",
+   "voet": "Voor hbo en uni. Met een mbo-diploma geldt een ruimere regel. Bron: DUO, Van mbo naar hbo of universiteit.",
    "bron": [
     "duoEerstejaars",
     "skFeb",
     "wsf510"
-   ]
+   ],
+   "_bron": "Voetregel: DUO, eerstejaarsregeling, onderdeel Van mbo naar hbo of universiteit (gezien op 26 december 2026 door de coordinator van dit project, niet door de maker). Zelfde zin als rooms[1].docs.infoblad in versie 1.3b."
   },
   "zelfStop": {
    "kop": "Zet zelf stop:",
@@ -2784,6 +2795,213 @@
      "roDeadline"
     ]
    }
+  },
+  "oefenen": {
+   "_bron": "Oefenen tussen de startcheck en het startwoord. Verzonnen bronnen; het antwoord staat steeds in beeld. Geen woord over studeren, geld van DUO, aanmelden of verzekeringen (controle.py): andere tweetallen maken de startcheck nog.",
+   "vraag": "Kijk in de bron. Stuur door of stop?",
+   "bronnen": [
+    {
+     "id": "o1",
+     "kop": "Rooster vrijdag",
+     "regels": [
+      "1 Engels",
+      "2 vrij",
+      "3 wiskunde, lokaal 8",
+      "4 gym",
+      "5 vrij",
+      "6 aardrijkskunde"
+     ],
+     "berichten": [
+      {
+       "t": "eerste uur vrij vrijdag!!",
+       "ja": false,
+       "w": "Het eerste uur is Engels."
+      },
+      {
+       "t": "tweede uur hebben we niks",
+       "ja": true,
+       "w": "Uur 2 is vrij."
+      },
+      {
+       "t": "gym is het laatste uur",
+       "ja": false,
+       "w": "Na gym komt aardrijkskunde nog."
+      },
+      {
+       "t": "wiskunde is in lokaal 8",
+       "ja": true,
+       "w": "Het staat er."
+      },
+      {
+       "t": "drie tussenuren vrijdag. heerlijk",
+       "ja": false,
+       "w": "Het zijn er twee: uur 2 en uur 5."
+      },
+      {
+       "t": "na wiskunde meteen gym",
+       "ja": true,
+       "w": "Uur 3 en dan uur 4."
+      }
+     ]
+    },
+    {
+     "id": "o2",
+     "kop": "Kantine",
+     "regels": [
+      "broodje 2,50",
+      "tosti 3,00",
+      "soep 2,00",
+      "thee 1,00",
+      "alleen pinnen",
+      "vrijdag dicht"
+     ],
+     "berichten": [
+      {
+       "t": "tosti en thee voor 3 euro",
+       "ja": false,
+       "w": "3 plus 1 is 4 euro."
+      },
+      {
+       "t": "vrijdag dicht. neem zelf wat mee",
+       "ja": true,
+       "w": "Het staat onderaan."
+      },
+      {
+       "t": "neem cash mee, pinnen kan niet",
+       "ja": false,
+       "w": "Andersom: alleen pinnen."
+      },
+      {
+       "t": "twee broodjes = 5 euro",
+       "ja": true,
+       "w": "2,50 plus 2,50."
+      },
+      {
+       "t": "soep is het goedkoopst van alles",
+       "ja": false,
+       "w": "Thee is goedkoper."
+      },
+      {
+       "t": "broodje is goedkoper dan een tosti",
+       "ja": true,
+       "w": "2,50 tegen 3 euro."
+      }
+     ]
+    },
+    {
+     "id": "o3",
+     "kop": "Mail van de conciërge",
+     "regels": [
+      "Kluisjes leeg vóór donderdag 17.00 uur.",
+      "Daarna komt er een nieuw slot op.",
+      "Vergeten? Kom langs."
+     ],
+     "berichten": [
+      {
+       "t": "kluisje moet leeg voor vrijdag 5 uur",
+       "ja": false,
+       "w": "Donderdag."
+      },
+      {
+       "t": "donderdag om 4 uur ben je nog op tijd",
+       "ja": true,
+       "w": "Het kan tot 17.00 uur."
+      },
+      {
+       "t": "vergeten = spullen weg",
+       "ja": false,
+       "w": "Dat staat er niet. Je kunt langskomen."
+      },
+      {
+       "t": "er komt een nieuw slot op",
+       "ja": true,
+       "w": "Het staat er."
+      },
+      {
+       "t": "alleen de brugklas moet hem leeghalen",
+       "ja": false,
+       "w": "Er staat niks over een klas."
+      }
+     ]
+    },
+    {
+     "id": "o4",
+     "kop": "Poll: film vrijdag, 20.00 uur?",
+     "regels": [
+      "ja: 14",
+      "nee: 6",
+      "weet niet: 5"
+     ],
+     "berichten": [
+      {
+       "t": "bijna iedereen gaat mee",
+       "ja": false,
+       "w": "14 van de 25."
+      },
+      {
+       "t": "meer dan de helft zegt ja",
+       "ja": true,
+       "w": "14 van de 25."
+      },
+      {
+       "t": "niemand twijfelt",
+       "ja": false,
+       "w": "Vijf weten het niet."
+      },
+      {
+       "t": "film begint om 8 uur s avonds",
+       "ja": true,
+       "w": "20.00 uur."
+      },
+      {
+       "t": "meer nee dan ja",
+       "ja": false,
+       "w": "6 tegen 14."
+      },
+      {
+       "t": "25 mensen stemden",
+       "ja": true,
+       "w": "14 plus 6 plus 5."
+      }
+     ]
+    },
+    {
+     "id": "o5",
+     "kop": "Sportdag dinsdag",
+     "regels": [
+      "9 graden",
+      "regen tot 12.00 uur, daarna droog",
+      "start 13.00 uur"
+     ],
+     "berichten": [
+      {
+       "t": "sportdag wordt kletsnat",
+       "ja": false,
+       "w": "Om 13.00 uur is het droog."
+      },
+      {
+       "t": "dinsdagochtend regent het",
+       "ja": true,
+       "w": "Tot 12.00 uur."
+      },
+      {
+       "t": "we beginnen om 12 uur",
+       "ja": false,
+       "w": "Om 13.00 uur."
+      },
+      {
+       "t": "het wordt nog geen 10 graden",
+       "ja": true,
+       "w": "9 graden."
+      },
+      {
+       "t": "korte broek, het wordt 19 graden",
+       "ja": false,
+       "w": "9 graden. Lees nog eens."
+      }
+     ]
+    }
+   ]
   },
   "feed": [
    {
@@ -3301,28 +3519,28 @@
     "id": "a-papa",
     "wie": "Papa",
     "set": "A",
-    "t": "Maak je jaar nou maar af, schat. Wie stopt, betaalt álles terug. Kus, papa.",
+    "t": "Maak je jaar af. Wie stopt, betaalt álles terug. Kus, papa.",
     "hoe": "Bezorgde vader, spraakbericht in de auto."
    },
    {
     "id": "b-milan",
     "wie": "Milan",
     "set": "B",
-    "t": "Fun fact: na mbo 4 kan je soms alsnog naar de uni. Via het hbo.",
+    "t": "Fun fact: na mbo 4 kan je soms naar de uni. Via hbo.",
     "hoe": "Klasgenoot. Zegt het even, zonder nadruk."
    },
    {
     "id": "b-dewi",
     "wie": "Dewi",
     "set": "B",
-    "t": "Hbo is gewoon tot 1 mei. Ook als er maar tweehonderd plekken zijn.",
+    "t": "Hbo is tot 1 mei. Ook met maar tweehonderd plekken.",
     "hoe": "Klasgenoot. Heel stellig."
    },
    {
     "id": "b-mama",
     "wie": "Mama",
     "set": "B",
-    "t": "Jaar 1 is om te proberen, lieverd. Stop je, dan betaal je niks terug. Kus, mama.",
+    "t": "Probeer maar. Stop je? Dan betaal je niks terug. Kus, mama.",
     "hoe": "Lieve moeder, spraakbericht."
    },
    {
