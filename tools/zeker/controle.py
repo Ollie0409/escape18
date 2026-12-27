@@ -14,6 +14,8 @@
 3. Elke zaak en elke bewering noemt een bron die bestaat; elke bron heeft een controledatum en is niet ouder dan de les belooft.
 4. Data kloppen: 'nog vier dagen', 'gisteren', '1 mei 2027 is een zaterdag', en de bedragen op het bord.
 5. Vorm: geen gedachtestreepjes, geen gokwoorden, geen 'u' tegen leerlingen, ids uniek, precies een goed antwoord per zaak, elke set even lang.
+6. Leesdruk: hoogstens 40 woorden per zaak tot de eerste tik, met alle antwoorden erbij.
+7. Het oefenen voor het startwoord bevat geen woord over de les of de checks.
 """
 import datetime as dt, json, os, re, subprocess, sys, unicodedata
 
@@ -158,7 +160,42 @@ ok('sets verschillen in hoeveel er kloppen', klopt[0] != klopt[1], klopt)
 ja = [x['ja'] for x in I['feed']]
 ok('feed in balans', .35 <= sum(ja) / len(ja) <= .65, f'{sum(ja)} van {len(ja)} klopt')
 
-print(f'{len(gedaan)} controles, {len(fouten)} fouten. Grootste gelijkenis met een checkvraag: {hoogst[0]:.2f} ({hoogst[1]} en {hoogst[2]}).')
+# ---------- 6. leesdruk: hoogstens 40 woorden tot de eerste tik, met alle antwoorden erbij ----------
+W = lambda t: len([w for w in str(t).split() if re.search(r'\w', w)])
+PUNT = sum(W(p[1]) for p in I['puntkeuzes'])
+
+
+def zicht(z):
+    k = [x for q in z.get('kaarten', []) for x in (q, q.get('terug')) if x]; b = W(z['sit'])
+    if z['soort'] == 'antwoord':
+        return b + W(z['app']) + W(z['vraag']) + sum(W(o['t']) for o in z['opties'])
+    if z['soort'] == 'fix':
+        gat = [x for x in z['delen'] if not isinstance(x, str)]
+        return b + W(z['app']) + W(z['taak']) + sum(W(x) for x in z['delen'] if isinstance(x, str)) + max(sum(W(o[1]) for o in x['o']) for x in gat)
+    if z['soort'] == 'bron':
+        return b + sum(W(q['t']) + 1 for q in z['keten'])
+    if z['soort'] == 'mail':
+        return b + W(z['taak']) + W(z['stempel']) + sum(W(r['t']) for r in z['regels'])
+    if z['soort'] == 'vier':
+        return b + sum(W(q['t']) for q in k) + 6  # de drie dagen
+    return b + max(W(q['t']) for q in k) + (3 + PUNT if z['soort'] == 'punt' else 8)  # 8: vier knoppen van twee woorden
+
+
+LANG = {z['id']: zicht(z) for _, z in Z_ALLE}
+for i, n in LANG.items():
+    ok(f'hoogstens 40 woorden {i}', n <= 40, n)
+
+# ---------- 7. oefenen voor het startwoord: niets uit de les en niets uit de checks ----------
+OEF = I['oefenen']; oef = ' '.join(tekst(b) + ' ' + b['kop'] for b in OEF['bronnen']).lower()
+ok('oefenen zonder lesinhoud', not re.search(r'\b(mbo|hbo|uni|universiteit|studie\w*|studeren|student\w*|opleiding\w*|diploma|examen|havo|vwo|vmbo|duo|beurs|lening|gift|schuld|aanmeld\w*|studielink|fixus|open dag|meeloop\w*|proefstud\w*|premie|verzeker\w*|zorg\w*|18|januari|februari|april|mei)\b', oef), re.findall(r'.{15}\b(?:mbo|hbo|uni|studie\w*|diploma|duo|beurs|18|april|mei)\b.{10}', oef)[:3])
+bs = [x for b in OEF['bronnen'] for x in b['berichten']]
+ok('oefenen in balans', len(bs) >= 24 and .4 <= sum(x['ja'] for x in bs) / len(bs) <= .6, f"{sum(x['ja'] for x in bs)} van {len(bs)}")
+ok('oefenen: elke bron een uitleg', all(x.get('w') for x in bs) and all(len(b['regels']) >= 3 for b in OEF['bronnen']), '')
+R = {b['id']: b['regels'] for b in OEF['bronnen']}
+PR = {m[1]: float(m[2].replace(',', '.')) for m in (re.match(r'(\w+) (\d+,\d+)$', r) for r in R['o2']) if m}
+ok('oefenen: tussenuren, prijzen en stemmen kloppen', sum('vrij' in r for r in R['o1']) == 2 and PR['tosti'] + PR['thee'] == 4 and 2 * PR['broodje'] == 5 and min(PR, key=PR.get) == 'thee' and PR['broodje'] < PR['tosti'] and sum(int(re.search(r'\d+', r)[0]) for r in R['o4']) == 25, R)
+
+print(f'{len(gedaan)} controles, {len(fouten)} fouten. Grootste gelijkenis met een checkvraag: {hoogst[0]:.2f} ({hoogst[1]} en {hoogst[2]}). Langste zaak: {max(LANG.values())} woorden, gemiddeld {sum(LANG.values()) / len(LANG):.0f}.')
 for f in fouten:
     print('FOUT', f)
 sys.exit(1 if fouten else 0)
