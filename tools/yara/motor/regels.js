@@ -48,6 +48,8 @@
       else if (s.deel === 3) { sluit(s, [KAMER.kiezen, KAMER.kijken], nu); s.deel = 4; s.tijd = 0; s.open = 1; }
       s.fase = 'wekker';
     }
+    const KNOOP = 5, REEKS = 10;
+    const SPRONG = 2; // het blad van december (set A) of begin januari (set B): eerst gekeken, en nergens te laat
     const HULP = 3; // bij de derde poging droomde Yara de regel: die staat er dan bij. Heel kan, goud niet meer
     function naar4(s) { // wie over heeft: eerst wat nog stuk is, dan Sami
       if (s.rij.length) return 'droom'; if (!s.hbo) return 'snel'; return !s.sami || s.sami.rij.length ? 'sami' : 'lina';
@@ -68,7 +70,9 @@
 
     /* ---------- fout, briefje, déjà vu ---------- */
     const leg = (s, kz, f) => { s.leven.kz.push(kz); if (f) s.leven.fouten.push({ t: kz.t, soort: f, i: s.leven.kz.length - 1 }); };
-    const sleutel = (s, f) => f.t === 'dag' || f.t === 'deur' ? 'aan:' + wens(s.leven.w).regel : f.t;
+    const sleutel = (s, f) => f.t === 'dag' || f.t === 'deur' || (f.t === 'tip' && s.leven.soort === 1) ? 'aan:' + wens(s.leven.w).regel : f.t === 'tip' ? 'stop' : f.t;
+    // de laatste dag telt: het tweetal zegt hem tegen een vriend. Te laat gezegd: die is te laat. Te vroeg gezegd: die denkt dat het voorbij is.
+    const tipFout = (rij, val, goed) => { const i = rij.findIndex(x => x[0] === val), j = rij.findIndex(x => x[0] === goed); return i === j ? null : i > j ? 'laat' : 'vroeg'; };
     function dejavu(s, k, terug, door, q) { // wie de scheur zelf vond, krijgt bij dezelfde fout één waarschuwing
       if (!s.snap[k]) return false; s.snap[k] = 0; if (s.res[q]) s.res[q].hint = true;
       s.leven.open = { terug, door }; s.fase = 'dejavu'; return true;
@@ -76,7 +80,7 @@
     function stempel(s, goed, zeker) { const z = s.zeker; if (zeker) { z.z++; if (goed) z.zg++; } else { z.g++; if (goed) z.gg++; } }
     const kost = (s, zeker) => { const n = zeker ? 2 : 1; s.extra += n; return n; }; // zeker en mis: Yara gelooft het pas na twee maandagen
     function breuk(s) { const f = s.leven.fouten[0]; if (!f) return null;
-      return f.t === 'dag' || f.t === 'deur' ? 'winkel' : f.t === 'mail' ? 'leeg' : f.t === 'geld' ? 'festival' : f.t === 'knop' && f.soort === 'ov' ? 'trein' : 'brief'; }
+      return f.t === 'tip' ? (s.leven.soort === 1 ? 'vriendin' : 'vriend') : f.t === 'dag' || f.t === 'deur' ? 'winkel' : f.t === 'mail' ? 'leeg' : f.t === 'geld' ? 'festival' : f.t === 'knop' && f.soort === 'ov' ? 'trein' : 'brief'; }
 
     function aanFout(s, deur) { const r = wens(s.leven.w).regel, late = s.leven.p > maxP(s, r), mis = deur !== REGEL[r].deur; return late && mis ? 'beide' : late ? 'laat' : mis ? 'deur' : null; }
     const knopFout = v => { const a = v.sf !== 'duo', b = v.ov !== 'paal'; return a && b ? 'beide' : a ? 'sf' : b ? 'ov' : null; };
@@ -87,7 +91,7 @@
       if (!s.ken.knop) { s.fase = 'knop'; return; } regel(s);
     }
     function lina(s) { // een ander leven met de dromen van de andere set
-      const m = s.lina || (s.lina = { rij: D.lina.dromen[s.set].slice(), goed: 0 }); if (!m.rij.length) { s.leven = null; s.fase = 'levens'; return; }
+      const m = s.lina || (s.lina = { rij: D.lina.dromen[s.set].slice(), goed: 0 }); if (!m.rij.length) { s.leven = null; s.fase = 'val'; return; }
       s.leven = { soort: 4, w: m.rij[0], p: 0, uit: null }; s.fase = 'lkal';
     }
     function linaUit(s, f, dicht) { s.leven.uit = { goed: !f, fout: f, dicht: !!dicht }; if (!f) s.lina.goed++; s.fase = 'luit'; }
@@ -99,7 +103,7 @@
       switch (s.fase + ':' + act) {
         case 'wekker:uit': {
           s.open = 0; const f = s.deel === 1 ? 'droom' : s.deel === 2 ? 'snel' : s.deel === 3 ? 'spoor' : naar4(s);
-          if (f === 'droom') { droom(s); begin(s, 'y1-' + wens(s.leven.w).regel, KAMER[1], nu).hint ||= s.leven.hulp; } else if (f === 'snel') { hboJaar(s);
+          if (f === 'droom') { droom(s); begin(s, 'y1-' + wens(s.leven.w).regel, KAMER[1], nu).hint ||= s.leven.hulp; if (s.leven.hulp) s.fase = 'kal'; } else if (f === 'snel') { hboJaar(s);
             if (s.hboKeer > 1 && s.res['y2-snel'] && s.res['y2-snel'].klaar) { leg(s, { t: 'snel' }); leg(s, { t: 'start' }); s.fase = s.ken.mail ? 'film' : 'mail'; if (!s.ken.mail) begin(s, 'y2-mail', KAMER[2], nu); } // opnieuw: meteen naar november
             else begin(s, 'y2-snel', KAMER[2], nu); } else if (f === 'spoor') start3(s, nu);
           else { s.fase = 'sami'; if (!s.sami) s.sami = { rij: D.sami[s.set].map(x => x.id), goed: 0, uit: null }; }
@@ -107,22 +111,23 @@
         }
         case 'droom:ok': s.fase = 'kal'; break;
         case 'kal:wacht': if (L.p >= kal(s).length - 1) { L.p = 99; L.deur = null; s.fase = 'kaart'; } else L.p++; break;
+        case 'kal:spring': L.p = Math.max(L.p, SPRONG); break; // vanaf de tweede keer: in één tik door de herfst
         case 'kal:nu': s.fase = 'deur'; break;
         case 'deur:terug': s.fase = 'kal'; break;
         case 'deur:kies': L.deur = val; s.fase = 'kaart'; break;
         case 'kaart:kies': { // val: { ld, zeker }
-          const r = wens(L.w).regel, q = 'y1-' + r, f = L.p === 99 ? 'laat' : aanFout(s, L.deur);
-          if (f && L.p !== 99 && dejavu(s, 'aan:' + r, 'kal', { val }, q)) { if (L.p > maxP(s, r)) L.terugP = Math.max(1, maxP(s, r) - 1); break; }
-          keus(s, q, KAMER[1], nu, aanKeus(s, val)); L.ld = val.ld; L.zeker = !!val.zeker; stempel(s, !f && val.ld === REGEL[r].ld, L.zeker);
-          leg(s, { t: 'dag', p: L.p }, f && f !== 'deur' ? f : null); if (L.p !== 99) leg(s, { t: 'deur', deur: L.deur }, f && f !== 'laat' ? f : null); leg(s, { t: 'zomer' });
+          const r = wens(L.w).regel, q = 'y1-' + r, f = L.p === 99 ? 'laat' : aanFout(s, L.deur), tip = tipFout(D.ld, val.ld, REGEL[r].ld);
+          if (((f && L.p !== 99) || (!f && tip)) && dejavu(s, 'aan:' + r, f ? 'kal' : 'kaart', { val }, q)) { if (f && L.p > maxP(s, r)) L.terugP = Math.max(1, maxP(s, r) - 1); break; }
+          keus(s, q, KAMER[1], nu, aanKeus(s, val)); L.ld = val.ld; L.zeker = !!val.zeker; stempel(s, !f && !tip, L.zeker);
+          leg(s, { t: 'dag', p: L.p }, f && f !== 'deur' ? f : null); if (L.p !== 99) leg(s, { t: 'deur', deur: L.deur }, f && f !== 'laat' ? f : null); leg(s, { t: 'tip', ld: val.ld }, tip); leg(s, { t: 'zomer' });
           s.fase = 'zomer'; break;
         }
         case 'dejavu:anders': s.fase = L.open.terug; if (L.terugP != null && s.fase === 'kal') { L.p = L.terugP; L.terugP = null; } if (s.fase === 'kal2') L.p2 = 0; L.open = null; break;
         case 'dejavu:toch': { const d = L.open; L.open = null; s.fase = d.door.fase || 'kaart'; doe(s, d.door.act || 'kies', d.door.val, nu); break; }
         case 'zomer:ok': s.fase = L.fouten.length ? 'breuk' : 'sept'; break;
         case 'sept:ok':
-          if (L.soort === 1) { const r = wens(L.w).regel, m = maxP(s, r), kent = L.ld === REGEL[r].ld;
-            L.uitslag = !L.zeker ? 'gok' : L.p === 0 ? 'blind' : L.p === m ? 'dapper' : !kent ? 'ld' : L.hulp ? 'hulp' : 'goud'; if (!kent) L.ldFout = 1;
+          if (L.soort === 1) { const r = wens(L.w).regel;
+            L.uitslag = !L.zeker ? 'gok' : L.p === 0 ? 'vroeg' : L.p === maxP(s, r) ? 'nipt' : L.hulp ? 'hulp' : 'goud';
             klaar(s, 'y1-' + r, true, nu); s.fase = 'heel'; }
           else { leg(s, { t: 'start' }); s.fase = s.ken.mail ? 'film' : 'mail'; }
           if (s.fase === 'mail') begin(s, 'y2-mail', KAMER[2], nu);
@@ -142,10 +147,10 @@
         case 'kal2:wacht': if (L.p2 >= kal2(s).length - 1) { L.p2 = 99; s.fase = 'kaart2'; } else L.p2++; break;
         case 'kal2:nu': s.fase = 'kaart2'; break;
         case 'kaart2:kies': {
-          const f = L.p2 > stopMax(s) ? 'laat' : null;
-          if (f && L.p2 !== 99 && dejavu(s, 'stop', 'kal2', { fase: 'kaart2', val }, 'y2-stop')) break;
-          keus(s, 'y2-stop', KAMER[2], nu, [L.p2 === 99 ? 'niet' : kal2(s)[L.p2].id, val.ld]); L.ld = val.ld; L.zeker = !!val.zeker; stempel(s, !f && val.ld === 'feb', L.zeker); if (val.ld !== 'feb') { L.ldFout = 1; L.foutloos = 0; }
-          leg(s, { t: 'stop', p: L.p2 }, f); if (!f) klaar(s, 'y2-stop', true, nu); naStop(s);
+          const f = L.p2 > stopMax(s) ? 'laat' : null, tip = tipFout(D.ld2, val.ld, 'feb');
+          if (((f && L.p2 !== 99) || (!f && tip)) && dejavu(s, 'stop', f ? 'kal2' : 'kaart2', { fase: 'kaart2', val }, 'y2-stop')) break;
+          keus(s, 'y2-stop', KAMER[2], nu, [L.p2 === 99 ? 'niet' : kal2(s)[L.p2].id, val.ld]); L.ld = val.ld; L.zeker = !!val.zeker; stempel(s, !f && !tip, L.zeker);
+          leg(s, { t: 'stop', p: L.p2 }, f); leg(s, { t: 'tip', ld: val.ld }, tip); if (!f && !tip) klaar(s, 'y2-stop', true, nu); naStop(s);
           if (s.fase === 'lok') begin(s, 'y2-nieuw', KAMER[2], nu); if (s.fase === 'knop') begin(s, 'y2-uit', KAMER[2], nu); if (s.fase === 'geld') begin(s, 'y2-geld', KAMER[2], nu); break;
         }
         case 'lok:kies':
@@ -163,7 +168,7 @@
           L.uitslag = val === 'alles' ? 'alles' : !L.zeker ? 'gok' : !L.foutloos ? 'bijna' : L.hulp ? 'hulp' : 'goud'; s.fase = 'heel'; break;
 
         case 'heel:ok': {
-          if (L.soort === 1) { s.jaren[L.w] = L.uitslag === 'goud' ? 3 : L.uitslag === 'dapper' ? 2 : 1; s.rij = s.rij.filter(x => x !== L.w); }
+          if (L.soort === 1) { s.jaren[L.w] = L.uitslag === 'goud' ? 3 : L.uitslag === 'vroeg' ? 2 : 1; s.rij = s.rij.filter(x => x !== L.w); }
           else s.hbo = L.uitslag === 'goud' ? 3 : 1;
           volgende(s, nu); break;
         }
@@ -173,7 +178,7 @@
           else { L.mis++; L.mist.push(val); if (L.mis > 1) { L.uitleg = L.fouten[0]; L.zelf = false; s.fase = 'uitleg'; } }
           break; }
         case 'uitleg:ok': { const k = sleutel(s, L.uitleg); s.fout[k] = (s.fout[k] || 0) + 1; if (s.fout[k] > 1) s.snap[k] = 1;
-          const n = kost(s, L.zeker && ['dag', 'deur', 'stop'].includes(L.uitleg.t)); s.lus += n - 1; s.dubbel = n > 1 ? 1 : 0;
+          const n = kost(s, L.zeker && ['dag', 'deur', 'tip', 'stop'].includes(L.uitleg.t)); s.lus += n - 1; s.dubbel = n > 1 ? 1 : 0;
           if (L.soort === 1 && s.keer[L.w] % (HULP + 1) === 0) s.rij.push(s.rij.shift()); // meteen opnieuw met dezelfde droom: het briefje is nog vers. Blijft het misgaan, dan eerst een andere
           volgende(s, nu); break; }
 
@@ -195,7 +200,14 @@
         case 'ldeur:terug': s.fase = 'lkal'; break;
         case 'ldeur:kies': L.deur = val; linaUit(s, aanFout(s, val)); break;
         case 'luit:ok': { const m = s.lina; if (L.uit.goed) m.rij.shift(); else m.rij.push(m.rij.shift()); lina(s); break; }
-        case 'levens:tel': { const m = s.reeks || (s.reeks = { reeks: 0, record: 0 }); m.reeks = val ? m.reeks + 1 : 0; m.record = Math.max(m.record, m.reeks); break; }
+        // een val voor de klas: een bericht met hoogstens één fout. val: { wie 1-4, r, deur, ld, fout }. De code van drie cijfers typt iemand op het bord.
+        case 'val:zet': { const f = valFout(val); if (!f || f !== val.fout) { s.valMis = (s.valMis || 0) + 1; break; } s.val = valCode(val); s.fase = 'valuit'; break; }
+        case 'valuit:ok': s.fase = s.uit ? 'uit' : 'levens'; break;
+        case 'valuit:weer': case 'uit:val': s.fase = 'val'; break;
+        case 'uit:door': s.fase = 'levens'; break;
+        // tien levens op een rij. Bij vijf een knoop: wie daarna scheurt, valt terug op vijf
+        case 'levens:tel': { const m = s.reeks || (s.reeks = { reeks: 0, record: 0 }); m.reeks = val ? m.reeks + 1 : !s.uit && m.reeks >= KNOOP ? KNOOP : 0; m.record = Math.max(m.record, m.reeks); break; }
+        case 'levens:ok': if (!s.uit && s.reeks && s.reeks.reeks >= REEKS) { s.uit = 1; s.fase = 'uit'; } break;
         default: return false;
       }
       return true;
@@ -204,13 +216,21 @@
     function tijdOp(s, deel) { if (s.deel === deel) s.tijd = 1; }
     function alles(s, nu) { sluit(s, [KAMER[1], KAMER[2], KAMER.kiezen, KAMER.kijken], nu); }
 
+    /* ---------- een val: drie cijfers, gelijk op laptop en bord ---------- */
+    const VR = ['mbo', 'fix', 'bach'];
+    function valFout(v) { const R0 = REGEL[v.r]; if (!R0) return null; const a = v.deur !== R0.deur, b = v.ld !== R0.ld; return a && b ? null : a ? 'deur' : b ? 'dag' : 'niets'; }
+    const valCode = v => `${v.wie}${VR.indexOf(v.r) + 1}${(v.deur === 'school' ? 3 : 0) + D.ld.findIndex(x => x[0] === v.ld) + 1}`;
+    function valVan(code) { const m = /^([1-4])([1-3])([1-6])$/.exec(String(code)); if (!m) return null; const k = +m[3] - 1, v = { wie: +m[1], r: VR[+m[2] - 1], deur: k > 2 ? 'school' : 'link', ld: D.ld[k % 3][0] }; v.fout = valFout(v); return v.fout ? v : null; }
+
     /* ---------- de titel ---------- */
-    // 100 punten: per droom 14 (goud 19, dapper 16), het hbo-jaar 14 (goud 19), deel 3 samen 24 voor in één keer goed. Elke extra maandag kost 4.
+    // 100 punten: per droom 14 (goud 19, vroeg 16), het hbo-jaar 14 (goud 19), deel 3 samen 24 voor in één keer goed. Elke extra maandag kost 4.
     function punten(s) { const d = Object.values(s.jaren).reduce((a, v) => a + [0, 14, 16, 19][v], 0) + [0, 14, 14, 19][s.hbo], n = items3(s).length, g = s.d3 ? s.d3.goed : 0;
       return Math.max(0, Math.min(100, Math.round(d + 24 * g / n - 4 * s.extra))); }
-    function titel(s) { const p = punten(s), x = s.extra; return p >= 76 && x <= 2 ? 0 : p >= 45 && x <= 5 ? 1 : p >= 12 && x <= 11 ? 2 : 3; }
+    function titel(s) { const p = punten(s), x = s.extra; return p >= 76 && x <= 2 ? 0 : p >= 45 && x <= 5 ? 1 : p >= 12 && x <= 11 ? 2 : leerde(s) ? 3 : 4; }
+    // las dit tweetal de briefjes? Van wat eerst misging, ging minstens de helft bij de eerstvolgende poging goed (en minstens twee keer)
+    function leerde(s) { const mis = Object.values(s.res).filter(r => r.n > 1), raak = mis.filter(r => r.goed && r.n === 2).length; return raak >= 2 && raak * 2 >= mis.length; }
 
-    return { nieuw, doe, tijdOp, alles, punten, titel, heleJaren, maxP, stopMax, breuk, items3, item3, kal, kal2, wens, REGEL, KAMER, naar4 };
+    return { valFout, valCode, valVan, leerde, KNOOP, REEKS, SPRONG, nieuw, doe, tijdOp, alles, punten, titel, heleJaren, maxP, stopMax, breuk, items3, item3, kal, kal2, wens, REGEL, KAMER, naar4 };
   }
   w.YRegels = { Regels, setVan, hash, REGEL };
 })(typeof window !== 'undefined' ? window : globalThis);

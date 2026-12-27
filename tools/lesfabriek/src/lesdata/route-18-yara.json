@@ -619,8 +619,13 @@
    "until": "Amounts of the ov-schuld can change each year; check Jan 2027"
   }
  },
- "lessonVersion": "yara-1.0",
+ "lessonVersion": "yara-1.1",
  "changes": [
+  {
+   "v": "yara-1.1",
+   "date": "2026-12-27",
+   "text": "Na een onafhankelijke keuring: de laatste dag telt mee voor een heel jaar, vroeg aanmelden is meer waard dan op de laatste dag, het bedrag en de voorwaarde van 10 jaar staan in beeld, snelle tweetallen maken een val voor de klas."
+  },
   {
    "v": "yara-1.0",
    "date": "2026-12-26",
@@ -634,7 +639,7 @@
     "fix-*": "roFixus",
     "bach-*": "roDeadline, skAanmelden, roAanmelden",
     "mail": "duoFraude",
-    "stop": "duoEerstejaars, duoGift",
+    "stop*": "duoEerstejaars, duoGift",
     "uit-*": "duoStoppen, duoReisproduct",
     "nieuw": "duoEerstejaars",
     "geld": "duoEerstejaars (\"Een rentedragende lening moet u altijd terugbetalen.\")"
@@ -743,7 +748,9 @@
      "z": 0.12,
      "q": [
       "Ze heeft nog nergens gekeken.",
-      "Nog nergens gekeken. Weer niet."
+      "Nog nergens gekeken. Weer niet.",
+      "Nul open dagen. Wel veel maandagen.",
+      "De kat heeft meer gezien dan zij."
      ]
     },
     {
@@ -755,7 +762,9 @@
      "kijk": 1,
      "q": [
       "Open dag. Gratis pen, twaalf opleidingen gezien.",
-      "Weer dezelfde gratis pen."
+      "Weer dezelfde gratis pen.",
+      "Ik heb nu drie pennen. Allemaal dezelfde.",
+      "De man van de pennen kent mijn naam."
      ]
     },
     {
@@ -767,7 +776,9 @@
      "kijk": 1,
      "q": [
       "Meegelopen op een gewone lesdag. Leuk!",
-      "Meegelopen. Ik wist alle namen al."
+      "Meegelopen. Ik wist alle namen al.",
+      "De docent vraagt iets. Ik wist het antwoord al.",
+      "Ik geef de les nu bijna zelf."
      ]
     },
     {
@@ -780,7 +791,9 @@
      "kijk": 1,
      "q": [
       "Toetsweek. Nu even niet.",
-      "Deze toets kan ik nu wel."
+      "Deze toets kan ik nu wel.",
+      "Weer een tien. Voor dezelfde toets.",
+      "Ik zag een fout in de toets. Twee keer."
      ]
     },
     {
@@ -792,7 +805,9 @@
      "kijk": 1,
      "q": [
       "Iedereen weet het al. Ik ook. Bijna.",
-      "Maart. Ik ken elke regenbui."
+      "Maart. Ik ken elke regenbui.",
+      "Straks valt daar een tak. Kijk.",
+      "Ik heb de tak een naam gegeven."
      ]
     },
     {
@@ -805,7 +820,9 @@
      "kijk": 1,
      "q": [
       "Nee, dit is geen grap.",
-      "Zelfde grap, zelfde dag."
+      "Zelfde grap, zelfde dag.",
+      "Ik lach nu al vóór de grap.",
+      "Niemand lacht. Behalve ik."
      ]
     },
     {
@@ -818,7 +835,9 @@
      "kijk": 1,
      "q": [
       "Zaterdag. Het is lekker weer.",
-      "Weer dit weekend. Weer zon."
+      "Weer dit weekend. Weer zon.",
+      "Ik smeer me alvast in.",
+      "De zon verveelt zich ook."
      ]
     },
     {
@@ -830,7 +849,9 @@
      "kijk": 1,
      "q": [
       "Examens klaar. Was er nog iets?",
-      "Ik voel het. Dit was laat."
+      "Ik voel het. Dit was laat.",
+      "O nee. Al zo laat in het jaar.",
+      "Hier was ik al bang voor."
      ]
     }
    ],
@@ -843,7 +864,9 @@
      "z": 0.12,
      "q": [
       "Ze heeft nog nergens gekeken.",
-      "Nog nergens gekeken. Weer niet."
+      "Nog nergens gekeken. Weer niet.",
+      "Nul open dagen. Wel veel maandagen.",
+      "De kat heeft meer gezien dan zij."
      ]
     },
     {
@@ -855,7 +878,9 @@
      "kijk": 1,
      "q": [
       "Open dag. Drie tassen, negen folders, één idee.",
-      "Tas nummer vier. Zelfde folder."
+      "Tas nummer vier. Zelfde folder.",
+      "Ik deel nu zelf de folders uit.",
+      "Mijn kamer is een tassenwinkel."
      ]
     },
     {
@@ -867,7 +892,9 @@
      "kijk": 1,
      "q": [
       "Meegelopen op een gewone lesdag. Zelfs de kantine was leuk.",
-      "Meegelopen. Ik wist wat er op het menu stond."
+      "Meegelopen. Ik wist wat er op het menu stond.",
+      "Weer soep. Ik had het al gezegd.",
+      "De kok vraagt mij om advies."
      ]
     },
     {
@@ -880,7 +907,9 @@
      "kijk": 1,
      "q": [
       "Vrijdagmiddag. Eerst pauze.",
-      "Zelfde pauze. Zelfde broodje."
+      "Zelfde pauze. Zelfde broodje.",
+      "Het broodje en ik zijn bevriend.",
+      "Broodje nummer vier. Zelfde kaas."
      ]
     },
     {
@@ -892,7 +921,9 @@
      "kijk": 1,
      "q": [
       "Het regent. Morgen dan maar.",
-      "Zelfde regen. Ik heb nu een paraplu."
+      "Zelfde regen. Ik heb nu een paraplu.",
+      "Ik loop nu tussen de druppels door.",
+      "De regen heeft pauze om drie uur."
      ]
     },
     {
@@ -905,7 +936,9 @@
      "kijk": 1,
      "q": [
       "De kat maakt een grap. Ik niet.",
-      "Zelfde grap van de kat."
+      "Zelfde grap van de kat.",
+      "De kat wil applaus.",
+      "Ik klap. Dan is het sneller klaar."
      ]
     },
     {
@@ -918,7 +951,9 @@
      "kijk": 1,
      "q": [
       "Weekend. Eerst naar het park.",
-      "Zelfde park. Dezelfde eend."
+      "Zelfde park. Dezelfde eend.",
+      "De eend groet terug.",
+      "De eend en ik hebben plannen."
      ]
     },
     {
@@ -930,7 +965,9 @@
      "kijk": 1,
      "q": [
       "Nog één examen. Was er nog iets?",
-      "Ik voel het. Dit was laat."
+      "Ik voel het. Dit was laat.",
+      "O nee. Al zo laat in het jaar.",
+      "Hier was ik al bang voor."
      ]
     }
    ]
@@ -958,7 +995,8 @@
      "bedrag": "€ 1.298",
      "q": [
       "Goed voornemen: eerlijk zijn. Dit past niet.",
-      "Zelfde voornemen. Zelfde studie."
+      "Zelfde voornemen. Zelfde studie.",
+      "Ik neem me niets meer voor."
      ]
     },
     {
@@ -969,7 +1007,8 @@
      "bedrag": "€ 1.968",
      "q": [
       "Papa zegt: maak je jaar af.",
-      "Papa zegt het weer. Precies zo."
+      "Papa zegt het weer. Precies zo.",
+      "Papa zegt het. Ik zeg het mee."
      ]
     },
     {
@@ -980,7 +1019,8 @@
      "bedrag": "€ 2.638",
      "q": [
       "Lente. Nog steeds de verkeerde film.",
-      "Lente. Alweer."
+      "Lente. Alweer.",
+      "Lente. De film heeft nu reclame."
      ]
     },
     {
@@ -991,7 +1031,8 @@
      "bedrag": "€ 3.309",
      "q": [
       "Het jaar is bijna om.",
-      "Zomer. Was er niet iets?"
+      "Zomer. Was er niet iets?",
+      "Zomer. Ik weet het al."
      ]
     }
    ],
@@ -1017,7 +1058,8 @@
      "bedrag": "€ 1.298",
      "q": [
       "Vuurwerk. En nog steeds twijfel.",
-      "Zelfde vuurwerk. Zelfde twijfel."
+      "Zelfde vuurwerk. Zelfde twijfel.",
+      "Ik tel af. Weer."
      ]
     },
     {
@@ -1028,7 +1070,8 @@
      "bedrag": "€ 1.968",
      "q": [
       "Oma zegt: volhouden, kind.",
-      "Oma zegt het weer. Lief, maar toch."
+      "Oma zegt het weer. Lief, maar toch.",
+      "Oma en ik zeggen het samen."
      ]
     },
     {
@@ -1039,7 +1082,8 @@
      "bedrag": "€ 2.303",
      "q": [
       "Was het maar een grap.",
-      "Nog steeds geen grap."
+      "Nog steeds geen grap.",
+      "Ik lach niet meer."
      ]
     },
     {
@@ -1050,7 +1094,8 @@
      "bedrag": "€ 3.309",
      "q": [
       "Het jaar is bijna om.",
-      "Zomer. Was er niet iets?"
+      "Zomer. Was er niet iets?",
+      "Zomer. Ik weet het al."
      ]
     }
    ]
@@ -1149,7 +1194,7 @@
     "Mbo: bij de school zelf, uiterlijk 1 april."
    ],
    "mbo-laat": [
-    "Goede deur, maar te laat. De school zei nee.",
+    "Te laat. Ik vroeg het nog. De school zei nee.",
     "Mbo: bij de school zelf, uiterlijk 1 april."
    ],
    "mbo-beide": [
@@ -1173,12 +1218,48 @@
     "Hbo zonder numerus fixus: via Studielink, uiterlijk 1 mei."
    ],
    "bach-laat": [
-    "Te laat. Ze mochten nee zeggen.",
+    "Te laat. Ik vroeg het nog. Dit keer nee.",
     "Hbo zonder numerus fixus: via Studielink, uiterlijk 1 mei."
    ],
    "bach-beide": [
     "Te laat, en ook nog bij de verkeerde deur.",
     "Hbo zonder numerus fixus: via Studielink, uiterlijk 1 mei."
+   ],
+   "mbo-niet": [
+    "Ik bleef wachten. Toen was het zomer.",
+    "Mbo: bij de school zelf, uiterlijk 1 april."
+   ],
+   "fix-niet": [
+    "Ik bleef wachten. Toen was het zomer.",
+    "Numerus fixus: via Studielink, uiterlijk 15 januari."
+   ],
+   "bach-niet": [
+    "Ik bleef wachten. Toen was het zomer.",
+    "Hbo zonder numerus fixus: via Studielink, uiterlijk 1 mei."
+   ],
+   "mbo-tip-vroeg": [
+    "Ik zei 15 januari. Lina dacht: voorbij.",
+    "Mbo: bij de school zelf, uiterlijk 1 april."
+   ],
+   "mbo-tip-laat": [
+    "Ik zei 1 mei. Lina was te laat.",
+    "Mbo: bij de school zelf, uiterlijk 1 april."
+   ],
+   "fix-tip-laat": [
+    "Ik zei een te late dag. Lina was te laat.",
+    "Numerus fixus: via Studielink, uiterlijk 15 januari."
+   ],
+   "bach-tip-vroeg": [
+    "Ik zei een te vroege dag. Lina dacht: voorbij.",
+    "Hbo zonder numerus fixus: via Studielink, uiterlijk 1 mei."
+   ],
+   "stop-tip-vroeg": [
+    "Ik zei 1 januari. Ravi dacht: voorbij. Hij bleef.",
+    "Eerste beurs? Stop vóór 1 februari. Dan is hij een gift."
+   ],
+   "stop-tip-laat": [
+    "Ik zei 1 maart. Ravi stopte te laat.",
+    "Eerste beurs? Stop vóór 1 februari. Dan is hij een gift."
    ],
    "mail": [
     "Ik logde in via een mail. Nu heeft iemand mijn inlog.",
@@ -1903,6 +1984,21 @@
     "q": "Bo (havo), eerste beurs. Stopt per 1 oktober en gaat werken.",
     "ok": 1,
     "u": "Eerste beurs, op tijd, geen nieuwe. Dus een gift."
+   },
+   {
+    "q": "Noor (vwo), eerste beurs. Stopt per 1 maart.",
+    "ok": 0,
+    "u": "1 maart is na 1 februari. Geen gift, tenzij ze binnen 10 jaar een diploma haalt."
+   },
+   {
+    "q": "Daan (vwo), eerste beurs. Stopt per 1 januari. In februari een andere studie, met beurs.",
+    "ok": 0,
+    "u": "Hetzelfde studiejaar weer een beurs. Dan geldt de regel niet."
+   },
+   {
+    "q": "Zoë (havo), eerste beurs. Stopt per 1 oktober. Volgend jaar iets anders.",
+    "ok": 1,
+    "u": "Eerste beurs, op tijd, dat studiejaar geen nieuwe. Dus een gift."
    }
   ],
   "spoorlevens": [
@@ -1930,6 +2026,16 @@
     "q": "Joep (havo) wil Bouwkunde, hbo.",
     "ok": 0,
     "u": "Met havo mag je meteen naar het hbo."
+   },
+   {
+    "q": "Noor (mbo 4) wil HBO-ICT, hbo.",
+    "ok": 0,
+    "u": "Met mbo 4 mag je meteen naar het hbo."
+   },
+   {
+    "q": "Daan (havo) wil Bewegingswetenschappen, aan de universiteit.",
+    "ok": 1,
+    "u": "Met havo eerst jaar 1 van het hbo. Dan kan het soms."
    }
   ],
   "kijklevens": [
@@ -1952,11 +2058,96 @@
     "q": "Mila: \"Hoe zwaar is zo'n opdracht?\"",
     "ok": "proef",
     "u": "De stof testen: proefstuderen."
+   },
+   {
+    "q": "Bo: \"Hoe is een dinsdag daar, van negen tot vijf?\"",
+    "ok": "mee",
+    "u": "Een gewone lesdag: meeloopdag."
+   },
+   {
+    "q": "Lina: \"Tien ideeën. Ik wil alles eens zien.\"",
+    "ok": "open",
+    "u": "Nog alle kanten op: open dag."
    }
   ],
+  "val": {
+   "wie": [
+    "Papa",
+    "Oma",
+    "Lina",
+    "De kat"
+   ],
+   "r": [
+    [
+     "mbo",
+     "Mbo"
+    ],
+    [
+     "fix",
+     "Numerus fixus"
+    ],
+    [
+     "bach",
+     "Hbo zonder numerus fixus"
+    ]
+   ],
+   "deur": [
+    [
+     "link",
+     "Via Studielink"
+    ],
+    [
+     "school",
+     "Bij de school zelf"
+    ]
+   ],
+   "zin": "{w} zegt: \"{r}? {d}, uiterlijk {l}.\"",
+   "kop": "Een val voor de klas",
+   "eerst": "Lina slaapt uit. Maak een val voor de klas.",
+   "sub": "Eén fout erin. Of geen.",
+   "rijen": [
+    "Wie zegt het?",
+    "Waarover?",
+    "Waar?",
+    "Uiterlijk"
+   ],
+   "q": "Waar zit jullie fout?",
+   "fout": [
+    [
+     "deur",
+     "In de deur"
+    ],
+    [
+     "dag",
+     "In de dag"
+    ],
+    [
+     "niets",
+     "Nergens"
+    ]
+   ],
+   "twee": "Twee fouten. Dat ziet de klas meteen.",
+   "zelf": "Jullie trapten er zelf in. {r}",
+   "klaar": "Jullie val: {c}",
+   "klaarSub": "Verraad niets. Typ deze cijfers op het bord als het klasjaar begint.",
+   "knop": "Zet de val",
+   "verder": "Nu tien levens",
+   "weer": "Andere val",
+   "kies": "Kies in elke rij iets.",
+   "vraag": "Wat klopt er niet?",
+   "o": [
+    "De deur",
+    "De dag",
+    "Alles klopt"
+   ],
+   "ja": "Gezien!",
+   "nee": "Gevangen!",
+   "titel": "De val van een tweetal"
+  },
   "klas": {
    "A": [
     {
+     "na": "",
      "titel": "Het spoor",
      "v": [
       {
@@ -1993,6 +2184,7 @@
      "beeld": "spoor"
     },
     {
+     "na": "",
      "titel": "De vrije dag",
      "v": [
       {
@@ -2029,6 +2221,7 @@
      "beeld": "opendag"
     },
     {
+     "na": "",
      "titel": "De droom",
      "v": [
       {
@@ -2065,6 +2258,7 @@
      "beeld": "winkel"
     },
     {
+     "na": "Te laat? Vraag het toch. De school mag nee zeggen. Bij numerus fixus is het echt dicht.",
      "titel": "De vriendin",
      "v": [
       {
@@ -2101,6 +2295,7 @@
      "beeld": "winkel"
     },
     {
+     "na": "",
      "titel": "De verkeerde film",
      "v": [
       {
@@ -2137,6 +2332,7 @@
      "beeld": "brief"
     },
     {
+     "na": "",
      "titel": "De deur uit",
      "v": [
       {
@@ -2173,6 +2369,7 @@
      "beeld": "trein"
     },
     {
+     "na": "",
      "titel": "De rekening",
      "v": [
       {
@@ -2211,6 +2408,7 @@
    ],
    "B": [
     {
+     "na": "",
      "titel": "Het spoor",
      "v": [
       {
@@ -2247,6 +2445,7 @@
      "beeld": "spoor"
     },
     {
+     "na": "",
      "titel": "De vrije dag",
      "v": [
       {
@@ -2283,6 +2482,7 @@
      "beeld": "opendag"
     },
     {
+     "na": "",
      "titel": "De droom",
      "v": [
       {
@@ -2319,6 +2519,7 @@
      "beeld": "winkel"
     },
     {
+     "na": "Te laat? Vraag het toch. De school mag nee zeggen. Bij numerus fixus is het echt dicht.",
      "titel": "De vriend",
      "v": [
       {
@@ -2355,6 +2556,7 @@
      "beeld": "winkel"
     },
     {
+     "na": "",
      "titel": "De verkeerde film",
      "v": [
       {
@@ -2391,6 +2593,7 @@
      "beeld": "brief"
     },
     {
+     "na": "",
      "titel": "De deur uit",
      "v": [
       {
@@ -2427,6 +2630,7 @@
      "beeld": "trein"
     },
     {
+     "na": "",
      "titel": "De rekening",
      "v": [
       {
@@ -2596,7 +2800,8 @@
    "wissel": "Wissel: wie las, tikt nu.",
    "kal": {
     "eerst": "Wanneer meldt Yara zich aan?",
-    "eerstSub": "Te vroeg is blind kiezen. Te laat is te laat.",
+    "eerstSub": "Eerst kijken, dan ruim op tijd. Dat is goud.",
+    "spring": "Spoel door naar {m}",
     "weer": "En nu? Wanneer meldt ze zich aan?",
     "wacht": "Wacht nog",
     "nu": "Nu aanmelden",
@@ -2610,7 +2815,7 @@
     "terug": "Toch nog wachten"
    },
    "kaart": {
-    "q": "Tot en met welke dag kon ze wachten?",
+    "q": "Lina wil dit ook. Tot en met welke dag kan zij?",
     "hoe": "Hoe zeker zijn jullie?",
     "sub": "Zeker en mis: twee maandagen.",
     "zeker": "Zeker",
@@ -2643,21 +2848,34 @@
      "Weer leeg. Ik ken deze mot."
     ],
     "brief": [
-     "Er ligt een brief. Een dure.",
-     "Die brief ken ik. De kat ook.",
-     "Ik lijst hem in."
+     "Terugbetalen, als ik binnen 10 jaar geen diploma haal.",
+     "Dit bedrag ken ik. De kat ook.",
+     "Ik lijst het in."
+    ],
+    "vriendin": [
+     "Ik zit op school. Lina vult vakken. Door mijn dag.",
+     "Sorry, Lina. Weer de verkeerde dag.",
+     "Lina stuurt alleen nog foto's van blikken.",
+     "Lina is nu de baas van gangpad 4."
+    ],
+    "vriend": [
+     "Ravi deed wat ik zei. Nu heeft hij dit.",
+     "Sorry, Ravi. Weer.",
+     "Ravi leest mijn appjes niet meer."
     ],
     "trein": [
      "Mijn reisproduct? Dat was toch gestopt?",
      "Zelfde conducteur. Hij kent mij niet. Ik hem wel."
     ],
     "festival": [
-     "Geld op. Toen kwam deze brief.",
-     "Zelfde band. Zelfde brief."
+     "Geld op. En mijn lening? Die staat er nog.",
+     "Zelfde band. Zelfde lening."
     ]
    },
    "wanneer": {
     "winkel": "Maandag 6 september 2027",
+    "vriendin": "Maandag 6 september 2027",
+    "vriend": "Juli 2028",
     "leeg": "Januari 2028",
     "brief": "Juli 2028",
     "trein": "Maart 2028",
@@ -2675,6 +2893,9 @@
     "dag": "Die dag was nog op tijd.",
     "deur": "Dat was de goede deur.",
     "zomer": "Lezen hielp niet meer. Er stond al: nee.",
+    "zomerGoed": "Haar eigen plek was geregeld.",
+    "tip": "De dag voor Lina klopte.",
+    "tip2": "De dag voor Ravi klopte.",
     "mail": "De mail was weg. Goed zo.",
     "stop": "Ze stopte op tijd.",
     "knop": "Alles stond goed uit.",
@@ -2695,16 +2916,14 @@
    "terug": "Terug naar oktober...",
    "heel": {
     "kop": "Het jaar bleef heel!",
-    "goud": "Eerst gekeken, ruim op tijd. Een gouden jaar!",
-    "dapper": "Dapper: op de laatste dag. Heel, maar geen goud.",
-    "blind": "Alleen: ze koos zonder te kijken.",
+    "goud": "Eerst gekeken, ruim op tijd. Lina ook. Goud!",
+    "nipt": "Op het nippertje. Eén storing en ze was te laat.",
+    "vroeg": "Vroeg is veilig. Voor goud kijkt ze eerst.",
     "gok": "Een gok. Heel, maar geen goud.",
     "hulp": "Met hulp uit haar droom. Heel, maar geen goud.",
-    "ld": "Alleen: haar laatste dag was {d}.",
     "goud2": "Op tijd gestopt, alles zelf geregeld. Een gouden jaar!",
     "alles": "Alleen: de beurs hoefde niet terug. De lening wel.",
     "bijna": "Beurs: gift. Lening: terugbetalen.",
-    "feb": "Alleen: de beurs moet vóór 1 februari stoppen.",
     "knop": "En morgen?"
    },
    "snel": {
@@ -2736,7 +2955,7 @@
     "nu": "Nu stoppen"
    },
    "kaart2": {
-    "q": "Voor een gift moet hij stoppen vóór:",
+    "q": "Ravi stopt ook. Voor een gift: vóór welke dag?",
     "sub": "Gift: geld dat je niet terugbetaalt.",
     "kop": "Beurs stoppen",
     "niet": "Niet gestopt"
@@ -2809,6 +3028,10 @@
     "lok": "Lina",
     "lokF": "nieuwe beurs",
     "lokN": "nee gezegd",
+    "tip": "Tip voor Lina",
+    "tipX": "tot en met {d}",
+    "tip2": "Tip voor Ravi",
+    "tip2X": "vóór {d}",
     "geld": "Spaargeld",
     "wil": "{n}"
    },
@@ -2830,7 +3053,7 @@
     "knop": "Kijk de wekker eens"
    },
    "levens": {
-    "help": "Zit er een tweetal vast? Vraag alleen: waar scheurde het?",
+    "knoop": "Bij vijf leg je een knoop.",
     "spoor": "Welk spoor?",
     "spoorO": [
      "Meteen",
@@ -2842,18 +3065,36 @@
     "gift": "Wordt de beurs een gift?",
     "ja": "Ja, een gift",
     "nee": "Nee, terugbetalen",
-    "reeks": "{n} op een rij. Durf je door?",
-    "start": "Hoeveel haal je op een rij?",
+    "reeks": "{n} van 10 op een rij.",
+    "vrij": "{n} op een rij.",
+    "start": "Haal tien levens op een rij.",
     "record": "Record: {n}",
     "heel": "Heel!",
-    "stuk": "Gescheurd. Reeks van {n}.",
+    "stuk": "Gescheurd na {n}.",
+    "nul": "Terug naar 0.",
+    "terug": "Terug naar de knoop: 5.",
     "opnieuw": "Opnieuw"
    },
+   "uit": {
+    "kop": "Tien op een rij. Nu de klas nog.",
+    "wie": "Hand op",
+    "sub": "Help een ander tweetal. Vraag alleen: waar scheurde het?",
+    "val": "Nog een val",
+    "door": "Door voor een record"
+   },
    "straks": "Bijna klasjaar. Kijk straks naar het bord.",
+   "titelSub": [
+    "Jullie wisten de dag én de deur.",
+    "Nog een paar maandagen minder en je bent eruit.",
+    "Jullie gaven niet op. De maandag ook niet.",
+    "Jullie lazen de briefjes. Dat werkte.",
+    "De kat vond het gezellig."
+   ],
    "titels": [
     "Lusbrekers",
     "Tijdreizigers",
     "Vaste gasten van oktober",
+    "Briefjeslezers",
     "Vrienden van de kat"
    ]
   },
@@ -2870,6 +3111,7 @@
    "nummerFout": "Dit nummer kennen we niet. Kijk op het bord.",
    "nummerVroeg": "Deze wekker gaat pas aan het eind.",
    "nummerKnop": "Ga",
+   "jullieVal": "Jullie val: {c}",
    "kies": "Kijk naar het bord. Fluister. Kies samen.",
    "zeker": "Hoe zeker?",
    "geheim": "Houd geheim. Bij 3, 2, 1: draai je scherm.",
@@ -3084,8 +3326,9 @@
      "Scheurt het? Zoek samen de plek.",
      "Lees het briefje. Het gaat niet mee.",
      "Twee keer dezelfde fout? Dan rilt ze.",
-     "Klaar? Sami heeft het nu ook."
+     "Is jullie knop Klasjaar geel? Duim omhoog."
     ],
+    "nu": "Klasjaar nu",
     "delen": [
      "Aanmelden",
      "Het eerste jaar",
@@ -3096,7 +3339,10 @@
    "klas": {
     "kop": "Klasjaar",
     "zin": "Tik op Klasjaar. Typ 610.",
-    "sub": "Eén Yara, voor de hele klas. De meeste stemmen beslissen."
+    "sub": "Eén Yara, voor de hele klas. De meeste stemmen beslissen.",
+    "val": "Zette een tweetal een val? Typ hier de 3 cijfers.",
+    "valOk": "De val staat klaar.",
+    "valMis": "Deze val kennen we niet."
    },
    "fluister": "Fluister en kies",
    "draai": "Draai!",
@@ -3167,12 +3413,12 @@
     [
      "6:00",
      "Houd haar jaar heel",
-     "De laptops leiden. Loop rond, leg geen regels uit. Vraag alleen: \"Waar scheurde het?\""
+     "De laptops leiden. Loop rond, leg geen regels uit. Vraag alleen: \"Waar scheurde het?\" Vanaf 17:00 mag u met spatie het klasjaar beginnen: doe dat als de meeste knoppen Klasjaar geel zijn."
     ],
     [
      "24:00",
      "Klasjaar",
-     "Spatie. Iedereen typt 610. Per moment: de klas fluistert, op 3, 2, 1 draaien de schermen. U of een leerling toetst 1, 2 of 3: wat u het meest ziet."
+     "Iedereen typt 610. Maakte een tweetal een val? Typ die drie cijfers, dan spatie. Per moment: de klas fluistert, op 3, 2, 1 draaien de schermen. U of een leerling toetst 1, 2 of 3: wat u het meest ziet."
     ],
     [
      "30:00",
@@ -3216,10 +3462,6 @@
     [
      "Een tweetal zit vast",
      "Tik door: na twee missers komt het briefje vanzelf. Herladen mag altijd."
-    ],
-    [
-     "De klas is eerder klaar",
-     "Is de knop Klasjaar bij de meesten geel? Begin eerder: spatie."
     ],
     [
      "De klas loopt uit",

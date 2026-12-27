@@ -23,24 +23,24 @@ DROMEN = {'A': ['S', 'F', 'I'], 'B': ['O', 'D', 'T']}
 # _bron: 15 januari roFixus, 1 april roMboAanmelden, 1 mei roDeadline en skAanmelden (alle drie: die dag mag nog). Weekdagen nagerekend (controle.py).
 KAL = {
     'A': [
-        dict(id='okt5', d='5 oktober', j=2026, w='maandag', m=0, z=.12, q=['Ze heeft nog nergens gekeken.', 'Nog nergens gekeken. Weer niet.']),
-        dict(id='nov14', d='14 november', j=2026, w='zaterdag', m=1, z=.55, kijk=1, q=['Open dag. Gratis pen, twaalf opleidingen gezien.', 'Weer dezelfde gratis pen.']),
-        dict(id='dec10', d='10 december', j=2026, w='donderdag', m=2, z=.85, kijk=1, q=['Meegelopen op een gewone lesdag. Leuk!', 'Meegelopen. Ik wist alle namen al.']),
-        dict(id='jan15', d='15 januari', j=2027, w='vrijdag', m=3, z=.9, k='jan', kijk=1, q=['Toetsweek. Nu even niet.', 'Deze toets kan ik nu wel.']),
-        dict(id='mrt1', d='1 maart', j=2027, w='maandag', m=5, z=.94, kijk=1, q=['Iedereen weet het al. Ik ook. Bijna.', 'Maart. Ik ken elke regenbui.']),
-        dict(id='apr1', d='1 april', j=2027, w='donderdag', m=6, z=.96, k='apr', kijk=1, q=['Nee, dit is geen grap.', 'Zelfde grap, zelfde dag.']),
-        dict(id='mei1', d='1 mei', j=2027, w='zaterdag', m=7, z=.98, k='mei', kijk=1, q=['Zaterdag. Het is lekker weer.', 'Weer dit weekend. Weer zon.']),
-        dict(id='jun1', d='1 juni', j=2027, w='dinsdag', m=8, z=1, kijk=1, q=['Examens klaar. Was er nog iets?', 'Ik voel het. Dit was laat.']),
+        dict(id='okt5', d='5 oktober', j=2026, w='maandag', m=0, z=.12, q=['Ze heeft nog nergens gekeken.', 'Nog nergens gekeken. Weer niet.', 'Nul open dagen. Wel veel maandagen.', 'De kat heeft meer gezien dan zij.']),
+        dict(id='nov14', d='14 november', j=2026, w='zaterdag', m=1, z=.55, kijk=1, q=['Open dag. Gratis pen, twaalf opleidingen gezien.', 'Weer dezelfde gratis pen.', 'Ik heb nu drie pennen. Allemaal dezelfde.', 'De man van de pennen kent mijn naam.']),
+        dict(id='dec10', d='10 december', j=2026, w='donderdag', m=2, z=.85, kijk=1, q=['Meegelopen op een gewone lesdag. Leuk!', 'Meegelopen. Ik wist alle namen al.', 'De docent vraagt iets. Ik wist het antwoord al.', 'Ik geef de les nu bijna zelf.']),
+        dict(id='jan15', d='15 januari', j=2027, w='vrijdag', m=3, z=.9, k='jan', kijk=1, q=['Toetsweek. Nu even niet.', 'Deze toets kan ik nu wel.', 'Weer een tien. Voor dezelfde toets.', 'Ik zag een fout in de toets. Twee keer.']),
+        dict(id='mrt1', d='1 maart', j=2027, w='maandag', m=5, z=.94, kijk=1, q=['Iedereen weet het al. Ik ook. Bijna.', 'Maart. Ik ken elke regenbui.', 'Straks valt daar een tak. Kijk.', 'Ik heb de tak een naam gegeven.']),
+        dict(id='apr1', d='1 april', j=2027, w='donderdag', m=6, z=.96, k='apr', kijk=1, q=['Nee, dit is geen grap.', 'Zelfde grap, zelfde dag.', 'Ik lach nu al vóór de grap.', 'Niemand lacht. Behalve ik.']),
+        dict(id='mei1', d='1 mei', j=2027, w='zaterdag', m=7, z=.98, k='mei', kijk=1, q=['Zaterdag. Het is lekker weer.', 'Weer dit weekend. Weer zon.', 'Ik smeer me alvast in.', 'De zon verveelt zich ook.']),
+        dict(id='jun1', d='1 juni', j=2027, w='dinsdag', m=8, z=1, kijk=1, q=['Examens klaar. Was er nog iets?', 'Ik voel het. Dit was laat.', 'O nee. Al zo laat in het jaar.', 'Hier was ik al bang voor.']),
     ],
     'B': [
-        dict(id='okt5', d='5 oktober', j=2026, w='maandag', m=0, z=.12, q=['Ze heeft nog nergens gekeken.', 'Nog nergens gekeken. Weer niet.']),
-        dict(id='nov28', d='28 november', j=2026, w='zaterdag', m=1, z=.55, kijk=1, q=['Open dag. Drie tassen, negen folders, één idee.', 'Tas nummer vier. Zelfde folder.']),
-        dict(id='jan6', d='6 januari', j=2027, w='woensdag', m=3, z=.85, kijk=1, q=['Meegelopen op een gewone lesdag. Zelfs de kantine was leuk.', 'Meegelopen. Ik wist wat er op het menu stond.']),
-        dict(id='jan15', d='15 januari', j=2027, w='vrijdag', m=3, z=.9, k='jan', kijk=1, q=['Vrijdagmiddag. Eerst pauze.', 'Zelfde pauze. Zelfde broodje.']),
-        dict(id='feb10', d='10 februari', j=2027, w='woensdag', m=4, z=.94, kijk=1, q=['Het regent. Morgen dan maar.', 'Zelfde regen. Ik heb nu een paraplu.']),
-        dict(id='apr1', d='1 april', j=2027, w='donderdag', m=6, z=.96, k='apr', kijk=1, q=['De kat maakt een grap. Ik niet.', 'Zelfde grap van de kat.']),
-        dict(id='mei1', d='1 mei', j=2027, w='zaterdag', m=7, z=.98, k='mei', kijk=1, q=['Weekend. Eerst naar het park.', 'Zelfde park. Dezelfde eend.']),
-        dict(id='mei21', d='21 mei', j=2027, w='vrijdag', m=7, z=1, kijk=1, q=['Nog één examen. Was er nog iets?', 'Ik voel het. Dit was laat.']),
+        dict(id='okt5', d='5 oktober', j=2026, w='maandag', m=0, z=.12, q=['Ze heeft nog nergens gekeken.', 'Nog nergens gekeken. Weer niet.', 'Nul open dagen. Wel veel maandagen.', 'De kat heeft meer gezien dan zij.']),
+        dict(id='nov28', d='28 november', j=2026, w='zaterdag', m=1, z=.55, kijk=1, q=['Open dag. Drie tassen, negen folders, één idee.', 'Tas nummer vier. Zelfde folder.', 'Ik deel nu zelf de folders uit.', 'Mijn kamer is een tassenwinkel.']),
+        dict(id='jan6', d='6 januari', j=2027, w='woensdag', m=3, z=.85, kijk=1, q=['Meegelopen op een gewone lesdag. Zelfs de kantine was leuk.', 'Meegelopen. Ik wist wat er op het menu stond.', 'Weer soep. Ik had het al gezegd.', 'De kok vraagt mij om advies.']),
+        dict(id='jan15', d='15 januari', j=2027, w='vrijdag', m=3, z=.9, k='jan', kijk=1, q=['Vrijdagmiddag. Eerst pauze.', 'Zelfde pauze. Zelfde broodje.', 'Het broodje en ik zijn bevriend.', 'Broodje nummer vier. Zelfde kaas.']),
+        dict(id='feb10', d='10 februari', j=2027, w='woensdag', m=4, z=.94, kijk=1, q=['Het regent. Morgen dan maar.', 'Zelfde regen. Ik heb nu een paraplu.', 'Ik loop nu tussen de druppels door.', 'De regen heeft pauze om drie uur.']),
+        dict(id='apr1', d='1 april', j=2027, w='donderdag', m=6, z=.96, k='apr', kijk=1, q=['De kat maakt een grap. Ik niet.', 'Zelfde grap van de kat.', 'De kat wil applaus.', 'Ik klap. Dan is het sneller klaar.']),
+        dict(id='mei1', d='1 mei', j=2027, w='zaterdag', m=7, z=.98, k='mei', kijk=1, q=['Weekend. Eerst naar het park.', 'Zelfde park. Dezelfde eend.', 'De eend groet terug.', 'De eend en ik hebben plannen.']),
+        dict(id='mei21', d='21 mei', j=2027, w='vrijdag', m=7, z=1, kijk=1, q=['Nog één examen. Was er nog iets?', 'Ik voel het. Dit was laat.', 'O nee. Al zo laat in het jaar.', 'Hier was ik al bang voor.']),
     ],
 }
 LD = [['jan', '15 januari'], ['apr', '1 april'], ['mei', '1 mei']]
@@ -51,17 +51,17 @@ LD = [['jan', '15 januari'], ['apr', '1 april'], ['mei', '1 mei']]
 KAL2 = {
     'A': [
         dict(id='okt1', d='1 oktober', m=12, ok=1, mnd=1, bedrag='€ 325', q=['Vier weken bezig. Misschien went het?', 'Misschien went het deze keer.']),
-        dict(id='jan1', d='1 januari', m=15, ok=1, mnd=4, bedrag='€ 1.298', q=['Goed voornemen: eerlijk zijn. Dit past niet.', 'Zelfde voornemen. Zelfde studie.']),
-        dict(id='mrt1', d='1 maart', m=17, mnd=6, bedrag='€ 1.968', q=['Papa zegt: maak je jaar af.', 'Papa zegt het weer. Precies zo.']),
-        dict(id='mei1', d='1 mei', m=19, mnd=8, bedrag='€ 2.638', q=['Lente. Nog steeds de verkeerde film.', 'Lente. Alweer.']),
-        dict(id='jul1', d='1 juli', m=21, mnd=10, bedrag='€ 3.309', q=['Het jaar is bijna om.', 'Zomer. Was er niet iets?']),
+        dict(id='jan1', d='1 januari', m=15, ok=1, mnd=4, bedrag='€ 1.298', q=['Goed voornemen: eerlijk zijn. Dit past niet.', 'Zelfde voornemen. Zelfde studie.', 'Ik neem me niets meer voor.']),
+        dict(id='mrt1', d='1 maart', m=17, mnd=6, bedrag='€ 1.968', q=['Papa zegt: maak je jaar af.', 'Papa zegt het weer. Precies zo.', 'Papa zegt het. Ik zeg het mee.']),
+        dict(id='mei1', d='1 mei', m=19, mnd=8, bedrag='€ 2.638', q=['Lente. Nog steeds de verkeerde film.', 'Lente. Alweer.', 'Lente. De film heeft nu reclame.']),
+        dict(id='jul1', d='1 juli', m=21, mnd=10, bedrag='€ 3.309', q=['Het jaar is bijna om.', 'Zomer. Was er niet iets?', 'Zomer. Ik weet het al.']),
     ],
     'B': [
         dict(id='okt1', d='1 oktober', m=12, ok=1, mnd=1, bedrag='€ 325', q=['Eén maand bezig. Nog even kijken?', 'Eén maand. Voelt als zeven.']),
-        dict(id='jan1', d='1 januari', m=15, ok=1, mnd=4, bedrag='€ 1.298', q=['Vuurwerk. En nog steeds twijfel.', 'Zelfde vuurwerk. Zelfde twijfel.']),
-        dict(id='mrt1', d='1 maart', m=17, mnd=6, bedrag='€ 1.968', q=['Oma zegt: volhouden, kind.', 'Oma zegt het weer. Lief, maar toch.']),
-        dict(id='apr1', d='1 april', m=18, mnd=7, bedrag='€ 2.303', q=['Was het maar een grap.', 'Nog steeds geen grap.']),
-        dict(id='jul1', d='1 juli', m=21, mnd=10, bedrag='€ 3.309', q=['Het jaar is bijna om.', 'Zomer. Was er niet iets?']),
+        dict(id='jan1', d='1 januari', m=15, ok=1, mnd=4, bedrag='€ 1.298', q=['Vuurwerk. En nog steeds twijfel.', 'Zelfde vuurwerk. Zelfde twijfel.', 'Ik tel af. Weer.']),
+        dict(id='mrt1', d='1 maart', m=17, mnd=6, bedrag='€ 1.968', q=['Oma zegt: volhouden, kind.', 'Oma zegt het weer. Lief, maar toch.', 'Oma en ik zeggen het samen.']),
+        dict(id='apr1', d='1 april', m=18, mnd=7, bedrag='€ 2.303', q=['Was het maar een grap.', 'Nog steeds geen grap.', 'Ik lach niet meer.']),
+        dict(id='jul1', d='1 juli', m=21, mnd=10, bedrag='€ 3.309', q=['Het jaar is bijna om.', 'Zomer. Was er niet iets?', 'Zomer. Ik weet het al.']),
     ],
 }
 NIET_GESTOPT = dict(mnd=12, bedrag='€ 3.979')
@@ -82,25 +82,36 @@ MAIL_RAAK = {'van': 'Raak! DUO mailt nooit vanaf Gmail of Hotmail.', 'knop': 'Ra
 
 # ---------- de briefjes: waarom deze fout. id = bestandsnaam van de stem. [wat er gebeurde, de regel] ----------
 R_MBO, R_FIX, R_BACH = 'Mbo: bij de school zelf, uiterlijk 1 april.', 'Numerus fixus: via Studielink, uiterlijk 15 januari.', 'Hbo zonder numerus fixus: via Studielink, uiterlijk 1 mei.'
+R_STOP = 'Eerste beurs? Stop vóór 1 februari. Dan is hij een gift.'
 BRIEFJES = {
     'mbo-deur': ['Studielink? Daar zit het mbo niet.', R_MBO],
-    'mbo-laat': ['Goede deur, maar te laat. De school zei nee.', R_MBO],
+    'mbo-laat': ['Te laat. Ik vroeg het nog. De school zei nee.', R_MBO],
     'mbo-beide': ['Verkeerde deur. En ook nog te laat.', R_MBO],
     'fix-deur': ['De hogeschool zelf schreef mij niet in.', R_FIX],
     'fix-laat': ['Een vast aantal plekken, dus vroeg dicht.', R_FIX],
     'fix-beide': ['Te laat, en ook nog bij de verkeerde deur.', R_FIX],
     'bach-deur': ['Kloppen bij de hogeschool zelf hielp niet.', R_BACH],
-    'bach-laat': ['Te laat. Ze mochten nee zeggen.', R_BACH],
+    'bach-laat': ['Te laat. Ik vroeg het nog. Dit keer nee.', R_BACH],
     'bach-beide': ['Te laat, en ook nog bij de verkeerde deur.', R_BACH],
+    'mbo-niet': ['Ik bleef wachten. Toen was het zomer.', R_MBO],
+    'fix-niet': ['Ik bleef wachten. Toen was het zomer.', R_FIX],
+    'bach-niet': ['Ik bleef wachten. Toen was het zomer.', R_BACH],
+    # de laatste dag telt: Yara zegt hem tegen een vriend, en die doet wat zij zegt
+    'mbo-tip-vroeg': ['Ik zei 15 januari. Lina dacht: voorbij.', R_MBO],
+    'mbo-tip-laat': ['Ik zei 1 mei. Lina was te laat.', R_MBO],
+    'fix-tip-laat': ['Ik zei een te late dag. Lina was te laat.', R_FIX],
+    'bach-tip-vroeg': ['Ik zei een te vroege dag. Lina dacht: voorbij.', R_BACH],
+    'stop-tip-vroeg': ['Ik zei 1 januari. Ravi dacht: voorbij. Hij bleef.', R_STOP],
+    'stop-tip-laat': ['Ik zei 1 maart. Ravi stopte te laat.', R_STOP],
     'mail': ['Ik logde in via een mail. Nu heeft iemand mijn inlog.', 'DUO zet nooit een inloglink in een mail.'],
-    'stop': ['Te laat gestopt. Zonder diploma binnen 10 jaar moet mijn beurs terug.', 'Eerste beurs? Stop vóór 1 februari. Dan is hij een gift.'],
+    'stop': ['Te laat gestopt. Zonder diploma binnen 10 jaar moet mijn beurs terug.', R_STOP],
     'uit-ov': ['Mijn reisproduct liep door. Ik reisde door. Nu heb ik schuld.', 'Reisproduct: zelf stoppen, bij een ophaalautomaat.'],
     'uit-sf': ['Weg van school is niet weg bij DUO. Mijn beurs liep door.', 'Beurs: zelf stoppen, in Mijn DUO.'],
     'uit-beide': ['Deur dicht, klaar, dacht ik. Alles liep door.', 'Beurs: zelf, in Mijn DUO. Reisproduct: zelf, bij een ophaalautomaat.'],
     'nieuw': ['In hetzelfde studiejaar wéér een beurs. Dus geen gift.', 'Gestopt? Dat studiejaar geen nieuwe beurs voor hbo of universiteit.'],
     'geld': ['Op tijd stoppen maakt de beurs een gift. De lening niet.', 'Een lening betaal je altijd terug.'],
 }
-BRIEFJES_BRON = {'mbo-*': 'roMboAanmelden, kmAanmelden, stb2016362', 'fix-*': 'roFixus', 'bach-*': 'roDeadline, skAanmelden, roAanmelden', 'mail': 'duoFraude', 'stop': 'duoEerstejaars, duoGift',
+BRIEFJES_BRON = {'mbo-*': 'roMboAanmelden, kmAanmelden, stb2016362', 'fix-*': 'roFixus', 'bach-*': 'roDeadline, skAanmelden, roAanmelden', 'mail': 'duoFraude', 'stop*': 'duoEerstejaars, duoGift',
                  'uit-*': 'duoStoppen, duoReisproduct', 'nieuw': 'duoEerstejaars', 'geld': 'duoEerstejaars ("Een rentedragende lening moet u altijd terugbetalen.")'}
 
 # ---------- deel 3: kiezen (sporen) en kijken ----------
@@ -197,22 +208,38 @@ GIFTEN = [
     dict(q='Ilias (vwo), eerste beurs. Stopt per 1 april.', ok=0, u='1 april is na 1 februari. Geen gift, tenzij hij binnen 10 jaar een diploma haalt.'),
     dict(q='Sanne (havo), jaar 2 op het hbo. Stopt per 1 januari.', ok=0, u='Jaar 2 is niet haar eerste beurs.'),
     dict(q='Bo (havo), eerste beurs. Stopt per 1 oktober en gaat werken.', ok=1, u='Eerste beurs, op tijd, geen nieuwe. Dus een gift.'),
+    dict(q='Noor (vwo), eerste beurs. Stopt per 1 maart.', ok=0, u='1 maart is na 1 februari. Geen gift, tenzij ze binnen 10 jaar een diploma haalt.'),
+    dict(q='Daan (vwo), eerste beurs. Stopt per 1 januari. In februari een andere studie, met beurs.', ok=0, u='Hetzelfde studiejaar weer een beurs. Dan geldt de regel niet.'),
+    dict(q='Zoë (havo), eerste beurs. Stopt per 1 oktober. Volgend jaar iets anders.', ok=1, u='Eerste beurs, op tijd, dat studiejaar geen nieuwe. Dus een gift.'),
 ]
 
 SPOORLEVENS = [
     dict(q='Ravi (vwo) wil Informatica, aan de universiteit.', ok=0, u='Met vwo mag je meteen naar de universiteit.'), dict(q='Zoë (havo) wil Informatica, aan de universiteit.', ok=1, u='Met havo eerst jaar 1 van het hbo. Dan kan het soms.'),
     dict(q='Kofi (mbo 4) wil Bewegingswetenschappen, aan de universiteit.', ok=1, u='Met mbo 4 eerst het hbo. Dan kan het soms.'), dict(q='Bo (vwo) wil Software developer, mbo 4.', ok=0, u='Met vwo mag je ook naar het mbo.'),
     dict(q='Joep (havo) wil Bouwkunde, hbo.', ok=0, u='Met havo mag je meteen naar het hbo.'),
+    dict(q='Noor (mbo 4) wil HBO-ICT, hbo.', ok=0, u='Met mbo 4 mag je meteen naar het hbo.'), dict(q='Daan (havo) wil Bewegingswetenschappen, aan de universiteit.', ok=1, u='Met havo eerst jaar 1 van het hbo. Dan kan het soms.'),
 ]
 KIJKLEVENS = [
     dict(q='Sanne: "Ik wil één keer een gewone les meemaken."', ok='mee', u='Een gewone lesdag: meeloopdag.'), dict(q='Joep: "Ik heb nog geen idee. Van niks."', ok='open', u='Nog alle kanten op: open dag.'),
     dict(q='Ilias: "Snap ik de stof wel?"', ok='proef', u='De stof testen: proefstuderen.'), dict(q='Mila: "Hoe zwaar is zo\'n opdracht?"', ok='proef', u='De stof testen: proefstuderen.'),
+    dict(q='Bo: "Hoe is een dinsdag daar, van negen tot vijf?"', ok='mee', u='Een gewone lesdag: meeloopdag.'), dict(q='Lina: "Tien ideeën. Ik wil alles eens zien."', ok='open', u='Nog alle kanten op: open dag.'),
 ]
+
+# ---------- een val voor de klas: een bericht met hoogstens één fout, door een snel tweetal gemaakt. De code van drie cijfers brengt hem naar het bord ----------
+# _bron: roMboAanmelden, roFixus, roDeadline, skAanmelden (dezelfde regels als de briefjes). In het bericht zit een fout; het bord geeft daarna de regel.
+VAL = dict(
+    wie=['Papa', 'Oma', 'Lina', 'De kat'], r=[['mbo', 'Mbo'], ['fix', 'Numerus fixus'], ['bach', 'Hbo zonder numerus fixus']], deur=[['link', 'Via Studielink'], ['school', 'Bij de school zelf']],
+    zin='{w} zegt: "{r}? {d}, uiterlijk {l}."', kop='Een val voor de klas', eerst='Lina slaapt uit. Maak een val voor de klas.', sub='Eén fout erin. Of geen.', rijen=['Wie zegt het?', 'Waarover?', 'Waar?', 'Uiterlijk'],
+    q='Waar zit jullie fout?', fout=[['deur', 'In de deur'], ['dag', 'In de dag'], ['niets', 'Nergens']], twee='Twee fouten. Dat ziet de klas meteen.', zelf='Jullie trapten er zelf in. {r}',
+    klaar='Jullie val: {c}', klaarSub='Verraad niets. Typ deze cijfers op het bord als het klasjaar begint.', knop='Zet de val', verder='Nu tien levens', weer='Andere val', kies='Kies in elke rij iets.',
+    vraag='Wat klopt er niet?', o=['De deur', 'De dag', 'Alles klopt'], ja='Gezien!', nee='Gevangen!', titel='De val van een tweetal',
+)
 
 # ---------- het klasjaar op het bord: per set zeven momenten, elk met een tweede vraag na "weer oktober" ----------
 # cijfer: gaat aan na dit moment (4 kiezen, 3 kijken, 7 aanmelden, 9 beginnen: samen 4379). reserve: valt weg als de klas uitloopt.
-def m(titel, a, b, cijfer=None, reserve=0, beeld='winkel'):
-    return dict(titel=titel, v=[dict(q=x[0], o=x[1], ok=x[2], u=x[3]) for x in (a, b)], cijfer=cijfer, reserve=reserve, beeld=beeld)
+NA_LAAT = 'Te laat? Vraag het toch. De school mag nee zeggen. Bij numerus fixus is het echt dicht.'  # roDeadline, roMboAanmelden, stb2016362, roFixus; v13.transfer.past
+def m(titel, a, b, cijfer=None, reserve=0, beeld='winkel', na=''):
+    return dict(na=na, titel=titel, v=[dict(q=x[0], o=x[1], ok=x[2], u=x[3]) for x in (a, b)], cijfer=cijfer, reserve=reserve, beeld=beeld)
 
 KLAS = {
     'A': [
@@ -223,7 +250,7 @@ KLAS = {
         m('De droom', ('Ze kiest Fysiotherapie: hbo, numerus fixus. Waar en uiterlijk wanneer?', ['De school zelf, 1 april', 'Studielink, 1 mei', 'Studielink, 15 januari'], 2, ['Dat is het mbo.', 'Dan is een numerus fixus allang dicht.', 'Een vast aantal plekken, dus vroeg.']),
           ('Nu kiest ze HBO-ICT: hbo, geen numerus fixus. Waar en uiterlijk wanneer?', ['Studielink, 1 mei', 'De school zelf, 1 mei', 'Studielink, 15 januari'], 0, ['Hbo zonder numerus fixus: 1 mei.', 'De dag klopt, de deur niet. Hbo gaat via Studielink.', '15 januari is alleen voor numerus fixus.'])),
         m('De vriendin', ('Lina appt: "Ik wil Sport en bewegen, mbo 4. Waar en uiterlijk wanneer?"', ['De school zelf, 1 april', 'Studielink, 1 april', 'De school zelf, 1 mei'], 0, ['Mbo: de school zelf, 1 april.', 'De dag klopt, de deur niet. Mbo zit niet in Studielink.', 'Goede deur, een maand te laat.']),
-          ('Nu appt Ravi: "Vwo klaar. Toch liever mbo. Waar en uiterlijk wanneer?"', ['Studielink, 15 januari', 'De school zelf, 1 mei', 'De school zelf, 1 april'], 2, ['Mbo zit niet in Studielink.', 'Goede deur, een maand te laat.', 'Ook met vwo: de school zelf, 1 april.']), cijfer='7'),
+          ('Nu appt Ravi: "Vwo klaar. Toch liever mbo. Waar en uiterlijk wanneer?"', ['Studielink, 15 januari', 'De school zelf, 1 mei', 'De school zelf, 1 april'], 2, ['Mbo zit niet in Studielink.', 'Goede deur, een maand te laat.', 'Ook met vwo: de school zelf, 1 april.']), cijfer='7', na=NA_LAAT),
         m('De verkeerde film', ('Jaar 1 op het hbo, eerste beurs. Yara wil stoppen. Wat is op tijd voor een gift?', ['Stoppen per 1 maart', 'Stoppen per 1 januari', 'Stoppen per 1 juli'], 1, ['Te laat. Het moet vóór 1 februari.', 'Vóór 1 februari. De beurs wordt een gift.', 'Veel te laat. Het moet vóór 1 februari.']),
           ('Papa zegt: "Maak je jaar af. Voor je beurs maakt dat niks uit." Klopt dat?', ['Ja', 'Nee, stop vóór 1 mei', 'Nee, stop vóór 1 februari'], 2, ['Voor haar eerste beurs maakt het veel uit.', '1 mei is voor aanmelden, niet voor stoppen.', 'Dan wordt haar eerste beurs een gift.']), beeld='brief'),
         m('De deur uit', ('Yara stopt met haar studie. Wat gaat vanzelf uit?', ['Haar beurs', 'Haar reisproduct', 'Niets'], 2, ['Die loopt door. Zelf stoppen, in Mijn DUO.', 'Dat loopt door. Zelf stoppen, bij een ophaalautomaat.', 'Beurs en reisproduct stopt ze allebei zelf.']),
@@ -239,7 +266,7 @@ KLAS = {
         m('De droom', ('Ze kiest Bouwkunde: hbo, geen numerus fixus. Waar en uiterlijk wanneer?', ['Studielink, 15 januari', 'Studielink, 1 mei', 'De school zelf, 1 april'], 1, ['15 januari is alleen voor numerus fixus.', 'Hbo zonder numerus fixus: 1 mei.', 'Dat is het mbo.']),
           ('Nu kiest ze Mondzorgkunde: hbo, numerus fixus. Waar en uiterlijk wanneer?', ['Studielink, 1 april', 'De school zelf, 15 januari', 'Studielink, 15 januari'], 2, ['Goede deur, veel te laat.', 'De dag klopt, de deur niet. Hbo gaat via Studielink.', 'Een vast aantal plekken, dus vroeg.'])),
         m('De vriend', ('Ravi appt: "Ik wil Software developer, mbo 4. Waar en uiterlijk wanneer?"', ['De school zelf, 1 mei', 'De school zelf, 1 april', 'Studielink, 1 mei'], 1, ['Goede deur, een maand te laat.', 'Mbo: de school zelf, 1 april.', 'Verkeerde deur, en te laat.']),
-          ('Nu appt Zoë: "Havo klaar. Ook mbo. Waar en uiterlijk wanneer?"', ['De school zelf, 1 april', 'Studielink, 1 april', 'De school zelf, 15 januari'], 0, ['Mbo: de school zelf, 1 april.', 'De dag klopt, de deur niet.', 'Goede deur. Maar ze heeft tot en met 1 april.']), cijfer='7'),
+          ('Nu appt Zoë: "Havo klaar. Ook mbo. Waar en uiterlijk wanneer?"', ['De school zelf, 1 april', 'Studielink, 1 april', 'De school zelf, 15 januari'], 0, ['Mbo: de school zelf, 1 april.', 'De dag klopt, de deur niet.', 'Goede deur. Maar ze heeft tot en met 1 april.']), cijfer='7', na=NA_LAAT),
         m('De verkeerde film', ('Jaar 1 op het hbo, eerste beurs. Yara stopt per 1 maart. Is haar beurs een gift?', ['Ja', 'Ja, en haar lening ook', 'Nee, ze is te laat'], 2, ['1 maart is te laat. Het moet vóór 1 februari.', 'Een lening is nooit een gift. En ze is te laat.', 'Het moet vóór 1 februari.']),
           ('Weer oktober. Vóór welke dag moet haar beurs stoppen, voor een gift?', ['1 februari', '1 maart', '1 mei'], 0, ['Dan wordt haar eerste beurs een gift.', 'Een maand te laat.', '1 mei is voor aanmelden, niet voor stoppen.']), beeld='brief'),
         m('De deur uit', ('Yara trekt de schooldeur dicht. Waar stopt ze haar beurs?', ['Bij haar school', 'In Mijn DUO', 'Bij een ophaalautomaat'], 1, ['School regelt dit niet.', 'Zelf, in Mijn DUO.', 'Die is voor het reisproduct.']),
@@ -280,43 +307,47 @@ TXT = dict(
         d3=dict(heel='Haar hbo-jaar bleef heel. En toch: maandag.', half='De kalender springt vooruit. En toch: maandag.', sub='Er zit nog een scheur. Helemaal vooraan: wat kan ze kiezen?', cijfer='9'),
         d4=dict(heel='Haar hele jaar klopt, van voor tot achter.', half='Jullie hebben alle scheuren gezien.', sub='De lus breekt pas als de hele klas het kan. Tot die tijd:', cijfer='43')),
     dubbel='Jullie waren zeker. Dat kost twee maandagen.', wissel='Wissel: wie las, tikt nu.',
-    kal=dict(eerst='Wanneer meldt Yara zich aan?', eerstSub='Te vroeg is blind kiezen. Te laat is te laat.', weer='En nu? Wanneer meldt ze zich aan?', wacht='Wacht nog', nu='Nu aanmelden', hulp='Ze droomde: "{r}"'),
+    kal=dict(eerst='Wanneer meldt Yara zich aan?', eerstSub='Eerst kijken, dan ruim op tijd. Dat is goud.', spring='Spoel door naar {m}', weer='En nu? Wanneer meldt ze zich aan?', wacht='Wacht nog', nu='Nu aanmelden', hulp='Ze droomde: "{r}"'),
     deur=dict(q='Waar meldt ze zich aan?', sub='Studielink is een aanmeldsite.', link='Studielink', school='De school zelf', terug='Toch nog wachten'),
-    kaart=dict(q='Tot en met welke dag kon ze wachten?', hoe='Hoe zeker zijn jullie?', sub='Zeker en mis: twee maandagen.', zeker='Zeker', gok='Gok', kop='Aanmelding', niet='Niet aangemeld'),
+    kaart=dict(q='Lina wil dit ook. Tot en met welke dag kan zij?', hoe='Hoe zeker zijn jullie?', sub='Zeker en mis: twee maandagen.', zeker='Zeker', gok='Gok', kop='Aanmelding', niet='Niet aangemeld'),
     dejavu=dict(wie='Yara rilt', zin='Brr. Dit voelt bekend. Deed ik dit al eens fout?', anders='Wacht, anders', toch='Toch doen'),
     zomer=['Geregeld! Mail lees ik later.', 'Nog meer mail. Nog steeds later.', 'Al die mail. Vast reclame.', 'Ik heb een vakantie zonder eind. Letterlijk.'],
     breuk=dict(winkel=['Iedereen zit op school. Ik vul vakken.', 'Gangpad 4. De blikken kennen mijn naam.', 'Weer medewerker van de maand. Weer september.', 'Ik leer nu nieuwe vakkenvullers alles over blikken.'],
                duo='Ik vertelde het ook aan Lina. Nu vullen we samen vakken.',
-               leeg=['Mijn beurs komt niet meer binnen. Iemand anders is ingelogd.', 'Weer leeg. Ik ken deze mot.'], brief=['Er ligt een brief. Een dure.', 'Die brief ken ik. De kat ook.', 'Ik lijst hem in.'],
-               trein=['Mijn reisproduct? Dat was toch gestopt?', 'Zelfde conducteur. Hij kent mij niet. Ik hem wel.'], festival=['Geld op. Toen kwam deze brief.', 'Zelfde band. Zelfde brief.']),
-    wanneer=dict(winkel='Maandag 6 september 2027', leeg='Januari 2028', brief='Juli 2028', trein='Maart 2028', festival='Juli 2028'),
+               leeg=['Mijn beurs komt niet meer binnen. Iemand anders is ingelogd.', 'Weer leeg. Ik ken deze mot.'], brief=['Terugbetalen, als ik binnen 10 jaar geen diploma haal.', 'Dit bedrag ken ik. De kat ook.', 'Ik lijst het in.'],
+               vriendin=['Ik zit op school. Lina vult vakken. Door mijn dag.', 'Sorry, Lina. Weer de verkeerde dag.', 'Lina stuurt alleen nog foto\'s van blikken.', 'Lina is nu de baas van gangpad 4.'],
+               vriend=['Ravi deed wat ik zei. Nu heeft hij dit.', 'Sorry, Ravi. Weer.', 'Ravi leest mijn appjes niet meer.'],
+               trein=['Mijn reisproduct? Dat was toch gestopt?', 'Zelfde conducteur. Hij kent mij niet. Ik hem wel.'], festival=['Geld op. En mijn lening? Die staat er nog.', 'Zelfde band. Zelfde lening.']),
+    wanneer=dict(winkel='Maandag 6 september 2027', vriendin='Maandag 6 september 2027', vriend='Juli 2028', leeg='Januari 2028', brief='Juli 2028', trein='Maart 2028', festival='Juli 2028'),
     scheur='Het jaar scheurt. Waar ging het mis?', zoekKnop='Zoek de plek',
     zoek=dict(q='Waar ging het mis?', sub='Meteen raak? Dan krijgt Yara een déjà vu.', nog='Nog één kans.'),
-    nietHier=dict(droom='Haar droom was prima. Met havo mag dit.', dag='Die dag was nog op tijd.', deur='Dat was de goede deur.', zomer='Lezen hielp niet meer. Er stond al: nee.', mail='De mail was weg. Goed zo.', stop='Ze stopte op tijd.', knop='Alles stond goed uit.', lok='Nee zeggen was slim.', geld='Dit was het niet.', snel='Aanmelden ging goed.', start='De verkeerde studie. Maar dit scheurde later.'),
+    nietHier=dict(droom='Haar droom was prima. Met havo mag dit.', dag='Die dag was nog op tijd.', deur='Dat was de goede deur.', zomer='Lezen hielp niet meer. Er stond al: nee.', zomerGoed='Haar eigen plek was geregeld.', tip='De dag voor Lina klopte.', tip2='De dag voor Ravi klopte.', mail='De mail was weg. Goed zo.', stop='Ze stopte op tijd.', knop='Alles stond goed uit.', lok='Nee zeggen was slim.', geld='Dit was het niet.', snel='Aanmelden ging goed.', start='De verkeerde studie. Maar dit scheurde later.'),
     brief=dict(aanhef='Lieve ik,', groet='Ik,', zelf='Gevonden!', niet='Het zat ergens anders.', onthoud='Onthoud dit.', mee='Het briefje gaat niet mee.', knop='Terug naar oktober'),
     terug='Terug naar oktober...',
-    heel=dict(kop='Het jaar bleef heel!', goud='Eerst gekeken, ruim op tijd. Een gouden jaar!', dapper='Dapper: op de laatste dag. Heel, maar geen goud.', blind='Alleen: ze koos zonder te kijken.', gok='Een gok. Heel, maar geen goud.', hulp='Met hulp uit haar droom. Heel, maar geen goud.', ld='Alleen: haar laatste dag was {d}.',
-              goud2='Op tijd gestopt, alles zelf geregeld. Een gouden jaar!', alles='Alleen: de beurs hoefde niet terug. De lening wel.', bijna='Beurs: gift. Lening: terugbetalen.', feb='Alleen: de beurs moet vóór 1 februari stoppen.', knop='En morgen?'),
+    heel=dict(kop='Het jaar bleef heel!', goud='Eerst gekeken, ruim op tijd. Lina ook. Goud!', nipt='Op het nippertje. Eén storing en ze was te laat.', vroeg='Vroeg is veilig. Voor goud kijkt ze eerst.', gok='Een gok. Heel, maar geen goud.', hulp='Met hulp uit haar droom. Heel, maar geen goud.',
+              goud2='Op tijd gestopt, alles zelf geregeld. Een gouden jaar!', alles='Alleen: de beurs hoefde niet terug. De lening wel.', bijna='Beurs: gift. Lening: terugbetalen.', knop='En morgen?'),
     snel=dict(q='Eerst weer aanmelden. Hoe zat het ook alweer?', goed='Yara droomt het nu.', fout='Nee: {r}'),
     mail=dict(wie='November 2027', q='Een mail! Wat doet Yara?', weer='Wéér een mail. Wat doet Yara?', klik='Inloggen via de knop', nep='Nepmail!', bewijs='Bewijs het. Wat doet DUO nooit?', stempel='Oefening'),
     film=['Elke les denk ik: ik zit in de verkeerde film.', 'Andere studie. Zelfde stoel. Weer de verkeerde film.', 'Ik neem de volgende keer popcorn mee.'], filmWie='November 2027, jaar 1',
     kal2=dict(label='Jaar 1, hbo, eerste beurs, ook een lening', eerst='Yara wil stoppen. Vanaf wanneer stopt haar beurs?', weer='Weer de verkeerde film. Vanaf wanneer stopt haar beurs?', blad='beurs stopt per', wacht='Nog volhouden', nu='Nu stoppen'),
-    kaart2=dict(q='Voor een gift moet hij stoppen vóór:', sub='Gift: geld dat je niet terugbetaalt.', kop='Beurs stoppen', niet='Niet gestopt'),
+    kaart2=dict(q='Ravi stopt ook. Voor een gift: vóór welke dag?', sub='Gift: geld dat je niet terugbetaalt.', kop='Beurs stoppen', niet='Niet gestopt'),
     lok=dict(wie='Lina appt.', zin='Kom per februari bij mij! Andere hbo-studie, nieuwe beurs. Gezellig!', q='Wat doet Yara?', feb='Doen, met een nieuwe beurs', sep='Eerst werken, in september weer'),
     knop=dict(wie='Yara gaat de deur uit.', q='Wat gaat vanzelf uit, en wat moet ze zelf doen?', sf='Haar beurs', ov='Haar reisproduct (ov)', o=[['zelf', 'gaat vanzelf uit'], ['duo', 'zelf, in Mijn DUO'], ['paal', 'zelf, bij een ophaalautomaat']], klaar='Deur dicht', goed='Alles uit. Zelf gedaan.'),
     geld=dict(wie='Juli 2028. Op tijd gestopt.', q='Yara heeft gespaard. Wat doet ze?', o=[['niets', 'Festival! Beurs én lening zijn een gift'], ['lening', 'Lening terug. De beurs is een gift'], ['alles', 'Beurs én lening terug']]),
-    tegel=dict(droom='Droom', dag='Aangemeld', dagOp='{d}', dagNiet='niet gedaan', deur='Deur', zomer='Zomer', zomerX='mail niet gelezen', snel='op tijd', start='Studie', startX='{n}', mail='Mail', mailK='ingelogd', mailW='weggegooid', stop='Beurs stopt', stopOp='{d}', stopNiet='niet gestopt', knop='Deur uit', lok='Lina', lokF='nieuwe beurs', lokN='nee gezegd', geld='Spaargeld', wil='{n}'),
+    tegel=dict(droom='Droom', dag='Aangemeld', dagOp='{d}', dagNiet='niet gedaan', deur='Deur', zomer='Zomer', zomerX='mail niet gelezen', snel='op tijd', start='Studie', startX='{n}', mail='Mail', mailK='ingelogd', mailW='weggegooid', stop='Beurs stopt', stopOp='{d}', stopNiet='niet gestopt', knop='Deur uit', lok='Lina', lokF='nieuwe beurs', lokN='nee gezegd', tip='Tip voor Lina', tipX='tot en met {d}', tip2='Tip voor Ravi', tip2X='vóór {d}', geld='Spaargeld', wil='{n}'),
     spoor=dict(kiezen='Kiezen', kijken='Eén vrije dag', kijkQ='Waar gaat Yara heen?', stempel='Stempel erop.', goed='Aangekomen!', fout='Weer maandag.', gok='Een gok, maar wel goed.', knop='Verder', briefKnop='Verder', kijkGoed='Gezien!'),
     heel3=dict(kop='Van voor tot achter heel.', sub='Kiezen, kijken, aanmelden, beginnen.', knop='Kijk de wekker eens'),
-    levens=dict(help='Zit er een tweetal vast? Vraag alleen: waar scheurde het?', spoor='Welk spoor?', spoorO=['Meteen', 'Eerst jaar 1 van het hbo'], kijk='Wat past?', kop='Andere levens', q='Waar, en uiterlijk wanneer?', gift='Wordt de beurs een gift?', ja='Ja, een gift', nee='Nee, terugbetalen', reeks='{n} op een rij. Durf je door?', start='Hoeveel haal je op een rij?', record='Record: {n}', heel='Heel!', stuk='Gescheurd. Reeks van {n}.', opnieuw='Opnieuw'),
+    levens=dict(knoop='Bij vijf leg je een knoop.', spoor='Welk spoor?', spoorO=['Meteen', 'Eerst jaar 1 van het hbo'], kijk='Wat past?', kop='Andere levens', q='Waar, en uiterlijk wanneer?', gift='Wordt de beurs een gift?', ja='Ja, een gift', nee='Nee, terugbetalen', reeks='{n} van 10 op een rij.', vrij='{n} op een rij.', start='Haal tien levens op een rij.', record='Record: {n}', heel='Heel!', stuk='Gescheurd na {n}.', nul='Terug naar 0.', terug='Terug naar de knoop: 5.', opnieuw='Opnieuw'),
+    uit=dict(kop='Tien op een rij. Nu de klas nog.', wie='Hand op', sub='Help een ander tweetal. Vraag alleen: waar scheurde het?', val='Nog een val', door='Door voor een record'),
     straks='Bijna klasjaar. Kijk straks naar het bord.',
-    titels=['Lusbrekers', 'Tijdreizigers', 'Vaste gasten van oktober', 'Vrienden van de kat'],
+    titelSub=['Jullie wisten de dag én de deur.', 'Nog een paar maandagen minder en je bent eruit.', 'Jullie gaven niet op. De maandag ook niet.', 'Jullie lazen de briefjes. Dat werkte.', 'De kat vond het gezellig.'],
+    titels=['Lusbrekers', 'Tijdreizigers', 'Vaste gasten van oktober', 'Briefjeslezers', 'Vrienden van de kat'],
 )
 VORMEN = ['driehoek', 'cirkel', 'vierkant']
 
 KLASTXT = dict(
     knop='Klasjaar', later='Is de klas al verder?', nummer='610', nummerQ='Welk nummer staat op het bord?', nummerFout='Dit nummer kennen we niet. Kijk op het bord.', nummerVroeg='Deze wekker gaat pas aan het eind.', nummerKnop='Ga',
-    kies='Kijk naar het bord. Fluister. Kies samen.', zeker='Hoe zeker?', geheim='Houd geheim. Bij 3, 2, 1: draai je scherm.', volgende='Volgende vraag', anders='Anders kiezen',
+    jullieVal='Jullie val: {c}', kies='Kijk naar het bord. Fluister. Kies samen.', zeker='Hoe zeker?', geheim='Houd geheim. Bij 3, 2, 1: draai je scherm.', volgende='Volgende vraag', anders='Anders kiezen',
     vingers='Draait je scherm niet? Steek 1, 2 of 3 vingers op.', geenBord='Geen bord? Lees de vraag hier', geenBordQ='Bij welk moment is de klas?', eerste='Eerste vraag', tweede='Na weer oktober', toon='Laat zien wat klopt', terug='Terug naar stemmen',
     wekker='Onze wekker', wekkerQ='Typ de vier cijfers van het bord.', wekkerKnop='Zet hem scherp', wekkerFout='Nee. Kijk nog eens op het bord.', wekkerHulp='De code is 4379.',
     scherp='Hand boven de knop. Wacht op 3, 2, 1.', uit='Zet de wekker uit', dinsdag='Dinsdag. Het is DINSDAG!', dinsdagWie='Dinsdag 6 oktober 2026, 07.00 uur', naar='Naar de eindcheck',
@@ -333,9 +364,10 @@ EIGEN = dict(
 BORD = dict(
     lobby=dict(kop='Yara beleeft steeds dezelfde maandag.', zin='Laptop open. Zet haar wekker uit.'),
     code=dict(kop='Typ de klascode', zin='Doe daarna de startcheck. Samen, zonder hulp van anderen.'),
-    lus=dict(kop='Houd haar jaar heel', tips=['Praat eerst. Tik dan.', 'Scheurt het? Zoek samen de plek.', 'Lees het briefje. Het gaat niet mee.', 'Twee keer dezelfde fout? Dan rilt ze.', 'Klaar? Sami heeft het nu ook.'],
+    lus=dict(kop='Houd haar jaar heel', tips=['Praat eerst. Tik dan.', 'Scheurt het? Zoek samen de plek.', 'Lees het briefje. Het gaat niet mee.', 'Twee keer dezelfde fout? Dan rilt ze.', 'Is jullie knop Klasjaar geel? Duim omhoog.'],
+             nu='Klasjaar nu',
              delen=['Aanmelden', 'Het eerste jaar', 'Kiezen en kijken'], tot='Klasjaar over'),
-    klas=dict(kop='Klasjaar', zin='Tik op Klasjaar. Typ 610.', sub='Eén Yara, voor de hele klas. De meeste stemmen beslissen.'),
+    klas=dict(kop='Klasjaar', zin='Tik op Klasjaar. Typ 610.', sub='Eén Yara, voor de hele klas. De meeste stemmen beslissen.', val='Zette een tweetal een val? Typ hier de 3 cijfers.', valOk='De val staat klaar.', valMis='Deze val kennen we niet.'),
     fluister='Fluister en kies', draai='Draai!', tel='Wat ziet u het meest?', heel='Heel!', weer='Weer oktober!', weerSub='Allemaal. Hardop.', tape='Met tape. Het houdt net.',
     moment='Moment {i} van {n}', wekker=dict(kop='Het is 43.79 uur. Die tijd bestaat niet.', zin='Tik op Onze wekker. Typ 4379. Hand boven de knop.', nu='UIT!'),
     dinsdag=dict(kop='Dinsdag 6 oktober', een='Onze klas had één oktober nodig.', meer='Onze klas had {n} oktobers nodig.'),
@@ -352,8 +384,8 @@ DOCENT = dict(
     plan=[
         ['0:00', 'De wekker', 'Laptops open. Zeg alleen: "Yara beleeft steeds dezelfde maandag. Zet haar wekker uit." Druk op spatie.'],
         ['1:30', 'Klascode en startcheck', 'Tweetallen typen de klascode van het bord. Startcheck: geef geen hints.'],
-        ['6:00', 'Houd haar jaar heel', 'De laptops leiden. Loop rond, leg geen regels uit. Vraag alleen: "Waar scheurde het?"'],
-        ['24:00', 'Klasjaar', 'Spatie. Iedereen typt 610. Per moment: de klas fluistert, op 3, 2, 1 draaien de schermen. U of een leerling toetst 1, 2 of 3: wat u het meest ziet.'],
+        ['6:00', 'Houd haar jaar heel', 'De laptops leiden. Loop rond, leg geen regels uit. Vraag alleen: "Waar scheurde het?" Vanaf 17:00 mag u met spatie het klasjaar beginnen: doe dat als de meeste knoppen Klasjaar geel zijn.'],
+        ['24:00', 'Klasjaar', 'Iedereen typt 610. Maakte een tweetal een val? Typ die drie cijfers, dan spatie. Per moment: de klas fluistert, op 3, 2, 1 draaien de schermen. U of een leerling toetst 1, 2 of 3: wat u het meest ziet.'],
         ['30:00', 'Alle wekkers uit', 'Laptops typen 4379. Spatie: het bord telt 3, 2, 1. Dan is het stil, en dinsdag.'],
         ['31:00', 'Eindcheck en mening', 'Geen hulp. Laat elk tweetal op Verstuur tikken.'],
         ['34:30', 'Jij hebt één oktober', 'Elke leerling zoekt één echte dag. Halverwege zegt het bord: wissel. Daarna handen op: typ het aantal en druk op spatie.'],
@@ -365,7 +397,6 @@ DOCENT = dict(
         ['Een laptop valt uit', 'Met z\'n drieën op één laptop. Of stem in het klasjaar met vingers.'],
         ['Een tweetal komt later', 'Gewoon beginnen. Om 24:00 typt het 610 en doet mee met de klas.'],
         ['Een tweetal zit vast', 'Tik door: na twee missers komt het briefje vanzelf. Herladen mag altijd.'],
-        ['De klas is eerder klaar', 'Is de knop Klasjaar bij de meesten geel? Begin eerder: spatie.'],
         ['De klas loopt uit', 'Het bord slaat zelf een moment over. Pijl rechts gaat een stap verder, pijl links een stap terug.'],
         ['Geen internet bij de eigen dag', 'Kies "Geen internet": de leerling zet de dag erin waarop hij verder zoekt.'],
         ['Te luid', 'De luidspreker op het bord en op elke laptop zet het geluid uit.'],

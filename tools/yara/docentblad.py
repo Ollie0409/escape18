@@ -35,7 +35,7 @@ def pagina(L):
 <h1>Opnieuw, Yara: 45 minuten</h1>
 <p>Yara beleeft steeds dezelfde maandag, tot haar jaar heel blijft. De laptops leiden, u loopt rond. Hoogstens 20 toetsen op het bord.</p>
 <h2>Klaarzetten (minder dan 10 minuten)</h2><ul class="klaar">
-<li>Lees dit blad. Print per leerling een strookje <i>Mijn volgende stap</i> (pilotpakket/route-18-strookje.pdf) en een stembriefje.</li>
+<li>Lees dit blad. Print per leerling een strookje <i>Mijn volgende stap</i> (pilotpakket/route-18-strookje.pdf) en een stembriefje (pilotpakket/route-18-stembriefje.pdf).</li>
 <li>Open op de bordcomputer <b>{adres}#docent</b>. Kies Ja of Nee bij delen. Tik in de klas op <b>Maak de klascode</b>.</li>
 <li>Tik op <b>Open het bord</b>, druk op F en test het geluid. Kies 40, 45 of 50 minuten.</li>
 <li>Eén laptop per tweetal. Weer een groep daarna? Tik op <b>Nieuwe klas</b>: die krijgt andere vragen.</li></ul>

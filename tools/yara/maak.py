@@ -13,8 +13,8 @@ sys.path.insert(0, HIER)
 import inhoud as I  # noqa: E402
 import docentblad  # noqa: E402
 
-VERSIE = 'yara-1.0'
-WIJZIGINGEN = [dict(v='yara-1.0', date='2026-12-26', text='Eerste versie van "Opnieuw, Yara": Route 18 als tijdlus, met het klasjaar op het bord en de eigen dag. Concept, eerst een speeltest (docs/pilot-afwijkingen.md).')]
+VERSIE = 'yara-1.1'
+WIJZIGINGEN = [dict(v='yara-1.1', date='2026-12-27', text='Na een onafhankelijke keuring: de laatste dag telt mee voor een heel jaar, vroeg aanmelden is meer waard dan op de laatste dag, het bedrag en de voorwaarde van 10 jaar staan in beeld, snelle tweetallen maken een val voor de klas.'), dict(v='yara-1.0', date='2026-12-26', text='Eerste versie van "Opnieuw, Yara": Route 18 als tijdlus, met het klasjaar op het bord en de eigen dag. Concept, eerst een speeltest (docs/pilot-afwijkingen.md).')]
 JS = ['e18log.js', 'e18qr.js', 'regels.js', 'beeld.js', 'geluid.js', 'kern.js', 'spel.js', 'eigen.js', 'bord.js', 'docent.js', 'start.js']
 CSS = ['letters.css', 'stijl.css']
 lees = lambda *p: open(os.path.join(*p), encoding='utf-8').read()
@@ -51,7 +51,7 @@ def lesdata():
                           kal2='duoEerstejaars. Bedragen: DUO, Bedragen (gelezen 23 december 2026), zie cycli.prijs._bron in versie 1.3b; nagerekend door controle.py. De les noemt 1 februari zelf nooit als dag om te stoppen.',
                           deel3='roDiplomas, kmHavoVwo, skPropedeuse, skMboHbo, skActiviteiten, skProefstuderen.', mail='duoFraude.', eigen='Zelfde teksten, data en adressen als stap 3 van versie 1.3b (v13.transfer, cycli.doe).', sami={s: {x['id']: x['_bron'] for x in I.SAMI[s]} for s in 'AB'}),
                 dromen=I.DROMEN, wensen=I.WENSEN, kal=dagen(I.KAL), kal2=dagen(I.KAL2), niet=I.NIET_GESTOPT, doorgelopen=I.DOORGELOPEN, ld=I.LD, ld2=I.LD2, snel=I.SNEL, mail=I.MAIL, mailMis=I.MAIL_MIS, mailRaak=I.MAIL_RAAK, briefjes=I.BRIEFJES,
-                sporen=I.SPOREN, kijk=I.KIJK, deel3=I.DEEL3, sami={s: zonder(I.SAMI[s]) for s in 'AB'}, samiT=I.SAMI_TXT, lina=dict(I.LINA, kal=dagen({'A': I.LINA['kal'], 'B': I.LINA['kal']})['A']), levens=I.LEVENS, giften=I.GIFTEN, spoorlevens=I.SPOORLEVENS, kijklevens=I.KIJKLEVENS, klas=I.KLAS, klop=I.KLOP, txt=I.TXT, vormen=I.VORMEN, klasT=I.KLASTXT, eigen=eigen, bord=I.BORD, docent=I.DOCENT,
+                sporen=I.SPOREN, kijk=I.KIJK, deel3=I.DEEL3, sami={s: zonder(I.SAMI[s]) for s in 'AB'}, samiT=I.SAMI_TXT, lina=dict(I.LINA, kal=dagen({'A': I.LINA['kal'], 'B': I.LINA['kal']})['A']), levens=I.LEVENS, giften=I.GIFTEN, spoorlevens=I.SPOORLEVENS, kijklevens=I.KIJKLEVENS, val=I.VAL, klas=I.KLAS, klop=I.KLOP, txt=I.TXT, vormen=I.VORMEN, klasT=I.KLASTXT, eigen=eigen, bord=I.BORD, docent=I.DOCENT,
                 stem=dict(map='stem/', klaar=I.STEM_KLAAR), bedragJaar='bedragen 2026-2027',
                 tijd=dict(delen=[420, 780, 1080], laat=330, klas=1440, eind=1860, eigen=2070, klop=2460, slot=2580, les=2700))
     return dict(slug='route-18', title='Route 18', lead='Yara beleeft steeds dezelfde maandag. Help haar jaar heel te houden: kiezen, kijken, aanmelden en beginnen. Daarna zoek je je eigen dag.',

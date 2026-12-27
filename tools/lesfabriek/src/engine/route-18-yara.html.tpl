@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-njTsiovbWSgV+O+rb/fxL+T40+56MFjhG2+iHx4ITeM='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-1iWxS0zKySqtnaks6YJCe/Z8B11/8Dn6Y0tbxZRIZOE='; font-src data:; img-src data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -106,6 +106,9 @@ h1:focus,h2:focus,h3:focus,p:focus,div:focus,section:focus{outline:none}
 .moment b{display:block;font-size:16px}
 .moment[disabled]{cursor:default;opacity:.62}
 .moment.mis{animation:schud .35s}
+.valbouw .drie.n4{grid-template-columns:repeat(4,1fr)}.valbouw .drie.n2{grid-template-columns:1fr 1fr}.valbouw{gap:9px;padding:14px 22px}.valbouw .drie button{min-height:50px;padding:5px 6px;font-size:17px}.valbouw fieldset{grid-template-columns:150px 1fr}
+.valkaart{text-align:center;max-width:min(720px,100%);font-size:21px}.valkaart .grootcode{font-size:92px;letter-spacing:.16em}
+.valvak{align-self:end;background:var(--wit);border-radius:4px 11px 5px 9px;padding:10px 26px;font-size:clamp(20px,1.7vw,32px);box-shadow:5px 6px 0 rgba(27,22,70,.45)}.valvak b{margin-left:.5em;letter-spacing:.1em;font-size:1.25em}.valvak.klaar{background:var(--mint)}
 .brief{width:min(700px,100%);transform:rotate(-1deg);padding:20px 36px 18px;background:var(--geel)}
 .brief .hand{font:400 25px/1.3 Hand,cursive}
 .brief p{font-size:21px;line-height:1.36;margin:7px 0;text-wrap:pretty}
@@ -251,15 +254,16 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
  .strook{padding:7px 4px 9px;gap:1px;height:46px}.strook i{font-size:0}.strook i:nth-child(3n+1){font-size:16px;justify-content:start;z-index:1}
  .over{padding:12px 10px;max-width:100%;max-height:none;overflow:visible}.toneel.laag{place-items:center}.toneel.laag .beeld{opacity:.25}
  .kaarten{gap:9px;display:grid;grid-template-columns:1fr 1fr;width:100%}.moment{width:auto;padding:7px 7px 10px}.moment svg{height:66px;margin-bottom:5px}
- .metcijfers #dromen{display:none}.brief{padding:14px 18px;transform:none}.moment:nth-child(n){transform:none}.brief .hand{font-size:22px}.brief p{font-size:18px}.brief .regel{font-size:21px}
+ .metcijfers #dromen{display:none}.brief{padding:14px 18px;transform:none;width:calc(100% - 16px)}.moment:nth-child(n){transform:none}.brief .hand{font-size:22px}.brief p{font-size:18px}.brief .regel{font-size:21px}
  .mail .rij{padding:9px 12px;font-size:16px}.stempelm{font-size:19px;padding:5px 8px;right:8px;top:auto;bottom:14px}
  .papier{padding:14px}
  .schakel fieldset{grid-template-columns:1fr;gap:6px}.drie button{font-size:16px;min-height:56px;padding:5px}.kaart>p{font-size:18px}.afdruk{font-size:42px;right:14px;bottom:30px}
+ .valbouw fieldset{grid-template-columns:1fr;gap:3px}.valbouw{gap:7px;padding:10px 12px}.valbouw .naam{font-size:16px}.valbouw .drie button{font-size:16px;min-height:44px}.valbouw .drie.n4{grid-template-columns:repeat(4,auto)}
  .app{grid-template-columns:84px 1fr;gap:12px}.app p{font-size:18px}.appkop{height:92px}
  .keuzes,.keuzes.vier,.keuzes.stem{grid-template-columns:1fr;gap:10px}.keus{grid-template-columns:64px 1fr;justify-items:start;align-items:center;text-align:left;font-size:20px;padding:9px 12px}.keus svg,.keus svg.ico,.keuzes.stem .keus svg{height:56px;width:56px}.keuzes.tekst .keus,.keuzes.vier .keus{grid-template-columns:1fr;min-height:58px}
  .klapwoord{font-size:52px}.klapwoord>div{padding:12px 20px 16px}.klapwoord small{font-size:19px}.klapwoord.onder{font-size:40px}
  .uitslag{grid-template-columns:1fr}.uitslag .kopje{height:140px}.uitslag .groot{font-size:36px}
- .leven{grid-template-columns:84px 1fr;gap:10px}.leven .wie svg{width:84px;height:84px}.leven .q{font-size:18px}.leven .opt{grid-column:1/-1}.leven>div:last-child{display:contents}.leven .opt .k{font-size:16px;padding:5px 3px}
+ .leven{grid-template-columns:84px 1fr;gap:10px}.leven .wie svg{width:84px;height:84px}.leven .q{font-size:18px}.leven .opt{grid-column:1/-1}.leven>div:last-child{display:contents}.leven .opt .k{font-size:16px;padding:5px 3px}.leven .opt.n6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column}
  .flits{font-size:18px;top:10px;width:92%}.spring{gap:8px;padding:10px}.spring .k,.spring b{font-size:16px}
  .blad{padding:0 10px 30px}.blad h2{font-size:27px}.hard{grid-template-columns:1fr}.eigen form{grid-template-columns:1fr}.mijnkaart{grid-template-columns:96px 1fr;padding:12px}.kblad b{font-size:44px}
  .lobby,.delen,.dcode{flex-direction:column;gap:12px}.bord .paneel{grid-template-columns:1fr;padding:18px 14px}.twee2{grid-template-columns:1fr}#toets{flex-direction:column;gap:2px}.kaartd{padding:14px}
@@ -542,6 +546,8 @@ window.E18_LESSON=@@E18_LESSON@@;
       else if (s.deel === 3) { sluit(s, [KAMER.kiezen, KAMER.kijken], nu); s.deel = 4; s.tijd = 0; s.open = 1; }
       s.fase = 'wekker';
     }
+    const KNOOP = 5, REEKS = 10;
+    const SPRONG = 2; // het blad van december (set A) of begin januari (set B): eerst gekeken, en nergens te laat
     const HULP = 3; // bij de derde poging droomde Yara de regel: die staat er dan bij. Heel kan, goud niet meer
     function naar4(s) { // wie over heeft: eerst wat nog stuk is, dan Sami
       if (s.rij.length) return 'droom'; if (!s.hbo) return 'snel'; return !s.sami || s.sami.rij.length ? 'sami' : 'lina';
@@ -562,7 +568,9 @@ window.E18_LESSON=@@E18_LESSON@@;
 
     /* ---------- fout, briefje, déjà vu ---------- */
     const leg = (s, kz, f) => { s.leven.kz.push(kz); if (f) s.leven.fouten.push({ t: kz.t, soort: f, i: s.leven.kz.length - 1 }); };
-    const sleutel = (s, f) => f.t === 'dag' || f.t === 'deur' ? 'aan:' + wens(s.leven.w).regel : f.t;
+    const sleutel = (s, f) => f.t === 'dag' || f.t === 'deur' || (f.t === 'tip' && s.leven.soort === 1) ? 'aan:' + wens(s.leven.w).regel : f.t === 'tip' ? 'stop' : f.t;
+    // de laatste dag telt: het tweetal zegt hem tegen een vriend. Te laat gezegd: die is te laat. Te vroeg gezegd: die denkt dat het voorbij is.
+    const tipFout = (rij, val, goed) => { const i = rij.findIndex(x => x[0] === val), j = rij.findIndex(x => x[0] === goed); return i === j ? null : i > j ? 'laat' : 'vroeg'; };
     function dejavu(s, k, terug, door, q) { // wie de scheur zelf vond, krijgt bij dezelfde fout één waarschuwing
       if (!s.snap[k]) return false; s.snap[k] = 0; if (s.res[q]) s.res[q].hint = true;
       s.leven.open = { terug, door }; s.fase = 'dejavu'; return true;
@@ -570,7 +578,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     function stempel(s, goed, zeker) { const z = s.zeker; if (zeker) { z.z++; if (goed) z.zg++; } else { z.g++; if (goed) z.gg++; } }
     const kost = (s, zeker) => { const n = zeker ? 2 : 1; s.extra += n; return n; }; // zeker en mis: Yara gelooft het pas na twee maandagen
     function breuk(s) { const f = s.leven.fouten[0]; if (!f) return null;
-      return f.t === 'dag' || f.t === 'deur' ? 'winkel' : f.t === 'mail' ? 'leeg' : f.t === 'geld' ? 'festival' : f.t === 'knop' && f.soort === 'ov' ? 'trein' : 'brief'; }
+      return f.t === 'tip' ? (s.leven.soort === 1 ? 'vriendin' : 'vriend') : f.t === 'dag' || f.t === 'deur' ? 'winkel' : f.t === 'mail' ? 'leeg' : f.t === 'geld' ? 'festival' : f.t === 'knop' && f.soort === 'ov' ? 'trein' : 'brief'; }
 
     function aanFout(s, deur) { const r = wens(s.leven.w).regel, late = s.leven.p > maxP(s, r), mis = deur !== REGEL[r].deur; return late && mis ? 'beide' : late ? 'laat' : mis ? 'deur' : null; }
     const knopFout = v => { const a = v.sf !== 'duo', b = v.ov !== 'paal'; return a && b ? 'beide' : a ? 'sf' : b ? 'ov' : null; };
@@ -581,7 +589,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       if (!s.ken.knop) { s.fase = 'knop'; return; } regel(s);
     }
     function lina(s) { // een ander leven met de dromen van de andere set
-      const m = s.lina || (s.lina = { rij: D.lina.dromen[s.set].slice(), goed: 0 }); if (!m.rij.length) { s.leven = null; s.fase = 'levens'; return; }
+      const m = s.lina || (s.lina = { rij: D.lina.dromen[s.set].slice(), goed: 0 }); if (!m.rij.length) { s.leven = null; s.fase = 'val'; return; }
       s.leven = { soort: 4, w: m.rij[0], p: 0, uit: null }; s.fase = 'lkal';
     }
     function linaUit(s, f, dicht) { s.leven.uit = { goed: !f, fout: f, dicht: !!dicht }; if (!f) s.lina.goed++; s.fase = 'luit'; }
@@ -593,7 +601,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       switch (s.fase + ':' + act) {
         case 'wekker:uit': {
           s.open = 0; const f = s.deel === 1 ? 'droom' : s.deel === 2 ? 'snel' : s.deel === 3 ? 'spoor' : naar4(s);
-          if (f === 'droom') { droom(s); begin(s, 'y1-' + wens(s.leven.w).regel, KAMER[1], nu).hint ||= s.leven.hulp; } else if (f === 'snel') { hboJaar(s);
+          if (f === 'droom') { droom(s); begin(s, 'y1-' + wens(s.leven.w).regel, KAMER[1], nu).hint ||= s.leven.hulp; if (s.leven.hulp) s.fase = 'kal'; } else if (f === 'snel') { hboJaar(s);
             if (s.hboKeer > 1 && s.res['y2-snel'] && s.res['y2-snel'].klaar) { leg(s, { t: 'snel' }); leg(s, { t: 'start' }); s.fase = s.ken.mail ? 'film' : 'mail'; if (!s.ken.mail) begin(s, 'y2-mail', KAMER[2], nu); } // opnieuw: meteen naar november
             else begin(s, 'y2-snel', KAMER[2], nu); } else if (f === 'spoor') start3(s, nu);
           else { s.fase = 'sami'; if (!s.sami) s.sami = { rij: D.sami[s.set].map(x => x.id), goed: 0, uit: null }; }
@@ -601,22 +609,23 @@ window.E18_LESSON=@@E18_LESSON@@;
         }
         case 'droom:ok': s.fase = 'kal'; break;
         case 'kal:wacht': if (L.p >= kal(s).length - 1) { L.p = 99; L.deur = null; s.fase = 'kaart'; } else L.p++; break;
+        case 'kal:spring': L.p = Math.max(L.p, SPRONG); break; // vanaf de tweede keer: in één tik door de herfst
         case 'kal:nu': s.fase = 'deur'; break;
         case 'deur:terug': s.fase = 'kal'; break;
         case 'deur:kies': L.deur = val; s.fase = 'kaart'; break;
         case 'kaart:kies': { // val: { ld, zeker }
-          const r = wens(L.w).regel, q = 'y1-' + r, f = L.p === 99 ? 'laat' : aanFout(s, L.deur);
-          if (f && L.p !== 99 && dejavu(s, 'aan:' + r, 'kal', { val }, q)) { if (L.p > maxP(s, r)) L.terugP = Math.max(1, maxP(s, r) - 1); break; }
-          keus(s, q, KAMER[1], nu, aanKeus(s, val)); L.ld = val.ld; L.zeker = !!val.zeker; stempel(s, !f && val.ld === REGEL[r].ld, L.zeker);
-          leg(s, { t: 'dag', p: L.p }, f && f !== 'deur' ? f : null); if (L.p !== 99) leg(s, { t: 'deur', deur: L.deur }, f && f !== 'laat' ? f : null); leg(s, { t: 'zomer' });
+          const r = wens(L.w).regel, q = 'y1-' + r, f = L.p === 99 ? 'laat' : aanFout(s, L.deur), tip = tipFout(D.ld, val.ld, REGEL[r].ld);
+          if (((f && L.p !== 99) || (!f && tip)) && dejavu(s, 'aan:' + r, f ? 'kal' : 'kaart', { val }, q)) { if (f && L.p > maxP(s, r)) L.terugP = Math.max(1, maxP(s, r) - 1); break; }
+          keus(s, q, KAMER[1], nu, aanKeus(s, val)); L.ld = val.ld; L.zeker = !!val.zeker; stempel(s, !f && !tip, L.zeker);
+          leg(s, { t: 'dag', p: L.p }, f && f !== 'deur' ? f : null); if (L.p !== 99) leg(s, { t: 'deur', deur: L.deur }, f && f !== 'laat' ? f : null); leg(s, { t: 'tip', ld: val.ld }, tip); leg(s, { t: 'zomer' });
           s.fase = 'zomer'; break;
         }
         case 'dejavu:anders': s.fase = L.open.terug; if (L.terugP != null && s.fase === 'kal') { L.p = L.terugP; L.terugP = null; } if (s.fase === 'kal2') L.p2 = 0; L.open = null; break;
         case 'dejavu:toch': { const d = L.open; L.open = null; s.fase = d.door.fase || 'kaart'; doe(s, d.door.act || 'kies', d.door.val, nu); break; }
         case 'zomer:ok': s.fase = L.fouten.length ? 'breuk' : 'sept'; break;
         case 'sept:ok':
-          if (L.soort === 1) { const r = wens(L.w).regel, m = maxP(s, r), kent = L.ld === REGEL[r].ld;
-            L.uitslag = !L.zeker ? 'gok' : L.p === 0 ? 'blind' : L.p === m ? 'dapper' : !kent ? 'ld' : L.hulp ? 'hulp' : 'goud'; if (!kent) L.ldFout = 1;
+          if (L.soort === 1) { const r = wens(L.w).regel;
+            L.uitslag = !L.zeker ? 'gok' : L.p === 0 ? 'vroeg' : L.p === maxP(s, r) ? 'nipt' : L.hulp ? 'hulp' : 'goud';
             klaar(s, 'y1-' + r, true, nu); s.fase = 'heel'; }
           else { leg(s, { t: 'start' }); s.fase = s.ken.mail ? 'film' : 'mail'; }
           if (s.fase === 'mail') begin(s, 'y2-mail', KAMER[2], nu);
@@ -636,10 +645,10 @@ window.E18_LESSON=@@E18_LESSON@@;
         case 'kal2:wacht': if (L.p2 >= kal2(s).length - 1) { L.p2 = 99; s.fase = 'kaart2'; } else L.p2++; break;
         case 'kal2:nu': s.fase = 'kaart2'; break;
         case 'kaart2:kies': {
-          const f = L.p2 > stopMax(s) ? 'laat' : null;
-          if (f && L.p2 !== 99 && dejavu(s, 'stop', 'kal2', { fase: 'kaart2', val }, 'y2-stop')) break;
-          keus(s, 'y2-stop', KAMER[2], nu, [L.p2 === 99 ? 'niet' : kal2(s)[L.p2].id, val.ld]); L.ld = val.ld; L.zeker = !!val.zeker; stempel(s, !f && val.ld === 'feb', L.zeker); if (val.ld !== 'feb') { L.ldFout = 1; L.foutloos = 0; }
-          leg(s, { t: 'stop', p: L.p2 }, f); if (!f) klaar(s, 'y2-stop', true, nu); naStop(s);
+          const f = L.p2 > stopMax(s) ? 'laat' : null, tip = tipFout(D.ld2, val.ld, 'feb');
+          if (((f && L.p2 !== 99) || (!f && tip)) && dejavu(s, 'stop', f ? 'kal2' : 'kaart2', { fase: 'kaart2', val }, 'y2-stop')) break;
+          keus(s, 'y2-stop', KAMER[2], nu, [L.p2 === 99 ? 'niet' : kal2(s)[L.p2].id, val.ld]); L.ld = val.ld; L.zeker = !!val.zeker; stempel(s, !f && !tip, L.zeker);
+          leg(s, { t: 'stop', p: L.p2 }, f); leg(s, { t: 'tip', ld: val.ld }, tip); if (!f && !tip) klaar(s, 'y2-stop', true, nu); naStop(s);
           if (s.fase === 'lok') begin(s, 'y2-nieuw', KAMER[2], nu); if (s.fase === 'knop') begin(s, 'y2-uit', KAMER[2], nu); if (s.fase === 'geld') begin(s, 'y2-geld', KAMER[2], nu); break;
         }
         case 'lok:kies':
@@ -657,7 +666,7 @@ window.E18_LESSON=@@E18_LESSON@@;
           L.uitslag = val === 'alles' ? 'alles' : !L.zeker ? 'gok' : !L.foutloos ? 'bijna' : L.hulp ? 'hulp' : 'goud'; s.fase = 'heel'; break;
 
         case 'heel:ok': {
-          if (L.soort === 1) { s.jaren[L.w] = L.uitslag === 'goud' ? 3 : L.uitslag === 'dapper' ? 2 : 1; s.rij = s.rij.filter(x => x !== L.w); }
+          if (L.soort === 1) { s.jaren[L.w] = L.uitslag === 'goud' ? 3 : L.uitslag === 'vroeg' ? 2 : 1; s.rij = s.rij.filter(x => x !== L.w); }
           else s.hbo = L.uitslag === 'goud' ? 3 : 1;
           volgende(s, nu); break;
         }
@@ -667,7 +676,7 @@ window.E18_LESSON=@@E18_LESSON@@;
           else { L.mis++; L.mist.push(val); if (L.mis > 1) { L.uitleg = L.fouten[0]; L.zelf = false; s.fase = 'uitleg'; } }
           break; }
         case 'uitleg:ok': { const k = sleutel(s, L.uitleg); s.fout[k] = (s.fout[k] || 0) + 1; if (s.fout[k] > 1) s.snap[k] = 1;
-          const n = kost(s, L.zeker && ['dag', 'deur', 'stop'].includes(L.uitleg.t)); s.lus += n - 1; s.dubbel = n > 1 ? 1 : 0;
+          const n = kost(s, L.zeker && ['dag', 'deur', 'tip', 'stop'].includes(L.uitleg.t)); s.lus += n - 1; s.dubbel = n > 1 ? 1 : 0;
           if (L.soort === 1 && s.keer[L.w] % (HULP + 1) === 0) s.rij.push(s.rij.shift()); // meteen opnieuw met dezelfde droom: het briefje is nog vers. Blijft het misgaan, dan eerst een andere
           volgende(s, nu); break; }
 
@@ -689,7 +698,14 @@ window.E18_LESSON=@@E18_LESSON@@;
         case 'ldeur:terug': s.fase = 'lkal'; break;
         case 'ldeur:kies': L.deur = val; linaUit(s, aanFout(s, val)); break;
         case 'luit:ok': { const m = s.lina; if (L.uit.goed) m.rij.shift(); else m.rij.push(m.rij.shift()); lina(s); break; }
-        case 'levens:tel': { const m = s.reeks || (s.reeks = { reeks: 0, record: 0 }); m.reeks = val ? m.reeks + 1 : 0; m.record = Math.max(m.record, m.reeks); break; }
+        // een val voor de klas: een bericht met hoogstens één fout. val: { wie 1-4, r, deur, ld, fout }. De code van drie cijfers typt iemand op het bord.
+        case 'val:zet': { const f = valFout(val); if (!f || f !== val.fout) { s.valMis = (s.valMis || 0) + 1; break; } s.val = valCode(val); s.fase = 'valuit'; break; }
+        case 'valuit:ok': s.fase = s.uit ? 'uit' : 'levens'; break;
+        case 'valuit:weer': case 'uit:val': s.fase = 'val'; break;
+        case 'uit:door': s.fase = 'levens'; break;
+        // tien levens op een rij. Bij vijf een knoop: wie daarna scheurt, valt terug op vijf
+        case 'levens:tel': { const m = s.reeks || (s.reeks = { reeks: 0, record: 0 }); m.reeks = val ? m.reeks + 1 : !s.uit && m.reeks >= KNOOP ? KNOOP : 0; m.record = Math.max(m.record, m.reeks); break; }
+        case 'levens:ok': if (!s.uit && s.reeks && s.reeks.reeks >= REEKS) { s.uit = 1; s.fase = 'uit'; } break;
         default: return false;
       }
       return true;
@@ -698,13 +714,21 @@ window.E18_LESSON=@@E18_LESSON@@;
     function tijdOp(s, deel) { if (s.deel === deel) s.tijd = 1; }
     function alles(s, nu) { sluit(s, [KAMER[1], KAMER[2], KAMER.kiezen, KAMER.kijken], nu); }
 
+    /* ---------- een val: drie cijfers, gelijk op laptop en bord ---------- */
+    const VR = ['mbo', 'fix', 'bach'];
+    function valFout(v) { const R0 = REGEL[v.r]; if (!R0) return null; const a = v.deur !== R0.deur, b = v.ld !== R0.ld; return a && b ? null : a ? 'deur' : b ? 'dag' : 'niets'; }
+    const valCode = v => `${v.wie}${VR.indexOf(v.r) + 1}${(v.deur === 'school' ? 3 : 0) + D.ld.findIndex(x => x[0] === v.ld) + 1}`;
+    function valVan(code) { const m = /^([1-4])([1-3])([1-6])$/.exec(String(code)); if (!m) return null; const k = +m[3] - 1, v = { wie: +m[1], r: VR[+m[2] - 1], deur: k > 2 ? 'school' : 'link', ld: D.ld[k % 3][0] }; v.fout = valFout(v); return v.fout ? v : null; }
+
     /* ---------- de titel ---------- */
-    // 100 punten: per droom 14 (goud 19, dapper 16), het hbo-jaar 14 (goud 19), deel 3 samen 24 voor in één keer goed. Elke extra maandag kost 4.
+    // 100 punten: per droom 14 (goud 19, vroeg 16), het hbo-jaar 14 (goud 19), deel 3 samen 24 voor in één keer goed. Elke extra maandag kost 4.
     function punten(s) { const d = Object.values(s.jaren).reduce((a, v) => a + [0, 14, 16, 19][v], 0) + [0, 14, 14, 19][s.hbo], n = items3(s).length, g = s.d3 ? s.d3.goed : 0;
       return Math.max(0, Math.min(100, Math.round(d + 24 * g / n - 4 * s.extra))); }
-    function titel(s) { const p = punten(s), x = s.extra; return p >= 76 && x <= 2 ? 0 : p >= 45 && x <= 5 ? 1 : p >= 12 && x <= 11 ? 2 : 3; }
+    function titel(s) { const p = punten(s), x = s.extra; return p >= 76 && x <= 2 ? 0 : p >= 45 && x <= 5 ? 1 : p >= 12 && x <= 11 ? 2 : leerde(s) ? 3 : 4; }
+    // las dit tweetal de briefjes? Van wat eerst misging, ging minstens de helft bij de eerstvolgende poging goed (en minstens twee keer)
+    function leerde(s) { const mis = Object.values(s.res).filter(r => r.n > 1), raak = mis.filter(r => r.goed && r.n === 2).length; return raak >= 2 && raak * 2 >= mis.length; }
 
-    return { nieuw, doe, tijdOp, alles, punten, titel, heleJaren, maxP, stopMax, breuk, items3, item3, kal, kal2, wens, REGEL, KAMER, naar4 };
+    return { valFout, valCode, valVan, leerde, KNOOP, REEKS, SPRONG, nieuw, doe, tijdOp, alles, punten, titel, heleJaren, maxP, stopMax, breuk, items3, item3, kal, kal2, wens, REGEL, KAMER, naar4 };
   }
   w.YRegels = { Regels, setVan, hash, REGEL };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -884,7 +908,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   S.winkel = o => { const n = o.n; seed(11); let s = muur('#a9a4c6', '#6d678f', 430, '#cfcbe2');
     for (let r = 0; r < 3; r++) { s += G(blok(140, 138 + r * 106, 1320, 16, C.ink, 2)); for (let i = 0; i < 20; i++) { const x = 160 + i * 65; if (x > 640 && x < 930 && r > 0) continue; if (R() < .1) continue; const f = [C.kor, C.geel, C.lucht, C.mint][(i + r * 2) % 4], h = 56 + (i % 3) * 8; s += G(blok(x, 138 + r * 106 - h, 42, h, f, 2) + blok(x + 5, 138 + r * 106 - h * .7, 32, h * .34, C.wit, 1)); } }
     if (n >= 3) s += G(blok(1000, 34, 92, 112, C.geel, 3) + blok(1010, 46, 72, 70, C.wit, 2)) + `<g transform="translate(1046 112) scale(.26)">${yara({ x: 0, y: 60, s: 1, g: 'moe', trui: C.mint, streep: C.wit })}</g>` + W(1046, 138, 'Sept.', 17);
-    s += yara({ x: 786, y: 402, s: 1, g: n % 2 ? 'moe' : 'boos', a: 'voor', trui: C.mint, streep: C.mint, op: G(P([[-46, -58], [46, -58], [60, 170], [-60, 170]], C.wit)) + G(blok(-34, -26, 68, 30, C.kor, 1)) + W(0, -4, 'Yara', 20) + G(blok(-30, 26, 56, 62, C.geel, 2) + blok(-25, 42, 46, 24, C.wit, 1)) });
+    const schort = t => G(P([[-46, -58], [46, -58], [60, 170], [-60, 170]], C.wit)) + G(blok(-34, -26, 68, 30, C.kor, 1)) + W(0, -4, t, 20) + G(blok(-30, 26, 56, 62, C.geel, 2) + blok(-25, 42, 46, 24, C.wit, 1));
+    if (o.lina) s += kop(786, 402, 1, '#f0b48a', '#7a4a5e', C.mint, 1, n % 2 ? 'boos' : 'moe') + `<g transform="translate(786 402)">${schort('Lina')}</g>`; // Lina deed wat Yara zei
+    else s += yara({ x: 786, y: 402, s: 1, g: n % 2 ? 'moe' : 'boos', a: 'voor', trui: C.mint, streep: C.mint, op: schort('Yara') });
     if (o.duo) s += kop(990, 430, .86, '#f0b48a', '#7a4a5e', C.mint, 1, 'boos');
     s += G(blok(480, 398, 130, 84, C.bruin, 3) + lijn([[482, 420], [608, 420]], C.geel, 8)) + G(blok(986, 408, 110, 76, C.bruin, 3) + lijn([[988, 430], [1094, 430]], C.geel, 8)); return s; };
   S.film = o => { seed(13); let s = `<rect width="1600" height="520" fill="#443a96"/>` + P([[0, 0], [250, 0], [190, 520], [0, 520]], C.kor) + P([[1600, 0], [1350, 0], [1410, 520], [1600, 520]], C.kor) + P([[60, 0], [100, 0], [80, 520], [40, 520]], '#c93354') + P([[1500, 0], [1540, 0], [1560, 520], [1520, 520]], '#c93354');
@@ -901,8 +927,9 @@ window.E18_LESSON=@@E18_LESSON@@;
     s += G(rond(965, 310, 104, 78, C.kor, 15, .02) + P([[1048, 276], [1104, 284], [1100, 334], [1054, 344]], C.kor) + P([[900, 250], [880, 206], [940, 236]], C.kor) + blok(894, 372, 30, 26, C.kor, 2) + blok(1000, 372, 30, 26, C.kor, 2) + blok(930, 246, 72, 12, C.ink, 1) + rond(1034, 296, 8, 9, C.ink, 8) + lijn([[862, 300], [838, 284], [846, 312]], C.kor, 9));
     s += G(rond(966, 200, 32, 32, C.geel, 13, .02)) + T(966, 213, '€', 34); return s; };
   S.brief = o => { seed(15); let s = muur('#8d87b5', '#5a5386', 330, '#bcb6da') + raam(1180, 40, 220, 190, C.grijs) + G(P([[340, 330], [1260, 326], [1380, 520], [220, 520]], C.bruin)) + kat(1120, 350, .95);
-    s += yara({ x: 640, y: 346, s: .96, g: 'paniek', a: 'hoofd', trui: C.lucht }) + G(P([[340, 336], [1260, 332], [1300, 400], [300, 404]], '#93607a'));
-    s += `<g transform="translate(880 330) rotate(5)">${G(blok(-124, -150, 248, 236, C.wit, 3))}${W(0, -104, 'Uw basisbeurs is', 23)}${W(0, -76, 'geen gift.', 23)}${T(0, -10, o.bedrag, 43, C.ink)}${W(0, 30, o.mnd + (o.mnd === 1 ? ' maand beurs' : ' maanden beurs'), 20)}${W(0, 56, '(bedrag 2026-2027)', 18, '#4d4778')}</g>`; return s; };
+    s += (o.kop ? kop(620, 346, .96, ...o.kop) : yara({ x: 620, y: 346, s: .96, g: 'paniek', a: 'hoofd', trui: C.lucht })) + G(P([[340, 336], [1260, 332], [1300, 400], [300, 404]], '#93607a'));
+    // geen aanmaning: in Mijn DUO staat de beurs nu nog als lening. Terugbetalen hoeft pas als er binnen 10 jaar geen diploma is (duoGift).
+    s += `<g transform="translate(908 262) rotate(3)">${G(blok(-176, -214, 352, 408, C.wit, 3) + blok(-176, -214, 352, 50, C.blauw, 2))}${W(0, -180, 'Mijn DUO', 26, C.wit)}${W(0, -126, `Basisbeurs, ${o.mnd} ${o.mnd === 1 ? 'maand' : 'maanden'}`, 26)}${W(0, -96, 'op kamers, bedragen 2026-2027', 19, '#4d4778')}${T(0, -30, o.bedrag, 56, C.ink)}${W(0, 18, 'Nog geen gift.', 26)}${lijn([[-140, 42], [140, 42]], C.mist, 5)}${W(0, 84, 'Binnen 10 jaar', 26)}${W(0, 116, 'geen diploma?', 26)}${W(0, 152, 'Dan terugbetalen.', 27)}</g>`; return s; };
   S.trein = o => { seed(16); let s = `<rect width="1600" height="520" fill="${C.geel}"/>` + G(blok(60, 60, 430, 210, C.lucht, 3) + P([[60, 220], [200, 170], [340, 210], [490, 180], [490, 270], [60, 270]], C.mint)) + G(blok(1130, 60, 420, 210, C.lucht, 3) + P([[1130, 230], [1300, 180], [1420, 220], [1550, 190], [1550, 270], [1130, 270]], C.mint)) + P([[0, 430], [1600, 430], [1600, 520], [0, 520]], C.blauw);
     for (const x of [120, 330, 1160, 1370]) s += G(blok(x, 300, 150, 160, C.blauw, 3) + blok(x + 10, 284, 130, 40, C.wit, 2));
     s += yara({ x: 680, y: 412, s: .98, g: 'paniek', a: 'voor', trui: C.lucht }) + kop(960, 392, 1, '#f0b48a', C.grijs, C.ink, 0, 'gewoon') + G(P([[890, 192], [1030, 188], [1022, 164], [990, 130], [928, 132], [896, 166]], C.ink) + blok(894, 178, 132, 12, C.kor, 1));
@@ -975,6 +1002,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const VORM = [f => P([[0, -86], [92, 74], [-92, 74]], f), f => rond(0, 0, 84, 84, f, 19, .012), f => blok(-76, -76, 152, 152, f, 4)];
   const vorm = (i, f) => { seed(80 + i); return svg(VORM[i](f), '-100 -100 200 200', 'vorm').replace('slice', 'meet'); };
   const tegel = { // plaatjes bij het zoeken
+    tip: (L, k) => { seed(68); return G(P([[-72, -60], [72, -66], [78, 28], [6, 32], [-24, 66], [-26, 32], [-70, 32]], L.soort === 2 ? C.lucht : C.mint)) + T(0, 0, k.dag || '?', 50) + W(0, 24, 'app', 18); },
     droom: L => `<g class="s">${droom(L.w)}</g>`,
     dag: (L, k) => { seed(60); return G(blok(-52, -74, 104, 120, C.wit, 2) + blok(-52, -74, 104, 28, C.kor, 2)) + T(0, 26, k.dag || '?', 58); },
     deur: (L, k) => { seed(66); return G(k.deur === 'link' ? blok(-46, -74, 92, 144, C.blauw, 2) + blok(-34, -52, 68, 112, C.ink, 1) + blok(-26, -44, 52, 36, C.lucht, 1) + blok(-26, 2, 52, 11, C.wit, 1) + blok(-26, 20, 52, 11, C.wit, 1) + blok(-26, 40, 30, 12, C.geel, 1) : P([[-62, -20], [0, -74], [62, -20], [62, 70], [-62, 70]], C.kor) + blok(-22, 4, 44, 66, C.ink, 1) + blok(-17, 10, 16, 60, C.mint, 1) + blok(2, 10, 16, 60, C.mint, 1) + rond(0, -34, 13, 13, C.wit, 10)); },
@@ -990,8 +1018,9 @@ window.E18_LESSON=@@E18_LESSON@@;
   const tegelSvg = (L, k) => svg(tegel[k.t](L, k), '-115 -90 230 180', 'ico').replace('slice', 'meet');
   const kijkIcoon = k => svg(kijkje[k](), '-115 -90 230 180', 'ico').replace('slice', 'meet');
   const kopIcoon = (huid, haar, trui, soort, g) => svg(kop(0, 0, 1, huid, haar, trui, soort, g), '-90 -240 180 200', 'ico').replace('slice', 'meet');
+  const katIcoon = () => { seed(99); return svg(kat(0, 40, 1.5), '-110 -110 220 200', 'ico').replace('slice', 'meet'); };
   const klokje = c => svg(cijfers(0, 0, 1, c), '-196 -82 392 164', 'klokje').replace('slice', 'meet');
-  w.Beeld = { C, S, PAD, svg, icoon, vorm, tegelSvg, kijkIcoon, kopIcoon, klokje, streepjes, yara, kop, rond, blok, G, P, W, T, seed, wekker };
+  w.Beeld = { C, S, PAD, svg, icoon, vorm, tegelSvg, kijkIcoon, kopIcoon, katIcoon, klokje, streepjes, yara, kop, rond, blok, G, P, W, T, seed, wekker };
 })(window);
 /* Geluid met WebAudio. Uit tot de eerste klik; de knop zet het uit. */
 (function (w) {
@@ -1253,13 +1282,13 @@ window.E18_LESSON=@@E18_LESSON@@;
   /* ---------- één stap in de lus ---------- */
   async function zet(act, val) {
     if (bezig || !g()) return; bezig = true; clearTimeout(klok); const s = g(), f = s.fase, w0 = s.leven && s.leven.w;
-    if ((f === 'kal' || f === 'kal2') && act === 'wacht') { snd('blad'); const b = toneel.beeld.querySelector('.blad-k'); if (b) b.classList.add('af'); await Y.wacht(280); }
+    if ((f === 'kal' || f === 'kal2') && (act === 'wacht' || act === 'spring')) { snd('blad'); const b = toneel.beeld.querySelector('.blad-k'); if (b) b.classList.add('af'); await Y.wacht(280); }
     if (f === 'wekker') { snd('klap'); await Y.wacht(60); }
     if (f === 'uitleg') await terugspoelen();
     const mis0 = s.leven && s.leven.mis, ken0 = s.ken.knop;
     R.doe(s, act, val, Y.nu()); const k = f + (['sept', 'heel'].includes(f) ? w0 : ''); if (s.fase !== f) s.gezien[k] = (s.gezien[k] || 0) + 1;
     const n = s.fase;
-    if (n === 'kal' && act === 'wacht') snd('hart', s.leven.p - 1); else if (n === 'kal2' && act === 'wacht') snd('hart', s.leven.p2); else if (n === 'dejavu') snd('dejavu'); else if (n === 'mail') snd('tril'); else if (n === 'zomer') snd('deur'); else if (n === 'sept') snd('goed'); else if (f === 'wekker') snd('deuntje');
+    if (n === 'kal' && (act === 'wacht' || act === 'spring')) snd('hart', s.leven.p - 1); else if (n === 'kal2' && act === 'wacht') snd('hart', s.leven.p2); else if (n === 'dejavu') snd('dejavu'); else if (n === 'mail') snd('tril'); else if (n === 'zomer') snd('deur'); else if (n === 'sept') snd('goed'); else if (f === 'wekker') snd('deuntje');
     else if (!['zoek', 'uitleg', 'bewijs', 'spoor', 'spooruit', 'sami', 'ldeur', 'lkal'].includes(f)) snd('tik');
     if (f === 'zoek') snd(n === 'uitleg' ? (s.leven.zelf ? 'raak' : 'mis') : s.leven.mis > mis0 ? 'mis' : 'tik');
     let fl = '', rood = 0;
@@ -1295,9 +1324,9 @@ window.E18_LESSON=@@E18_LESSON@@;
       knoppen([{ t: 'Zet de wekker uit', kl: 'hoofd', f: () => zet('uit') }].concat(s.lus === 1 ? [{ t: K.later, link: 1, id: 'later', f: () => { S.terug = 'lus'; naar('nummer', { fout: '' }); } }] : []));
     },
     droom() { const s = g(), w = wens(), weer = s.keer[s.leven.w] > 1; scene(S0.kamer({ lus: grap(), jaren: s.jaren, wakker: 1 })); strook(0); zeg(s.lus < 9 ? van(T.wakker, s.lus) : '', '"' + (weer ? w.weer : w.zin) + '"', weer ? label() : w.uit); knoppen(verder('Doen!')); },
-    kal() { const s = g(), p = s.leven.p, b = blad1(), z = T.kal, eerst = s.lus === 1; scene(S0.kal({ t: b.d, sub: b.w, stap: p, z: b.z, d: s.leven.w, smal: Y.smal() })); strook(b.m);
-      if (!p) zeg(label(), eerst ? z.eerst : z.weer, s.leven.hulp ? vul(z.hulp, { r: D.briefjes[wens().regel + '-deur'][1] }) : eerst ? z.eerstSub : b.q[0], 1); else zeg(label(), '"' + van(b.q, s.lus > 3 ? 2 : 1) + '"', '', 1);
-      knoppen([{ t: z.wacht, kl: 'blauw', f: () => zet('wacht') }, { t: z.nu, kl: 'hoofd', f: () => zet('nu') }]); },
+    kal() { const s = g(), p = s.leven.p, b = blad1(), z = T.kal, eerst = s.lus === 1, keer = (s.gezien.kal || 0) + 1, sprong = p < R.SPRONG && s.lus > 1; scene(S0.kal({ t: b.d, sub: b.w, stap: p, z: b.z, d: s.leven.w, smal: Y.smal() })); strook(b.m);
+      if (!p) zeg(label(), eerst ? z.eerst : z.weer, s.leven.hulp ? vul(z.hulp, { r: D.briefjes[wens().regel + '-deur'][1] }) : eerst ? z.eerstSub : van(b.q, keer), 1); else zeg(label(), '"' + van(b.q, keer) + '"', '', 1);
+      knoppen([{ t: z.wacht, kl: 'blauw', f: () => zet('wacht') }, { t: z.nu, kl: 'hoofd', f: () => zet('nu') }].concat(sprong ? [{ t: vul(z.spring, { m: R.kal(s)[R.SPRONG].d.split(' ')[1] }), link: 1, id: 'spring', f: () => zet('spring') }] : [])); },
     deur() { const b = blad1(), z = T.deur; scene(S0.deur({})); strook(b.m); zeg(label(), z.q, g().lus === 1 ? z.sub : `Het is ${b.w} ${b.d}.`, 1);
       knoppen([{ t: z.link, kl: 'blauw', f: () => zet('kies', 'link') }, { t: z.school, kl: 'hoofd', f: () => zet('kies', 'school') }, { t: z.terug, link: 1, f: () => zet('terug') }]); },
     kaart() { const s = g(), l = s.leven, z = T.kaart, b = l.p === 99 ? null : blad1(); teken(S0.bureau({ yara: 'gewoon', trui: '#ffd447' })); strook(maand());
@@ -1312,7 +1341,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     bewijs() { const s = g(), m = D.mail[Math.min(2, s.mailNr)], bw = s.leven.bw, l = bw[bw.length - 1]; teken(S0.bureau({ yara: 'boos' })); strook(13); laag(mailHtml(m, 1, bw)); zeg('', l ? D.mailMis[l === 'onderwerp' && stand.leeg ? 'leeg' : l] : T.mail.bewijs, ''); knoppen([]);
       toneel.over.querySelectorAll('[data-r]').forEach(b => { b.onclick = () => { let v = b.dataset.r; stand.leeg = false; if (v === 'van' && !m.adres) { v = 'onderwerp'; stand.leeg = true; } if (!bw.includes(v)) zet('kies', v); }; }); },
     film() { const s = g(), n = (s.gezien.film || 0) + 1; scene(S0.film({ d: s.leven.w, naam: wens().naam })); strook(13); zeg(T.filmWie, '"' + van(T.film, n) + '"', ''); knoppen(verder()); if (n > 1) auto(2100); },
-    kal2() { const s = g(), p = s.leven.p2, b = blad2(), z = T.kal2, eerst = !s.gezien.kal2; scene(S0.kal({ t: b.d, sub: z.blad, stap: p, soort: 2, d: s.leven.w })); strook(b.m); zeg(z.label, p ? '"' + van(b.q, eerst ? 1 : 2) + '"' : eerst ? z.eerst : z.weer, !p && s.leven.hulp ? vul(T.kal.hulp, { r: D.briefjes.stop[1] }) : '', 1);
+    kal2() { const s = g(), p = s.leven.p2, b = blad2(), z = T.kal2, eerst = !s.gezien.kal2, keer = (s.gezien.kal2 || 0) + 1; scene(S0.kal({ t: b.d, sub: z.blad, stap: p, soort: 2, d: s.leven.w })); strook(b.m); zeg(z.label, p ? '"' + van(b.q, keer) + '"' : eerst ? z.eerst : z.weer, !p && s.leven.hulp ? vul(T.kal.hulp, { r: D.briefjes.stop[1] }) : '', 1);
       knoppen([{ t: z.wacht, kl: 'blauw', f: () => zet('wacht') }, { t: z.nu, kl: 'hoofd', f: () => zet('nu') }]); },
     lok() { const z = T.lok; teken(S0.bureau({ yara: 'twijfel' })); strook(maand()); laag(`<div class="papier app binnen"><div class="appkop">${B.kopIcoon('#f0b48a', '#7a4a5e', '#ff5470', 1, 'blij')}</div><p><b>Lina</b><br>"${esc(z.zin)}"</p></div>`); zeg(z.wie, z.q, ''); knoppen([{ t: z.feb, kl: 'blauw', f: () => zet('kies', 'feb') }, { t: z.sep, kl: 'hoofd', f: () => zet('kies', 'sep') }]); },
     knop() { teken(S0.bureau({ yara: 'gewoon', arm: 'rust', x: 1455 })); strook(maand()); stand.sf = stand.ov = null; schakelaars(); },
@@ -1321,12 +1350,11 @@ window.E18_LESSON=@@E18_LESSON@@;
       klok = setTimeout(() => { if (S.scherm !== 'lus' || g() !== s || s.fase !== 'breuk') return; snd('scheur'); toneel.scheur(0, s.lus); strook(m, 'kapot', m); el.sub.textContent = T.scheur; knoppen([{ t: T.zoekKnop, kl: 'hoofd', f: () => zet('ok') }]); focus(); }, Y.kalm ? 100 : n > 1 ? 1300 : 2000); },
     zoek() { const s = g(), l = s.leven, k = R.breuk(s), m = BM[k]; kapot(k, s); strook(m, 'kapot', m); el.toneel.classList.add('zoekt');
       laag(`<div class="kaarten binnen">${l.kz.map((x, i) => tegel(l, x, i)).join('')}</div>`); toneel.over.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => zet('kies', +b.dataset.i); });
-      const x = l.mist.length ? l.kz[l.mist[l.mist.length - 1]] : null; zeg(l.soort === 1 ? label() : T.kal2.label, x ? T.nietHier[x.t] + ' ' + T.zoek.nog : T.zoek.q, !x && Object.keys(s.fout).length === 0 ? T.zoek.sub : '', 1); knoppen([]); },
+      const x = l.mist.length ? l.kz[l.mist[l.mist.length - 1]] : null; zeg(l.soort === 1 ? label() : T.kal2.label, x ? T.nietHier[x.t === 'tip' && l.soort === 2 ? 'tip2' : x.t === 'zomer' && l.fouten.every(f => f.t === 'tip') ? 'zomerGoed' : x.t] + ' ' + T.zoek.nog : T.zoek.q, !x && Object.keys(s.fout).length === 0 ? T.zoek.sub : '', 1); knoppen([]); },
     uitleg() { const s = g(), l = s.leven, u = briefId(l), z = T.brief, k = R.breuk(s); kapot(k, s); strook(21, 'kapot', l.uitleg.t === 'mail' ? 13 : l.uitleg.t === 'geld' ? 21 : maand()); el.toneel.classList.add('zoekt'); briefje(u, T.wanneer[k].replace(/^Maandag \d+ /, '').toLowerCase());
       zeg(l.zelf ? z.zelf : '', z.onthoud, Object.keys(s.fout).length ? '' : z.mee); knoppen([{ t: z.knop, kl: 'hoofd', na: 3200, f: () => zet('ok') }]); },
     heel() { const s = g(), l = s.leven, u = l.uitslag, z = T.heel, goud = u === 'goud', st = l.soort === 2; scene(S0.heel({ d: l.w, goud, lening: st })); strook(21, goud ? 'goudj' : 'heel'); snd(goud ? 'goud' : 'goed'); toneel.confetti(goud); Y.stem('klas-heel');
-      const ldT = (st ? D.ld2 : D.ld).find(x => x[0] === (st ? 'feb' : R.REGEL[wens().regel].ld))[1];
-      zeg(st ? 'Juli 2028' : 'September 2027', z.kop, st ? (u === 'alles' ? z.alles : l.ldFout ? z.feb : u === 'gok' ? z.gok : goud ? z.goud2 : z[u] || z.bijna) : l.ldFout ? vul(z.ld, { d: ldT }) : z[u]); knoppen(verder(z.knop)); },
+      zeg(st ? 'Juli 2028' : 'September 2027', z.kop, st && goud ? z.goud2 : z[u]); knoppen(verder(z.knop)); },
     spoor() { const s = g(), x = R.item3(s, s.leven.id); s.leven.keus = null; (x.soort === 'kiezen' ? spoorVraag : kijkVraag)(x); },
     spooruit() { const s = g(), x = R.item3(s, s.leven.id); (x.soort === 'kiezen' ? spoorUit : kijkUit)(x); },
     heel3() { scene(S0.heel({ d: D.dromen[g().set][1], goud: 1 })); strook(21, 'goudj'); snd('goud'); toneel.confetti(1); zeg('', T.heel3.kop, T.heel3.sub); knoppen(verder(T.heel3.knop)); },
@@ -1339,17 +1367,21 @@ window.E18_LESSON=@@E18_LESSON@@;
     ldeur() { const b = R.kal(g())[g().leven.p], z = T.deur; teken(S0.deur({})); strook(b.m); zeg(label(), D.lina.deur, `Het is ${b.w} ${b.d}.`, 1); knoppen([{ t: z.link, kl: 'blauw', f: () => zet('kies', 'link') }, { t: z.school, kl: 'hoofd', f: () => zet('kies', 'school') }, { t: z.terug, link: 1, f: () => zet('terug') }]); },
     luit() { const s = g(), l = s.leven, u = l.uit, z = D.lina, r = wens().regel, b = R.kal(s)[Math.min(4, l.p)]; teken(S0.sami({ n: 2, kop: LINA(), blij: u.goed })); strook(b.m, u.goed ? 'heel' : ''); snd(u.goed ? 'goed' : 'scheur'); if (u.goed) toneel.confetti(); else toneel.scheur(0, l.p);
       zeg(z.kop, u.goed ? (u.dicht ? z.goedDicht : z.goed) : z.mis, u.goed ? '' : (u.fout === 'dicht' ? z.foutDicht + ' ' : '') + D.briefjes[r + '-laat'][1]); knoppen(verder(z.klaar)); },
+    val() { valMaken(); }, valuit() { const z = D.val, c = g().val; teken(S0.raden({ g: 'blij' }), 'laag'); strook(0); laag(`<div class="papier valkaart"><p class="grootcode" id="valcode">${esc(c)}</p><p>${esc(valZin(R.valVan(c)))}</p></div>`); zeg('', vul(z.klaar, { c }), z.klaarSub); knoppen([{ t: g().uit ? 'Verder' : z.verder, kl: 'hoofd', f: () => zet('ok') }, { t: z.weer, link: 1, f: () => zet('weer') }]); },
     levens() { leven(); },
+    uit() { const z = T.uit, m = g().reeks; scene(S0.heel({ d: D.dromen[g().set][0], goud: 1 })); strook(21, 'goudj'); snd('goud'); toneel.confetti(1); zeg(z.wie, z.kop, z.sub); knoppen([{ t: z.val, kl: 'blauw', f: () => zet('val') }, { t: z.door, kl: 'geel', f: () => { stand.l = null; zet('door'); } }]); },
   };
   const LINA = g2 => ['#f0b48a', '#7a4a5e', '#ff5470', 1].concat(g2 ? [g2] : []);
-  const BM = { winkel: 11, leeg: 15, brief: 21, trein: 17, festival: 21 };
-  function breukBeeld(k, n, duo) { const l = g().leven, f = l.fouten[0], b = k !== 'brief' ? {} : f.t === 'knop' ? D.doorgelopen : l.p2 === 99 ? D.niet : R.kal2(g())[l.p2]; /* de brief noemt de beurs tot de gekozen dag; liep de beurs door, dan tot de zomer */ return S0[k]({ n, duo, bedrag: b.bedrag, mnd: b.mnd }); }
+  const BM = { winkel: 11, vriendin: 11, leeg: 15, brief: 21, vriend: 21, trein: 17, festival: 21 };
+  function breukBeeld(k, n, duo) { const l = g().leven, f = l.fouten[0], b = k === 'vriend' ? (f.soort === 'laat' ? R.kal2(g()).find(x => x.id === 'mrt1') : D.niet) : k !== 'brief' ? {} : f.t === 'knop' ? D.doorgelopen : l.p2 === 99 ? D.niet : R.kal2(g())[l.p2]; /* de beurs tot de gekozen dag; liep hij door, dan tot de zomer. Ravi doet wat Yara zei: te laat is per 1 maart, of helemaal niet */
+    return S0[k === 'vriendin' ? 'winkel' : k === 'vriend' ? 'brief' : k]({ n, duo, bedrag: b.bedrag, mnd: b.mnd, lina: k === 'vriendin', kop: k === 'vriend' ? ['#8a5236', '#1b1646', '#ff5470', 0, 'paniek'] : null }); }
   function kapot(k, s) { if (!Y.$('.helft')) { teken(breukBeeld(k, s.gezien['b' + k] || 1, k === 'winkel' && s.leven.zeker)); toneel.scheur(1, s.lus); } }
   function tegel(l, x, i) { const z = T.tegel, k = x.t === 'dag' ? R.kal(g())[x.p] : x.t === 'stop' ? R.kal2(g())[x.p] : null, dag = k ? k.d : '';
-    const [a, b] = { droom: [z.droom, vul(z.wil, { n: D.wensen[l.w].naam })], dag: [z.dag, dag ? vul(z.dagOp, { d: dag }) : z.dagNiet], deur: [z.deur, x.deur === 'link' ? T.deur.link : T.deur.school], zomer: [z.zomer, z.zomerX], snel: [z.dag, z.snel], start: [z.start, vul(z.startX, { n: D.wensen[l.w].naam })], mail: [z.mail, x.klik ? z.mailK : z.mailW], stop: [z.stop, dag ? vul(z.stopOp, { d: dag }) : z.stopNiet], knop: [z.knop, x.sf ? `${kort(x.sf)}, ${kort(x.ov)}` : ''], lok: [z.lok, x.v === 'feb' ? z.lokF : z.lokN], geld: [z.geld, (T.geld.o.find(o => o[0] === x.v) || ['', ''])[1].split(/[!.]/)[0]] }[x.t];
-    return `<button type="button" class="moment${l.mist.includes(i) ? ' mis' : ''}" data-i="${i}"${l.mist.includes(i) ? ' disabled' : ''}>${B.tegelSvg(l, Object.assign({}, x, { dag: dag.split(' ')[0] }))}<b>${esc(a)}</b>${esc(b)}</button>`; }
+    const ldn = x.t === 'tip' ? (l.soort === 2 ? D.ld2 : D.ld).find(y => y[0] === x.ld)[1] : '';
+    const [a, b] = { tip: l.soort === 2 ? [z.tip2, vul(z.tip2X, { d: ldn })] : [z.tip, vul(z.tipX, { d: ldn })], droom: [z.droom, vul(z.wil, { n: D.wensen[l.w].naam })], dag: [z.dag, dag ? vul(z.dagOp, { d: dag }) : z.dagNiet], deur: [z.deur, x.deur === 'link' ? T.deur.link : T.deur.school], zomer: [z.zomer, z.zomerX], snel: [z.dag, z.snel], start: [z.start, vul(z.startX, { n: D.wensen[l.w].naam })], mail: [z.mail, x.klik ? z.mailK : z.mailW], stop: [z.stop, dag ? vul(z.stopOp, { d: dag }) : z.stopNiet], knop: [z.knop, x.sf ? `${kort(x.sf)}, ${kort(x.ov)}` : ''], lok: [z.lok, x.v === 'feb' ? z.lokF : z.lokN], geld: [z.geld, (T.geld.o.find(o => o[0] === x.v) || ['', ''])[1].split(/[!.]/)[0]] }[x.t];
+    return `<button type="button" class="moment${l.mist.includes(i) ? ' mis' : ''}" data-i="${i}"${l.mist.includes(i) ? ' disabled' : ''}>${B.tegelSvg(l, Object.assign({}, x, { dag: (dag || ldn).split(' ')[0] }))}<b>${esc(a)}</b>${esc(b)}</button>`; }
   const kort = v => ({ zelf: 'vanzelf', duo: 'Mijn DUO', paal: 'automaat' })[v];
-  const briefId = l => { const f = l.uitleg; return f.t === 'dag' || f.t === 'deur' ? `${D.wensen[l.w].regel}-${f.soort}` : f.t === 'knop' ? 'uit-' + f.soort : { mail: 'mail', stop: 'stop', lok: 'nieuw', geld: 'geld' }[f.t]; };
+  const briefId = l => { const f = l.uitleg, w = D.wensen[l.w].regel; if (f.t === 'tip') return (l.soort === 2 ? 'stop' : w) + '-tip-' + f.soort; if (f.t === 'dag' && l.p === 99) return w + '-niet'; return f.t === 'dag' || f.t === 'deur' ? `${D.wensen[l.w].regel}-${f.soort}` : f.t === 'knop' ? 'uit-' + f.soort : { mail: 'mail', stop: 'stop', lok: 'nieuw', geld: 'geld' }[f.t]; };
   function briefje(id, van2) { const b = D.briefjes[id], z = T.brief; laag(`<div class="papier brief binnen"><p class="hand">${esc(z.aanhef)}</p><p>${esc(b[0])}</p><p class="regel">${esc(b[1])}</p><p class="hand">${esc(z.groet)} ${esc(van2)}</p></div>`); Y.stem('briefje-' + id); }
   function mailHtml(m, zoek, mist = []) {
     const r = (id, h, kl = '') => zoek ? `<button type="button" class="rij ${kl}${mist.includes(id) ? ' fout' : ''}" data-r="${id}"${mist.includes(id) ? ' disabled' : ''}>${h}</button>` : `<div class="rij ${kl}">${h}</div>`;
@@ -1395,17 +1427,31 @@ window.E18_LESSON=@@E18_LESSON@@;
   }
   function kijkUit(x) { const l = g().leven; teken(S0[{ open: 'opendag', mee: 'meeloop', proef: 'proef' }[l.keus]]({ goed: l.goed })); strook(2, l.goed ? 'heel' : ''); if (l.goed) return uit3(x, true, x.goed); zeg(T.spoor.kijken, D.kijk.find(y => y[0] === l.keus)[1] + '...', '', 1); knoppen([]); const s = g(); klok = setTimeout(() => { if (g() === s && s.fase === 'spooruit' && S.scherm === 'lus') { snd('scheur'); uit3(x, false); } }, Y.kalm ? 60 : 1100); }
 
-  /* ---------- andere levens: een reeks zonder einde ---------- */
-  const SOORTEN = { aan: D.levens, gift: D.giften, spoor: D.spoorlevens, kijk: D.kijklevens }, BEURT = ['aan', 'spoor', 'aan', 'gift', 'kijk'];
-  function nieuwLeven() { const x = stand.l || (stand.l = { n: 0, laatst: {} }); x.soort = BEURT[x.n % BEURT.length]; x.n++; const a = SOORTEN[x.soort]; let i; do i = Math.floor(Math.random() * a.length); while (a.length > 1 && i === x.laatst[x.soort]); x.laatst[x.soort] = i; Object.assign(x, { i, uit: null, keus: null }); toon(); }
+  /* ---------- een val voor de klas: hoogstens één fout, en het tweetal moet zelf weten waar ---------- */
+  const valZin = v => vul(D.val.zin, { w: D.val.wie[v.wie - 1], r: D.val.r.find(x => x[0] === v.r)[1], d: D.val.deur.find(x => x[0] === v.deur)[1], l: D.ld.find(x => x[0] === v.ld)[1] }), valRegel = v => D.briefjes[v.r + '-deur'][1];
+  function valMaken() {
+    const z = D.val, v = stand.v || (stand.v = {}), rijen = [['wie', z.rijen[0], z.wie.map((t, i) => [String(i + 1), t])], ['r', z.rijen[1], z.r], ['deur', z.rijen[2], z.deur], ['ld', z.rijen[3], D.ld]], vol = () => rijen.every(r => v[r[0]]);
+    teken(S0.sami({ n: 1, kop: LINA(), blij: 1 }), 'laag'); strook(0);
+    laag(`<div class="papier schakel valbouw">${rijen.map(([k, n, o]) => `<fieldset><span class="naam" id="n-${k}">${esc(n)}</span><div class="drie n${o.length}" role="group" aria-labelledby="n-${k}">${o.map(x => `<button type="button" data-val="${k}" data-v="${x[0]}" aria-pressed="${v[k] === x[0]}">${esc(x[1])}</button>`).join('')}</div></fieldset>`).join('')}</div>`);
+    const act = () => { const klaar = vol(), a = klaar && Object.assign({}, v, { wie: +v.wie }), f = klaar && R.valFout(a); zeg('', klaar ? valZin(a) : z.eerst, !klaar ? z.sub : f ? z.q : z.twee); knoppen(klaar && f ? z.fout.map(([k, t], i) => ({ t, kl: ['geel', 'blauw', 'hoofd'][i], f: () => { const goed = k === f; snd(goed ? 'raak' : 'mis'); if (goed) stand.v = null; zet('zet', Object.assign(a, { fout: k })).then(() => { if (!goed) toneel.flits(vul(z.zelf, { r: valRegel(a) }), 1); }); } })) : []); };
+    toneel.over.querySelectorAll('[data-val]').forEach(b => { b.onclick = () => { v[b.dataset.val] = b.dataset.v; snd('tik'); toneel.over.querySelectorAll(`[data-val="${b.dataset.val}"]`).forEach(x => x.setAttribute('aria-pressed', x === b)); act(); }; }); act();
+  }
+
+  /* ---------- andere levens: tien op een rij, met een knoop bij vijf. Elke soort raakt eerst op voordat iets terugkomt ---------- */
+  const VALLEN = D.val.r.flatMap(r => D.val.deur.flatMap(d => D.ld.map(l => ({ r: r[0], deur: d[0], ld: l[0] })))).map(v => Object.assign(v, { ok: R.valFout(v) })).filter(v => v.ok);
+  const SOORTEN = { aan: D.levens, gift: D.giften, spoor: D.spoorlevens, kijk: D.kijklevens, val: VALLEN }, BEURT = ['aan', 'val', 'spoor', 'val', 'gift', 'aan', 'kijk', 'val'];
+  function nieuwLeven() { const x = stand.l || (stand.l = { n: 0, zak: {} }); x.soort = BEURT[x.n % BEURT.length]; x.n++; const z = x.zak[x.soort] && x.zak[x.soort].length ? x.zak[x.soort] : (x.zak[x.soort] = SOORTEN[x.soort].map((_, i) => i)); Object.assign(x, { i: z.splice(Math.floor(Math.random() * z.length), 1)[0], wie: 1 + Math.floor(Math.random() * 4), uit: null, keus: null }); toon(); }
   function leven() {
-    const m = g().reeks || { reeks: 0, record: 0 }, z = T.levens, x = stand.l; if (!x) return nieuwLeven(); const k = SOORTEN[x.soort][x.i], r = x.soort === 'aan' ? R.REGEL[k.r] : null, goed = r ? r.deur + '-' + r.ld : String(k.ok);
-    teken(S0.bureau({})); strook(Math.min(21, m.reeks), 'goudj'); const huid = x.i % 2 ? '#8a5236' : '#f0b48a';
-    const opt = { gift: [['1', z.ja], ['0', z.nee]], spoor: z.spoorO.map((t, n) => [String(n), t]), kijk: D.kijk, aan: [['link', 'Studielink'], ['school', 'School zelf']].flatMap(d => [['jan', '15 jan'], ['apr', '1 apr'], ['mei', '1 mei']].map(p => [d[0] + '-' + p[0], d[1] + ', ' + p[1]])) }[x.soort];
-    laag(`<div class="papier leven binnen"><div class="wie">${B.kopIcoon(huid, ['#1b1646', '#ff9a3d', '#7a4a5e'][x.i % 3], ['#ffd447', '#45cf9b', '#ff5470', '#9fd3ff'][x.i % 4], x.i, x.uit === false ? 'paniek' : x.uit ? 'blij' : 'gewoon')}</div><div><p class="q">${esc(r ? `${k.n} (${k.d}) wil ${k.w}: ${k.s}. ${z.q}` : `${k.q} ${z[x.soort]}`)}</p><div class="opt n${opt.length}">${opt.map(o => `<button type="button" class="k${x.uit != null ? o[0] === goed ? ' mint' : o[0] === x.keus ? ' hoofd' : ' stil' : ''}" data-o="${o[0]}"${x.uit != null ? ' disabled' : ''}>${esc(o[1])}</button>`).join('')}</div></div></div>`);
-    toneel.over.querySelectorAll('[data-o]').forEach(b => { b.onclick = () => { if (x.uit != null) return; x.keus = b.dataset.o; x.uit = x.keus === goed; x.oud = m.reeks; R.doe(g(), 'tel', x.uit, Y.nu()); snd(x.uit ? 'raak' : 'scheur'); toon(); if (x.uit) { const n = x.n; klok = setTimeout(() => { if (stand.l === x && x.n === n && S.scherm === 'lus') nieuwLeven(); }, 800); } }; });
-    if (x.uit === false) { const [d, p] = x.keus.split('-'), dag = Object.fromEntries(D.ld), wrm = !r ? k.u : (d !== r.deur ? (r.deur === 'school' ? 'Mbo: bij de school zelf. ' : 'Hbo en universiteit: via Studielink. ') : '') + (p !== r.ld ? `De laatste dag is ${dag[r.ld]}.` : ''); zeg(vul(z.stuk, { n: x.oud }), wrm, vul(z.record, { n: m.record })); knoppen([{ t: z.opnieuw, kl: 'hoofd', na: 1200, f: nieuwLeven }]); }
-    else { zeg(m.record ? z.kop + '. ' + vul(z.record, { n: m.record }) : z.kop, x.uit ? z.heel : m.reeks ? vul(z.reeks, { n: m.reeks }) : z.start, x.uit || m.reeks ? '' : z.help); knoppen([]); }
+    const s0 = g(), m = s0.reeks || { reeks: 0, record: 0 }, z = T.levens, x = stand.l; if (!x) return nieuwLeven(); const k = SOORTEN[x.soort][x.i], r = x.soort === 'aan' ? R.REGEL[k.r] : null, goed = r ? r.deur + '-' + r.ld : String(k.ok); x.goed = goed;
+    teken(S0.bureau({})); strook(Math.min(21, m.reeks * (s0.uit ? 1 : 2)), 'goudj'); const huid = x.i % 2 ? '#8a5236' : '#f0b48a';
+    const opt = { gift: [['1', z.ja], ['0', z.nee]], spoor: z.spoorO.map((t, n) => [String(n), t]), kijk: D.kijk, val: D.val.fout.map((f, i) => [f[0], D.val.o[i]]), aan: [['link', 'Studielink'], ['school', 'School zelf']].flatMap(d => [['jan', '15 jan'], ['apr', '1 apr'], ['mei', '1 mei']].map(p => [d[0] + '-' + p[0], d[1] + ', ' + p[1]])) }[x.soort];
+    const vraag = x.soort === 'val' ? valZin(Object.assign({ wie: x.wie }, k)) + ' ' + D.val.vraag : r ? `${k.n} (${k.d}) wil ${k.w}: ${k.s}. ${z.q}` : `${k.q} ${z[x.soort]}`;
+    laag(`<div class="papier leven binnen"><div class="wie">${x.soort === 'val' && x.wie === 4 ? B.katIcoon() : B.kopIcoon(huid, ['#1b1646', '#ff9a3d', '#7a4a5e'][x.i % 3], ['#ffd447', '#45cf9b', '#ff5470', '#9fd3ff'][x.i % 4], x.i, x.uit === false ? 'paniek' : x.uit ? 'blij' : 'gewoon')}</div><div><p class="q">${esc(vraag)}</p><div class="opt n${opt.length}">${opt.map(o => `<button type="button" class="k${x.uit != null ? o[0] === goed ? ' mint' : o[0] === x.keus ? ' hoofd' : ' stil' : ''}" data-o="${o[0]}"${x.uit != null ? ' disabled' : ''}>${esc(o[1])}</button>`).join('')}</div></div></div>`);
+    toneel.over.querySelectorAll('[data-o]').forEach(b => { b.onclick = () => { if (x.uit != null) return; x.keus = b.dataset.o; x.uit = x.keus === goed; x.oud = m.reeks; R.doe(g(), 'tel', x.uit, Y.nu()); snd(x.uit ? 'raak' : 'scheur'); toon();
+      if (x.uit) { const n = x.n; klok = setTimeout(() => { if (stand.l === x && x.n === n && S.scherm === 'lus' && g().fase === 'levens') { if (!g().uit && g().reeks.reeks >= R.REEKS) zet('ok'); else nieuwLeven(); } }, 800); } }; });
+    const stil = s0.uit && m.record ? vul(z.record, { n: m.record }) : '';
+    if (x.uit === false) { const [d, p] = x.keus.split('-'), dag = Object.fromEntries(D.ld), wrm = x.soort === 'val' ? valRegel(k) : !r ? k.u : (d !== r.deur ? (r.deur === 'school' ? 'Mbo: bij de school zelf. ' : 'Hbo en universiteit: via Studielink. ') : '') + (p !== r.ld ? `De laatste dag is ${dag[r.ld]}.` : ''); zeg(vul(z.stuk, { n: x.oud }), wrm, stil || (m.reeks ? z.terug : x.oud ? z.nul : '')); knoppen([{ t: z.opnieuw, kl: 'hoofd', na: 1200, f: nieuwLeven }]); }
+    else { zeg(z.kop, x.uit ? z.heel : m.reeks ? vul(s0.uit ? z.vrij : z.reeks, { n: m.reeks }) : s0.uit ? z.kop : z.start, stil || (m.reeks < R.KNOOP && !x.uit ? z.knoop : '')); knoppen([]); }
   }
 
   SCHERM.lus = () => { const s = g(); F[s.fase](); };
@@ -1428,7 +1474,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     const k = S.kj; if (k.stap === 'lees') return leesVraag();
     teken(S0.raden({ g: 'weg' }), 'laag'); strook(0);
     const extra = [{ t: K.wekker, link: 1, id: 'naarwekker', f: () => naar('wekker', { wk: { stap: 'code', n: 0 } }) }, { t: K.geenBord, link: 1, id: 'geenbord', f: () => { k.stap = 'lees'; k.m = null; toon(); } }];
-    if (k.stap === 'kies') { zeg('Klasjaar', K.kies, ''); laag(`<div class="keuzes stem">${[0, 1, 2].map(i => `<button type="button" class="keus v${i}" data-v="${i}" aria-label="${i + 1}, ${D.vormen[i]}">${Y.vormSvg(i)}<span>${i + 1}</span></button>`).join('')}</div>`); toneel.over.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { snd('tik'); k.keus = +b.dataset.v; k.stap = 'zeker'; toon(); }; }); return knoppen(extra); }
+    if (k.stap === 'kies') { zeg(g() && g().val ? vul(K.jullieVal, { c: g().val }) : 'Klasjaar', K.kies, ''); laag(`<div class="keuzes stem">${[0, 1, 2].map(i => `<button type="button" class="keus v${i}" data-v="${i}" aria-label="${i + 1}, ${D.vormen[i]}">${Y.vormSvg(i)}<span>${i + 1}</span></button>`).join('')}</div>`); toneel.over.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { snd('tik'); k.keus = +b.dataset.v; k.stap = 'zeker'; toon(); }; }); return knoppen(extra); }
     if (k.stap === 'zeker') { zeg(`${k.keus + 1}, ${D.vormen[k.keus]}`, K.zeker, ''); laag(`<div class="keuzes een"><div class="keus v${k.keus}">${Y.vormSvg(k.keus)}<span>${k.keus + 1}</span></div></div>`); return knoppen([{ t: T.kaart.zeker, kl: 'zeker', id: 'zeker', f: () => { k.zeker = 1; k.stap = 'bord'; toon(); } }, { t: T.kaart.gok, kl: 'gok', id: 'gok', f: () => { k.zeker = 0; k.stap = 'bord'; toon(); } }, { t: K.anders, link: 1, f: () => { k.stap = 'kies'; toon(); } }]); }
     zeg('', '', ''); knoppen([]); bordje = document.createElement('div'); bordje.id = 'bordje'; bordje.className = 'v' + k.keus; bordje.innerHTML = `<p>${esc(K.geheim)}<br><small>${esc(K.vingers)}</small></p><div>${Y.vormSvg(k.keus)}<div class="wat">${k.keus + 1}<span class="${k.zeker ? 'z' : 'g'}">${esc(k.zeker ? T.kaart.zeker : T.kaart.gok)}</span></div></div><div class="onder"><button type="button" class="k" id="volgende">${esc(K.volgende)}</button><button type="button" class="link" id="anders">${esc(K.anders)}</button></div>`;
     document.body.append(bordje); const door = () => { k.stap = k.m == null ? 'kies' : 'lees'; k.toon = k.m != null; k.keus0 = k.keus; toon(); }; Y.$('#volgende').onclick = door; Y.$('#anders').onclick = () => { k.stap = 'kies'; toon(); }; if (toets) Y.$('#volgende').focus();
@@ -1436,7 +1482,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   function leesVraag() { // zonder bord: de laptop leest de vraag voor die de klas behandelt, op nummer
     const k = S.kj, M = D.klas[g() ? g().set : 'A']; strook(0);
     if (k.m == null) { teken(S0.raden({ g: 'weg' }), 'dim'); zeg('Klasjaar', K.geenBordQ, ''); laag(`<div class="papier spring binnen">${M.map((x, i) => `<b>${i + 1}. ${esc(x.titel)}</b><button type="button" class="k" data-m="${i}" data-n="0">${esc(K.eerste)}</button><button type="button" class="k" data-m="${i}" data-n="1">${esc(K.tweede)}</button>`).join('')}</div>`); toneel.over.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => { k.m = +b.dataset.m; k.vr = +b.dataset.n; k.toon = false; toon(); }; }); return knoppen([{ t: K.terug, link: 1, f: () => { k.stap = 'kies'; k.m = null; toon(); } }]); }
-    const m = M[k.m], q = m.v[k.vr]; teken(S0.raden({ g: 'weg' }), 'laag'); zeg(`Moment ${k.m + 1}: ${m.titel.toLowerCase()}`, q.q, k.toon ? (q.ok === k.keus0 ? 'Goed: ' : 'Goed is ' + (q.ok + 1) + ': ') + q.u[q.ok] : ''); laag(`<div class="keuzes">${q.o.map((o, i) => `<button type="button" class="keus v${i}${k.toon ? i === q.ok ? ' goed' : ' stil' : ''}" data-v="${i}"${k.toon ? ' disabled' : ''}>${Y.vormSvg(i)}<span>${esc(o)}</span></button>`).join('')}</div>`);
+    const m = M[k.m], q = m.v[k.vr]; teken(S0.raden({ g: 'weg' }), 'laag'); zeg(`Moment ${k.m + 1}: ${m.titel.toLowerCase()}`, q.q, k.toon ? (q.ok === k.keus0 ? 'Goed: ' : 'Goed is ' + (q.ok + 1) + ': ') + q.u[q.ok] + (m.na ? ' ' + m.na : '') : ''); laag(`<div class="keuzes">${q.o.map((o, i) => `<button type="button" class="keus v${i}${k.toon ? i === q.ok ? ' goed' : ' stil' : ''}" data-v="${i}"${k.toon ? ' disabled' : ''}>${Y.vormSvg(i)}<span>${esc(o)}</span></button>`).join('')}</div>`);
     toneel.over.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { k.keus = +b.dataset.v; k.stap = 'zeker'; toon(); }; });
     knoppen(k.toon ? [{ t: K.volgende, kl: 'hoofd', f: () => { k.m = null; k.toon = false; toon(); } }] : [{ t: K.terug, link: 1, f: () => { k.stap = 'kies'; k.m = null; toon(); } }]);
   }
@@ -1457,7 +1503,7 @@ window.E18_LESSON=@@E18_LESSON@@;
   const HARD = [['uitleg', 'De opdracht was niet duidelijk'], ['regels', 'De regels of wetten zelf'], ['rekenen', 'Het rekenen'], ['samen', 'Samenwerken op één scherm'], ['techniek', 'De laptop of het internet'], ['niets', 'Niets, het was makkelijk']];
   function uitslag() {
     const s = g(), r = run(), n = R.titel(s), a = r.chk.start, z = r.chk.end, goud = Object.values(s.jaren).concat(s.hbo).filter(x => x === 3).length, c = s.zeker;
-    return `<section class="papier uitslag" aria-labelledby="uith"><div class="kopje">${B.svg(S0.kamer({ lus: Math.min(10, grap()), jaren: s.jaren, wakker: 1, feest: n < 2 }))}</div><div><p>Jullie zijn</p><h2 id="uith" class="groot" tabindex="-1">${esc(T.titels[n])}</h2><p><b>${s.lus} ${s.lus === 1 ? 'oktober' : 'oktobers'} nodig.</b></p><p>${R.heleJaren(s)} van de 3 dromen heel. ${goud} keer goud.</p>${c.z + c.g ? `<p>${c.z} keer zeker, ${c.zg} keer terecht. ${c.g} keer gegokt.</p>` : ''}${a && z ? `<p id="groei">Startcheck: ${a.score} van ${a.max} goed. Eindcheck: ${z.score} van ${z.max} goed.</p>` : ''}</div></section>`;
+    return `<section class="papier uitslag" aria-labelledby="uith"><div class="kopje">${B.svg(S0.kamer({ lus: Math.min(10, grap()), jaren: s.jaren, wakker: 1, feest: n < 2 }))}</div><div><p>Jullie zijn</p><h2 id="uith" class="groot" tabindex="-1">${esc(T.titels[n])}</h2><p>${esc(T.titelSub[n])}</p><p><b>${s.lus} ${s.lus === 1 ? 'oktober' : 'oktobers'} nodig.</b></p><p>${R.heleJaren(s)} van de 3 dromen heel. ${goud} keer goud.</p>${c.z + c.g ? `<p>${c.z} keer zeker, ${c.zg} keer terecht. ${c.g} keer gegokt.</p>` : ''}${a && z ? `<p id="groei">Startcheck: ${a.score} van ${a.max} goed. Eindcheck: ${z.score} van ${z.max} goed.</p>` : ''}</div></section>`;
   }
   SCHERM.mening = () => {
     const f = run().fb, rij = (k, t, lo, hi) => `<fieldset><legend>${t}</legend><div class="taps" role="group">${[1, 2, 3, 4, 5].map(v => `<button type="button" class="tap" data-act="tap" data-k="${k}" data-v="${v}" aria-pressed="${f[k] === v}" aria-label="${v} van 5${v === 1 ? ', ' + lo : v === 5 ? ', ' + hi : ''}">${v}</button>`).join('')}</div><small class="schaal"><span>${lo}</span><span>${hi}</span></small></fieldset>`;
@@ -1490,7 +1536,7 @@ window.E18_LESSON=@@E18_LESSON@@;
     if (solo) { S = Object.assign(vers(), { solo: true, scherm: 'eigen' }); return toon(); }
     const x = laad(); S = x ? x.S : vers(); if (x && (!x.zelfde || x.oud)) { S.vorig = S.scherm === 'verder' ? S.vorig || 'lus' : S.scherm; S.scherm = 'verder'; } else if (S.scherm === 'verder') S.scherm = S.vorig || 'lus';
     laatsteTik = x ? Y.nu() : 0; toon(); tikker = setInterval(tik, 1000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tik(); });
-    window.YaraLes = { get S() { return S; }, R, naar, tikker };
+    window.YaraLes = { get S() { return S; }, get leven() { return stand.l; }, R, naar, tikker };
   };
 })();
 /* Opnieuw, Yara: "Jij hebt één oktober". Elke leerling kiest zelf de laatste dag, zoekt één echte dag op een echte site en zet die in de eigen agenda.
@@ -1575,10 +1621,13 @@ window.E18_LESSON=@@E18_LESSON@@;
   const DUUR = { fluister: 22, uitGoed: 9, uitMis: 11, dinsdag: 11, eind: 210, hand: 45, slot: 100, klopLees: 7, klopUit: 5.5, klopIn: 8 }, PER = DUUR.fluister + 3 + 8 + DUUR.uitGoed;
   let S, el = {}, toneel, timer = 0, laatst = -1, plan = {};
 
-  const vers = klas => ({ v: 1, klas: klas || '', stap: 'lobby', t0: 0, op: 0, pauze: 0, i: 0, vr: 0, okt: 1, keuze: null, tape: [], cijfers: ['', '', '', ''], n: '', echt: null, k: 0, kfase: 'in', les: 45, over: [], toetsen: 0 });
+  const vers = klas => ({ v: 1, klas: klas || '', stap: 'lobby', t0: 0, op: 0, pauze: 0, i: 0, vr: 0, okt: 1, keuze: null, tape: [], cijfers: ['', '', '', ''], n: '', echt: null, k: 0, kfase: 'in', val: '', valN: '', valKlaar: 0, les: 45, over: [], toetsen: 0 });
   const bewaar = () => Y.lokaal.zet('bord', { at: Y.nu(), fp: L.lessonVersion, S });
   const nu = () => S.pauze || Y.nu(), les = () => S.t0 ? (nu() - S.t0) / 1000 : 0, sinds = () => (nu() - S.op) / 1000, schuif = () => (S.les - 45) * 60;
-  const set = () => Y.setVan(S.klas), M = () => D.klas[set()], m = () => M()[S.i], q = () => m().v[S.vr];
+  const set = () => Y.setVan(S.klas), M = () => D.klas[set()], m = () => S.i < 0 ? valMoment() : M()[S.i], q = () => m().v[S.vr];
+  // de val van een tweetal: drie cijfers van een laptop, hier weer een bericht met drie antwoorden. Er gaat niets over het net.
+  const valMoment = () => { const z = D.val, v = Y.R.valVan(S.val), regel = D.briefjes[v.r + '-deur'][1], a = { q: `${vul(z.zin, { w: z.wie[v.wie - 1], r: z.r.find(x => x[0] === v.r)[1], d: z.deur.find(x => x[0] === v.deur)[1], l: D.ld.find(x => x[0] === v.ld)[1] })} ${z.vraag}`, o: z.o, ok: z.fout.findIndex(x => x[0] === v.fout), u: [regel, regel, regel] }; return { titel: z.titel, v: [a, a], beeld: 'val' }; };
+  const VROEG = 420, magKlas = () => les() >= klasOp() - VROEG; // vanaf 17:00: zijn de meeste tweetallen klaar, dan mag het klasjaar eerder
   const klasOp = () => T0.klas + schuif(), wekkerOp = () => T0.eind - 45 + schuif();
 
   function kader() {
@@ -1604,8 +1653,8 @@ window.E18_LESSON=@@E18_LESSON@@;
       const k = Y.$('#bk'); if (k) k.oninput = () => { const v = Y.klasNorm(k.value); S.klas = Y.LOG.validCode(v) ? v : ''; bewaar(); kop(); };
     },
     code() { toneel.teken(S0.kamer({ lus: 3, jaren: {}, wakker: 1 })); toneel.laag(`<div class="papier lobby"><div><p>${esc(C.code.kop)}</p><p class="grootcode">${esc(S.klas || 'zonder klascode')}</p><p>${esc(Y.kortAdres())}</p></div></div>`); if (les() < 90) zeg('', C.lobby.kop, C.lobby.zin); else zeg('Startcheck', C.code.kop, C.code.zin); knop(''); toets('U hoeft niets te doen. Het bord gaat vanzelf verder.'); },
-    lus() { lusBeeld(); knop(''); toets('Loop rond. Vraag alleen: waar scheurde het? Het bord roept u om ' + Y.mmss(klasOp()) + '.'); },
-    klas() { toneel.teken(S0.wekkers({ cijfers: [] })); toneel.klapwoord(D.klasT.nummer, C.klas.kop); zeg(C.klas.kop, C.klas.zin, C.klas.sub); knop('Eerste moment', verder); toets('Is iedereen er? Spatie: eerste moment'); snd('gong'); Y.stem('klas-start', 1); },
+    lus() { lusBeeld(); lusKnop(); },
+    klas() { toneel.teken(S0.wekkers({ cijfers: [] })); toneel.klapwoord(D.klasT.nummer, C.klas.kop); zeg(C.klas.kop, C.klas.zin, C.klas.sub); knop('Eerste moment', verder); toets('Is iedereen er? Spatie: eerste moment. Een val van een tweetal? Typ eerst de 3 cijfers'); snd('gong'); Y.stem('klas-start', 1); valVak(); },
     moment() { ({ vraag: vraagBeeld, tel: telBeeld, uit: uitBeeld })[S.fase](); },
     wekker() { S.cijfers = CODE.slice(); toneel.teken(S0.wekkers({ cijfers: CODE, rinkel: S.fase === 'tel' })); zeg('06.59 uur', C.wekker.kop, C.wekker.zin); if (S.fase === 'tel') { knop(''); toets('...'); } else { knop('Tel af', verder); toets('Zit elke hand boven de knop? Spatie: 3, 2, 1'); snd('wekker'); } },
     dinsdag() { toneel.teken(S0.dinsdag({ jaren: jarenAlles() })); toneel.confetti(1); snd('slot'); Y.stem('klas-dinsdag', 1); zeg(C.dinsdag.kop, '"' + D.klasT.dinsdag + '"', S.okt === 1 ? C.dinsdag.een : vul(C.dinsdag.meer, { n: S.okt })); knop(''); toets('Even genieten. Het bord gaat vanzelf verder.'); },
@@ -1615,19 +1664,24 @@ window.E18_LESSON=@@E18_LESSON@@;
     klop() { klopBeeld(); },
     slot() { const z = C.slot; toneel.teken(S0.dinsdag({ jaren: jarenAlles() })); zeg(z.zin, z.kop, z.zin2 + (S.echt ? ' ' + (S.echt === 1 ? C.hand.een : vul(C.hand.uit, { n: S.echt })) : '')); Y.stem('slot', 1); el.knoppen.innerHTML = ''; knop('Nieuwe klas', () => { Y.lokaal.zet('bord', null); Y.lokaal.zet('nieuw', 1); location.hash = '#docent'; }, 'bnieuw'); toets('Klaar. Nieuwe klas: maak een nieuwe klascode, dan begint alles leeg.'); },
   };
+  function lusKnop() { const mag = magKlas(); knop(mag ? C.lus.nu : '', verder); toets(mag ? 'Zijn de meeste knoppen Klasjaar geel? Spatie: nu beginnen. Anders roept het bord u om ' + Y.mmss(klasOp()) + '.' : 'Loop rond. Vraag alleen: waar scheurde het? Het bord roept u om ' + Y.mmss(klasOp()) + '.'); }
+  function valVak() { toneel.laag(`<p class="valvak${S.val ? ' klaar' : ''}" id="valvak">${esc(S.val ? C.klas.valOk : C.klas.val)} <b>${[0, 1, 2].map(i => esc((S.val || S.valN)[i] || '_')).join(' ')}</b></p>`); }
+  function valToets(k) { if (S.val) S.val = ''; S.valN = (S.valN + k).slice(-3); if (S.valN.length === 3) { if (Y.R.valVan(S.valN)) { S.val = S.valN; snd('raak'); } else { snd('mis'); toneel.flits(C.klas.valMis, 1); } S.valN = ''; } valVak(); bewaar(); }
   const jarenAlles = () => Object.fromEntries(D.dromen[set()].map(k => [k, 3]));
   let tipI = -1;
   function lusBeeld() { const z = C.lus, i = Math.floor(les() / 45); tipI = i; const n = 4 + Math.floor((les() - 360) / 120); toneel.teken(S0.kamer({ lus: Math.max(4, Math.min(10, n)), jaren: {}, wakker: i % 2 }));
     const t = les() - 360, d = T0.delen; toneel.laag(`<ol class="delen">${z.delen.map((x, k) => `<li class="${t >= d[k] ? 'was' : t >= (k ? d[k - 1] : 0) ? 'nu' : ''}"><b>${k + 1}</b> ${esc(x)}</li>`).join('')}</ol>`); zeg('', z.kop, z.tips[((i % z.tips.length) + z.tips.length) % z.tips.length]); }
+  const naam = () => S.i < 0 ? D.val.titel : vul(C.moment, { i: kMom(), n: nMom() }) + ': ' + m().titel.toLowerCase();
   const nMom = () => M().length - S.over.length, kMom = () => S.i + 1 - S.over.filter(x => x < S.i).length;
   const kaarten = (klas = '', f) => { toneel.laag(`<div class="keuzes">${q().o.map((o, i) => `<button type="button" class="keus v${i} ${typeof klas === 'function' ? klas(i) : klas}" data-v="${i}"${f ? '' : ' tabindex="-1"'}>${Y.vormSvg(i)}<span><b>${i + 1}</b> ${esc(o)}</span></button>`).join('')}</div>`); if (f) Y.$$('.keus').forEach(b => { b.onclick = () => f(+b.dataset.v); }); };
-  function vraagBeeld() { toneel.teken(S0.raden({ g: S.vr ? 'moe' : 'weg' }), 'laag'); kaarten(); zeg(vul(C.moment, { i: kMom(), n: nMom() }) + ': ' + m().titel.toLowerCase(), q().q, '', 1); knop('Draai', verder); toets('De klas fluistert. Het bord telt zelf af'); }
-  function telBeeld() { toneel.teken(S0.raden({ g: 'paniek' }), 'laag'); kaarten('', kies); toneel.flits(C.draai); snd('gong'); zeg(vul(C.moment, { i: kMom(), n: nMom() }) + ': ' + m().titel.toLowerCase(), C.tel, q().q, 1); el.knoppen.innerHTML = ''; toets('Toets 1, 2 of 3 (of tik op het bord). Gelijk? U beslist'); }
+  function vraagBeeld() { toneel.teken(S0.raden({ g: S.vr ? 'moe' : 'weg' }), 'laag'); kaarten(); zeg(naam(), q().q, '', 1); knop('Draai', verder); toets('De klas fluistert. Het bord telt zelf af'); }
+  function telBeeld() { toneel.teken(S0.raden({ g: 'paniek' }), 'laag'); kaarten('', kies); toneel.flits(C.draai); snd('gong'); zeg(naam(), C.tel, q().q, 1); el.knoppen.innerHTML = ''; toets('Toets 1, 2 of 3 (of tik op het bord). Gelijk? U beslist'); }
   function uitBeeld() {
-    const goed = S.keuze === q().ok, u = q().u[S.keuze], n = m().beeld, hb = S.i > 3; toneel.teken(goed ? (n === 'spoor' ? S0.spoor({ van: S.vr ? 'vwo' : 'havo', naar: S.vr ? 'mbo 4' : 'universiteit', d: S.vr ? 'D' : 'I', kies: S.vr ? 0 : 1 }) : n === 'opendag' ? S0[['meeloop', 'proef', 'opendag', 'meeloop'][(set() === 'A' ? 0 : 2) + S.vr]]({ goed: 1 }) : hb ? S0.heel({ d: D.dromen[set()][1], lening: S.i === 6 }) : S0.sept({ d: { A: ['F', 'I', 'S', 'S'], B: ['O', 'T', 'D', 'S'] }[set()][(S.i - 2) * 2 + S.vr] || 'S' }))
-      : n === 'spoor' ? S0.spoor({ van: S.vr ? 'vwo' : 'havo', naar: S.vr ? 'mbo 4' : 'universiteit', d: S.vr ? 'D' : 'I', gat: 1 }) : n === 'opendag' ? S0.opendag({}) : S0[n]({ n: 3, duo: 1, bedrag: '€ 1.968', mnd: 6 }));
-    if (goed) { snd('goed'); Y.stem('klas-heel', 1); toneel.klapwoord(C.heel, '', 'onder'); toneel.confetti(S.i > 5); zeg(vul(C.moment, { i: kMom(), n: nMom() }) + ': ' + m().titel.toLowerCase(), q().o[q().ok] + '.', u, 1); }
-    else { snd('scheur'); toneel.scheur(); if (S.tapeNu) { toneel.klapwoord(C.tape); zeg(m().titel, q().u[S.keuze], (q().ok + 1) + ': ' + q().u[q().ok]); } else { setTimeout(() => { if (S.stap === 'moment' && S.fase === 'uit') { toneel.klapwoord(C.weer, C.weerSub); snd('knal'); Y.stem('klas-weer', 1); } }, Y.kalm ? 0 : 700); zeg(m().titel, u, ''); } }
+    if (S.i < 0) { const ok = S.keuze === q().ok, z = D.val; toneel.teken(S0.raden({ g: ok ? 'blij' : 'paniek' })); if (ok) { snd('goed'); toneel.confetti(1); } else { snd('scheur'); toneel.scheur(); } toneel.klapwoord(ok ? z.ja : z.nee, ok ? '' : C.weer, 'onder'); zeg(z.titel, q().o[q().ok] + '.', q().u[0], 1); knop('Verder', verder); return toets('Het bord gaat vanzelf verder. Sneller: spatie'); }
+    const goed = S.keuze === q().ok, u = q().u[S.keuze], n = m().beeld, hb = S.i > 3, sd = { A: ['I', 'D'], B: ['F', 'S'] }[set()][S.vr]; toneel.teken(goed ? (n === 'spoor' ? S0.spoor({ van: S.vr ? 'vwo' : 'havo', naar: S.vr ? 'mbo 4' : 'universiteit', d: sd, kies: S.vr ? 0 : 1 }) : n === 'opendag' ? S0[['meeloop', 'proef', 'opendag', 'meeloop'][(set() === 'A' ? 0 : 2) + S.vr]]({ goed: 1 }) : hb ? S0.heel({ d: D.dromen[set()][1], lening: S.i === 6 }) : S0.sept({ d: { A: ['F', 'I', 'S', 'S'], B: ['O', 'T', 'D', 'S'] }[set()][(S.i - 2) * 2 + S.vr] || 'S' }))
+      : n === 'spoor' ? S0.spoor({ van: S.vr ? 'vwo' : 'havo', naar: S.vr ? 'mbo 4' : 'universiteit', d: sd, gat: 1 }) : n === 'opendag' ? S0.opendag({}) : S0[n]({ n: 3, duo: 1, bedrag: '€ 1.968', mnd: 6 }));
+    if (goed) { snd('goed'); Y.stem('klas-heel', 1); toneel.klapwoord(C.heel, '', 'onder'); toneel.confetti(S.i > 5); zeg(naam(), q().o[q().ok] + '.', m().na || u, 1); }
+    else { snd('scheur'); toneel.scheur(); if (S.tapeNu) { toneel.klapwoord(C.tape); zeg(m().titel, (q().ok + 1) + ': ' + q().u[q().ok], m().na || q().u[S.keuze]); } else { setTimeout(() => { if (S.stap === 'moment' && S.fase === 'uit') { toneel.klapwoord(C.weer, C.weerSub); snd('knal'); Y.stem('klas-weer', 1); } }, Y.kalm ? 0 : 700); zeg(m().titel, u, ''); } }
     knop('Verder', verder); toets('Het bord gaat vanzelf verder. Sneller: spatie');
   }
   function klopBeeld() { const z = C.klop, x = D.klop[S.k];
@@ -1642,26 +1696,26 @@ window.E18_LESSON=@@E18_LESSON@@;
     while (i < M().length && M()[i].reserve && !S.over.includes(i) && les() + (M().length - i) * PER > wekkerOp()) { S.over.push(i); i++; }
     if (i >= M().length) return ga('wekker', { fase: 'scherp' }); ga('moment', { i, vr: vr || 0, fase: 'vraag', keuze: null, tapeNu: 0 });
   }
-  function kies(k) { if (S.stap !== 'moment' || S.fase === 'uit') return; S.keuze = k; S.toetsen++; const goed = k === q().ok; if (!goed && S.vr) S.tapeNu = 1; if (goed || S.tapeNu) { const c = m().cijfer; if (c) S.cijfers[CODE.indexOf(c)] = c; if (S.tapeNu) S.tape.push(S.i); } if (!goed && !S.tapeNu) S.okt++; ga('moment', { fase: 'uit' }); }
-  function naUit() { if (S.keuze !== q().ok && !S.tapeNu) return moment(S.i, 1); moment(S.i + 1, 0); }
+  function kies(k) { if (S.stap !== 'moment' || S.fase === 'uit') return; if (S.i < 0) { S.keuze = k; S.toetsen++; if (k !== q().ok) S.okt++; return ga('moment', { fase: 'uit' }); } S.keuze = k; S.toetsen++; const goed = k === q().ok; if (!goed && S.vr) S.tapeNu = 1; if (goed || S.tapeNu) { const c = m().cijfer; if (c) S.cijfers[CODE.indexOf(c)] = c; if (S.tapeNu) S.tape.push(S.i); } if (!goed && !S.tapeNu) S.okt++; ga('moment', { fase: 'uit' }); }
+  function naUit() { if (S.i < 0) { S.valKlaar = 1; return moment(0, 0); } if (S.keuze !== q().ok && !S.tapeNu) return moment(S.i, 1); moment(S.i + 1, 0); }
   function verder() {
     const f = S.stap;
-    if (f === 'lobby') { S.t0 = Y.nu(); return ga('code', { t0: Y.nu() }); } if (f === 'code') return ga('lus'); if (f === 'lus') return ga('klas'); if (f === 'klas') return moment(0, 0);
+    if (f === 'lobby') { S.t0 = Y.nu(); return ga('code', { t0: Y.nu() }); } if (f === 'code') return ga('lus'); if (f === 'lus') return ga('klas'); if (f === 'klas') { if (S.val && !S.valKlaar) return ga('moment', { i: -1, vr: 0, fase: 'vraag', keuze: null, tapeNu: 0 }); return moment(0, 0); }
     if (f === 'moment') return S.fase === 'vraag' ? ga('moment', { fase: 'tel' }) : S.fase === 'uit' ? naUit() : undefined;
     if (f === 'wekker') return S.fase === 'tel' ? undefined : ga('wekker', { fase: 'tel' }); if (f === 'dinsdag') return ga('eind'); if (f === 'eind') { rekenPlan(); return ga('eigen', { fase: 'l1' }); }
     if (f === 'eigen') return S.fase === 'l1' ? ga('eigen', { fase: 'l2' }) : ga('hand', { n: '', echt: null }); if (f === 'hand') { if (S.echt == null && S.n) return ga('hand', { echt: Math.min(99, +S.n) }); return S.plan && S.plan.klop === 0 ? ga('slot') : ga('klop', { k: 0, kfase: 'in' }); }
     if (f === 'klop') return klopVerder();
   }
   function klopVerder() { if (S.kfase === 'in') return ga('klop', { kfase: 'vraag' }); if (S.kfase === 'vraag') return ga('klop', { kfase: 'uit' }); if (S.k + 1 < D.klop.length) return ga('klop', { k: S.k + 1, kfase: 'vraag' }); ga('slot'); }
-  function terug() { const f = S.stap; if (f === 'moment') return S.fase === 'uit' ? ga('moment', { fase: 'tel', keuze: null, tapeNu: 0 }) : S.fase === 'tel' ? ga('moment', { fase: 'vraag' }) : S.i ? ga('moment', { i: S.i - 1, vr: 0, fase: 'vraag' }) : ga('klas'); if (f === 'wekker') return ga('moment', { i: M().length - 1, vr: 0, fase: 'vraag' }); if (f === 'hand' && S.echt != null) return ga('hand', { echt: null, n: '' }); if (f === 'klop' && S.k) return ga('klop', { k: S.k - 1, kfase: 'vraag' }); const i = STAPPEN.indexOf(f); if (i > 1) ga(STAPPEN[i - 1] === 'moment' ? 'klas' : STAPPEN[i - 1], { fase: STAPPEN[i - 1] === 'eigen' ? 'l1' : STAPPEN[i - 1] === 'wekker' ? 'scherp' : S.fase }); }
-  function rekenPlan() { const over = S.les * 60 - les(), klop = over >= 600 ? 95 : 0; S.plan = { klop, eigen: Math.max(210, Math.min(390, over - DUUR.hand - klop - DUUR.slot)) }; } // de eigen dag gaat voor; loopt de klas uit, dan valt Klopt? Klop! weg
+  function terug() { const f = S.stap; if (f === 'moment') return S.fase === 'uit' ? ga('moment', { fase: 'tel', keuze: null, tapeNu: 0 }) : S.fase === 'tel' ? ga('moment', { fase: 'vraag' }) : S.i > 0 ? ga('moment', { i: S.i - 1, vr: 0, fase: 'vraag' }) : ga('klas'); if (f === 'wekker') return ga('moment', { i: M().length - 1, vr: 0, fase: 'vraag' }); if (f === 'hand' && S.echt != null) return ga('hand', { echt: null, n: '' }); if (f === 'klop' && S.k) return ga('klop', { k: S.k - 1, kfase: 'vraag' }); const i = STAPPEN.indexOf(f); if (i > 1) ga(STAPPEN[i - 1] === 'moment' ? 'klas' : STAPPEN[i - 1], { fase: STAPPEN[i - 1] === 'eigen' ? 'l1' : STAPPEN[i - 1] === 'wekker' ? 'scherp' : S.fase }); }
+  function rekenPlan() { const over = S.les * 60 - les(), klop = over >= 600 ? 95 : 0; S.plan = { klop, eigen: Math.max(210, Math.min(480, over - DUUR.hand - klop - DUUR.slot)) }; } // de eigen dag gaat voor; loopt de klas uit, dan valt Klopt? Klop! weg
   function tik() {
     if (!S.t0 || S.pauze) return; const f = S.stap, s = sinds(), rest = x => { const r = Math.ceil(x - s); if (r !== laatst) { laatst = r; el.aftel.textContent = r > 0 ? (r > 59 ? Y.mmss(r) : r) : ''; return true; } return false; };
     el.bklok.textContent = `Lesminuut ${Math.floor(les() / 60)}`;
     if (f === 'code') { if (les() > 360) return ga('lus'); if (les() >= 90 && laatst !== 90) { laatst = 90; zeg('Startcheck', C.code.kop, C.code.zin); } }
-    else if (f === 'lus') { if (les() >= klasOp()) return ga('klas'); if (Math.floor(les() / 45) !== tipI) lusBeeld(); const r = Math.max(0, klasOp() - les()); if (Math.ceil(r) !== laatst) { laatst = Math.ceil(r); el.aftel.innerHTML = `<small>${esc(C.lus.tot)}</small>${Y.mmss(r)}`; } }
+    else if (f === 'lus') { if (les() >= klasOp()) return ga('klas'); if (Math.floor(les() / 45) !== tipI) lusBeeld(); if (magKlas() && !el.knoppen.firstChild) lusKnop(); const r = Math.max(0, klasOp() - les()); if (Math.ceil(r) !== laatst) { laatst = Math.ceil(r); el.aftel.innerHTML = `<small>${esc(C.lus.tot)}</small>${Y.mmss(r)}`; } }
     else if (f === 'moment' && S.fase === 'vraag') { if (rest(DUUR.fluister + 3) && laatst <= 3 && laatst > 0) snd('tel'); if (s >= DUUR.fluister + 3) return ga('moment', { fase: 'tel' }); }
-    else if (f === 'moment' && S.fase === 'uit') { const d = S.keuze === q().ok ? DUUR.uitGoed : DUUR.uitMis; el.aftel.textContent = ''; if (s >= d) return naUit(); }
+    else if (f === 'moment' && S.fase === 'uit') { const d = (S.keuze === q().ok ? DUUR.uitGoed : DUUR.uitMis) + (m().na && (S.keuze === q().ok || S.tapeNu) ? 4 : 0); el.aftel.textContent = ''; if (s >= d) return naUit(); }
     else if (f === 'wekker' && S.fase === 'tel') { const r = 3 - Math.floor(s); if (r !== laatst) { laatst = r; if (r >= 0) toneel.ruim(); if (r > 0) { toneel.klapwoord(String(r)); snd('tel'); } else if (r === 0) { toneel.klapwoord(C.wekker.nu); snd('knal'); } } if (s >= 4.6) return ga('dinsdag'); }
     else if (f === 'dinsdag') { if (s >= DUUR.dinsdag) return ga('eind'); }
     else if (f === 'eind') { const d = Math.max(150, Math.min(DUUR.eind, S.les * 60 - (S.op - S.t0) / 1000 - 400)); rest(d); if (s >= d) { rekenPlan(); return ga('eigen', { fase: 'l1' }); } }
@@ -1678,12 +1732,13 @@ window.E18_LESSON=@@E18_LESSON@@;
     document.addEventListener('pointerdown', () => { window.Geluid.mag = true; });
     document.addEventListener('keydown', e => { window.Geluid.mag = true; if (e.ctrlKey || e.metaKey || e.altKey) return; const inp = e.target.tagName === 'INPUT', k = e.key; if (inp && k !== 'Enter') return;
       const doe = f => { e.preventDefault(); f(); };
-      if (k === ' ' || k === 'Enter' || k === 'PageDown') { if (e.repeat) return doe(() => {}); if (S.pauze) return doe(pauze); if (e.target.closest && e.target.closest('[data-les],#geluid') && k !== 'PageDown') return; return doe(() => { S.toetsen++; verder(); }); }
+      if (k === ' ' || k === 'Enter' || k === 'PageDown') { if (e.repeat) return doe(() => {}); if (S.pauze) return doe(pauze); if (e.target.closest && e.target.closest('[data-les],#geluid') && k !== 'PageDown') return; return doe(() => { if (S.stap === 'lus' && !magKlas()) return; /* een losse spatie begint het klasjaar niet */ S.toetsen++; verder(); }); }
       if (k === 'ArrowRight') return doe(() => { if (S.stap === 'moment' && S.fase === 'tel') return; verder(); }); if (k === 'ArrowLeft' || k === 'PageUp') return doe(terug);
       if (/^[pP]$/.test(k)) return doe(pauze); if (/^[gG]$/.test(k)) return doe(() => Y.$('#geluid').click()); if (/^[fF]$/.test(k)) return doe(() => { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); });
       if (S.stap === 'hand' && S.echt == null && /^\d$/.test(k)) return doe(() => { S.n = (S.n + k).slice(-2); S.toetsen++; toneel.ruim(); toneel.klapwoord(S.n); bewaar(); }); if (S.stap === 'hand' && k === 'Backspace') return doe(() => { S.n = ''; toneel.ruim(); toneel.klapwoord('?'); });
+      if (S.stap === 'klas' && /^\d$/.test(k)) return doe(() => { S.toetsen++; valToets(k); });
       if (S.stap === 'moment' && /^[123]$/.test(k)) return doe(() => kies(+k - 1)); });
-    toon(); clearInterval(timer); timer = setInterval(tik, 200); window.YaraBord = { get S() { return S; }, les, plan };
+    toon(); clearInterval(timer); timer = setInterval(tik, 200); window.YaraBord = { get S() { return S; }, get ok() { return S.stap === 'moment' ? q().ok : null; }, les, plan };
   };
 })();
 /* Opnieuw, Yara: het docentscherm (#docent). Klascode, delen ja of nee, link en QR-code, het bord, het plan, antwoorden (dicht), klasresultaten en feedback.
@@ -1746,7 +1801,7 @@ window.E18_LESSON=@@E18_LESSON@@;
       <section class="kaartd eerst" id="tstart" tabindex="-1">${T.code ? `<p class="fout" id="toud" role="status"${isOud() ? '' : ' hidden'}><b>Dit is de klascode van een eerdere les.</b> Komt er een andere klas? Kies dan eerst Nieuwe klas.</p><div class="dcode"><div><p>Klascode</p><p class="grootcode" id="tcode" tabindex="-1">${esc(T.code)}</p><p>Leerlingen openen <b id="tshort">${esc(Y.kortAdres())}</b> en typen de klascode, of ze openen deze link:</p><p id="tlink">${esc(link().replace(/^https?:\/\//, ''))}</p><p class="noot">Vragenset ${Y.setVan(T.code)}. Een volgende klas krijgt de andere set.</p></div>${/^http/.test(link()) ? Y.qr(link(), 'QR-code met de link naar deze les') : ''}</div>
         <div class="confrij"><a class="k hoofd" id="tbord" href="?klas=${encodeURIComponent(T.code)}#bord" target="_blank" rel="noopener">Open het bord</a><button type="button" class="k geel" id="tnieuw">Nieuwe klas</button></div>${keuze}`
         : `${keuze}<button type="button" class="k hoofd" data-act="t-start"${aan && T.share === null ? ' disabled' : ''}>Maak de klascode</button><p class="noot">Doe dit pas in de klas. Eerst rondkijken? <a href="?log=0">Open het leerlingscherm</a>. Dan wordt er niets verstuurd.</p>`}</section>
-      <section class="kaartd"><h2>De les in 45 minuten</h2><p><a href="docent-a4.pdf">Alles op één A4 (pdf)</a>. Strookje: <a href="../pilotpakket/route-18-strookje.pdf">Mijn volgende stap</a>, één per leerling. Stembriefje: uit het pakket van uw klas.</p><table><tbody>${C.plan.map(p => `<tr><th scope="row">${esc(p[0])}</th><td><b>${esc(p[1])}${/[!?]$/.test(p[1]) ? '' : '.'}</b> ${esc(p[2])}</td></tr>`).join('')}</tbody></table><p><b>Toetsen op het bord.</b> ${esc(C.toetsen)}</p></section>
+      <section class="kaartd"><h2>De les in 45 minuten</h2><p><a href="docent-a4.pdf">Alles op één A4 (pdf)</a>. Strookje: <a href="../pilotpakket/route-18-strookje.pdf">Mijn volgende stap</a>, één per leerling. <a href="../pilotpakket/route-18-stembriefje.pdf">Stembriefje</a>, ook één per leerling.</p><table><tbody>${C.plan.map(p => `<tr><th scope="row">${esc(p[0])}</th><td><b>${esc(p[1])}${/[!?]$/.test(p[1]) ? '' : '.'}</b> ${esc(p[2])}</td></tr>`).join('')}</tbody></table><p><b>Toetsen op het bord.</b> ${esc(C.toetsen)}</p></section>
       <section class="kaartd"><h2>Als het anders loopt</h2><ul>${lijst(C.anders.map(a => `<b>${esc(a[0])}.</b> ${esc(a[1])}`))}</ul><h2>Let op</h2><ul>${lijst(C.let.map(esc))}</ul><p><a href="../docenten/terugblik-route-18.pdf">De Terugblik (pdf)</a></p></section>${antwoorden()}
       ${T.code && T.share === true && aan ? `<section class="kaartd"><h2>Klasresultaten</h2><p id="tresb">${esc(res || 'Na de les: de hele klas samen, nooit per tweetal. Minder dan 3 tweetallen? Dan is er geen samenvatting.')}</p><button type="button" class="k" id="tres">Toon de klasresultaten</button></section>` : ''}${feedback()}
       <details class="kaartd"><summary>Bronnen</summary><ul>${lijst(Object.values(L.sources).map(s => `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.name)}</a> (gecontroleerd op ${esc(Y.dag(s.checked))})`))}</ul></details>

@@ -174,7 +174,9 @@
   S.winkel = o => { const n = o.n; seed(11); let s = muur('#a9a4c6', '#6d678f', 430, '#cfcbe2');
     for (let r = 0; r < 3; r++) { s += G(blok(140, 138 + r * 106, 1320, 16, C.ink, 2)); for (let i = 0; i < 20; i++) { const x = 160 + i * 65; if (x > 640 && x < 930 && r > 0) continue; if (R() < .1) continue; const f = [C.kor, C.geel, C.lucht, C.mint][(i + r * 2) % 4], h = 56 + (i % 3) * 8; s += G(blok(x, 138 + r * 106 - h, 42, h, f, 2) + blok(x + 5, 138 + r * 106 - h * .7, 32, h * .34, C.wit, 1)); } }
     if (n >= 3) s += G(blok(1000, 34, 92, 112, C.geel, 3) + blok(1010, 46, 72, 70, C.wit, 2)) + `<g transform="translate(1046 112) scale(.26)">${yara({ x: 0, y: 60, s: 1, g: 'moe', trui: C.mint, streep: C.wit })}</g>` + W(1046, 138, 'Sept.', 17);
-    s += yara({ x: 786, y: 402, s: 1, g: n % 2 ? 'moe' : 'boos', a: 'voor', trui: C.mint, streep: C.mint, op: G(P([[-46, -58], [46, -58], [60, 170], [-60, 170]], C.wit)) + G(blok(-34, -26, 68, 30, C.kor, 1)) + W(0, -4, 'Yara', 20) + G(blok(-30, 26, 56, 62, C.geel, 2) + blok(-25, 42, 46, 24, C.wit, 1)) });
+    const schort = t => G(P([[-46, -58], [46, -58], [60, 170], [-60, 170]], C.wit)) + G(blok(-34, -26, 68, 30, C.kor, 1)) + W(0, -4, t, 20) + G(blok(-30, 26, 56, 62, C.geel, 2) + blok(-25, 42, 46, 24, C.wit, 1));
+    if (o.lina) s += kop(786, 402, 1, '#f0b48a', '#7a4a5e', C.mint, 1, n % 2 ? 'boos' : 'moe') + `<g transform="translate(786 402)">${schort('Lina')}</g>`; // Lina deed wat Yara zei
+    else s += yara({ x: 786, y: 402, s: 1, g: n % 2 ? 'moe' : 'boos', a: 'voor', trui: C.mint, streep: C.mint, op: schort('Yara') });
     if (o.duo) s += kop(990, 430, .86, '#f0b48a', '#7a4a5e', C.mint, 1, 'boos');
     s += G(blok(480, 398, 130, 84, C.bruin, 3) + lijn([[482, 420], [608, 420]], C.geel, 8)) + G(blok(986, 408, 110, 76, C.bruin, 3) + lijn([[988, 430], [1094, 430]], C.geel, 8)); return s; };
   S.film = o => { seed(13); let s = `<rect width="1600" height="520" fill="#443a96"/>` + P([[0, 0], [250, 0], [190, 520], [0, 520]], C.kor) + P([[1600, 0], [1350, 0], [1410, 520], [1600, 520]], C.kor) + P([[60, 0], [100, 0], [80, 520], [40, 520]], '#c93354') + P([[1500, 0], [1540, 0], [1560, 520], [1520, 520]], '#c93354');
@@ -191,8 +193,9 @@
     s += G(rond(965, 310, 104, 78, C.kor, 15, .02) + P([[1048, 276], [1104, 284], [1100, 334], [1054, 344]], C.kor) + P([[900, 250], [880, 206], [940, 236]], C.kor) + blok(894, 372, 30, 26, C.kor, 2) + blok(1000, 372, 30, 26, C.kor, 2) + blok(930, 246, 72, 12, C.ink, 1) + rond(1034, 296, 8, 9, C.ink, 8) + lijn([[862, 300], [838, 284], [846, 312]], C.kor, 9));
     s += G(rond(966, 200, 32, 32, C.geel, 13, .02)) + T(966, 213, '€', 34); return s; };
   S.brief = o => { seed(15); let s = muur('#8d87b5', '#5a5386', 330, '#bcb6da') + raam(1180, 40, 220, 190, C.grijs) + G(P([[340, 330], [1260, 326], [1380, 520], [220, 520]], C.bruin)) + kat(1120, 350, .95);
-    s += yara({ x: 640, y: 346, s: .96, g: 'paniek', a: 'hoofd', trui: C.lucht }) + G(P([[340, 336], [1260, 332], [1300, 400], [300, 404]], '#93607a'));
-    s += `<g transform="translate(880 330) rotate(5)">${G(blok(-124, -150, 248, 236, C.wit, 3))}${W(0, -104, 'Uw basisbeurs is', 23)}${W(0, -76, 'geen gift.', 23)}${T(0, -10, o.bedrag, 43, C.ink)}${W(0, 30, o.mnd + (o.mnd === 1 ? ' maand beurs' : ' maanden beurs'), 20)}${W(0, 56, '(bedrag 2026-2027)', 18, '#4d4778')}</g>`; return s; };
+    s += (o.kop ? kop(620, 346, .96, ...o.kop) : yara({ x: 620, y: 346, s: .96, g: 'paniek', a: 'hoofd', trui: C.lucht })) + G(P([[340, 336], [1260, 332], [1300, 400], [300, 404]], '#93607a'));
+    // geen aanmaning: in Mijn DUO staat de beurs nu nog als lening. Terugbetalen hoeft pas als er binnen 10 jaar geen diploma is (duoGift).
+    s += `<g transform="translate(908 262) rotate(3)">${G(blok(-176, -214, 352, 408, C.wit, 3) + blok(-176, -214, 352, 50, C.blauw, 2))}${W(0, -180, 'Mijn DUO', 26, C.wit)}${W(0, -126, `Basisbeurs, ${o.mnd} ${o.mnd === 1 ? 'maand' : 'maanden'}`, 26)}${W(0, -96, 'op kamers, bedragen 2026-2027', 19, '#4d4778')}${T(0, -30, o.bedrag, 56, C.ink)}${W(0, 18, 'Nog geen gift.', 26)}${lijn([[-140, 42], [140, 42]], C.mist, 5)}${W(0, 84, 'Binnen 10 jaar', 26)}${W(0, 116, 'geen diploma?', 26)}${W(0, 152, 'Dan terugbetalen.', 27)}</g>`; return s; };
   S.trein = o => { seed(16); let s = `<rect width="1600" height="520" fill="${C.geel}"/>` + G(blok(60, 60, 430, 210, C.lucht, 3) + P([[60, 220], [200, 170], [340, 210], [490, 180], [490, 270], [60, 270]], C.mint)) + G(blok(1130, 60, 420, 210, C.lucht, 3) + P([[1130, 230], [1300, 180], [1420, 220], [1550, 190], [1550, 270], [1130, 270]], C.mint)) + P([[0, 430], [1600, 430], [1600, 520], [0, 520]], C.blauw);
     for (const x of [120, 330, 1160, 1370]) s += G(blok(x, 300, 150, 160, C.blauw, 3) + blok(x + 10, 284, 130, 40, C.wit, 2));
     s += yara({ x: 680, y: 412, s: .98, g: 'paniek', a: 'voor', trui: C.lucht }) + kop(960, 392, 1, '#f0b48a', C.grijs, C.ink, 0, 'gewoon') + G(P([[890, 192], [1030, 188], [1022, 164], [990, 130], [928, 132], [896, 166]], C.ink) + blok(894, 178, 132, 12, C.kor, 1));
@@ -265,6 +268,7 @@
   const VORM = [f => P([[0, -86], [92, 74], [-92, 74]], f), f => rond(0, 0, 84, 84, f, 19, .012), f => blok(-76, -76, 152, 152, f, 4)];
   const vorm = (i, f) => { seed(80 + i); return svg(VORM[i](f), '-100 -100 200 200', 'vorm').replace('slice', 'meet'); };
   const tegel = { // plaatjes bij het zoeken
+    tip: (L, k) => { seed(68); return G(P([[-72, -60], [72, -66], [78, 28], [6, 32], [-24, 66], [-26, 32], [-70, 32]], L.soort === 2 ? C.lucht : C.mint)) + T(0, 0, k.dag || '?', 50) + W(0, 24, 'app', 18); },
     droom: L => `<g class="s">${droom(L.w)}</g>`,
     dag: (L, k) => { seed(60); return G(blok(-52, -74, 104, 120, C.wit, 2) + blok(-52, -74, 104, 28, C.kor, 2)) + T(0, 26, k.dag || '?', 58); },
     deur: (L, k) => { seed(66); return G(k.deur === 'link' ? blok(-46, -74, 92, 144, C.blauw, 2) + blok(-34, -52, 68, 112, C.ink, 1) + blok(-26, -44, 52, 36, C.lucht, 1) + blok(-26, 2, 52, 11, C.wit, 1) + blok(-26, 20, 52, 11, C.wit, 1) + blok(-26, 40, 30, 12, C.geel, 1) : P([[-62, -20], [0, -74], [62, -20], [62, 70], [-62, 70]], C.kor) + blok(-22, 4, 44, 66, C.ink, 1) + blok(-17, 10, 16, 60, C.mint, 1) + blok(2, 10, 16, 60, C.mint, 1) + rond(0, -34, 13, 13, C.wit, 10)); },
@@ -280,6 +284,7 @@
   const tegelSvg = (L, k) => svg(tegel[k.t](L, k), '-115 -90 230 180', 'ico').replace('slice', 'meet');
   const kijkIcoon = k => svg(kijkje[k](), '-115 -90 230 180', 'ico').replace('slice', 'meet');
   const kopIcoon = (huid, haar, trui, soort, g) => svg(kop(0, 0, 1, huid, haar, trui, soort, g), '-90 -240 180 200', 'ico').replace('slice', 'meet');
+  const katIcoon = () => { seed(99); return svg(kat(0, 40, 1.5), '-110 -110 220 200', 'ico').replace('slice', 'meet'); };
   const klokje = c => svg(cijfers(0, 0, 1, c), '-196 -82 392 164', 'klokje').replace('slice', 'meet');
-  w.Beeld = { C, S, PAD, svg, icoon, vorm, tegelSvg, kijkIcoon, kopIcoon, klokje, streepjes, yara, kop, rond, blok, G, P, W, T, seed, wekker };
+  w.Beeld = { C, S, PAD, svg, icoon, vorm, tegelSvg, kijkIcoon, kopIcoon, katIcoon, klokje, streepjes, yara, kop, rond, blok, G, P, W, T, seed, wekker };
 })(window);

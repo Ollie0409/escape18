@@ -89,6 +89,9 @@ h1:focus,h2:focus,h3:focus,p:focus,div:focus,section:focus{outline:none}
 .moment b{display:block;font-size:16px}
 .moment[disabled]{cursor:default;opacity:.62}
 .moment.mis{animation:schud .35s}
+.valbouw .drie.n4{grid-template-columns:repeat(4,1fr)}.valbouw .drie.n2{grid-template-columns:1fr 1fr}.valbouw{gap:9px;padding:14px 22px}.valbouw .drie button{min-height:50px;padding:5px 6px;font-size:17px}.valbouw fieldset{grid-template-columns:150px 1fr}
+.valkaart{text-align:center;max-width:min(720px,100%);font-size:21px}.valkaart .grootcode{font-size:92px;letter-spacing:.16em}
+.valvak{align-self:end;background:var(--wit);border-radius:4px 11px 5px 9px;padding:10px 26px;font-size:clamp(20px,1.7vw,32px);box-shadow:5px 6px 0 rgba(27,22,70,.45)}.valvak b{margin-left:.5em;letter-spacing:.1em;font-size:1.25em}.valvak.klaar{background:var(--mint)}
 .brief{width:min(700px,100%);transform:rotate(-1deg);padding:20px 36px 18px;background:var(--geel)}
 .brief .hand{font:400 25px/1.3 Hand,cursive}
 .brief p{font-size:21px;line-height:1.36;margin:7px 0;text-wrap:pretty}
@@ -234,15 +237,16 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
  .strook{padding:7px 4px 9px;gap:1px;height:46px}.strook i{font-size:0}.strook i:nth-child(3n+1){font-size:16px;justify-content:start;z-index:1}
  .over{padding:12px 10px;max-width:100%;max-height:none;overflow:visible}.toneel.laag{place-items:center}.toneel.laag .beeld{opacity:.25}
  .kaarten{gap:9px;display:grid;grid-template-columns:1fr 1fr;width:100%}.moment{width:auto;padding:7px 7px 10px}.moment svg{height:66px;margin-bottom:5px}
- .metcijfers #dromen{display:none}.brief{padding:14px 18px;transform:none}.moment:nth-child(n){transform:none}.brief .hand{font-size:22px}.brief p{font-size:18px}.brief .regel{font-size:21px}
+ .metcijfers #dromen{display:none}.brief{padding:14px 18px;transform:none;width:calc(100% - 16px)}.moment:nth-child(n){transform:none}.brief .hand{font-size:22px}.brief p{font-size:18px}.brief .regel{font-size:21px}
  .mail .rij{padding:9px 12px;font-size:16px}.stempelm{font-size:19px;padding:5px 8px;right:8px;top:auto;bottom:14px}
  .papier{padding:14px}
  .schakel fieldset{grid-template-columns:1fr;gap:6px}.drie button{font-size:16px;min-height:56px;padding:5px}.kaart>p{font-size:18px}.afdruk{font-size:42px;right:14px;bottom:30px}
+ .valbouw fieldset{grid-template-columns:1fr;gap:3px}.valbouw{gap:7px;padding:10px 12px}.valbouw .naam{font-size:16px}.valbouw .drie button{font-size:16px;min-height:44px}.valbouw .drie.n4{grid-template-columns:repeat(4,auto)}
  .app{grid-template-columns:84px 1fr;gap:12px}.app p{font-size:18px}.appkop{height:92px}
  .keuzes,.keuzes.vier,.keuzes.stem{grid-template-columns:1fr;gap:10px}.keus{grid-template-columns:64px 1fr;justify-items:start;align-items:center;text-align:left;font-size:20px;padding:9px 12px}.keus svg,.keus svg.ico,.keuzes.stem .keus svg{height:56px;width:56px}.keuzes.tekst .keus,.keuzes.vier .keus{grid-template-columns:1fr;min-height:58px}
  .klapwoord{font-size:52px}.klapwoord>div{padding:12px 20px 16px}.klapwoord small{font-size:19px}.klapwoord.onder{font-size:40px}
  .uitslag{grid-template-columns:1fr}.uitslag .kopje{height:140px}.uitslag .groot{font-size:36px}
- .leven{grid-template-columns:84px 1fr;gap:10px}.leven .wie svg{width:84px;height:84px}.leven .q{font-size:18px}.leven .opt{grid-column:1/-1}.leven>div:last-child{display:contents}.leven .opt .k{font-size:16px;padding:5px 3px}
+ .leven{grid-template-columns:84px 1fr;gap:10px}.leven .wie svg{width:84px;height:84px}.leven .q{font-size:18px}.leven .opt{grid-column:1/-1}.leven>div:last-child{display:contents}.leven .opt .k{font-size:16px;padding:5px 3px}.leven .opt.n6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column}
  .flits{font-size:18px;top:10px;width:92%}.spring{gap:8px;padding:10px}.spring .k,.spring b{font-size:16px}
  .blad{padding:0 10px 30px}.blad h2{font-size:27px}.hard{grid-template-columns:1fr}.eigen form{grid-template-columns:1fr}.mijnkaart{grid-template-columns:96px 1fr;padding:12px}.kblad b{font-size:44px}
  .lobby,.delen,.dcode{flex-direction:column;gap:12px}.bord .paneel{grid-template-columns:1fr;padding:18px 14px}.twee2{grid-template-columns:1fr}#toets{flex-direction:column;gap:2px}.kaartd{padding:14px}
