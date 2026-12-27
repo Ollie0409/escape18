@@ -529,7 +529,7 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 
 ### Na een onafhankelijke keuring (27 december 2026, versie 1.1)
 
-- De truc "altijd meteen aanmelden en elke laatste dag gokken" gaf eerst de hoogste titel. Nu geeft hij geen heel jaar en geen punten (`tools/yara/test/truc.mjs`).
+- De truc "altijd meteen aanmelden en elke laatste dag fout kiezen" gaf eerst de hoogste titel. Nu geeft hij geen heel jaar en geen punten (`tools/yara/test/truc.mjs`).
 - Het beeld van te laat stoppen is geen dure brief meer, maar Mijn DUO: nog geen gift, en terugbetalen als er binnen 10 jaar geen diploma is. Bij het bedrag staat wat het is: het aantal maanden basisbeurs, op kamers, bedragen 2026-2027.
 - Vanaf de tweede oktober spoelt één knop de kalender door naar december of januari. Er zijn vier kalenderzinnen per blad.
 - Een tweetal dat van de briefjes leerde, krijgt een andere titel dan een tweetal dat bleef gokken.
