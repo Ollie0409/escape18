@@ -499,3 +499,39 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - **Wat:** de bron `skFeb` wees naar een algemene pagina en wijst nu naar Studiekeuze123, "Stoppen met je studie". De bron `skMboHbo` (nergens gebruikt) wijst nu naar "Welke leerroutes zijn er in het onderwijs?". In de docenttekst van zaak 3 is de zin "Voor instroom in februari is er geen landelijke datum." weg: daar is geen bron meer voor. De reserve `route-18-v11` blijft byte voor byte gelijk.
 - **Gelijk:** alle vragen, antwoorden, start- en eindcheck (byte voor byte), events, velden, slotcodes en startcodes.
 - **Analyse:** klassen met de oude en de nieuwe versiestring horen bij dezelfde conditie.
+
+## 25. Route 18 "Zeker weten?": een gerucht in de groepsapp (concept, 26 december 2026; niet in een klas vóór een geslaagde speeltest)
+
+- **Status.** Concept op branch `claude/route-18-zeker`, bovenop `claude/v13b-januari`. Niet gemerged, nergens gelinkt, `noindex`. Eerst een speeltest met een klein groepje. Pas daarna, met een besluit van Olivier en een regel hier, kan één klas deze les krijgen. De nummers 26 en 27 staan op andere branches.
+- **Adres en versie:** `route-18-zeker/` (leerlingen), met `#bord` voor het bord en `#docent` voor de docent. Slug `route-18`, dus hetzelfde product `escape18-route-18`, met een eigen versie: `route-18-vzeker-1.0-` met datum en hash (sleutel `route-18-zeker` in `tools/lesfabriek/src/pages.json`).
+- **Bron:** `tools/zeker/` (`maak.py` maakt de lesdata, het sjabloon en de pagina). `route-18/`, `route-18-v13/`, `route-18-cycli/` en hun sjablonen zijn niet aangeraakt. De telemetrie komt letterlijk uit het sjabloon van versie 1.3b.
+- **Waarom:** de les gaat over iets wat leerlingen elke week doen: een bericht doorsturen waarvan ze niet weten of het klopt. Bij elk antwoord zeggen ze of ze het zeker weten.
+
+### Wat anders is (alleen op `route-18-zeker/`)
+
+1. **Het verhaal.** Berichten in een groepsapp. Het Gerucht is geen figuur, maar een hoop screenshots en spraakberichten. Het getal is het aantal telefoons waar het op staat: 100 bij het begin.
+2. **Zeker of twijfel** in plaats van sterren en hints. Zeker en fout: het gaat verder. Zeker en goed: het stopt. Twijfel: het gaat nergens heen. Na een fout volgt een tweede kans met een andere persoon. In de losse berichten tussendoor haalt alleen Zeker en goed een telefoon weg; twijfel en fout kost er een. Wie doorklikt of nooit durft, wint dus niets. Er is geen rangorde van tweetallen.
+3. **Doen in plaats van alleen kiezen:** een bericht beantwoorden, doorsturen of stoppen, repareren, zoeken bij wie het fout ging, een nepmail nakijken.
+4. **Vier rondes:** kiezen (4), aanmelden (7), stoppen (9), kijken (3). De slotcode blijft 4379. In ronde 4 zoekt elke leerling een echte dag en zet hem in de eigen agenda, vóór de eindcheck. De docent telt de handen.
+5. **Het bord loopt vanzelf** op hetzelfde tijdplan als de laptops. Eén startwoord zet ze gelijk. De docent drukt zes toetsen in de hele les. Wie klaar is met de startcheck, oefent tot het startwoord met een bron in beeld (rooster, kantine, poll). Dat bevat geen lesinhoud, telt niet en verstuurt niets.
+6. **De piek van ronde 3.** Wie het zeker weet, klapt de laptop half dicht. Er vallen antwoorden af, maar niemand hoeft open te doen: op drie gaan alle laptops tegelijk open. Niemand blijft als laatste of als enige over.
+7. **Twee sets** berichten en zaken. De klascode bepaalt de set. Het docentenscherm geeft de volgende klas de andere set en andere startwoorden. "Nieuwe klas" staat op het beginscherm en onder Jouw dag; het adres krijgt dan de nieuwe code.
+8. **Na de eindcheck:** vier datums en de lening uit het hoofd, de drie berichten van het begin nog een keer, het plan hardop tegen een maatje, het strookje en het stembriefje.
+9. **Geen eindbaas, geen jaarplanner, geen startcodes per missie.**
+10. **Weinig lezen:** hoogstens 40 woorden per zaak tot de eerste tik, met alle antwoorden erbij. `tools/zeker/controle.py` bewaakt dat.
+
+### Wat gelijk blijft
+
+- Start- en eindcheck, vorm A en B (byte voor byte), de slotcode, de bronnen en de controledatum van versie 1.3b.
+- De soorten events en hun velden, `backend/Code.gs` en `tools/e18_analyse.py`. Per zaak of kaart gaat er één `answer`, met `q` als `a2-noor` of `b1-stuur-k2`. Zekerheid, het aantal telefoons, de gekozen dag en het plan blijven op het apparaat.
+- Geen zaak is een vraag uit de start- of eindcheck: `tools/zeker/controle.py` en `tools/lesfabriek/checkoverlap.py` controleren dat.
+
+### Gevolg voor de meting
+
+- Klassen met `route-18-vzeker-` zijn een eigen conditie. Voeg ze niet samen met 1.2, cycli-1.0 of 1.3b.
+- De volgorde van de rondes is anders: `z1-kiezen`, `z3-aanmelden`, `z2-beginnen`, `z4-kijken`. De sleutels van de kamers zijn dezelfde.
+- De eigen vragen (`a1-` tot en met `b3-`) zijn niet te vergelijken met de puzzels van andere versies. De start- en eindcheck wel.
+- `choice` is bij repareren en bij vier mensen tegelijk een lijst, zoals `["p1-b", "p2-c", "p3-a"]`, en bij de nepmail de lijst van aangetikte regels. De backend neemt dat aan, net als bij de lijstvragen van andere versies.
+- Een zaak die open blijft als de ronde stopt, komt later terug. Is hij bij het slot nog open en was het eerste antwoord fout, dan gaat er een `answer` met `tries` 1 en `right` false.
+- **Tweede ronde (27 december 2026, vóór elke klas):** na een onafhankelijke beoordeling (geen gebrek dat een klas schaadt) zijn de punten van de losse berichten, het wachten, de piek, de leesdruk en de weg naar een nieuwe klas aangepast. De zin over het reisproduct zegt nu: te laat stopgezet, dan kun je een schuld krijgen. De bron van de regel met een mbo-diploma staat erbij.
+- Tijden en scores zijn berekend met een tijdmodel en een simulatie van de maker. Er is nog geen leerling bij geweest.
