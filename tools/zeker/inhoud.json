@@ -165,7 +165,7 @@
      "opties": [{"id": "a", "t": "goed idee, wacht eerst de tentamens af", "waarom": "Na 1 februari geldt de regel niet meer. Wachten kan geld kosten."}, {"id": "b", "t": "praat nu met je studieadviseur", "goed": true}, {"id": "c", "t": "stop vandaag nog", "waarom": "Hij twijfelt nog. Eerst praten: er is tijd tot 1 februari."}], "goed": "Vroeg praten. Dan kun je nog kiezen."}
    ],
    "bord": {
-    "omweg": {"van": "Havo", "kop": "Jesse zei: nooit.", "uit": "Het is: soms.", "prijs": "Vraag het vooraf na. Een route die niet kan, kost je zo een jaar.", "bron": ["skPropedeuse", "roDeadline"]},
+    "omweg": {"van": "Havo", "kop": "Jesse zei: nooit.", "uit": "Het is: soms.", "prijs": "Vraag het vooraf na. Een route die niet kan, kan je een jaar kosten.", "bron": ["skPropedeuse", "roDeadline"]},
     "jaar": {"nu": [77, "20 april: Yara"], "stappen": ["apr", "mei", "jan"], "kop": ["Is er nog tijd?", "Mbo: uiterlijk 1 april.", "1 mei is voor hbo en uni.", "Vast aantal plekken? 15 januari."],
      "uit": {"kop": "Yara is te laat.", "goed": "te laat, maar bel ze", "p": "De school mag nu nee zeggen. Soms is er nog plek. Vragen kan altijd."}},
     "reposts2": ["doorgestuurd", "mijn zus deed het ook in mei", "ff doorsturen naar yara", "noor weet zulke dingen altijd"],
@@ -319,7 +319,7 @@
      "opties": [{"id": "a", "t": "ja, wacht de tentamens af", "waarom": "Dan is 1 februari al voorbij. Wachten kan geld kosten."}, {"id": "b", "t": "praat nu met je studieadviseur", "goed": true}, {"id": "c", "t": "stop vandaag nog", "waarom": "Hij twijfelt nog. Eerst praten: er is tijd tot 1 februari."}], "goed": "Vroeg praten. Dan kun je nog kiezen."}
    ],
    "bord": {
-    "omweg": {"van": "Mbo 4", "kop": "Milan zei: soms.", "uit": "En dat klopt.", "prijs": "Vraag het vooraf na. Een route die niet kan, kost je zo een jaar.", "bron": ["skPropedeuse", "roDeadline"]},
+    "omweg": {"van": "Mbo 4", "kop": "Milan zei: soms.", "uit": "En dat klopt.", "prijs": "Vraag het vooraf na. Een route die niet kan, kan je een jaar kosten.", "bron": ["skPropedeuse", "roDeadline"]},
     "jaar": {"nu": [22, "20 januari: Noah"], "stappen": ["jan", "mei", "apr"], "kop": ["Is er nog tijd?", "Vast aantal plekken? 15 januari.", "Andere bachelor: 1 mei.", "En het mbo: 1 april."],
      "uit": {"kop": "Noah is te laat voor fysio.", "goed": "te laat, kies iets anders", "p": "Fysio kan pas weer voor het jaar erna. De rest van het hbo is open tot 1 mei."}},
     "reposts2": ["doorgestuurd", "mijn zus deed het ook in april", "ff doorsturen naar noah", "dewi zit zelf op het hbo hoor"],

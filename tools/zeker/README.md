@@ -9,9 +9,9 @@ Een les van 45 minuten op `route-18-zeker/`: leerlingen (`/`), bord (`#bord`), d
 | `src/leerling.js`, `bord.js`, `docent.js` | de drie schermen; `hoop.js` tekent de hoop, `geluid.js` maakt de geluiden |
 | `docent-a4.tpl` | de bladzijde voor de docent |
 | `maak.py` | maakt lesdata, sjabloon, pagina, `stemmen.html` en `docent-a4.html`; `--check` vergelijkt alleen |
-| `controle.py` | geen zaak is een checkvraag, bronnen, data, bedragen, vorm |
-| `sim.mjs` | loont gokken? (duizenden gespeelde lessen) |
-| `test/klas.mjs` | een hele klas op een nepklok: bord en drie tweetallen met een tijdmodel |
+| `controle.py` | geen zaak is een checkvraag, bronnen, data, bedragen, vorm, hoogstens 40 woorden per zaak, oefenen zonder lesinhoud |
+| `sim.mjs` | loont gokken of nooit durven? Duizenden gespeelde lessen, met 72 manieren om niets te lezen |
+| `test/klas.mjs` | een hele klas op een nepklok: bord en drie tweetallen met een tijdmodel (`GOK=1`: met twee tweetallen die niets lezen) |
 | `test/bord.mjs`, `test/pdf.mjs` | foto's van elke stap van het bord; de twee pdf's |
 
 ## Iets veranderen

@@ -510,13 +510,15 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 ### Wat anders is (alleen op `route-18-zeker/`)
 
 1. **Het verhaal.** Berichten in een groepsapp. Het Gerucht is geen figuur, maar een hoop screenshots en spraakberichten. Het getal is het aantal telefoons waar het op staat: 100 bij het begin.
-2. **Zeker of twijfel** in plaats van sterren en hints. Zeker en fout: het gaat verder. Zeker en goed: het stopt. Twijfel: het gaat nergens heen. Na een fout volgt een tweede kans met een andere persoon. Er is geen rangorde van tweetallen.
+2. **Zeker of twijfel** in plaats van sterren en hints. Zeker en fout: het gaat verder. Zeker en goed: het stopt. Twijfel: het gaat nergens heen. Na een fout volgt een tweede kans met een andere persoon. In de losse berichten tussendoor haalt alleen Zeker en goed een telefoon weg; twijfel en fout kost er een. Wie doorklikt of nooit durft, wint dus niets. Er is geen rangorde van tweetallen.
 3. **Doen in plaats van alleen kiezen:** een bericht beantwoorden, doorsturen of stoppen, repareren, zoeken bij wie het fout ging, een nepmail nakijken.
 4. **Vier rondes:** kiezen (4), aanmelden (7), stoppen (9), kijken (3). De slotcode blijft 4379. In ronde 4 zoekt elke leerling een echte dag en zet hem in de eigen agenda, vóór de eindcheck. De docent telt de handen.
-5. **Het bord loopt vanzelf** op hetzelfde tijdplan als de laptops. Eén startwoord zet ze gelijk. De docent drukt zes toetsen in de hele les.
-6. **Twee sets** berichten en zaken. De klascode bepaalt de set. Het docentenscherm geeft de volgende klas de andere set.
-7. **Na de eindcheck:** vier datums en de lening uit het hoofd, de drie berichten van het begin nog een keer, het plan hardop tegen een maatje, het strookje en het stembriefje.
-8. **Geen eindbaas, geen jaarplanner, geen startcodes per missie.**
+5. **Het bord loopt vanzelf** op hetzelfde tijdplan als de laptops. Eén startwoord zet ze gelijk. De docent drukt zes toetsen in de hele les. Wie klaar is met de startcheck, oefent tot het startwoord met een bron in beeld (rooster, kantine, poll). Dat bevat geen lesinhoud, telt niet en verstuurt niets.
+6. **De piek van ronde 3.** Wie het zeker weet, klapt de laptop half dicht. Er vallen antwoorden af, maar niemand hoeft open te doen: op drie gaan alle laptops tegelijk open. Niemand blijft als laatste of als enige over.
+7. **Twee sets** berichten en zaken. De klascode bepaalt de set. Het docentenscherm geeft de volgende klas de andere set en andere startwoorden. "Nieuwe klas" staat op het beginscherm en onder Jouw dag; het adres krijgt dan de nieuwe code.
+8. **Na de eindcheck:** vier datums en de lening uit het hoofd, de drie berichten van het begin nog een keer, het plan hardop tegen een maatje, het strookje en het stembriefje.
+9. **Geen eindbaas, geen jaarplanner, geen startcodes per missie.**
+10. **Weinig lezen:** hoogstens 40 woorden per zaak tot de eerste tik, met alle antwoorden erbij. `tools/zeker/controle.py` bewaakt dat.
 
 ### Wat gelijk blijft
 
@@ -529,5 +531,7 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - Klassen met `route-18-vzeker-` zijn een eigen conditie. Voeg ze niet samen met 1.2, cycli-1.0 of 1.3b.
 - De volgorde van de rondes is anders: `z1-kiezen`, `z3-aanmelden`, `z2-beginnen`, `z4-kijken`. De sleutels van de kamers zijn dezelfde.
 - De eigen vragen (`a1-` tot en met `b3-`) zijn niet te vergelijken met de puzzels van andere versies. De start- en eindcheck wel.
+- `choice` is bij repareren en bij vier mensen tegelijk een lijst, zoals `["p1-b", "p2-c", "p3-a"]`, en bij de nepmail de lijst van aangetikte regels. De backend neemt dat aan, net als bij de lijstvragen van andere versies.
 - Een zaak die open blijft als de ronde stopt, komt later terug. Is hij bij het slot nog open en was het eerste antwoord fout, dan gaat er een `answer` met `tries` 1 en `right` false.
+- **Tweede ronde (27 december 2026, vóór elke klas):** na een onafhankelijke beoordeling (geen gebrek dat een klas schaadt) zijn de punten van de losse berichten, het wachten, de piek, de leesdruk en de weg naar een nieuwe klas aangepast. De zin over het reisproduct zegt nu: te laat stopgezet, dan kun je een schuld krijgen. De bron van de regel met een mbo-diploma staat erbij.
 - Tijden en scores zijn berekend met een tijdmodel en een simulatie van de maker. Er is nog geen leerling bij geweest.
