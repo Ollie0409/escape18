@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-YCzXadPf29iyXJbu+Pmoo9qL51tiw0NT4gjCaurQuN0=' 'sha256-O2PKARPTUrLf60OCpll0Bx/X2CKT08Atwj/Ln5MZO8Y=' 'sha256-AWtINgfBFokZ1yXLVCpBGsJCqRVI4bUvHHcpVUN5EBY=' 'sha256-yy5FjtAYvDuk2JMsqL6FsFEwLzaRwFuq5WV0c/dAIyo='; font-src data:; img-src data: blob:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-@@E18_CSP@@'; style-src 'sha256-YCzXadPf29iyXJbu+Pmoo9qL51tiw0NT4gjCaurQuN0=' 'sha256-hSswlga12EgEMcM1DcVm4H7vH15WUCTiyjfgoJVUuV8=' 'sha256-AWtINgfBFokZ1yXLVCpBGsJCqRVI4bUvHHcpVUN5EBY=' 'sha256-yy5FjtAYvDuk2JMsqL6FsFEwLzaRwFuq5WV0c/dAIyo='; font-src data:; img-src data: blob:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="@@E18_DESC@@">
 <meta name="e18-title" content="@@E18_TITLE@@">
@@ -249,6 +249,7 @@ input[type=date]{border:3px solid var(--papier);border-radius:12px;background:va
 }
 @media (min-width:821px) and (max-height:800px){.inh{gap:11px}.optie{min-height:50px}.zk{min-height:64px;padding:6px 16px 8px}.sit{font-size:22px}.schakel .b{font-size:18px}.keten{gap:7px}}
 .uitkomst{margin:0;font-weight:700;font-size:19px;min-height:1.3em}
+#meld{top:0;left:0}
 </style>
 <style data-deel="bord" media="not all">html,body{overflow:hidden;background:#0F1920}
 .toneel{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--ink);font-size:46px;line-height:1.25;overflow:hidden;transition:background .4s}
