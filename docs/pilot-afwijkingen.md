@@ -768,3 +768,11 @@ Niet met jongeren gespeeld. Getest met geautomatiseerde tests en het tijdmodel v
 - Per opdracht gaat er één `answer`, met de eerste keuze en het aantal pogingen. Een tweetal kan zo'n opdracht in een nieuwe oktober nog eens doen: dat telt als poging.
 - De val voor de klas is een code van drie cijfers voor een bericht over een laatste dag. Er zit geen naam of klas in en er wordt niets van verstuurd.
 - Tijden en scores komen uit een tijdmodel en een simulatie van de maker. Er is nog geen leerling bij geweest.
+
+## 28. Route 18 v1.2: wat snelle tweetallen doen tot de nabespreking (27 december 2026, geldt voor alle klassen met v1.2 vanaf januari)
+
+- **Waarom:** in december waren tweetallen met versie 1.0 na ongeveer 10 van de 24 minuten klaar. Volgens onze eigen berekening is versie 1.2 langer, maar een snel tweetal wacht waarschijnlijk nog 5 tot 9 minuten.
+- **Wat:** alleen de mail aan de docent krijgt een extra punt. Een tweetal dat de eindcheck en de eindbaas af heeft, zet de eigen aanmelddatum met dag en tijd in de agenda. Daarna bedenkt het op papier een leerling voor wie twee regels tegelijk gelden, met één fout erin. In de nabespreking zoekt de klas die fout.
+- **Wat vervalt:** de tip op de spelleiderskaart om tijdens de escape een valkuil met de regel op het bord te schrijven. Andere tweetallen doen dan nog de eindcheck en kunnen het antwoord lezen.
+- **Wat gelijk blijft:** de les, de start- en eindcheck, de slotcode, de events en de tijden. Alles gebeurt na de eindcheck van dat tweetal.
+- **Gevolg voor de meting:** alle klassen met v1.2 krijgen dezelfde tekst, dus zij blijven onderling te vergelijken. Vergelijk de cijfers voor plezier van v1.2 en v1.0 niet alsof alleen de les verschilt.
