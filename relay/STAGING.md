@@ -9,3 +9,4 @@ Alleen buiten schooltijd: een deploy verbreekt open verbindingen.
 | 0 | 23 december 2026 | Workflow klaargezet, nog zonder geheimen |
 | 1 | 23 december 2026 | Eerste poging: staan de geheimen er al? |
 | 2 | 28 december 2026 | De twee geheimen staan er |
+| 3 | 28 december 2026 | Rooktest hersteld: geen verzonnen CF-Connecting-IP naar het echte Cloudflare |

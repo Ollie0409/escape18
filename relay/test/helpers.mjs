@@ -16,11 +16,13 @@ export function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 // Each call comes from another test address (CF-Connecting-IP), so the rate-limit binding of the Worker (10 per minute per
 // address) does not get in the way of tests that make many classes. The rate-limit test sets its own address.
 let ipN = 0;
+// A made-up client IP only for a local server: Cloudflare itself refuses a request that carries this header (403).
+const LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/;
 export async function createClass(httpBase, body, origin, headers) {
   const ip = '203.0.113.' + ((ipN++ % 250) + 1);
   const r = await fetch(httpBase + '/api/klas', {
     method: 'POST',
-    headers: Object.assign({ 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, origin === null ? {} : { Origin: origin || ORIGIN }, headers || {}),
+    headers: Object.assign({ 'Content-Type': 'application/json' }, LOCAL.test(httpBase) ? { 'CF-Connecting-IP': ip } : {}, origin === null ? {} : { Origin: origin || ORIGIN }, headers || {}),
     body: JSON.stringify(body || { lesson: LESSON, minutes: 20 })
   });
   const text = await r.text();
