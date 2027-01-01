@@ -1,0 +1,2500 @@
+{
+ "titel": "De januarilijst",
+ "omschrijving": "Wat er op 1 januari 2027 verandert voor jongeren van ongeveer 18 jaar: oude zin, nieuwe zin en officiële bron.",
+ "gemaakt": "Gemaakt door één student van Escape 18, een studentenproject in Rotterdam, met hulp van AI. Nagelezen bij de officiële bron op 24 december 2026. Nog geen vakmens keek mee.",
+ "bijgewerkt": "2026-12-24",
+ "gebruik": "Vrij te kopiëren en aan te passen. Noem de officiële bron, niet ons.",
+ "contact": "[CONTACTADRES]",
+ "status": "Nog niet nagekeken door een vakmens.",
+ "uitleg": {
+  "groep": {
+   "verandert": "Verandert rond 1 januari 2027",
+   "al_veranderd": "Al eerder veranderd, maar nog vaak te vinden",
+   "later": "Verandert later",
+   "blijft": "Verandert niet, ook al denken mensen van wel"
+  },
+  "zekerheid": "hoog = de zin staat letterlijk zo bij de officiële bron; midden = de bron is kort, een plan, een raming of vraagt uitleg: laat een vakmens meekijken.",
+  "zoek_op": "Zoekhulp voor je eigen site. Deze oude bedragen en woorden zijn niet allemaal nagekeken.",
+  "oude_zin": "Een voorbeeld van een zin die nog op een site kan staan. Geen citaat van iemand.",
+  "citaat": "Letterlijk uit de bron. Bij een tabel staan de cellen achter elkaar."
+ },
+ "punten": [
+  {
+   "id": "minimumloon-jeugd",
+   "groep": "verandert",
+   "thema": "Werk",
+   "onderwerp": "Minimumloon 15 tot en met 20 jaar",
+   "voor_wie": "Iedereen van 15 tot en met 20 jaar met een baan of bijbaan",
+   "zoek_op": [
+    "7,50",
+    "7,36",
+    "8,99",
+    "8,83",
+    "5,92",
+    "5,81"
+   ],
+   "oude_zin": "Ben je 18? Dan is het minimumloon € 7,50 per uur.",
+   "nieuwe_zin": "Van 1 januari tot en met 30 juni 2027 is het minimumloon bruto per uur: € 4,59 (15 jaar), € 6,12 (16 jaar), € 7,65 (17 jaar), € 9,56 (18 jaar), € 11,47 (19 jaar) en € 13,38 (20 jaar).",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-06-30",
+   "bronnen": [
+    {
+     "citaat": "20 jaar € 13,38 19 jaar € 11,47 18 jaar € 9,56 17 jaar € 7,65 16 jaar € 6,12 15 jaar € 4,59",
+     "naam": "Rijksoverheid, Bedragen minimumloon 2027",
+     "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "De werknemer heeft een Wajong-uitkering.",
+     "naam": "UWV, Loondispensatie",
+     "url": "https://www.uwv.nl/nl/loondispensatie",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "18 jaar € 7,50",
+    "naam": "Rijksoverheid, Bedragen minimumloon 2026",
+    "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Het minimumloon kan elk half jaar veranderen. Lees de pagina opnieuw rond 1 juli 2027. € 7,36 gold tot 1 juli 2026 en staat nog op sites. Met een Wajong-uitkering mag een werkgever soms minder betalen (loondispensatie)."
+  },
+  {
+   "id": "minimumloon-jeugd-procent",
+   "groep": "verandert",
+   "thema": "Werk",
+   "onderwerp": "Minimumloon: deel van het volledige loon",
+   "voor_wie": "Iedereen van 16 tot en met 20 jaar met een baan of bijbaan",
+   "zoek_op": [
+    "50%",
+    "60%",
+    "80%",
+    "39,5%",
+    "34,5%"
+   ],
+   "oude_zin": "Met 18 jaar krijg je 50% van het volledige minimumloon.",
+   "nieuwe_zin": "Met 18 jaar krijg je vanaf 1 januari 2027 minstens 62,5% van het volledige minimumloon. Dat was 50%. Met 16 jaar is het 40%, met 17 jaar 50%, met 19 jaar 75% en met 20 jaar 87,5%.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "20 jaar 80% € 11,77 87,5% 19 jaar 60% € 8,83 75% 18 jaar 50% € 7,36 62,5% 17 jaar 39,5% € 5,81 50% 16 jaar 34,5% € 5,07 40%",
+     "naam": "Rijksoverheid, Hoger minimumjeugdloon vanaf 2027",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/17/hoger-minimumjeugdloon-vanaf-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "15 jaar blijft 30%."
+  },
+  {
+   "id": "minimumloon-21",
+   "groep": "verandert",
+   "thema": "Werk",
+   "onderwerp": "Minimumloon vanaf 21 jaar",
+   "voor_wie": "Werknemers van 21 jaar en ouder",
+   "zoek_op": [
+    "14,99",
+    "14,71",
+    "14,40"
+   ],
+   "oude_zin": "Het minimumloon is € 14,99 per uur.",
+   "nieuwe_zin": "Ben je 21 jaar of ouder? Dan is het minimumloon van 1 januari tot en met 30 juni 2027 € 15,29 bruto per uur.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-06-30",
+   "bronnen": [
+    {
+     "citaat": "21 jaar en ouder € 15,29",
+     "naam": "Rijksoverheid, Bedragen minimumloon 2027",
+     "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "21 jaar en ouder € 14,99",
+    "naam": "Rijksoverheid, Bedragen minimumloon 2026",
+    "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "minimumloon-bbl",
+   "groep": "verandert",
+   "thema": "Werk",
+   "onderwerp": "Minimumloon bij een bbl-opleiding",
+   "voor_wie": "Mbo-studenten die werken en leren (bbl)",
+   "zoek_op": [
+    "bbl",
+    "6,82"
+   ],
+   "oude_zin": "Voor bbl-studenten van 18, 19 en 20 jaar geldt een lager minimumloon.",
+   "nieuwe_zin": "Doe je een bbl-opleiding en heb je een arbeidscontract? Dan krijg je vanaf 1 januari 2027 minstens het gewone minimumloon voor jouw leeftijd.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Vanaf dit jaar krijgen studenten in de beroepsbegeleidende leerweg (bbl) in het middelbaar beroepsonderwijs dit minimumloon ook.",
+     "naam": "Rijksoverheid, SZW: wat verandert er op 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/szw-wat-verandert-er-op-1-januari-2027",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "wordt ook gelijkgetrokken met het reguliere minimumjeugdloon. Dat was eerst niet zo.",
+     "naam": "Rijksoverheid, Hoger minimumjeugdloon vanaf 2027",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/17/hoger-minimumjeugdloon-vanaf-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "uitzendkracht-voorwaarden",
+   "groep": "verandert",
+   "thema": "Werk",
+   "onderwerp": "Uitzendwerk: gelijke voorwaarden",
+   "voor_wie": "Jongeren die via een uitzendbureau werken",
+   "zoek_op": [
+    "uitzendkracht"
+   ],
+   "oude_zin": "Als uitzendkracht kun je minder krijgen dan een collega die in vaste dienst is.",
+   "nieuwe_zin": "Werk je via een uitzendbureau? Dan heb je recht op arbeidsvoorwaarden die gelijk of gelijkwaardig zijn aan die van collega's met hetzelfde werk. Sinds 31 december 2026 staat dat in de wet.",
+   "geldig_vanaf": "2026-12-31",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Uitzendkrachten hebben recht op gelijke of gelijkwaardige arbeidsvoorwaarden ten opzichte van werknemers die hetzelfde of vergelijkbaar werk doen. Vanaf 31 december 2026 ligt dit vast in de wet.",
+     "naam": "Rijksoverheid, Meer zekerheid over werk en inkomen voor flexwerkers",
+     "url": "https://www.rijksoverheid.nl/themas/werk/hervormingen-arbeidsmarkt/meer-zekerheid-over-werk-en-inkomen-voor-flexwerkers",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Voor wie onder de uitzend-cao valt, verandert er volgens Rijksoverheid niets."
+  },
+  {
+   "id": "uitzendbureau-toelating",
+   "groep": "verandert",
+   "thema": "Werk",
+   "onderwerp": "Uitzendbureau heeft een toelating nodig",
+   "voor_wie": "Jongeren die via een uitzendbureau werken",
+   "zoek_op": [
+    "uitzendbureau"
+   ],
+   "oude_zin": "Iedereen mag een uitzendbureau beginnen.",
+   "nieuwe_zin": "Vanaf 1 januari 2027 heeft een uitzendbureau een toelating (vergunning) nodig om mensen aan het werk te zetten.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Hierdoor mogen arbeidskrachten niet aan het werk via een uitzendbureau of andere uitlener zonder een toelating (vergunning).",
+     "naam": "Rijksoverheid, SZW: wat verandert er op 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/szw-wat-verandert-er-op-1-januari-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "midden",
+   "opmerking": "Boetes komen pas vanaf 2028. Hoe een jongere kan zien of een bureau een toelating heeft, is niet uitgezocht."
+  },
+  {
+   "id": "zzp-39-euro",
+   "groep": "verandert",
+   "thema": "Werk",
+   "onderwerp": "Zzp met een laag tarief",
+   "voor_wie": "Jongeren die als zzp'er werken, bijvoorbeeld als bezorger",
+   "zoek_op": [
+    "zzp"
+   ],
+   "oude_zin": "Als zzp'er moet je zelf bewijzen dat je eigenlijk werknemer bent.",
+   "nieuwe_zin": "Werk je als zzp'er voor € 39 bruto per uur of minder? Dan kun je vanaf 1 januari 2027 zeggen dat je recht hebt op een arbeidscontract. Je opdrachtgever moet dan bewijzen dat het niet zo is.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Als een zzp'er € 39 bruto per uur of minder verdient, dan kan er een arbeidsovereenkomst worden geclaimd. Het is vervolgens aan de opdrachtgever om te bewijzen dat er géén sprake is van een arbeidsovereenkomst.",
+     "naam": "Rijksoverheid, SZW: wat verandert er op 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/szw-wat-verandert-er-op-1-januari-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "midden",
+   "opmerking": "Kort nieuwsbericht. Laat een jurist de zin nakijken voordat je hem voor een persoon gebruikt."
+  },
+  {
+   "id": "reiskosten",
+   "groep": "verandert",
+   "thema": "Werk",
+   "onderwerp": "Reiskosten zonder belasting",
+   "voor_wie": "Werknemers die reiskosten krijgen",
+   "zoek_op": [
+    "0,23"
+   ],
+   "oude_zin": "Je baas mag hoogstens € 0,23 per kilometer reiskosten betalen zonder belasting.",
+   "nieuwe_zin": "Je baas mag vanaf 1 januari 2027 hoogstens € 0,25 per kilometer reiskosten betalen zonder belasting. Dat was € 0,23.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "De belastingvrije vergoeding was maximaal € 0,23 per kilometer en dit wordt € 0,25 per kilometer.",
+     "naam": "Rijksoverheid, Belangrijkste belastingwijzigingen 2027",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "De baas mag dit, het is geen recht. Of je reiskosten krijgt, hangt af van je contract of cao. Met het openbaar vervoer mag de baas ook de echte kosten betalen zonder belasting."
+  },
+  {
+   "id": "eigen-risico",
+   "groep": "verandert",
+   "thema": "Zorg",
+   "onderwerp": "Verplicht eigen risico",
+   "voor_wie": "Iedereen van 18 jaar en ouder",
+   "zoek_op": [
+    "385",
+    "165"
+   ],
+   "oude_zin": "Het verplichte eigen risico is € 385 per jaar.",
+   "nieuwe_zin": "Het verplichte eigen risico is in 2027 € 400 per jaar. Je hebt een eigen risico vanaf 18 jaar. Voor de huisarts geldt het niet.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Het verplichte eigen risico voor 2026 is € 385. Vanaf 2027 is dat € 400.",
+     "naam": "Rijksoverheid, Eigen risico zorgverzekering",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "U betaalt een eigen risico als u 18 jaar of ouder bent en gebruikmaakt van zorg uit het basispakket. Behalve als het over zorg gaat waarvoor geen eigen risico geldt, zoals de huisarts.",
+     "naam": "Rijksoverheid, Eigen risico zorgverzekering",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Het verplichte eigen risico voor 2026 is € 385.",
+    "naam": "Rijksoverheid, Eigen risico zorgverzekering",
+    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "€ 165 is een oud plan. Dat gaat niet door: het bedrag gaat omhoog."
+  },
+  {
+   "id": "eigen-risico-hoogst",
+   "groep": "verandert",
+   "thema": "Zorg",
+   "onderwerp": "Hoogste eigen risico samen",
+   "voor_wie": "Iedereen van 18 jaar en ouder met vrijwillig eigen risico",
+   "zoek_op": [
+    "885"
+   ],
+   "oude_zin": "Met vrijwillig eigen risico betaal je zelf hoogstens € 885.",
+   "nieuwe_zin": "Kies je het hoogste vrijwillige eigen risico? Dan betaal je in 2027 zelf hoogstens € 900.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Het vrijwillig eigen risico blijft maximaal €500. Dit betekent dat de verzekerde in 2027 een maximaal eigen risico kan hebben van €900.",
+     "naam": "NZa, Zorgverzekeringen 2027 (bij de Tweede Kamer)",
+     "url": "https://www.tweedekamer.nl/downloads/document?id=2026D66920",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Dan kan het dus zijn dat u € 885 (€ 500 + het verplichte eigen risico van € 385) moet betalen.",
+    "naam": "Rijksoverheid, Eigen risico zorgverzekering",
+    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "zorgpremie",
+   "groep": "verandert",
+   "thema": "Zorg",
+   "onderwerp": "Gemiddelde zorgpremie",
+   "voor_wie": "Iedereen van 18 jaar en ouder",
+   "zoek_op": [
+    "157"
+   ],
+   "oude_zin": "Een basisverzekering kost gemiddeld € 157 per maand.",
+   "nieuwe_zin": "Een basisverzekering kost in 2027 gemiddeld € 169,83 per maand. Het verschilt per verzekeraar.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "In 2027 is dit € 2.038. Dit is gemiddeld € 169,83 per maand.",
+     "naam": "Rijksoverheid, Wat kost het om een zorgverzekering af te sluiten?",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/premie-zorgverzekering",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Dit is gemiddeld € 157 per maand.",
+    "naam": "Rijksoverheid, Wat kost het om een zorgverzekering af te sluiten?",
+    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/premie-zorgverzekering",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "midden",
+   "opmerking": "Dit is een raming van het ministerie. De NZa noemt voor dezelfde premie € 173 per maand in 2027 (informatiekaart 15 december 2026)."
+  },
+  {
+   "id": "zorgtoeslag-hoogte",
+   "groep": "verandert",
+   "thema": "Zorg",
+   "onderwerp": "Hoogste zorgtoeslag",
+   "voor_wie": "Iedereen van 18 jaar en ouder met een zorgverzekering",
+   "zoek_op": [
+    "€ 129",
+    "€ 131",
+    "€ 123"
+   ],
+   "oude_zin": "De zorgtoeslag is hoogstens € 129 per maand.",
+   "nieuwe_zin": "De zorgtoeslag is in 2027 hoogstens € 140 per maand als je geen toeslagpartner hebt. Hoeveel je krijgt, hangt af van je inkomen.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Tabel zorgtoeslag per maand 2027 Toetsingsinkomen tot Bedrag per maand € 30.500 € 140",
+     "naam": "Dienst Toeslagen, Hoeveel zorgtoeslag krijg ik?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Tabel zorgtoeslag per maand 2026 Toetsingsinkomen tot Bedrag per maand € 29.500 € 129",
+    "naam": "Dienst Toeslagen, Hoeveel zorgtoeslag krijg ik?",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "zorgtoeslag-inkomen",
+   "groep": "verandert",
+   "thema": "Zorg",
+   "onderwerp": "Zorgtoeslag: hoogste inkomen",
+   "voor_wie": "Iedereen van 18 jaar en ouder met een zorgverzekering",
+   "zoek_op": [
+    "40.857",
+    "39.719",
+    "37.496"
+   ],
+   "oude_zin": "Voor zorgtoeslag mag je inkomen niet hoger zijn dan € 40.857 per jaar.",
+   "nieuwe_zin": "Je kunt in 2027 zorgtoeslag krijgen tot een inkomen van € 43.017 per jaar, als je geen toeslagpartner hebt.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "U kunt in 2027 zorgtoeslag krijgen als uw jaarinkomen niet boven de grens van € 43.017 uitkomt.",
+     "naam": "Dienst Toeslagen, Hoeveel inkomen mag ik hebben voor zorgtoeslag?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "In 2026 was dat € 40.857.",
+    "naam": "Dienst Toeslagen, Hoeveel inkomen mag ik hebben voor zorgtoeslag?",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Met toeslagpartner: samen € 54.290. € 39.719 (2025) staat nog op sites."
+  },
+  {
+   "id": "zorgtoeslag-vermogen",
+   "groep": "verandert",
+   "thema": "Zorg",
+   "onderwerp": "Zorgtoeslag: hoogste spaargeld",
+   "voor_wie": "Jongeren met veel spaargeld, een erfenis of een schenking",
+   "zoek_op": [
+    "146.011",
+    "141.896"
+   ],
+   "oude_zin": "Voor zorgtoeslag mag je vermogen niet hoger zijn dan € 146.011.",
+   "nieuwe_zin": "Voor zorgtoeslag mag je op 1 januari 2027 hoogstens € 119.122 aan spaargeld en ander vermogen hebben, als je geen toeslagpartner hebt. De grens is dus lager dan in 2026.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "zonder toeslagpartner: € 119.122 (in 2026 was dat € 146.011)",
+     "naam": "Dienst Toeslagen, Wat verandert er in 2027 voor uw toeslagen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "in 2026 was dat € 146.011",
+    "naam": "Dienst Toeslagen, Wat verandert er in 2027 voor uw toeslagen?",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "zorgpremie-cak",
+   "groep": "verandert",
+   "thema": "Zorg",
+   "onderwerp": "Zorgpremie via het CAK",
+   "voor_wie": "Wie zes maanden of meer achterloopt met de zorgpremie",
+   "zoek_op": [
+    "172,70"
+   ],
+   "oude_zin": "Betaal je je premie via het CAK? Dan is dat € 172,70 per maand.",
+   "nieuwe_zin": "Betaal je je zorgpremie via het CAK, omdat je achterloopt? Dan is dat in 2027 € 186,82 per maand.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "stijgt per 1 januari 2027 naar € 186,82 per maand",
+     "naam": "CAK, Nieuw bedrag zorgpremie 2027",
+     "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/nieuwsberichten/nieuw-bedrag-zorgpremie-2027/",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "In 2026 was de zorgpremie € 172,70 per maand.",
+    "naam": "CAK, Nieuw bedrag zorgpremie 2027",
+    "url": "https://www.hetcak.nl/betalingsachterstand-zorgpremie/nieuwsberichten/nieuw-bedrag-zorgpremie-2027/",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "allergie",
+   "groep": "verandert",
+   "thema": "Zorg",
+   "onderwerp": "Medicijnen tegen allergie",
+   "voor_wie": "Jongeren met bijvoorbeeld hooikoorts",
+   "zoek_op": [
+    "hooikoorts",
+    "allergie"
+   ],
+   "oude_zin": "Medicijnen tegen hooikoorts krijg je vergoed.",
+   "nieuwe_zin": "Medicijnen tegen allergie, zoals bij hooikoorts, betaal je vanaf 1 januari 2027 zelf als je klachten korter duren dan 6 maanden achter elkaar.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Geeft uw arts aan dat de klachten korter duren dan 6 maanden achterelkaar? Bijvoorbeeld een paar weken in het voorjaar bij hooikoortsklachten. Dan betaalt u uw medicijnen tegen allergie vanaf 1 januari 2027 zelf.",
+     "naam": "Rijksoverheid, Vergoedt mijn zorgverzekering medicijnen tegen allergie?",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/geneesmiddelen/vergoedt-mijn-zorgverzekering-medicijnen-tegen-allergie",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Het geldt voor de soorten medicijnen die op de pagina staan."
+  },
+  {
+   "id": "huurtoeslag-huur-jong",
+   "groep": "verandert",
+   "thema": "Wonen",
+   "onderwerp": "Huurtoeslag tot 21 jaar",
+   "voor_wie": "Huurders van 18, 19 en 20 jaar",
+   "zoek_op": [
+    "498,20",
+    "477,20",
+    "454,47"
+   ],
+   "oude_zin": "Ben je jonger dan 21? Dan mag je huur niet hoger zijn dan € 498,20.",
+   "nieuwe_zin": "Is iedereen in huis jonger dan 21 jaar? Dan krijg je in 2027 huurtoeslag over hoogstens € 517,14 huur. Woont er een kind in huis of heeft een van jullie een handicap? Dan is het hoogstens € 959,71. Is je huur hoger? Dan kun je soms toch huurtoeslag krijgen.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Voor huishoudens waarin iedereen jonger is dan 21 jaar, is dit bedrag € 517,14.",
+     "naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "En over het deel van de huur boven € 959,71 krijgt u in 2027 geen huurtoeslag.",
+     "naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "de woning deelt met een kind of pleegkind van de huurder, diens partner of een medebewoner",
+     "naam": "Wet op de huurtoeslag, artikel 13",
+     "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0008659/2026-01-01_0/xml/BWBR0008659_2026-01-01_0.xml",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "de huurder, diens partner of de medebewoner jonger dan 21 jaar is, en een handicap heeft",
+     "naam": "Wet op de huurtoeslag, artikel 13",
+     "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0008659/2026-01-01_0/xml/BWBR0008659_2026-01-01_0.xml",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Vanaf 2026 kunt u met een hogere huur soms ook huurtoeslag krijgen.",
+     "naam": "Dienst Toeslagen, Huurtoeslag verandert vanaf 2026",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "In 2026 was dat € 498,20.",
+    "naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "huurtoeslag-huur-21",
+   "groep": "verandert",
+   "thema": "Wonen",
+   "onderwerp": "Huurtoeslag vanaf 21 jaar",
+   "voor_wie": "Huurders van 21 jaar en ouder",
+   "zoek_op": [
+    "932,93",
+    "900,07",
+    "879,66"
+   ],
+   "oude_zin": "Voor huurtoeslag telt je huur mee tot € 932,93.",
+   "nieuwe_zin": "Vanaf 21 jaar krijg je in 2027 huurtoeslag over hoogstens € 959,71 huur. Over het deel daarboven krijg je niets.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "En over het deel van de huur boven € 959,71 krijgt u in 2027 geen huurtoeslag.",
+     "naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "In 2026 was dat € 932,93.",
+    "naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Dit geldt ook voor jongere huurders met een kind in huis of met een handicap."
+  },
+  {
+   "id": "huurtoeslag-vermogen",
+   "groep": "verandert",
+   "thema": "Wonen",
+   "onderwerp": "Huurtoeslag: hoogste spaargeld",
+   "voor_wie": "Huurders met spaargeld",
+   "zoek_op": [
+    "38.479",
+    "37.395"
+   ],
+   "oude_zin": "Voor huurtoeslag mag je hoogstens € 38.479 spaargeld hebben.",
+   "nieuwe_zin": "Voor huurtoeslag mag je op 1 januari 2027 hoogstens € 39.480 aan spaargeld en ander vermogen hebben. Dat geldt voor elke bewoner.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Iedere bewoner mag op 1 januari 2027 maximaal € 39.480 hebben.",
+     "naam": "Dienst Toeslagen, Kan ik huurtoeslag krijgen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/kan-ik-huurtoeslag-krijgen",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "In 2026 was dat € 38.479 voor u alleen",
+    "naam": "Dienst Toeslagen, Kan ik huurtoeslag krijgen?",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/kan-ik-huurtoeslag-krijgen",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "servicekosten",
+   "groep": "verandert",
+   "thema": "Wonen",
+   "onderwerp": "Servicekosten bij een nieuw huurcontract",
+   "voor_wie": "Jongeren die een kamer of woning gaan huren",
+   "zoek_op": [
+    "servicekosten"
+   ],
+   "oude_zin": "Je verhuurder bepaalt zelf welke servicekosten je betaalt.",
+   "nieuwe_zin": "Teken je je huurcontract op of na 1 januari 2027? Dan mag je verhuurder alleen nog servicekosten rekenen die in een vaste lijst van 8 soorten staan.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Per 1 januari 2027 mogen verhuurders nog maar maximaal 8 zaken als servicekosten voor afgesproken service doorberekenen aan nieuwe huurders:",
+     "naam": "Rijksoverheid, Waarom betaal ik servicekosten?",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/waarom-betaal-ik-servicekosten-en-kosten-voor-gas-water-en-elektriciteit",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "de nieuwe regels voor servicekosten gelden voor alle huurcontracten die worden gesloten op of na 1 januari 2027.",
+     "naam": "Rijksoverheid, Waarom betaal ik servicekosten?",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/waarom-betaal-ik-servicekosten-en-kosten-voor-gas-water-en-elektriciteit",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Voor een ouder contract blijven de oude regels gelden."
+  },
+  {
+   "id": "gebrek-schriftelijk",
+   "groep": "verandert",
+   "thema": "Wonen",
+   "onderwerp": "Iets kapot in je huis",
+   "voor_wie": "Huurders",
+   "zoek_op": [
+    "Huurcommissie"
+   ],
+   "oude_zin": "Is er iets kapot? Bel je verhuurder. Gebeurt er niets? Ga dan naar de Huurcommissie.",
+   "nieuwe_zin": "Is er iets kapot in je huurhuis? Meld het eerst schriftelijk bij je verhuurder. Een e-mail of appje mag ook. Zonder die melding kun je vanaf 1 januari 2027 geen zaak beginnen bij de Huurcommissie.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Huurders zijn voortaan verplicht gebreken eerst schriftelijk bij hun verhuurder te melden, voordat zij een zaak hierover bij de Huurcommissie kunnen starten.",
+     "naam": "Huurcommissie, Wet toekomstbestendige huurcommissie",
+     "url": "https://www.huurcommissie.nl/onderwerpen/wet--en-regelgeving/de-wet-toekomstbestendige-huurcommissie",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "E-mails en WhatsApp-berichten zijn ook voldoende, als hieruit duidelijk blijkt welke klachten",
+     "naam": "Huurcommissie, Procedureregels gebreken",
+     "url": "https://www.huurcommissie.nl/support/beleidsboeken/gebreken/procedure-regels",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Je moet dan ook de huur noemen die je nu betaalt."
+  },
+  {
+   "id": "klacht-verhuurder",
+   "groep": "verandert",
+   "thema": "Wonen",
+   "onderwerp": "Klacht over gedrag van je verhuurder",
+   "voor_wie": "Huurders",
+   "zoek_op": [
+    "gedrag"
+   ],
+   "oude_zin": "Klachten over het gedrag van je verhuurder meld je bij de Huurcommissie.",
+   "nieuwe_zin": "Heb je een klacht over het gedrag van je verhuurder? Meld die vanaf 1 januari 2027 bij het meldpunt van je gemeente. De Huurcommissie doet dit niet meer.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Met ingang van de nieuwe wet verdwijnt de procedure bij de Huurcommissie waarin de huurder zijn klacht over het gedrag van de verhuurder kan laten beoordelen.",
+     "naam": "Huurcommissie, Wet toekomstbestendige huurcommissie",
+     "url": "https://www.huurcommissie.nl/onderwerpen/wet--en-regelgeving/de-wet-toekomstbestendige-huurcommissie",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Alle huurders kunnen met dergelijke klachten terecht bij het meldpunt voor ongewenst verhuurgedrag van hun gemeente.",
+     "naam": "Huurcommissie, Wet toekomstbestendige huurcommissie",
+     "url": "https://www.huurcommissie.nl/onderwerpen/wet--en-regelgeving/de-wet-toekomstbestendige-huurcommissie",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "huurverhoging-vrij",
+   "groep": "verandert",
+   "thema": "Wonen",
+   "onderwerp": "Huurverhoging vrije sector en middenhuur",
+   "voor_wie": "Huurders in de vrije sector of middenhuur",
+   "zoek_op": [
+    "huurverhoging"
+   ],
+   "oude_zin": "(Een percentage voor de huurverhoging uit 2026.)",
+   "nieuwe_zin": "Vanaf 1 januari 2027 mag de huur in de vrije sector met hoogstens 4,1% omhoog. Bij middenhuur is dat hoogstens 5,2%.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Vanaf 1 januari 2027 mag de huur van woningen in de vrije sector en voor ligplaatsen voor woonboten met maximaal 4,1% omhoog.",
+     "naam": "Rijksoverheid, Wat verandert er voor u vanaf 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/veranderingen-per-1-januari/veranderingen-vanaf-1-januari",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Vanaf 1 januari 2027 mag de huur van woningen in de middenhuur met maximaal 5,2% omhoog.",
+     "naam": "Rijksoverheid, Wat verandert er voor u vanaf 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/veranderingen-per-1-januari/veranderingen-vanaf-1-januari",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Na een verbetering van de woning mag het meer zijn. In 2026 was het 4,4% (vrije sector) en 6,1% (middenhuur)."
+  },
+  {
+   "id": "basisbeurs-mbo",
+   "groep": "verandert",
+   "thema": "Studie",
+   "onderwerp": "Basisbeurs mbo",
+   "voor_wie": "Mbo-studenten van 18 jaar en ouder met studiefinanciering",
+   "zoek_op": [
+    "107,26",
+    "350,03"
+   ],
+   "oude_zin": "De basisbeurs op het mbo is € 107,26 (thuis) of € 350,03 (op jezelf) per maand.",
+   "nieuwe_zin": "De basisbeurs op het mbo (bol) is in 2027 € 110,76 per maand als je thuis woont. Woon je op jezelf, dan is het € 361,44.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Januari tot en met juli 2027 Thuiswonend Uitwonend Basisbeurs € 110,76 € 361,44",
+     "naam": "DUO, Bedragen studiefinanciering",
+     "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Augustus tot en met december 2026 Thuiswonend Uitwonend Basisbeurs € 107,26 € 350,03",
+    "naam": "DUO, Bedragen studiefinanciering",
+    "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Het begint in het kwartaal na de 18e verjaardag. Wie op de 1e dag van een kwartaal jarig is, begint op die dag."
+  },
+  {
+   "id": "aanvullende-beurs-mbo",
+   "groep": "verandert",
+   "thema": "Studie",
+   "onderwerp": "Aanvullende beurs mbo",
+   "voor_wie": "Mbo-studenten van 18 jaar en ouder met studiefinanciering",
+   "zoek_op": [
+    "442,50",
+    "470,82"
+   ],
+   "oude_zin": "De aanvullende beurs op het mbo is hoogstens € 442,50 (thuis) of € 470,82 (op jezelf).",
+   "nieuwe_zin": "De aanvullende beurs op het mbo (bol) is van januari tot en met juli 2027 hoogstens € 452,81 per maand als je thuis woont. Woon je op jezelf, dan is het hoogstens € 482,06.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-07-31",
+   "bronnen": [
+    {
+     "citaat": "Januari tot en met juli 2027 Thuiswonend Uitwonend Basisbeurs € 110,76 € 361,44 Aanvullende beurs € 452,81 € 482,06",
+     "naam": "DUO, Bedragen studiefinanciering",
+     "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Aanvullende beurs € 442,50 € 470,82",
+    "naam": "DUO, Bedragen studiefinanciering",
+    "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Betaal je nog geen lesgeld aan DUO, dan is het bedrag lager. In augustus 2027 verandert het weer."
+  },
+  {
+   "id": "basisbeurs-ho",
+   "groep": "verandert",
+   "thema": "Studie",
+   "onderwerp": "Basisbeurs hbo en universiteit",
+   "voor_wie": "Studenten op hbo en universiteit",
+   "zoek_op": [
+    "130,21",
+    "324,52"
+   ],
+   "oude_zin": "De basisbeurs op hbo en universiteit is € 130,21 (thuis) of € 324,52 (op jezelf) per maand.",
+   "nieuwe_zin": "De basisbeurs op hbo en universiteit is in 2027 € 134,45 per maand als je thuis woont. Woon je op jezelf, dan is het € 335,10.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Januari tot en met augustus 2027 Thuiswonend Uitwonend Basisbeurs € 134,45 € 335,10",
+     "naam": "DUO, Bedragen studiefinanciering",
+     "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "In 2027 is de basisbeurs voor thuiswonende studenten € 134,45 per maand. Voor uitwonende studenten is dit € 335,10.",
+     "naam": "Rijksoverheid, Wat verandert er voor u vanaf 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/veranderingen-per-1-januari/veranderingen-vanaf-1-januari",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Basisbeurs € 130,21 € 324,52",
+    "naam": "DUO, Bedragen studiefinanciering",
+    "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "aanvullende-beurs-ho",
+   "groep": "verandert",
+   "thema": "Studie",
+   "onderwerp": "Aanvullende beurs hbo en universiteit",
+   "voor_wie": "Studenten op hbo en universiteit",
+   "zoek_op": [
+    "491,08"
+   ],
+   "oude_zin": "De aanvullende beurs is hoogstens € 491,08 per maand.",
+   "nieuwe_zin": "De aanvullende beurs op hbo en universiteit is in 2027 hoogstens € 507,10 per maand.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "De maximale aanvullende beurs is € 507,10 per maand.",
+     "naam": "Rijksoverheid, Wat verandert er voor u vanaf 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/veranderingen-per-1-januari/veranderingen-vanaf-1-januari",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Aanvullende beurs maximaal € 491,08 € 491,08",
+    "naam": "DUO, Bedragen studiefinanciering",
+    "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "scholieren",
+   "groep": "verandert",
+   "thema": "Studie",
+   "onderwerp": "Tegemoetkoming scholieren",
+   "voor_wie": "Scholieren van 18 jaar en ouder op vo, vso of vavo",
+   "zoek_op": [
+    "147,65",
+    "344,26"
+   ],
+   "oude_zin": "Als scholier van 18 krijg je € 147,65 (thuis) of € 344,26 (op jezelf) per maand van DUO.",
+   "nieuwe_zin": "Ben je 18 en zit je nog op het voortgezet onderwijs? Dan kun je een toelage van DUO krijgen. Die is in 2027 € 152,46 per maand als je thuis woont en € 355,48 als je op jezelf woont.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Januari tot en met augustus 2027 Basistoelage Bedrag per maand Thuiswonend € 152,46 Uitwonend € 355,48",
+     "naam": "DUO, Bedragen tegemoetkoming scholieren",
+     "url": "https://duo.nl/particulier/tegemoetkoming-scholieren/bedragen.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Thuiswonend € 147,65 Uitwonend € 344,26",
+    "naam": "DUO, Bedragen tegemoetkoming scholieren",
+    "url": "https://duo.nl/particulier/tegemoetkoming-scholieren/bedragen.jsp",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Het begint in het kwartaal na de 18e verjaardag."
+  },
+  {
+   "id": "rente-studieschuld",
+   "groep": "verandert",
+   "thema": "Studie",
+   "onderwerp": "Rente op je studieschuld",
+   "voor_wie": "Studenten en oud-studenten die lenen of leenden bij DUO",
+   "zoek_op": [
+    "2,33",
+    "2,57",
+    "2,56"
+   ],
+   "oude_zin": "De rente op je studieschuld is 2,33%.",
+   "nieuwe_zin": "Kreeg je voor het eerst studiefinanciering in of na studiejaar 2023-2024? Dan is de rente op je studieschuld in 2027 2,70%. Dat was 2,33%.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "2027 SF35: 2,70% SF15: 3,28%",
+     "naam": "DUO, Rente bij DUO",
+     "url": "https://duo.nl/rente-bij-duo/",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "U valt onder SF35 als u voor het eerst studiefinanciering krijgt in of na studiejaar 2023-2024",
+     "naam": "DUO, Terugbetalingsregels",
+     "url": "https://www.duo.nl/particulier/studieschuld-terugbetalen/terugbetalingsregels.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "2026 SF35: 2,33% SF15: 2,29%",
+    "naam": "DUO, Rente bij DUO",
+    "url": "https://duo.nl/rente-bij-duo/",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Voor de oudere regels van 15 jaar (SF15) is het 3,28%. Wie al terugbetaalt, heeft een rente die 5 jaar vaststaat. In Mijn DUO staat wat voor iemand geldt."
+  },
+  {
+   "id": "reisproduct-waarde",
+   "groep": "verandert",
+   "thema": "Studie",
+   "onderwerp": "Waarde van het studentenreisproduct",
+   "voor_wie": "Studenten op mbo 3 en 4, hbo en universiteit",
+   "zoek_op": [
+    "110,95"
+   ],
+   "oude_zin": "Het reisproduct telt voor € 110,95 per maand mee in je prestatiebeurs.",
+   "nieuwe_zin": "Het studentenreisproduct telt in 2027 voor € 112,15 per maand mee in je prestatiebeurs.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Bedrag prestatiebeurs ov per maand Jaar Bedrag per maand 2027 € 112,15",
+     "naam": "DUO, Ov",
+     "url": "https://duo.nl/particulier/studiefinanciering/ov.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "2026 € 110,95",
+    "naam": "DUO, Ov",
+    "url": "https://duo.nl/particulier/studiefinanciering/ov.jsp",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Dit betaal je alleen terug als je niet binnen 10 jaar een diploma haalt."
+  },
+  {
+   "id": "mbo-verkort",
+   "groep": "verandert",
+   "thema": "Studie",
+   "onderwerp": "Kortere mbo-opleiding",
+   "voor_wie": "Mbo-studenten met werk- of leerervaring",
+   "zoek_op": [
+    "verkort"
+   ],
+   "oude_zin": "Je moet altijd de hele mbo-opleiding volgen.",
+   "nieuwe_zin": "Heb je al werk- of leerervaring die bij je opleiding past? Vanaf 1 januari 2027 mag een mbo-school een kortere opleiding aanbieden. Vraag het op school.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Per 1 januari krijgen mbo-instellingen expliciet de ruimte om verkorte routes aan te bieden voor studenten en zij-instromers met relevante leer- of werkervaring.",
+     "naam": "Rijksoverheid, Veranderingen OCW per 1 januari 2027",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/21/veranderingen-in-regelgeving-ocw-per-1-januari-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "De school mag dit, het hoeft niet."
+  },
+  {
+   "id": "hoogste-rente-lenen",
+   "groep": "verandert",
+   "thema": "Geld",
+   "onderwerp": "Hoogste rente op een lening",
+   "voor_wie": "Iedereen van 18 jaar en ouder die leent, rood staat of op afbetaling koopt",
+   "zoek_op": [
+    "12%",
+    "14%",
+    "15%"
+   ],
+   "oude_zin": "Op een lening mag de rente hoogstens 12% per jaar zijn.",
+   "nieuwe_zin": "Op een lening, rood staan of kopen op afbetaling mag de rente vanaf 1 januari 2027 hoogstens 13% per jaar zijn. Dat was 12%.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Door de verhoging stijgt deze maximale kredietvergoeding naar 13%.",
+     "naam": "Rijksoverheid, Nieuwe wetten Justitie en Veiligheid per 1 januari 2027",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/nieuwe-wetten-justitie-en-veiligheid-per-1-januari-2027",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "De maximale rente op kredieten is nu 12%. En wordt per 1 januari 2027 13%.",
+     "naam": "Rijksoverheid, Wat is het maximale kredietvergoedingspercentage?",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/wat-is-kredietvergoeding-en-wat-is-het-maximale-kredietvergoedingspercentage",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "De maximale rente op kredieten is nu 12%.",
+    "naam": "Rijksoverheid, Wat is het maximale kredietvergoedingspercentage?",
+    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/wat-is-kredietvergoeding-en-wat-is-het-maximale-kredietvergoedingspercentage",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Dit kan elk half jaar veranderen. 14% gold in 2025."
+  },
+  {
+   "id": "wettelijke-rente",
+   "groep": "verandert",
+   "thema": "Geld",
+   "onderwerp": "Rente als je te laat betaalt",
+   "voor_wie": "Iedereen met een rekening",
+   "zoek_op": [
+    "wettelijke rente"
+   ],
+   "oude_zin": "Betaal je te laat? Dan is de wettelijke rente 4% per jaar.",
+   "nieuwe_zin": "Betaal je een rekening te laat? Dan is de wettelijke rente vanaf 1 januari 2027 5% per jaar. Dat was 4%.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Met ingang van 1 januari 2027 stijgt de wettelijke rente van 4% naar 5%.",
+     "naam": "Rijksoverheid, Nieuwe wetten Justitie en Veiligheid per 1 januari 2027",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/nieuwe-wetten-justitie-en-veiligheid-per-1-januari-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "stijgt de wettelijke rente van 4% naar 5%",
+    "naam": "Rijksoverheid, Nieuwe wetten Justitie en Veiligheid per 1 januari 2027",
+    "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/nieuwe-wetten-justitie-en-veiligheid-per-1-januari-2027",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Dit kan elk half jaar veranderen."
+  },
+  {
+   "id": "belasting-terug-2022",
+   "groep": "verandert",
+   "thema": "Geld",
+   "onderwerp": "Belasting terugvragen over oude jaren",
+   "voor_wie": "Iedereen met een baan of bijbaan in eerdere jaren",
+   "zoek_op": [
+    "over 2021",
+    "2020"
+   ],
+   "oude_zin": "Je kunt nog belasting terugvragen over 2021.",
+   "nieuwe_zin": "Kreeg je geen bericht dat je aangifte moet doen? Dan kun je in 2027 nog belasting terugvragen over 2022. Dat kan tot en met 31 december 2027.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "2022 31 december 2027",
+     "naam": "Belastingdienst, Hoeveel jaar terug kan ik nog aangifte doen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Hebt u geen bericht gehad dat u aangifte moet doen voor de inkomstenbelasting? Dan kunt u dat tot 5 jaar terug doen.",
+     "naam": "Belastingdienst, Hoeveel jaar terug kan ik nog aangifte doen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "In 2026 kunt u dus nog aangifte doen over 2021.",
+    "naam": "Belastingdienst, Hoeveel jaar terug kan ik nog aangifte doen?",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Over 2021 kan het sinds 1 januari 2027 niet meer."
+  },
+  {
+   "id": "heffingskorting",
+   "groep": "verandert",
+   "thema": "Geld",
+   "onderwerp": "Algemene heffingskorting",
+   "voor_wie": "Iedereen met loon",
+   "zoek_op": [
+    "3.115",
+    "3.068"
+   ],
+   "oude_zin": "De algemene heffingskorting is hoogstens € 3.115 per jaar.",
+   "nieuwe_zin": "De algemene heffingskorting is in 2027 hoogstens € 3.164 per jaar.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Zo wordt de maximale algemene heffingskorting € 3164",
+     "naam": "Rijksoverheid, Wat verandert er voor u vanaf 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/veranderingen-per-1-januari/veranderingen-vanaf-1-januari",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "€ 3.164",
+     "naam": "Belastingdienst, Tabel algemene heffingskorting 2027",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "€ 3.115",
+    "naam": "Belastingdienst, Tabel algemene heffingskorting 2026",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene-heffingskorting-2026",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "id-kaart",
+   "groep": "verandert",
+   "thema": "Geld",
+   "onderwerp": "Prijs van een ID-kaart",
+   "voor_wie": "Iedereen die een ID-kaart of paspoort nodig heeft",
+   "zoek_op": [
+    "80,10",
+    "43,20"
+   ],
+   "oude_zin": "Een ID-kaart kost hoogstens € 80,10. Tot 18 jaar is het € 43,20.",
+   "nieuwe_zin": "Een ID-kaart kost in 2027 hoogstens € 81,90 als je 18 jaar of ouder bent. Ben je jonger, dan is het hoogstens € 44,20.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Een identiteitskaart kost in 2027 maximaal: € 81,90 voor wie 18 jaar of ouder is; € 44,20 voor wie 17 jaar of jonger is.",
+     "naam": "Rijksoverheid, Wat verandert er voor u vanaf 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/veranderingen-per-1-januari/veranderingen-vanaf-1-januari",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Nederlandse identiteitskaart 2026: € 43,20 2026: € 80,10",
+    "naam": "Rijksoverheid, Wat kost een paspoort of identiteitskaart?",
+    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/paspoort-en-identiteitskaart/wat-zijn-de-kosten-van-paspoorten-en-identiteitskaarten",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Paspoort: hoogstens € 90,65 (18 en ouder) of € 68,55 (17 en jonger). De gemeente bepaalt de prijs. Met spoed is het duurder."
+  },
+  {
+   "id": "verkeersboetes",
+   "groep": "verandert",
+   "thema": "Geld",
+   "onderwerp": "Verkeersboetes",
+   "voor_wie": "Iedereen in het verkeer",
+   "zoek_op": [
+    "boete"
+   ],
+   "oude_zin": "(Een bedrag van een verkeersboete uit 2026.)",
+   "nieuwe_zin": "Verkeersboetes gaan op 1 januari 2027 met 2,7% omhoog.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "In het nieuwe jaar gaan de verkeersboetes omhoog met 2,7%.",
+     "naam": "Rijksoverheid, Nieuwe wetten Justitie en Veiligheid per 1 januari 2027",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/nieuwe-wetten-justitie-en-veiligheid-per-1-januari-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "De losse bedragen zijn niet nagekeken. Noem geen bedrag zonder het op te zoeken."
+  },
+  {
+   "id": "bijstand-18-20",
+   "groep": "verandert",
+   "thema": "Bijstand",
+   "onderwerp": "Bijstand voor 18, 19 en 20 jaar",
+   "voor_wie": "Jongeren van 18, 19 en 20 jaar met bijstand, en hun helpers",
+   "zoek_op": [
+    "350,42"
+   ],
+   "oude_zin": "De bijstand voor een alleenstaande van 18, 19 of 20 jaar is € 350,42 per maand.",
+   "nieuwe_zin": "De bijstand voor een alleenstaande van 18, 19 of 20 jaar is vanaf 1 januari 2027 € 357,46 per maand. Kunnen je ouders je niet helpen? Vraag de gemeente dan om een hoger bedrag.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "alleenstaande, indien hij 18, 19 of 20 jaar is € 350,42 € 357,46",
+     "naam": "Normenbrief Participatiewet 1 januari 2027",
+     "url": "https://open.overheid.nl/documenten/8233d083-0a88-4ab8-b3b8-c298df031c57/file",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "een alleenstaande van 18, 19 of 20 jaar: € 350,42",
+    "naam": "Participatiewet, artikel 20",
+    "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0015703/2026-07-01_0/xml/BWBR0015703_2026-07-01_0.xml",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "De verhoging als ouders niet kunnen helpen staat bij het volgende punt."
+  },
+  {
+   "id": "bijstand-18-20-ouders",
+   "groep": "verandert",
+   "thema": "Bijstand",
+   "onderwerp": "Bijstand als je ouders niet kunnen helpen",
+   "voor_wie": "Jongeren van 18, 19 en 20 jaar met bijstand, en hun helpers",
+   "zoek_op": [
+    "762,24",
+    "bijzondere bijstand"
+   ],
+   "oude_zin": "Kunnen je ouders je niet helpen? Dan verhoogt de gemeente de bijstand met € 762,24 per maand.",
+   "nieuwe_zin": "Ben je 18, 19 of 20 en kunnen je ouders je niet helpen? Dan verhoogt de gemeente je bijstand vanaf 1 januari 2027 met hoogstens € 1.043,10 per maand. Dat was € 762,24.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "jongmeerderjarige met ontoereikende bijdrage van de ouders € 762,24 € 1.043,10",
+     "naam": "Normenbrief Participatiewet 1 januari 2027",
+     "url": "https://open.overheid.nl/documenten/8233d083-0a88-4ab8-b3b8-c298df031c57/file",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Voor belanghebbenden van 18, 19 of 20 jaar verhoogt het college de norm met een bedrag van € 762,24, indien die belanghebbende voor de kosten van levensonderhoud geen beroep kan doen op zijn ouders",
+     "naam": "Participatiewet, artikel 20",
+     "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0015703/2026-07-01_0/xml/BWBR0015703_2026-07-01_0.xml",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "is niet hoger dan de norm, bedoeld in artikel 21",
+     "naam": "Participatiewet, artikel 20",
+     "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0015703/2026-07-01_0/xml/BWBR0015703_2026-07-01_0.xml",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "jongmeerderjarige met ontoereikende bijdrage van de ouders € 762,24",
+    "naam": "Normenbrief Participatiewet 1 januari 2027",
+    "url": "https://open.overheid.nl/documenten/8233d083-0a88-4ab8-b3b8-c298df031c57/file",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "midden",
+   "opmerking": "Het bedrag staat in de Staatscourant en de normenbrief (artikel 20, lid 3). \"Hoogstens\" komt uit lid 4: samen met de gewone bijstand is het niet hoger dan het bedrag voor 21 jaar. Laat dit nakijken door iemand van de gemeente."
+  },
+  {
+   "id": "bijstand-21",
+   "groep": "verandert",
+   "thema": "Bijstand",
+   "onderwerp": "Bijstand vanaf 21 jaar",
+   "voor_wie": "Alleenstaanden van 21 jaar en ouder met bijstand",
+   "zoek_op": [
+    "1.419,46",
+    "1419,46"
+   ],
+   "oude_zin": "De bijstand voor een alleenstaande is € 1.419,46 per maand.",
+   "nieuwe_zin": "De bijstand voor een alleenstaande vanaf 21 jaar is vanaf 1 januari 2027 € 1.448,05 netto per maand, met vakantiegeld. Woon je samen met mensen van 27 jaar of ouder, dan kan het lager zijn.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "21 jaar tot AOW-leeftijd en alleenstaande € 1419,46 € 1448,05",
+     "naam": "Rijksoverheid, Hoogte bijstandsuitkering",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Hoe meer personen van 27 jaar of ouder in uw woning, hoe lager uw bijstandsuitkering.",
+     "naam": "Rijksoverheid, Hoogte bijstandsuitkering",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "21 jaar tot AOW-leeftijd en alleenstaande € 1419,46",
+    "naam": "Rijksoverheid, Hoogte bijstandsuitkering",
+    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "studietoeslag",
+   "groep": "verandert",
+   "thema": "Bijstand",
+   "onderwerp": "Studietoeslag bij een beperking",
+   "voor_wie": "Studenten die door een beperking niet kunnen werken naast hun studie",
+   "zoek_op": [
+    "studietoeslag"
+   ],
+   "oude_zin": "De studietoeslag is minstens € 195,04 per maand als je 18 bent.",
+   "nieuwe_zin": "Kun je door een beperking niet werken naast je studie? Vraag dan studietoeslag aan bij je gemeente. Het laagste bedrag is vanaf 1 januari 2027 € 157,18 (17 jaar), € 198,96 (18 jaar), € 238,75 (19 jaar), € 318,33 (20 jaar) en € 397,91 (21 jaar en ouder) per maand.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "21-jarigen en ouder (onderdeel a) € 390,07 € 397,91 - 20-jarigen (onderdeel b) € 312,06 € 318,33 - 19-jarigen (onderdeel c) € 234,05 € 238,75 - 18-jarigen (onderdeel d) € 195,04 € 198,96 - 17-jarigen (onderdeel e) € 154,08 € 157,18",
+     "naam": "Normenbrief Participatiewet 1 januari 2027",
+     "url": "https://open.overheid.nl/documenten/8233d083-0a88-4ab8-b3b8-c298df031c57/file",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Dan kunt u een studietoeslag",
+     "naam": "DUO, Bijverdienen",
+     "url": "https://duo.nl/particulier/studiefinanciering/bijverdienen.jsp",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Vanaf 1 januari 2027 is de studietoeslag voor studenten met een medische beperking voor 21-jarigen en ouder minimaal € 397,91 (tot 1 januari 2027 € 390,07) netto per maand.",
+     "naam": "Rijksoverheid, Studietoeslag",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/werken-met-arbeidsbeperking/hoe-hoog-is-de-studietoeslag-voor-studenten-met-een-medische-beperking",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "wordt het deel dat hoger is dan € 238,75 van de studietoeslag afgetrokken",
+     "naam": "Rijksoverheid, Studietoeslag",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/werken-met-arbeidsbeperking/hoe-hoog-is-de-studietoeslag-voor-studenten-met-een-medische-beperking",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "18-jarigen (onderdeel d) € 195,04",
+    "naam": "Normenbrief Participatiewet 1 januari 2027",
+    "url": "https://open.overheid.nl/documenten/8233d083-0a88-4ab8-b3b8-c298df031c57/file",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "midden",
+   "opmerking": "Bij een stagevergoeding kan het lager zijn. Met een Wajong-uitkering is er geen studietoeslag."
+  },
+  {
+   "id": "kinderbijslag",
+   "groep": "verandert",
+   "thema": "Gezin",
+   "onderwerp": "Kinderbijslag 12 tot en met 17 jaar",
+   "voor_wie": "Ouders van kinderen van 12 tot en met 17 jaar",
+   "zoek_op": [
+    "426,29"
+   ],
+   "oude_zin": "De kinderbijslag voor een kind van 12 tot en met 17 jaar is € 426,29 per kwartaal.",
+   "nieuwe_zin": "De kinderbijslag voor een kind van 12 tot en met 17 jaar is vanaf 1 januari 2027 € 435,54 per kwartaal.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Per kind 12 t/m 17 jaar (100%) € 435,54",
+     "naam": "Uitkeringsbedragen per 1 januari 2027",
+     "url": "https://open.overheid.nl/documenten/4911f8db-7140-4cbf-b3b4-eaed31c9fb22/file",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": {
+    "citaat": "Het basiskinderbijslagbedrag over een kalenderkwartaal bedraagt € 426,29 per kind.",
+    "naam": "Algemene Kinderbijslagwet",
+    "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002368/2026-08-01_0/xml/BWBR0002368_2026-08-01_0.xml",
+    "gelezen": "2026-12-24"
+   },
+   "zekerheid": "hoog",
+   "opmerking": "Kinderbijslag wordt achteraf betaald. De betaling in januari 2027 gaat nog over 2026."
+  },
+  {
+   "id": "kindgebonden-16",
+   "groep": "verandert",
+   "thema": "Gezin",
+   "onderwerp": "Kindgebonden budget, extra bij 16 en 17 jaar",
+   "voor_wie": "Ouders van kinderen van 16 en 17 jaar",
+   "zoek_op": [
+    "kindgebonden",
+    "964"
+   ],
+   "oude_zin": "Voor een kind van 16 of 17 jaar is er hoogstens € 964 extra kindgebonden budget per jaar.",
+   "nieuwe_zin": "Voor een kind van 16 of 17 jaar kunnen ouders in 2027 hoogstens € 990 extra kindgebonden budget per jaar krijgen. Het hangt af van het inkomen.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Het bedrag, genoemd in artikel 2, vijfde lid, van de Wet op het kindgebonden budget, bedraagt € 990.",
+     "naam": "Staatscourant 2026, 43045",
+     "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.pdf",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "midden",
+   "opmerking": "De bron is de Staatscourant. Dat artikel 2, lid 5 over 16 en 17 jaar gaat, komt uit de wettekst die in deze repo eerder is nagekeken."
+  },
+  {
+   "id": "toeslagpartner",
+   "groep": "verandert",
+   "thema": "Gezin",
+   "onderwerp": "Toeslagpartner door een kind in huis",
+   "voor_wie": "Jongeren en huisgenoten die samenwonen met een kind in huis",
+   "zoek_op": [
+    "toeslagpartner"
+   ],
+   "oude_zin": "Woon je samen en staat er een kind van één van jullie ingeschreven? Dan zijn jullie toeslagpartners.",
+   "nieuwe_zin": "Woon je met een andere volwassene op één adres en staat daar een kind van één van jullie ingeschreven? Dan zijn jullie daardoor vanaf 1 januari 2027 niet meer toeslagpartners. Het kan nog wel om een andere reden.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "In de volgende situatie zien wij u niet meer als toeslagpartners: U woont met een andere volwassene op hetzelfde adres. En op dat adres staat ook een minderjarig kind van 1 van u ingeschreven. U kunt nog wel om een andere reden toeslagpartners zijn.",
+     "naam": "Dienst Toeslagen, Wat verandert er in 2027 voor uw toeslagen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "alimentatie",
+   "groep": "verandert",
+   "thema": "Gezin",
+   "onderwerp": "Alimentatie",
+   "voor_wie": "Jongeren en ouders die alimentatie krijgen of betalen",
+   "zoek_op": [
+    "alimentatie"
+   ],
+   "oude_zin": "Alimentatie gaat op 1 januari met 4,6% omhoog.",
+   "nieuwe_zin": "Alimentatie die al is vastgesteld, gaat op 1 januari 2027 met 4,1% omhoog.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Per 1 januari 2027 gaan bestaande alimentatiebedragen omhoog met 4,1%.",
+     "naam": "Rijksoverheid, Nieuwe wetten Justitie en Veiligheid per 1 januari 2027",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/nieuwe-wetten-justitie-en-veiligheid-per-1-januari-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "4,6% was het percentage van 1 januari 2026."
+  },
+  {
+   "id": "rechtsbijstand",
+   "groep": "verandert",
+   "thema": "Geld",
+   "onderwerp": "Advocaat met rechtsbijstand",
+   "voor_wie": "Iedereen met een laag inkomen die een advocaat nodig heeft",
+   "zoek_op": [
+    "257",
+    "rechtsbijstand"
+   ],
+   "oude_zin": "Voor een advocaat met rechtsbijstand betaal je minstens € 257.",
+   "nieuwe_zin": "Heb je recht op rechtsbijstand? Dan is de laagste eigen bijdrage voor een advocaat in 2027 € 268, vóór korting. Bij familierecht gelden andere bedragen.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "t/m € 26.300 € 268",
+     "naam": "Raad voor Rechtsbijstand, Eigen bijdrage 2027",
+     "url": "https://www.rvr.org/nieuws/@22582/inkomen-vermogen-eigen-bijdrage-2027/",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "midden",
+   "opmerking": ""
+  },
+  {
+   "id": "homogenezing",
+   "groep": "verandert",
+   "thema": "Gezin",
+   "onderwerp": "Homogenezing is strafbaar",
+   "voor_wie": "Alle jongeren, en iedereen die met hen werkt",
+   "zoek_op": [
+    "homogenezing",
+    "conversie"
+   ],
+   "oude_zin": "Homogenezing is in Nederland niet verboden.",
+   "nieuwe_zin": "Homogenezing is vanaf 1 januari 2027 verboden. Dat is een behandeling die je geaardheid of genderidentiteit moet veranderen of onderdrukken.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Per 1 januari 2027 is het aanbieden en verrichten van conversiehandelingen verboden. Conversiehandelingen zijn handelingen die op indringende wijze worden verricht met de bedoeling de seksuele geaardheid of genderidentiteit van een persoon te veranderen of te onderdrukken.",
+     "naam": "Rijksoverheid, Nieuwe wetten Justitie en Veiligheid per 1 januari 2027",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/nieuwe-wetten-justitie-en-veiligheid-per-1-januari-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Rijksoverheid noemt op twee pagina's een andere hoogste straf (1 jaar en 2 jaar). Noem daarom geen straf."
+  },
+  {
+   "id": "toeslag-achteraf",
+   "groep": "al_veranderd",
+   "thema": "Geld",
+   "onderwerp": "Toeslag over vorig jaar aanvragen",
+   "voor_wie": "Iedereen van 18 jaar en ouder die toeslag vergat",
+   "zoek_op": [
+    "1 september"
+   ],
+   "oude_zin": "Toeslag over vorig jaar kun je aanvragen tot en met 1 september.",
+   "nieuwe_zin": "Zorgtoeslag of huurtoeslag over 2026 kun je nog aanvragen tot en met 31 december 2027. Met uitstel voor de aangifte kan het langer.",
+   "geldig_vanaf": "2026-01-01",
+   "geldig_tot": "2027-12-31",
+   "bronnen": [
+    {
+     "citaat": "Zorgtoeslag, huurtoeslag en kindgebonden budget over 2026 kunt u nog aanvragen tot en met 31 december 2027.",
+     "naam": "Dienst Toeslagen, Tot wanneer kan ik toeslag aanvragen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Want u kunt dan nog zorgtoeslag, huurtoeslag en kindgebonden budget aanvragen tot de datum waarop het uitstel afloopt.",
+     "naam": "Dienst Toeslagen, Tot wanneer kan ik toeslag aanvragen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "De meest gevonden fout op landelijke sites. Over 2025 kon het tot en met 31 december 2026. Wie een toeslag had en stopzette, kan er later nog met een brief om vragen."
+  },
+  {
+   "id": "huurtoeslag-geen-maximum",
+   "groep": "al_veranderd",
+   "thema": "Wonen",
+   "onderwerp": "Geen hoogste huur meer voor huurtoeslag",
+   "voor_wie": "Huurders van 18 jaar en ouder",
+   "zoek_op": [
+    "huur niet hoger",
+    "huurgrens",
+    "maximale huur"
+   ],
+   "oude_zin": "Voor huurtoeslag mag je huur niet te hoog zijn.",
+   "nieuwe_zin": "Is je huur hoog? Dan kun je soms toch huurtoeslag krijgen. Sinds 2026 is er geen hoogste huur meer. Je inkomen en spaargeld tellen wel mee.",
+   "geldig_vanaf": "2026-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "In de jaren voor 2026 kon u helemaal geen huurtoeslag krijgen bij een te hoge huur.",
+     "naam": "Dienst Toeslagen, Hoeveel huurtoeslag krijg ik?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Vanaf 2026 kunt u met een hogere huur soms ook huurtoeslag krijgen.",
+     "naam": "Dienst Toeslagen, Huurtoeslag verandert vanaf 2026",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "huurtoeslag-21",
+   "groep": "al_veranderd",
+   "thema": "Wonen",
+   "onderwerp": "Huurtoeslag: grens voor jongeren",
+   "voor_wie": "Huurders van 18 tot en met 22 jaar",
+   "zoek_op": [
+    "23 jaar"
+   ],
+   "oude_zin": "Tot 23 jaar geldt bij huurtoeslag een lagere huur.",
+   "nieuwe_zin": "Bij huurtoeslag geldt de lagere grens voor jongeren tot 21 jaar. Dat was tot 23 jaar. De lagere grens geldt niet als er een kind in huis woont of als je een handicap hebt.",
+   "geldig_vanaf": "2026-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Voor de huurtoeslag geldt vanaf 2026 een nieuwe leeftijdsgrens voor jongeren: tot 21 jaar. In 2025 is deze leeftijdsgrens nog tot 23 jaar.",
+     "naam": "Dienst Toeslagen, Huurtoeslag verandert vanaf 2026",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "de woning deelt met een kind of pleegkind van de huurder, diens partner of een medebewoner",
+     "naam": "Wet op de huurtoeslag, artikel 13",
+     "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0008659/2026-01-01_0/xml/BWBR0008659_2026-01-01_0.xml",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "de huurder, diens partner of de medebewoner jonger dan 21 jaar is, en een handicap heeft",
+     "naam": "Wet op de huurtoeslag, artikel 13",
+     "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0008659/2026-01-01_0/xml/BWBR0008659_2026-01-01_0.xml",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "huurtoeslag-servicekosten",
+   "groep": "al_veranderd",
+   "thema": "Wonen",
+   "onderwerp": "Huurtoeslag en servicekosten",
+   "voor_wie": "Huurders met huurtoeslag",
+   "zoek_op": [
+    "servicekosten"
+   ],
+   "oude_zin": "Een deel van je servicekosten telt mee voor de huurtoeslag.",
+   "nieuwe_zin": "Voor de huurtoeslag telt alleen je kale huur. Servicekosten tellen sinds 2026 niet meer mee.",
+   "geldig_vanaf": "2026-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "In 2025 tellen sommige servicekosten nog mee voor de huurtoeslag. Vanaf 2026 niet meer en gaan we uit van de kale huurprijs.",
+     "naam": "Dienst Toeslagen, Huurtoeslag verandert vanaf 2026",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "bijstand-zoektijd",
+   "groep": "al_veranderd",
+   "thema": "Bijstand",
+   "onderwerp": "Bijstand onder de 27: de eerste 4 weken",
+   "voor_wie": "Jongeren tot 27 jaar en hun helpers",
+   "zoek_op": [
+    "4 weken",
+    "vier weken"
+   ],
+   "oude_zin": "Ben je jonger dan 27? Dan krijg je de eerste 4 weken geen bijstand.",
+   "nieuwe_zin": "Ben je jonger dan 27? Dan zoek je eerst 4 weken naar werk of een opleiding. Krijg je daarna bijstand, dan ook over deze 4 weken. Zit je in een moeilijke situatie of woon je samen met iemand van 27 of ouder? Dan mag je meteen aanvragen.",
+   "geldig_vanaf": "2026-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Dan heeft u recht op een uitkering, ook over de zoekperiode, als u aan alle voorwaarden voor een bijstandsuitkering voldoet.",
+     "naam": "Rijksoverheid, Bijstand voor jongeren",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/welke-regels-gelden-er-voor-de-bijstand-voor-jongeren",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Jongeren tot 27 jaar die kwetsbaar zijn of in een moeilijke situatie zitten, krijgen direct bijstand. Zij hoeven niet 4 weken te zoeken naar werk of een studie.",
+     "naam": "Rijksoverheid, Bijstand voor jongeren",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/welke-regels-gelden-er-voor-de-bijstand-voor-jongeren",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Bent u jonger dan 27 jaar en woont u samen met iemand van 27 of ouder? Dan kunt u de uitkering wel meteen aanvragen.",
+     "naam": "Rijksoverheid, Bijstand voor jongeren",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/welke-regels-gelden-er-voor-de-bijstand-voor-jongeren",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "De gemeente beslist of iemand direct bijstand krijgt."
+  },
+  {
+   "id": "bijstand-bijverdienen",
+   "groep": "al_veranderd",
+   "thema": "Bijstand",
+   "onderwerp": "Werken naast bijstand onder de 27",
+   "voor_wie": "Jongeren tot 27 jaar met bijstand",
+   "zoek_op": [
+    "bijverdienen"
+   ],
+   "oude_zin": "Ben je jonger dan 27? Dan gaat al je loon van je bijstand af.",
+   "nieuwe_zin": "Heb je bijstand en ben je jonger dan 27? Dan telt 15% van je loon niet mee voor je uitkering.",
+   "geldig_vanaf": "2026-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Jongeren tot 27 jaar met een bijstandsuitkering mogen meer bijverdienen. 15% van hun maandsalaris telt niet meer mee in hun bijstandsuitkering.",
+     "naam": "Rijksoverheid, Nieuwe regels bijstand 2026 en 2027",
+     "url": "https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/bijstand/nieuwe-regels-bijstand-2026-en-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "midden",
+   "opmerking": "Hoelang dit in 2027 geldt en wat de gemeente zelf beslist, moet iemand van de gemeente nakijken."
+  },
+  {
+   "id": "minimumloon-23",
+   "groep": "al_veranderd",
+   "thema": "Werk",
+   "onderwerp": "Vanaf welke leeftijd het volledige loon",
+   "voor_wie": "Werknemers van 21 en 22 jaar",
+   "zoek_op": [
+    "23 jaar",
+    "22 jaar"
+   ],
+   "oude_zin": "Het volledige minimumloon krijg je vanaf 23 jaar.",
+   "nieuwe_zin": "Vanaf 21 jaar heb je recht op het volledige minimumloon.",
+   "geldig_vanaf": null,
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Voor alle werknemers van 21 jaar en ouder geldt het vaste minimumuurloon.",
+     "naam": "Rijksoverheid, Bedragen minimumloon 2027",
+     "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Deze regel geldt al jaren. De begindatum is niet nagekeken."
+  },
+  {
+   "id": "ov-schuld",
+   "groep": "al_veranderd",
+   "thema": "Studie",
+   "onderwerp": "Te laat stoppen met je reisproduct",
+   "voor_wie": "Studenten die stoppen of klaar zijn",
+   "zoek_op": [
+    "€ 75",
+    "€ 150",
+    "89,54",
+    "92,98"
+   ],
+   "oude_zin": "Zet je je reisproduct te laat stop? Dan betaal je € 75 per halve maand.",
+   "nieuwe_zin": "Reis je door zonder recht? Dan was je ov-schuld in 2026 € 96,09 per halve maand in de 1e maand, en daarna € 192,21. Kijk op duo.nl voor het bedrag van 2027.",
+   "geldig_vanaf": "2026-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "is de ov-schuld € 96,09 per halve maand in 2026 (€ 92,98 in 2025).",
+     "naam": "DUO, Ov-schuld terugbetalen",
+     "url": "https://duo.nl/particulier/ov-schuld-terugbetalen/",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Dan loopt de ov-schuld verder op met in 2026 € 192,21 per halve maand (€ 185,98 in 2025).",
+     "naam": "DUO, Ov-schuld terugbetalen",
+     "url": "https://duo.nl/particulier/ov-schuld-terugbetalen/",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Het bedrag voor 2027 stond er op 24 december nog niet."
+  },
+  {
+   "id": "reisproduct-termijn",
+   "groep": "al_veranderd",
+   "thema": "Studie",
+   "onderwerp": "Reisproduct op tijd stopzetten",
+   "voor_wie": "Studenten die stoppen of klaar zijn",
+   "zoek_op": [
+    "werkdag",
+    "reisproduct"
+   ],
+   "oude_zin": "Zet je reisproduct stop binnen 5 werkdagen.",
+   "nieuwe_zin": "Heb je geen recht meer op je studentenreisproduct? Zet het dan stop, uiterlijk op de 10e dag van de 1e maand zonder recht. Reizen mag dan al niet meer.",
+   "geldig_vanaf": null,
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "En u moet uw studentenreisproduct uiterlijk op de 10e dag van deze maand stopzetten.",
+     "naam": "DUO, Studentenreisproduct stopzetten",
+     "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Deze regel is niet nieuw. De begindatum is niet nagekeken."
+  },
+  {
+   "id": "collegegeld",
+   "groep": "al_veranderd",
+   "thema": "Studie",
+   "onderwerp": "Collegegeld en lesgeld dit schooljaar",
+   "voor_wie": "Studenten op mbo, hbo en universiteit",
+   "zoek_op": [
+    "2.601",
+    "2.530",
+    "1.458",
+    "1.419"
+   ],
+   "oude_zin": "Het collegegeld is € 2.601. Het lesgeld op het mbo is € 1.458.",
+   "nieuwe_zin": "In schooljaar 2026-2027 is het wettelijk collegegeld € 2.694. Het lesgeld voor het mbo (bol) is € 1.511. Dat blijft zo tot de zomer.",
+   "geldig_vanaf": "2026-08-01",
+   "geldig_tot": "2027-07-31",
+   "bronnen": [
+    {
+     "citaat": "Voor het studiejaar 2026-2027 is het wettelijke collegegeld € 2.694,-.",
+     "naam": "DUO, Collegegeld",
+     "url": "https://duo.nl/particulier/collegegeld.jsp",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Voor het schooljaar 2026-2027 is het lesgeld € 1.511,-.",
+     "naam": "DUO, Lesgeld betalen",
+     "url": "https://duo.nl/particulier/lesgeld/lesgeld-betalen.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Lesgeld betaal je als je op 1 augustus 18 jaar of ouder bent."
+  },
+  {
+   "id": "incassobureau-register",
+   "groep": "al_veranderd",
+   "thema": "Geld",
+   "onderwerp": "Incassobureau moet in een register staan",
+   "voor_wie": "Iedereen met een brief van een incassobureau",
+   "zoek_op": [
+    "incassobureau"
+   ],
+   "oude_zin": "Elk incassobureau mag incassokosten rekenen.",
+   "nieuwe_zin": "Krijg je een brief van een incassobureau? Het bureau moet sinds 1 oktober 2026 in het Register incassodienstverlening staan. Staat het er niet in, dan hoef je geen incassokosten te betalen.",
+   "geldig_vanaf": "2026-10-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Sinds 1 oktober 2026 moeten incassodienstverleners ingeschreven staan in het Register incassodienstverlening. Staat een incassodienstverlener niet geregistreerd? Dan hoeft u niet te reageren op de aanmaning. Ook hoeft u geen incassokosten te betalen",
+     "naam": "Rijksoverheid, Hoogte incassokosten",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-incassokosten",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Deurwaarders en advocaten staan in een eigen register. De rekening zelf moet je wel betalen als die klopt."
+  },
+  {
+   "id": "vuurwerk",
+   "groep": "al_veranderd",
+   "thema": "Regels",
+   "onderwerp": "Vuurwerk met oud en nieuw",
+   "voor_wie": "Alle jongeren",
+   "zoek_op": [
+    "vuurwerk"
+   ],
+   "oude_zin": "Vuurwerk kopen en afsteken mag vanaf 16 jaar.",
+   "nieuwe_zin": "Vuurwerk kopen, hebben en afsteken is sinds 1 augustus 2026 verboden. Alleen klein vuurwerk (F1), zoals sterretjes en knalerwten, mag nog.",
+   "geldig_vanaf": "2026-08-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Sinds 1 augustus 2026 is het afsteken, kopen en bezitten van vuurwerk voor consumenten verboden, behalve vuurwerk van categorie F1, zoals sterretjes en knalerwten.",
+     "naam": "Rijksoverheid, Vuurwerkverbod voor consumenten",
+     "url": "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/vuurwerk/maatregelen-voor-minder-gewonden-en-schade-door-vuurwerk",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "kostendelersnorm",
+   "groep": "al_veranderd",
+   "thema": "Bijstand",
+   "onderwerp": "Kinderen in huis en de bijstand van ouders",
+   "voor_wie": "Jongeren van 21 tot en met 26 jaar bij ouders met bijstand",
+   "zoek_op": [
+    "kostendelersnorm",
+    "21 jaar"
+   ],
+   "oude_zin": "Word je 21? Dan gaat de bijstand van je ouders omlaag.",
+   "nieuwe_zin": "Woon je bij ouders met bijstand? Dan tel je pas vanaf 27 jaar mee voor de kostendelersnorm. Hun bijstand gaat daardoor niet omlaag als je 21 wordt.",
+   "geldig_vanaf": "2023-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Jongeren tot 27 jaar tellen niet mee in de kostendelersnorm.",
+     "naam": "Rijksoverheid, Bijstand voor jongeren",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/welke-regels-gelden-er-voor-de-bijstand-voor-jongeren",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Per 1 januari 2023 is de kostendelersnorm gewijzigd zodat alleen medebewoners van 27 jaar of ouder meetellen",
+     "naam": "Uitkeringsbedragen per 1 januari 2027",
+     "url": "https://open.overheid.nl/documenten/4911f8db-7140-4cbf-b3b4-eaed31c9fb22/file",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Officieel: \"Per 1 januari 2023 is de kostendelersnorm gewijzigd zodat alleen medebewoners van 27 jaar of ouder meetellen\" (uitkeringsbedragen per 1 januari 2027)."
+  },
+  {
+   "id": "basisbeurs-bestaat",
+   "groep": "al_veranderd",
+   "thema": "Studie",
+   "onderwerp": "Er is weer een basisbeurs",
+   "voor_wie": "Studenten op hbo en universiteit",
+   "zoek_op": [
+    "leenstelsel",
+    "geen basisbeurs"
+   ],
+   "oude_zin": "Op hbo en universiteit is er geen basisbeurs. Je moet lenen.",
+   "nieuwe_zin": "Op hbo en universiteit kun je een basisbeurs krijgen. Kijk op duo.nl of je eraan voldoet.",
+   "geldig_vanaf": null,
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Basisbeurs € 134,45 € 335,10",
+     "naam": "DUO, Bedragen studiefinanciering",
+     "url": "https://duo.nl/particulier/studiefinanciering/bedragen.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Deze regel is niet nieuw. De begindatum is niet nagekeken."
+  },
+  {
+   "id": "tijdelijk-huurcontract",
+   "groep": "al_veranderd",
+   "thema": "Wonen",
+   "onderwerp": "Tijdelijk huurcontract",
+   "voor_wie": "Jongeren die gaan huren",
+   "zoek_op": [
+    "tijdelijk huurcontract",
+    "2 jaar"
+   ],
+   "oude_zin": "Een huurcontract kan tijdelijk zijn, voor hoogstens 2 jaar.",
+   "nieuwe_zin": "Als nieuwe huurder krijg je een huurcontract zonder einddatum. Tijdelijk mag alleen in bijzondere gevallen, bijvoorbeeld als je voor je studie tijdelijk in een andere gemeente huurt.",
+   "geldig_vanaf": "2024-07-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Als nieuwe huurder krijgt u meteen een huurcontract voor onbepaalde tijd.",
+     "naam": "Rijksoverheid, Wanneer kan ik tijdelijk huren?",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huurwoning-zoeken/wanneer-kan-ik-tijdelijk-huren",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "student bent en tijdelijk voor uw studie in een andere gemeente huurt dan waar u woont;",
+     "naam": "Rijksoverheid, Wanneer kan ik tijdelijk huren?",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huurwoning-zoeken/wanneer-kan-ik-tijdelijk-huren",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "medicijnen-eigen-risico",
+   "groep": "al_veranderd",
+   "thema": "Zorg",
+   "onderwerp": "Eigen risico en medicijnen",
+   "voor_wie": "Iedereen van 18 jaar en ouder",
+   "zoek_op": [
+    "op recept"
+   ],
+   "oude_zin": "Voor medicijnen op recept betaal je geen eigen risico.",
+   "nieuwe_zin": "Voor medicijnen uit de basisverzekering geldt het eigen risico wel.",
+   "geldig_vanaf": null,
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "U betaalt een eigen risico voor alle medicijnen die in de basisverzekering zitten.",
+     "naam": "Rijksoverheid, Welke medicijnen krijg ik vergoed?",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/geneesmiddelen/welke-medicijnen-krijg-ik-vergoed",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Dit is geen nieuwe regel, maar een fout die nog op sites staat. Een verzekeraar mag een uitzondering maken."
+  },
+  {
+   "id": "aangifte-grens",
+   "groep": "al_veranderd",
+   "thema": "Geld",
+   "onderwerp": "Wanneer je aangifte moet doen",
+   "voor_wie": "Iedereen met loon of ander inkomen",
+   "zoek_op": [
+    "€ 57",
+    "€ 56",
+    "€ 15"
+   ],
+   "oude_zin": "Alleen als je een brief krijgt, moet je aangifte doen.",
+   "nieuwe_zin": "Moet je over 2026 meer dan € 58 belasting betalen? Dan moet je aangifte doen, ook zonder brief. Krijg je meer dan € 18 terug, dan betaalt de Belastingdienst dat uit als je aangifte doet.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "2026 € 58 € 18",
+     "naam": "Belastingdienst, Definitieve aanslag inkomstenbelasting",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aanslag/definitieve_aanslag",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Dan moet u aangifte doen als u meer moet betalen dan de aanslaggrens.",
+     "naam": "Belastingdienst, Moet ik aangifte doen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Over 2025 is de grens om te betalen € 57."
+  },
+  {
+   "id": "later-collegegeld",
+   "groep": "later",
+   "thema": "Studie",
+   "onderwerp": "Collegegeld vanaf september 2027",
+   "voor_wie": "Studenten op hbo en universiteit",
+   "zoek_op": [
+    "collegegeld"
+   ],
+   "oude_zin": "Het collegegeld wordt op 1 januari hoger.",
+   "nieuwe_zin": "Het wettelijk collegegeld wordt € 2.771 in studiejaar 2027-2028. Tot die tijd is het € 2.694.",
+   "geldig_vanaf": "2027-09-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Volledig wettelijk collegegeld, bedoeld in € 2.694 € 2.771",
+     "naam": "Staatscourant 2026, 21984",
+     "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-21984.pdf",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "In de tabel van de Staatscourant loopt de regel door over twee regels."
+  },
+  {
+   "id": "later-lesgeld",
+   "groep": "later",
+   "thema": "Studie",
+   "onderwerp": "Lesgeld mbo vanaf augustus 2027",
+   "voor_wie": "Mbo-studenten van 18 jaar en ouder (bol)",
+   "zoek_op": [
+    "lesgeld"
+   ],
+   "oude_zin": "Het lesgeld wordt op 1 januari hoger.",
+   "nieuwe_zin": "Het lesgeld voor het mbo wordt € 1.554 in schooljaar 2027-2028. Tot die tijd is het € 1.511.",
+   "geldig_vanaf": "2027-08-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "bedraagt daarom € 1.554 aan de hand van de volgende berekening",
+     "naam": "Staatscourant 2026, 29971",
+     "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-29971.pdf",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "later-aanvullend-mbo",
+   "groep": "later",
+   "thema": "Studie",
+   "onderwerp": "Aanvullende beurs mbo vanaf augustus 2027",
+   "voor_wie": "Mbo-studenten van 18 jaar en ouder",
+   "zoek_op": [],
+   "oude_zin": "",
+   "nieuwe_zin": "De aanvullende beurs op het mbo (bol) wordt vanaf augustus 2027 hoogstens € 456,39 per maand als je thuis woont. Woon je op jezelf, dan is het hoogstens € 485,64.",
+   "geldig_vanaf": "2027-08-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Vanaf augustus 2027 wordt de maximale aanvullende beurs € 456,39 voor thuiswonende studenten en € 485,64 voor uitwonende studenten.",
+     "naam": "Rijksoverheid, Wat verandert er voor u vanaf 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/veranderingen-per-1-januari/veranderingen-vanaf-1-januari",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "later-kamerhuur",
+   "groep": "later",
+   "thema": "Wonen",
+   "onderwerp": "Huurverhoging van een kamer",
+   "voor_wie": "Jongeren op kamers en in een sociale huurwoning",
+   "zoek_op": [
+    "huurverhoging",
+    "kamer"
+   ],
+   "oude_zin": "De huur van je kamer mag op 1 januari omhoog.",
+   "nieuwe_zin": "De huur van een kamer mag vanaf 1 juli 2027 met hoogstens 3,7% omhoog.",
+   "geldig_vanaf": "2027-07-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Ook mag de huur van kamers, woonwagens en standplaatsen vanaf 1 juli 2027 met maximaal 3,7% stijgen.",
+     "naam": "Rijksoverheid, Wat verandert er voor u vanaf 1 januari 2027?",
+     "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/veranderingen-per-1-januari/veranderingen-vanaf-1-januari",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "later-nulurencontract",
+   "groep": "later",
+   "thema": "Werk",
+   "onderwerp": "Nulurencontract",
+   "voor_wie": "Scholieren en studenten met een bijbaan",
+   "zoek_op": [
+    "nulurencontract",
+    "0-urencontract"
+   ],
+   "oude_zin": "Nulurencontracten zijn verboden.",
+   "nieuwe_zin": "Een nulurencontract mag in 2027 nog. Vanaf 1 januari 2028 mag het meestal niet meer. Voor scholieren en studenten die gemiddeld hoogstens 16 uur per week werken, blijft het dan wel mogen.",
+   "geldig_vanaf": "2028-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Minderjarigen, scholieren, studenten en AOW-gerechtigden die gemiddeld maximaal 16 uur per week werken, mogen nog wel een nulurencontract krijgen.",
+     "naam": "Rijksoverheid, Meer zekerheid over werk en inkomen voor flexwerkers",
+     "url": "https://www.rijksoverheid.nl/themas/werk/hervormingen-arbeidsmarkt/meer-zekerheid-over-werk-en-inkomen-voor-flexwerkers",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Het tweede deel van deze wet gaat in op 1 januari 2028.",
+     "naam": "Rijksoverheid, Meer zekerheid over werk en inkomen voor flexwerkers",
+     "url": "https://www.rijksoverheid.nl/themas/werk/hervormingen-arbeidsmarkt/meer-zekerheid-over-werk-en-inkomen-voor-flexwerkers",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "later-helmplicht",
+   "groep": "later",
+   "thema": "Regels",
+   "onderwerp": "Helm op een e-bike of fatbike",
+   "voor_wie": "Jongeren tot 18 jaar",
+   "zoek_op": [
+    "helmplicht"
+   ],
+   "oude_zin": "Vanaf 1 januari is een helm verplicht op een fatbike.",
+   "nieuwe_zin": "Een helm op een e-bike of fatbike is nog niet verplicht. Het kabinet wil dat wel voor iedereen tot 18 jaar, vanaf 1 september 2027.",
+   "geldig_vanaf": "2027-09-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Doel is dat de helmplicht volgend schooljaar ingaat, dus 1 september 2027.",
+     "naam": "Rijksoverheid, Helmplicht voor jongeren gaat naar Tweede Kamer",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/11/13/helmplicht-voor-jongeren-op-fatbikes-en-andere-e-bikes-gaat-naar-tweede-kamer",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "De helmplicht tot 18 jaar voor jongeren op elektrische fietsen waaronder fatbikes, is in voorhang naar het parlement gestuurd.",
+     "naam": "Rijksoverheid, Helmplicht voor jongeren gaat naar Tweede Kamer",
+     "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/11/13/helmplicht-voor-jongeren-op-fatbikes-en-andere-e-bikes-gaat-naar-tweede-kamer",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "midden",
+   "opmerking": "Dit is een plan. De datum kan veranderen."
+  },
+  {
+   "id": "blijft-volledig-loon",
+   "groep": "blijft",
+   "thema": "Werk",
+   "onderwerp": "Volledig minimumloon vanaf 21 jaar",
+   "voor_wie": "Werknemers van 18, 19 en 20 jaar",
+   "zoek_op": [],
+   "oude_zin": "Vanaf 2027 krijg je met 18 jaar het volledige minimumloon.",
+   "nieuwe_zin": "Het volledige minimumloon krijg je pas vanaf 21 jaar. Dat blijft zo. Met 18 jaar gaat je minimumloon wel omhoog.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Voor alle werknemers van 21 jaar en ouder geldt het vaste minimumuurloon.",
+     "naam": "Rijksoverheid, Bedragen minimumloon 2027",
+     "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "blijft-eigen-risico",
+   "groep": "blijft",
+   "thema": "Zorg",
+   "onderwerp": "Eigen risico gaat niet omlaag",
+   "voor_wie": "Iedereen van 18 jaar en ouder",
+   "zoek_op": [
+    "165"
+   ],
+   "oude_zin": "Het eigen risico gaat in 2027 omlaag naar € 165.",
+   "nieuwe_zin": "Het eigen risico gaat in 2027 niet omlaag. Het wordt € 400.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Vanaf 2027 is dat € 400.",
+     "naam": "Rijksoverheid, Eigen risico zorgverzekering",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/eigen-risico-zorgverzekering",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "blijft-zorgverzekering",
+   "groep": "blijft",
+   "thema": "Zorg",
+   "onderwerp": "Zelf een zorgverzekering regelen",
+   "voor_wie": "Iedereen die 18 wordt",
+   "zoek_op": [],
+   "oude_zin": "",
+   "nieuwe_zin": "Word je 18? Dan heb je een eigen zorgverzekering nodig. Regel die binnen een maand na je verjaardag.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Regel dit binnen een maand na je verjaardag.",
+     "naam": "Rijksoverheid, 18 jaar: regelzaken op een rij",
+     "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Rijksoverheid zegt: binnen een maand. De wet geeft meer tijd, maar noem voor jongeren de maand."
+  },
+  {
+   "id": "blijft-kamer",
+   "groep": "blijft",
+   "thema": "Wonen",
+   "onderwerp": "Huurtoeslag voor een kamer",
+   "voor_wie": "Jongeren op kamers",
+   "zoek_op": [],
+   "oude_zin": "Vanaf nu krijg je ook huurtoeslag voor een kamer.",
+   "nieuwe_zin": "Voor een kamer krijg je meestal geen huurtoeslag. Je hebt een zelfstandige woning nodig, met een eigen wc, keuken en douche of bad.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Alleen als je in een zelfstandige woning woont, kan je huurtoeslag krijgen. Meestal is dat niet zo als je op kamers woont.",
+     "naam": "Dienst Toeslagen, Voor welke woningen kan ik huurtoeslag krijgen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/voor-welke-woningen-huurtoeslag",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Deelt u bijvoorbeeld de wc, keuken, douche of bad met andere huurders? Dan is het geen zelfstandige woning.",
+     "naam": "Dienst Toeslagen, Voor welke woningen kan ik huurtoeslag krijgen?",
+     "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/voor-welke-woningen-huurtoeslag",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "blijft-schoolgeld",
+   "groep": "blijft",
+   "thema": "Studie",
+   "onderwerp": "Collegegeld en lesgeld",
+   "voor_wie": "Studenten",
+   "zoek_op": [],
+   "oude_zin": "Het collegegeld en lesgeld gaan op 1 januari omhoog.",
+   "nieuwe_zin": "Collegegeld en lesgeld veranderen niet op 1 januari. Ze gelden voor het hele schooljaar.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Voor het studiejaar 2026-2027 is het wettelijke collegegeld € 2.694,-.",
+     "naam": "DUO, Collegegeld",
+     "url": "https://duo.nl/particulier/collegegeld.jsp",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Voor het schooljaar 2026-2027 is het lesgeld € 1.511,-.",
+     "naam": "DUO, Lesgeld betalen",
+     "url": "https://duo.nl/particulier/lesgeld/lesgeld-betalen.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "blijft-bijverdienen",
+   "groep": "blijft",
+   "thema": "Studie",
+   "onderwerp": "Bijverdienen naast studiefinanciering",
+   "voor_wie": "Studenten met een bijbaan",
+   "zoek_op": [
+    "bijverdiengrens"
+   ],
+   "oude_zin": "Als student mag je maar een bepaald bedrag bijverdienen.",
+   "nieuwe_zin": "Naast je studiefinanciering mag je zoveel bijverdienen als je wilt. Er is geen grens.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "mag u onbeperkt bijverdienen. Er geldt geen bijverdiengrens.",
+     "naam": "DUO, Bijverdienen",
+     "url": "https://duo.nl/particulier/studiefinanciering/bijverdienen.jsp",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Voor toeslagen telt je loon wel mee."
+  },
+  {
+   "id": "blijft-kinderbijslag",
+   "groep": "blijft",
+   "thema": "Gezin",
+   "onderwerp": "Kinderbijslag stopt rond 18",
+   "voor_wie": "Ouders van 17- en 18-jarigen",
+   "zoek_op": [],
+   "oude_zin": "",
+   "nieuwe_zin": "Ouders krijgen kinderbijslag voor een kind dat jonger is dan 18 jaar. Dat verandert niet.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "recht op kinderbijslag voor een kind dat jonger is dan 18 jaar",
+     "naam": "Algemene Kinderbijslagwet",
+     "url": "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0002368/2026-08-01_0/xml/BWBR0002368_2026-08-01_0.xml",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "Er wordt per kwartaal gekeken, op de eerste dag van het kwartaal."
+  },
+  {
+   "id": "blijft-digid",
+   "groep": "blijft",
+   "thema": "Regels",
+   "onderwerp": "DigiD",
+   "voor_wie": "Iedereen vanaf 14 jaar",
+   "zoek_op": [],
+   "oude_zin": "DigiD verdwijnt en je hebt een ID-wallet nodig.",
+   "nieuwe_zin": "Je blijft DigiD gebruiken. Vanaf 14 jaar vraag je hem zelf aan. Een digitale ID-wallet komt later, en die hoef je niet te gebruiken.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "Is uw kind 14 jaar of ouder? Dan moet uw kind zelf een DigiD aanvragen en gebruiken.",
+     "naam": "DigiD, DigiD aanvragen",
+     "url": "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Het gebruik van de EDI-wallet is vrijwillig. Alle huidige dienstverlening blijft toegankelijk via de bestaande kanalen.",
+     "naam": "Digitale Overheid, De EDI-wallet",
+     "url": "https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/identiteit/edi-wallet/",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "Daardoor zullen EDI-wallets later beschikbaar komen dan eerder voorzien.",
+     "naam": "Digitale Overheid, De EDI-wallet",
+     "url": "https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/identiteit/edi-wallet/",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": "DigiD waarschuwt wel: \"bij veel organisaties kunt u binnenkort niet meer inloggen met DigiD zonder gebruik van uw telefoon\". Een datum staat er niet bij."
+  },
+  {
+   "id": "blijft-incassokosten",
+   "groep": "blijft",
+   "thema": "Geld",
+   "onderwerp": "Incassokosten",
+   "voor_wie": "Iedereen met een rekening",
+   "zoek_op": [],
+   "oude_zin": "",
+   "nieuwe_zin": "Een bedrijf geeft je eerst nog 14 dagen om te betalen. Pas daarna mogen er incassokosten bij. Dat blijft zo.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "U krijgt 14 dagen de tijd om de rekening alsnog te betalen.",
+     "naam": "Rijksoverheid, Wanneer mag een incassobureau worden ingeschakeld?",
+     "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/wanneer-incassobureau",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "hoog",
+   "opmerking": ""
+  },
+  {
+   "id": "blijft-achteraf-betalen",
+   "groep": "blijft",
+   "thema": "Geld",
+   "onderwerp": "Achteraf betalen onder de 18",
+   "voor_wie": "Jongeren tot 18 jaar en hun ouders",
+   "zoek_op": [
+    "achteraf betalen"
+   ],
+   "oude_zin": "Achteraf betalen is verboden als je jonger bent dan 18.",
+   "nieuwe_zin": "Er is een wetsvoorstel dat achteraf betalen onder de 18 verbiedt. Het geldt nog niet: de Eerste Kamer moet er nog over stemmen.",
+   "geldig_vanaf": "2027-01-01",
+   "geldig_tot": null,
+   "bronnen": [
+    {
+     "citaat": "De Eerste Kamercommissie voor Financiën (FIN) heeft op 18 december 2026 het tweede verslag uitgebracht (EK, D) en wacht op de nota naar aanleiding van het tweede verslag.",
+     "naam": "Eerste Kamer, wetsvoorstel 36.924",
+     "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene",
+     "gelezen": "2026-12-24"
+    },
+    {
+     "citaat": "zoals een verbod op kredietverlening aan minderjarigen",
+     "naam": "Eerste Kamer, wetsvoorstel 36.924",
+     "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene",
+     "gelezen": "2026-12-24"
+    }
+   ],
+   "bron_oud": null,
+   "zekerheid": "midden",
+   "opmerking": "Stand van 18 december 2026. Lees deze pagina opnieuw voordat je de zin gebruikt. Bedrijven kunnen zelf al 18 jaar als grens hebben."
+  }
+ ],
+ "nog_niet_bekend": [
+  {
+   "id": "onbekend-ov-schuld",
+   "onderwerp": "Ov-schuld in 2027",
+   "zin": "Het bedrag voor 2027 is nog niet bekend. Kijk op duo.nl.",
+   "waar": "DUO, Ov-schuld terugbetalen",
+   "url": "https://duo.nl/particulier/ov-schuld-terugbetalen/",
+   "waarom": "Op 24 december stond er alleen het bedrag van 2026."
+  },
+  {
+   "id": "onbekend-cak-boete",
+   "onderwerp": "Boete als je geen zorgverzekering hebt",
+   "zin": "Het bedrag voor 2027 is nog niet bekend. In 2026 was de boete € 529,74. Kijk op hetcak.nl.",
+   "waar": "CAK, Waarom krijg ik een boete?",
+   "url": "https://www.hetcak.nl/onverzekerden/boete-gekregen/waarom-boete-gekregen/",
+   "waarom": "Op 24 december stond er alleen het bedrag van 2026."
+  },
+  {
+   "id": "onbekend-minimumloon-juli",
+   "onderwerp": "Minimumloon vanaf 1 juli 2027",
+   "zin": "Het minimumloon kan op 1 juli 2027 weer veranderen. Kijk rond die tijd op rijksoverheid.nl.",
+   "waar": "Rijksoverheid, Bedragen minimumloon 2027",
+   "url": "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2027",
+   "waarom": "De pagina geeft alleen de bedragen per 1 januari 2027."
+  },
+  {
+   "id": "onbekend-cbr",
+   "onderwerp": "Prijs van theorie-examen en rijexamen",
+   "zin": "De prijzen voor 2027 konden we niet nakijken. Kijk op cbr.nl.",
+   "waar": "CBR, Tarieven",
+   "url": "https://www.cbr.nl/nl/service/nl/tarieven",
+   "waarom": "De site van het CBR was op 24 december niet te openen voor ons."
+  },
+  {
+   "id": "onbekend-rijbewijs",
+   "onderwerp": "Prijs van een rijbewijs bij de gemeente",
+   "zin": "De hele prijs voor 2027 is nog niet bekend. De gemeente mag zelf hoogstens € 40,40 rekenen. Daar komt nog een bedrag van de RDW bij. Kijk op de site van je gemeente.",
+   "waar": "Staatscourant 2026, 35405",
+   "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-35405.pdf",
+   "waarom": "De regeling zegt: \"Het totale tarief voor een standaardrijbewijs dat bij de gemeente wordt aangevraagd, wordt na vaststelling van de Regeling tarieven Dienst Wegverkeer bekend.\" Die tweede regeling vonden we niet."
+  },
+  {
+   "id": "onbekend-achteraf",
+   "onderwerp": "Verbod op achteraf betalen onder de 18",
+   "zin": "Het is nog niet bekend wanneer dit verbod ingaat.",
+   "waar": "Eerste Kamer, wetsvoorstel 36.924",
+   "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene",
+   "waarom": "De Eerste Kamer heeft er nog niet over gestemd."
+  }
+ ]
+}

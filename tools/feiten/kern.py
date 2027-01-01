@@ -183,7 +183,7 @@ def letterlijk(waarde, eenheid):
 
 # ---------------------------------------------------------------- tekst uit bestanden
 
-NIET = ('feiten/*', 'node_modules/*', '*/node_modules/*', 'tests/*', 'assets/*', 'docs/*', 'specs/*', 'backend/*', 'platform/core/*', '.git/*',
+NIET = ('feiten/*', 'bron/*', 'node_modules/*', '*/node_modules/*', 'tests/*', 'assets/*', 'docs/*', 'specs/*', 'backend/*', 'platform/core/*', '.git/*',
         'tools/feiten/*', 'tools/lesfabriek/src/*', '*/test-results/*', '*/playwright-report/*', 'google*.html')
 
 

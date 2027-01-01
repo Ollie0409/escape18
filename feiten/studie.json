@@ -158,16 +158,16 @@
       "id": "ov-schuld-eerste-maand",
       "thema": "studie",
       "titel": "Ov-schuld in de eerste maand",
-      "zin": "Reis je door zonder recht? Dan is je ov-schuld in 2026 in de 1e maand € 96,09 per halve maand.",
-      "waarde": 96.09,
+      "zin": "Reis je door zonder recht? Dan is je ov-schuld in 2027 in de 1e maand € 99,31 per halve maand.",
+      "waarde": 99.31,
       "eenheid": "euro per halve maand",
-      "geldig_van": "2026-01-01",
-      "geldig_tot": "2026-12-31",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
       "voor_wie": "Studenten die hun reisproduct niet op tijd stopzetten.",
       "bron": {"naam": "DUO, Studentenreisproduct stopzetten", "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp"},
-      "citaat": "is de ov-schuld € 96,09 per halve maand",
-      "gelezen": "2026-12-23",
-      "volgende_check": "2027-01-04",
+      "citaat": "is de ov-schuld € 99,31 per halve maand",
+      "gelezen": "2027-01-01",
+      "volgende_check": "2027-12-15",
       "risico": "hoog",
       "zoek": {"patronen": ["ov-schuld{..}{euro} per halve maand"], "context": "ov-schuld|reisproduct|travel"},
       "gebruikt": [
@@ -178,22 +178,25 @@
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["rooms[3].teacherDetail"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering.json", "velden": ["rooms[3].teacherNote"]}
       ],
-      "letop": "Dit is het bedrag van 2026. DUO had het bedrag van 2027 op 23 december 2026 nog niet op de pagina staan."
+      "eerder": [
+        {"waarde": 96.09, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "is de ov-schuld € 96,09 per halve maand", "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp"}
+      ],
+      "letop": "Het bedrag gaat elk jaar op 1 januari omhoog."
     },
     {
       "id": "ov-schuld-daarna",
       "thema": "studie",
       "titel": "Ov-schuld na de eerste maand",
-      "zin": "Reis je daarna nog door? Dan is je ov-schuld in 2026 € 192,21 per halve maand.",
-      "waarde": 192.21,
+      "zin": "Reis je daarna nog door? Dan is je ov-schuld in 2027 € 198,65 per halve maand.",
+      "waarde": 198.65,
       "eenheid": "euro per halve maand",
-      "geldig_van": "2026-01-01",
-      "geldig_tot": "2026-12-31",
+      "geldig_van": "2027-01-01",
+      "geldig_tot": "2027-12-31",
       "voor_wie": "Studenten die hun reisproduct niet op tijd stopzetten.",
       "bron": {"naam": "DUO, Studentenreisproduct stopzetten", "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp"},
-      "citaat": "dan is de schuld € 192,21 per halve maand",
-      "gelezen": "2026-12-23",
-      "volgende_check": "2027-01-04",
+      "citaat": "dan is de schuld € 198,65 per halve maand",
+      "gelezen": "2027-01-01",
+      "volgende_check": "2027-12-15",
       "risico": "hoog",
       "zoek": {"patronen": ["daarna {euro} per halve maand"], "context": "ov-schuld|reisproduct|travel"},
       "gebruikt": [
@@ -204,7 +207,10 @@
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering-mbo.json", "velden": ["rooms[3].teacherDetail"]},
         {"bestand": "tools/lesfabriek/src/lesdata/studiefinanciering.json", "velden": ["rooms[3].teacherNote"]}
       ],
-      "letop": "Dit is het bedrag van 2026. Kijk in januari op duo.nl."
+      "eerder": [
+        {"waarde": 192.21, "van": "2026-01-01", "tot": "2026-12-31", "citaat": "dan is de schuld € 192,21 per halve maand", "url": "https://duo.nl/particulier/studentenreisproduct-stopzetten.jsp"}
+      ],
+      "letop": "Het bedrag gaat elk jaar op 1 januari omhoog."
     },
     {
       "id": "reisproduct-stopzetten",

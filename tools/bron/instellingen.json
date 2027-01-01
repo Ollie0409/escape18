@@ -1,0 +1,5 @@
+{
+"uitleg": "open = mag iedereen de pagina vinden? contact = het e-mailadres waar je een fout meldt. Zolang contact geen echt adres is, weigert bouw.py om de pagina open te zetten.",
+"open": true,
+"contact": "olivierrunge@gmail.com"
+}

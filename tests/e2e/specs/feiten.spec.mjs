@@ -28,7 +28,7 @@ for (const [w, h] of [[360, 740], [1280, 800]]) test(`feiten: search, theme and 
   const er = page.locator('#eigen-risico'); // the old amount applies on that day, and the page says when the new one starts
   await expect(er.locator('.ft-w')).toContainText('385'); await expect(er.locator('.ft-p')).toContainText('Vanaf 1 januari 2027 is het €\u00a0400'); await expect(er.locator('.ft-z')).toBeHidden();
   await page.fill('#d', '2027-03-01'); await expect(er.locator('.ft-w')).toContainText('400'); await expect(er.locator('.ft-p')).toBeHidden();
-  await expect(page.locator('#ov-schuld-daarna')).toBeHidden(); await expect(page.locator('#aantal')).toContainText('weten we de waarde op die dag niet');
+  await expect(page.locator('#ov-schuld-daarna .ft-w')).toContainText('198,65'); await page.fill('#d', '2028-03-01'); await expect(page.locator('#ov-schuld-daarna')).toBeHidden(); await expect(page.locator('#aantal')).toContainText('weten we de waarde op die dag niet');
   await page.click('#wis'); await page.fill('#q', 'zzz'); await expect(page.locator('#geen')).toBeVisible(); expect(await past(page)).toBe(true);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length + document.cookie.length)).toBe(0);
 });
@@ -43,7 +43,7 @@ test('feiten: all facts, sources and downloads are there without JavaScript', as
 
 test('feiten: says so when a period is over or a check is late', async ({ page }) => {
   await page.clock.setFixedTime('2026-12-23T12:00:00+01:00'); await page.goto(URL_()); await expect(page.locator('.ft-oud')).toHaveCount(0);
-  await page.clock.setFixedTime('2027-01-06T12:00:00+01:00'); await page.goto(URL_()); await expect(page.locator('#ov-schuld-daarna .ft-oud')).toContainText('Deze periode is voorbij');
+  await page.clock.setFixedTime('2028-01-06T12:00:00+01:00'); await page.goto(URL_()); await expect(page.locator('#ov-schuld-daarna .ft-oud')).toContainText('Deze periode is voorbij');
   await page.clock.setFixedTime('2027-12-16T12:00:00+01:00'); await page.goto(URL_()); await expect(page.locator('#aanmelden-mbo .ft-oud')).toContainText('nog niet opnieuw nagekeken');
 });
 
