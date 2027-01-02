@@ -170,8 +170,8 @@ class EchteBank(unittest.TestCase):
         self.assertIn('Nog niet besloten', j['licentie'])
 
     def test_werklijst(self):
-        w = check.werklijst(self.feiten, kern.datum('2027-01-10'))
-        self.assertIn('ov-schuld-daarna', w)
+        w = check.werklijst(self.feiten, kern.datum('2027-06-20'))
+        self.assertIn('digid-brief', w)
         self.assertNotIn('eigen-risico', w)
 
 

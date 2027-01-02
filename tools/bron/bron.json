@@ -1,0 +1,1735 @@
+{
+"uitleg": "Alles wat De bron toont boven op de feitenbank (feiten/*.json). periodes = [van, tot, waarde, erbij, bron, citaat, eigen zin]. In zin: {w} = waarde, {j} = jaar, {sj} = schooljaar. Uitleg: docs/de-bron.md",
+"gelezen": "2026-12-23",
+"themas": [
+  ["zorg", "Zorg", "zorgverzekering, zorgtoeslag en eigen risico", ["zorgverzekering-regelen", "zorgpremie-start", "zorgtoeslag-start", "zorgtoeslag-hoogste", "zorgtoeslag-hoogste-tot", "zorgtoeslag-inkomen", "toeslag-achteraf-2025", "toeslag-achteraf", "eigen-risico", "eigen-risico-deel", "onverzekerd-termijn", "onverzekerd-boete", "cak-achterstand", "cak-premie", "wmo-bijdrage", "tandarts-controle"]],
+  ["loon", "Werk", "minimumloon, vakantiegeld en je contract", ["minimumloon-15", "minimumloon-16", "minimumloon-17", "minimumloon-18", "minimumloon-19", "minimumloon-20", "minimumloon-21", "minimumloon-per-maand", "vakantiegeld-deel", "loon-terugvragen", "oproeptermijn", "proeftijd-kort-contract", "werkuren-16-17", "nachtwerk", "bijstand-zoektijd", "bijstand-vermogen", "kvk-inschrijving", "zzp-tarief"]],
+  ["studie", "School", "studiefinanciering, lesgeld en aanmelden", ["basisbeurs-mbo-thuis", "basisbeurs-mbo-uit", "basisbeurs-ho-thuis", "basisbeurs-ho-uit", "aanvullende-beurs-mbo-thuis", "aanvullende-beurs-mbo-uit", "aanvullende-beurs-ho", "studiefinanciering-mbo-start", "scholieren-thuis", "scholieren-uit", "toeslag-studerende-ouder", "studietoeslag-18", "studietoeslag-19", "studietoeslag-20", "studietoeslag-21", "lesgeld-mbo", "cursusgeld-niveau-1-2", "cursusgeld-niveau-3-4", "collegegeld", "staatsexamen-vak", "staatsexamen-jaar", "aanmelden-mbo", "aanmelden-ho", "aanmelden-fixus", "reisproduct-stopzetten", "ov-schuld-eerste-maand", "ov-schuld-daarna", "ov-schuld-verrekenen", "eerstejaarsregeling", "prestatiebeurs-termijn", "bijverdienen", "rente-studieschuld", "rente-studieschuld-sf15", "duo-aanmaning"]],
+  ["wonen", "Wonen", "huur, borg en huurtoeslag", ["huurcontract-duur", "borg-hoogte", "borg-terug", "huurverhoging-kamer", "huurverhoging-middenhuur", "huurverhoging-vrije-sector", "verhuizing-doorgeven", "huurtoeslag-vanaf", "huurtoeslag-leeftijd", "huurtoeslag-huur-jong", "huurtoeslag-huur", "huurtoeslag-inkomen-kind"]],
+  ["belasting", "Belasting", "aangifte en geld terug", ["belasting-terug-termijn", "aangifte-2025", "aangifte-2024", "aangifte-2023", "aangifte-2022", "aangifte-2021", "aangifte-start", "aangifte-datum", "aangifte-boete", "aangifte-boete-hoogste", "aangifte-drempel-terug", "aangifte-verplicht-2025", "loonheffingskorting", "algemene-heffingskorting"]],
+  ["geldzorgen", "Rekeningen", "te laat betalen, lenen en kopen", ["aanmaning-termijn", "incassokosten-minimum", "incassokosten-deel", "toeslag-klein-bedrag", "toeslag-rente", "bedenktijd", "abonnement-opzeggen", "hoogste-rente-lenen", "bkr-grens", "bkr-bewaartermijn"]],
+  ["digid", "DigiD en ID", "DigiD, paspoort en legitimatie", ["digid-leeftijd", "digid-brief", "digid-activeren", "identificatieplicht", "idkaart-tot-18", "idkaart-vanaf-18", "paspoort-tot-18", "paspoort-vanaf-18"]],
+  ["ouders", "Ouders", "wat er voor je ouders verandert", ["kinderbijslag", "kindgebonden-budget", "onderhoudsplicht", "kostendelersnorm", "erfenis-verklaring"]],
+  ["leeftijd", "Leeftijd", "wat mag of moet vanaf welke leeftijd", ["stemmen", "verkiezingen-2027", "verkiezingen-waterschap-2027", "alleen-rijden", "rijexamen", "rijles", "naar-school", "alcohol", "dienstplichtbrief"]],
+  ["vervoer", "Rijden", "examens, verzekering en boetes", ["cbr-theorie", "cbr-praktijk", "cbr-gezondheid", "onverzekerd-brommer", "onverzekerd-auto", "apk-boete", "cjib-administratiekosten", "parkeerboete-kosten", "parkeerboete-rechter"]],
+  ["hulp", "Gratis hulp", "nummers die je gratis belt", ["geldfit", "juridisch-loket", "belastingtelefoon", "arbeidsinspectie"]]
+],
+"bronnen": {
+  "ml26": ["Rijksoverheid, Bedragen minimumloon 2026", "https://www.rijksoverheid.nl/themas/werk/minimumloon/bedragen-minimumloon/bedragen-minimumloon-2026"],
+  "cakboete": ["CAK, Waarom krijgt u een boete?", "https://www.hetcak.nl/onverzekerden/boete-gekregen/waarom-boete-gekregen/"],
+  "onverz": ["Rijksoverheid, Wat gebeurt er als ik niet verzekerd ben?", "https://www.rijksoverheid.nl/vraag-en-antwoord/zorgverzekering/wat-gebeurt-er-als-ik-niet-verzekerd-ben-voor-de-zorgverzekering"],
+  "ztaanvr": ["Dienst Toeslagen, Tot wanneer kan ik toeslag aanvragen?", "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/tot-wanneer-kan-ik-toeslag-aanvragen"],
+  "ztro": ["Rijksoverheid, Kan ik zorgtoeslag krijgen?", "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/zorgverzekering/kan-ik-zorgtoeslag-krijgen"],
+  "zthoog": ["Dienst Toeslagen, Hoeveel zorgtoeslag krijg ik?", "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag"],
+  "ztmax": ["Dienst Toeslagen, Hoeveel mag ik verdienen voor zorgtoeslag?", "https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/maximaal-inkomen-voor-zorgtoeslag"],
+  "duobedr": ["DUO, Bedragen studiefinanciering", "https://duo.nl/particulier/studiefinanciering/bedragen.jsp"],
+  "duovoorw": ["DUO, Voorwaarden studiefinanciering", "https://duo.nl/particulier/studiefinanciering/voorwaarden.jsp"],
+  "duorente": ["DUO, Rente bij DUO", "https://duo.nl/rente-bij-duo/"],
+  "duotgs": ["DUO, Bedragen tegemoetkoming scholieren", "https://duo.nl/particulier/tegemoetkoming-scholieren/bedragen.jsp"],
+  "duotgsw": ["DUO, Tegemoetkoming scholieren: voor wie", "https://duo.nl/particulier/tegemoetkoming-scholieren/voor-wie.jsp"],
+  "duolesg": ["DUO, Lesgeld betalen", "https://duo.nl/particulier/lesgeld/lesgeld-betalen.jsp"],
+  "duocoll": ["DUO, Collegegeld", "https://duo.nl/particulier/collegegeld.jsp"],
+  "stcrtles": ["Staatscourant 2026, 29971 (lesgeld 2027-2028)", "https://zoek.officielebekendmakingen.nl/stcrt-2026-29971.pdf"],
+  "stcrtcoll": ["Staatscourant 2026, 21984 (collegegeld 2027-2028)", "https://zoek.officielebekendmakingen.nl/stcrt-2026-21984.pdf"],
+  "bd5": ["Belastingdienst, Hoeveel jaar terug kan ik nog aangifte doen?", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/hoe_werkt_inkomstenbelasting/aangifte_doen/hoeveel-jaar-terug-belastingaangifte-doen"],
+  "bdmoet": ["Belastingdienst, Moet ik aangifte doen?", "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/moet_ik_aangifte_doen"],
+  "rij18": ["Rijksoverheid, 18 jaar: check wat je moet regelen", "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/18-jaar-regelzaken-op-een-rij"],
+  "digid": ["DigiD, DigiD aanvragen", "https://www.digid.nl/aanvragen-en-activeren/digid-aanvragen"],
+  "bijst": ["Rijksoverheid, Bijstand voor jongeren", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/welke-regels-gelden-er-voor-de-bijstand-voor-jongeren"],
+  "kost": ["Rijksoverheid, Wat is de kostendelersnorm?", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/wat-is-de-kostendelersnorm-in-de-bijstand"],
+  "tijdh": ["Rijksoverheid, Wanneer kan ik tijdelijk huren?", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huurwoning-zoeken/wanneer-kan-ik-tijdelijk-huren"],
+  "htro": ["Rijksoverheid, Kan ik huurtoeslag krijgen?", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/kan-ik-huurtoeslag-krijgen"],
+  "ht26": ["Dienst Toeslagen, Huurtoeslag vanaf 2026", "https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/huurtoeslag-verandert-vanaf-2026"],
+  "kb": ["Rijksoverheid, Kinderbijslag", "https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderbijslag"],
+  "kgb": ["Rijksoverheid, Wanneer krijg ik kindgebonden budget?", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/kindgebonden-budget/wanneer-heb-ik-recht-op-kindgebonden-budget"],
+  "onderh": ["Rijksoverheid, Onderhoudsplicht", "https://www.rijksoverheid.nl/onderwerpen/scheiden/vraag-en-antwoord/onderhoudsplicht"],
+  "kwal": ["Rijksoverheid, Leerplicht en kwalificatieplicht", "https://www.rijksoverheid.nl/themas/onderwijs/leerplicht/leerplicht-en-kwalificatieplicht"],
+  "dienst": ["Rijksoverheid, Defensie verstuurt jaarlijkse dienstplichtbrief", "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/15/defensie-verstuurt-jaarlijkse-dienstplichtbrief"],
+  "rijles": ["Rijksoverheid, Hoe oud moet ik zijn voor rijles en rijexamen?", "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/rijbewijs/wanneer-mag-ik-rijles-nemen-en-rijexamen-doen-voor-mijn-autorijbewijs"],
+  "alc": ["Rijksoverheid, Alcohol op openbare plekken", "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/achttien-jaar-worden/vraag-en-antwoord/alcohol/alcoholbezit-jongeren-in-het-openbaar"],
+  "idmin": ["Rijksoverheid, Identificatieplicht voor minderjarigen", "https://www.rijksoverheid.nl/themas/recht-veiligheid-en-defensie/identificatieplicht/vraag-en-antwoord/identificatieplicht/geldt-de-identificatieplicht-ook-voor-minderjarigen"],
+  "idprijs": ["Rijksoverheid, Kosten van paspoort en identiteitskaart", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/paspoort-en-identiteitskaart/wat-zijn-de-kosten-van-paspoorten-en-identiteitskaarten"],
+  "uren16": ["Rijksoverheid, Hoeveel uur mag ik werken als ik 16 of 17 ben?", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-uur-werken-16-17-jaar"],
+  "increg": ["Rijksoverheid, Hoogte incassokosten", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/schulden/hoogte-incassokosten"],
+  "kiesps": ["Kiesraad, Stemmen voor de Provinciale Staten", "https://www.kiesraad.nl/verkiezingen/provinciale-staten/stemmen"],
+  "duoov": ["DUO, Ov-schuld terugbetalen", "https://duo.nl/particulier/ov-schuld-terugbetalen/"],
+  "kred": ["Rijksoverheid, Maximale rente op een lening", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bescherming-van-consumenten/wat-is-kredietvergoeding-en-wat-is-het-maximale-kredietvergoedingspercentage"],
+  "kiesws": ["Kiesraad, Waterschapsverkiezingen", "https://www.kiesraad.nl/verkiezingen/waterschappen"],
+  "duobij": ["DUO, Bijverdienen", "https://duo.nl/particulier/studiefinanciering/bijverdienen.jsp"],
+  "wmo": ["Rijksoverheid, Eigen bijdrage Wmo", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorg-en-ondersteuning-thuis/eigen-bijdrage-wmo"],
+  "nzatand": ["Nederlandse Zorgautoriteit, Tarieven tandheelkundige zorg 2027", "https://puc.overheid.nl/nza/doc/PUC_831701_22/1/"],
+  "bijrecht": ["Rijksoverheid, Wanneer heb ik recht op algemene bijstand?", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijstand/wanneer-heb-ik-recht-op-bijstand"],
+  "kvk": ["KVK, Inschrijfvergoeding", "https://www.kvk.nl/inschrijven/inschrijfvergoeding/"],
+  "zzp39": ["Rijksoverheid, Wet rechtsvermoeden gaat vanaf 1 januari in", "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/18/wet-rechtsvermoeden-gaat-vanaf-1-januari-in"],
+  "studt": ["Rijksoverheid, Hoe hoog is de studietoeslag?", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/werken-met-arbeidsbeperking/hoe-hoog-is-de-studietoeslag-voor-studenten-met-een-medische-beperking"],
+  "mbogeld": ["Rijksoverheid, Lesgeld en cursusgeld in het mbo", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/middelbaar-beroepsonderwijs/hoogte-lesgeld-en-cursusgeld-mbo"],
+  "duostaat": ["DUO, Staatsexamen vo: aanmelden en kosten", "https://duo.nl/particulier/staatsexamen-vo/aanmelden-en-kosten.jsp"],
+  "duokind": ["DUO, Alleenstaande ouder", "https://duo.nl/particulier/alleenstaande-ouder.jsp"],
+  "duoachter": ["DUO, Betalingsachterstand in Nederland", "https://www.duo.nl/particulier/betalingsachterstand/betalingsachterstand-in-nederland.jsp"],
+  "duoovbet": ["DUO, Ov-schuld betalen", "https://duo.nl/particulier/ov-schuld-terugbetalen/ov-schuld-betalen.jsp"],
+  "huurreg": ["Rijksoverheid, Regels voor een huurverhoging", "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/welke-regels-gelden-er-voor-een-huurverhoging"],
+  "huur27": ["Rijksoverheid, Maximale huurverhoging 2027", "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/maximale-huurverhoging-2027-vrije-sector-41-middenhuur-52-en-sociale-sector-37"],
+  "htkind": ["Dienst Toeslagen, Mijn kind woont thuis en verdient geld", "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/huurtoeslag/uw-inkomen-is-niet-te-hoog-voor-de-huurtoeslag/ik-heb-thuiswonende-kinderen-met-inkomen"],
+  "bdlaat": ["Belastingdienst, Wat gebeurt er als ik geen aangifte doe?", "https://www.belastingdienst.nl/wps/wcm/connect/nl/belastingaangifte/content/wat-gebeurt-er-als-ik-geen-aangifte-doe-of-te-laat-of-onvolledig"],
+  "toeklein": ["Dienst Toeslagen, Een klein bedrag aan toeslag terugbetalen", "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/klein-bedrag-aan-toeslag-terugbetalen"],
+  "toelaat": ["Dienst Toeslagen, Ik heb niet op tijd betaald", "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslag-terugbetalen/content/ik-heb-niet-op-tijd-betaald-wat-nu"],
+  "boetero": ["Rijksoverheid, Hoe hoog zijn de boetes in Nederland?", "https://www.rijksoverheid.nl/vraag-en-antwoord/straffen-en-maatregelen/hoe-hoog-zijn-de-boetes-in-nederland"],
+  "cbrtheo": ["CBR, Wat kost het halen van een autorijbewijs?", "https://www.cbr.nl/nl/rijbewijs-halen/auto/wat-kost-het-halen-van-een-autorijbewijs"],
+  "cbr27": ["CBR, Tarieven 2027", "https://www.cbr.nl/nl/over-het-cbr/over/laatste-nieuws/nieuws/tarieven-cbr-stijgen-volgend-jaar-gemiddeld-29-procent"],
+  "rdwboete": ["RDW, Boetebedragen verzekering en apk", "https://www.rdw.nl/particulier/paginas/boetebedragen"],
+  "stbboete": ["Staatsblad 2026, 443 (boetes vanaf 1 januari 2027)", "https://zoek.officielebekendmakingen.nl/stb-2026-443.pdf"],
+  "stcrtpark": ["Staatscourant 2026, 26024 (kosten parkeerboete 2027)", "https://zoek.officielebekendmakingen.nl/stcrt-2026-26024.pdf"],
+  "griffie": ["Rechtspraak, Griffierecht in het bestuursrecht", "https://www.rechtspraak.nl/naar-de-rechter/kosten-rechtszaak/griffierecht/griffierecht-bestuursrecht"],
+  "erfkost": ["Rechtspraak, Kosten erfrechtprocedures", "https://www.rechtspraak.nl/onderwerpen/erfenis/kosten"]
+},
+"aanpassing": {
+  "minimumloon-15":
+  {
+    "groep": "Minimumloon per uur, bruto",
+    "kort": "15 jaar",
+    "zin": "Het minimumloon voor iemand van 15 jaar is {v}{w} bruto per uur.",
+    "tabel": true,
+    "citaten": {"2026-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2026) (...) 15 jaar | € 4,41", "2026-07-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 juli 2026) (...) 15 jaar | € 4,50", "2027-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027) (...) 15 jaar | € 4,59"},
+    "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+  },
+  "minimumloon-16":
+  {
+    "groep": "Minimumloon per uur, bruto",
+    "kort": "16 jaar",
+    "zin": "Het minimumloon voor iemand van 16 jaar is {v}{w} bruto per uur.",
+    "tabel": true,
+    "citaten": {"2026-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2026) (...) 16 jaar | € 5,07", "2026-07-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 juli 2026) (...) 16 jaar | € 5,17", "2027-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027) (...) 16 jaar | € 6,12"},
+    "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+  },
+  "minimumloon-17":
+  {
+    "groep": "Minimumloon per uur, bruto",
+    "kort": "17 jaar",
+    "zin": "Het minimumloon voor iemand van 17 jaar is {v}{w} bruto per uur.",
+    "tabel": true,
+    "citaten": {"2026-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2026) (...) 17 jaar | € 5,81", "2026-07-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 juli 2026) (...) 17 jaar | € 5,92", "2027-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027) (...) 17 jaar | € 7,65"},
+    "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli."
+  },
+  "minimumloon-18":
+  {
+    "groep": "Minimumloon per uur, bruto",
+    "kort": "18 jaar",
+    "zin": "Het minimumloon voor iemand van 18 jaar is {v}{w} bruto per uur.",
+    "tabel": true,
+    "wie": "Wie 18 jaar is en een arbeidsovereenkomst heeft. Niet voor een stage of zzp.",
+    "letop": "Doe je bbl? Dan geldt het gewone minimumloon voor jou pas vanaf 1 januari 2027. Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+    "citaten": {"2026-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2026) (...) 18 jaar | € 7,36", "2026-07-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 juli 2026) (...) 18 jaar | € 7,50", "2027-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027) (...) 18 jaar | € 9,56"}
+  },
+  "minimumloon-19":
+  {
+    "groep": "Minimumloon per uur, bruto",
+    "kort": "19 jaar",
+    "zin": "Het minimumloon voor iemand van 19 jaar is {v}{w} bruto per uur.",
+    "tabel": true,
+    "wie": "Wie 19 jaar is en een arbeidsovereenkomst heeft. Niet voor een stage of zzp.",
+    "letop": "Doe je bbl? Dan geldt het gewone minimumloon voor jou pas vanaf 1 januari 2027. Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+    "citaten": {"2026-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2026) (...) 19 jaar | € 8,83", "2026-07-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 juli 2026) (...) 19 jaar | € 8,99", "2027-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027) (...) 19 jaar | € 11,47"}
+  },
+  "minimumloon-20":
+  {
+    "groep": "Minimumloon per uur, bruto",
+    "kort": "20 jaar",
+    "zin": "Het minimumloon voor iemand van 20 jaar is {v}{w} bruto per uur.",
+    "tabel": true,
+    "wie": "Wie 20 jaar is en een arbeidsovereenkomst heeft. Niet voor een stage of zzp.",
+    "letop": "Doe je bbl? Dan geldt het gewone minimumloon voor jou pas vanaf 1 januari 2027. Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen.",
+    "citaten": {"2026-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2026) (...) 20 jaar | € 11,77", "2026-07-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 juli 2026) (...) 20 jaar | € 11,99", "2027-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027) (...) 20 jaar | € 13,38"}
+  },
+  "minimumloon-21":
+  {
+    "groep": "Minimumloon per uur, bruto",
+    "kort": "21 jaar en ouder",
+    "zin": "Het minimumloon voor iemand van 21 jaar of ouder is {v}{w} bruto per uur.",
+    "tabel": true,
+    "citaten": {"2026-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2026) (...) 21 jaar en ouder | € 14,71", "2026-07-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 juli 2026) (...) 21 jaar en ouder | € 14,99", "2027-01-01": "Minimumloon per uur naar leeftijd (brutobedragen per 1 januari 2027) (...) 21 jaar en ouder | € 15,29"},
+    "letop": "Het bedrag verandert elk jaar op 1 januari en op 1 juli. Heb je een Wajong-uitkering? Dan mag je werkgever soms minder betalen."
+  },
+  "eigen-risico":
+  {
+    "titel": "Verplicht eigen risico",
+    "zin": "Het verplichte eigen risico is in {j} {w} per jaar. Je betaalt het vanaf 18 jaar.",
+    "citaten": {"2026-01-01": "Het verplichte eigen risico voor 2026 is € 385.", "2027-01-01": "Het verplichte eigen risico voor 2026 is € 385. Vanaf 2027 is dat € 400."},
+    "letop": null
+  },
+  "eigen-risico-deel":
+  {
+    "w": "een deel",
+    "bij": "van het jaarbedrag"
+  },
+  "zorgpremie-start":
+  {
+    "titel": "Zorgpremie: vanaf wanneer?",
+    "w": "de 1e",
+    "bij": "van de maand na je 18e verjaardag",
+    "letop": null,
+    "citaat": "U betaalt premie vanaf de 1e maand nadat uw kind 18 jaar is geworden."
+  },
+  "zorgverzekering-regelen":
+  {
+    "titel": "Eigen zorgverzekering regelen",
+    "w": "1 maand",
+    "bij": "na je 18e verjaardag"
+  },
+  "zorgtoeslag-hoogste":
+  {
+    "titel": "Zorgtoeslag, hoogste bedrag",
+    "zin": "De zorgtoeslag is in {j} hoogstens {w} per maand als je geen toeslagpartner hebt.",
+    "tabel": true,
+    "citaten": {"2026-01-01": "Tabel zorgtoeslag per maand 2026 || Toetsingsinkomen tot | Bedrag per maand || € 29.500 | € 129", "2027-01-01": "Tabel zorgtoeslag per maand 2027 || Toetsingsinkomen tot | Bedrag per maand || € 30.500 | € 140"},
+    "wie": "Wie 18 of ouder is en geen toeslagpartner heeft. Bij een hoger inkomen is het minder."
+  },
+  "zorgtoeslag-inkomen":
+  {
+    "titel": "Zorgtoeslag, hoogste inkomen",
+    "zin": "In {j} kun je zorgtoeslag krijgen tot een inkomen van {w} per jaar, als je geen toeslagpartner hebt.",
+    "wie": "Wie 18 of ouder is en geen toeslagpartner heeft.",
+    "citaten": {"2026-01-01": "U kunt in 2027 zorgtoeslag krijgen als uw jaarinkomen niet boven de grens van € 43.017 uitkomt. In 2026 was dat € 40.857.", "2027-01-01": "U kunt in 2027 zorgtoeslag krijgen als uw jaarinkomen niet boven de grens van € 43.017 uitkomt."}
+  },
+  "cak-premie":
+  {
+    "titel": "Zorgpremie via het CAK",
+    "zin": "Betaal je je zorgpremie via het CAK? Dan is dat in {j} {w} per maand.",
+    "letop": "Dit is 110% van de gemiddelde premie.",
+    "citaten": {"2027-01-01": "Het bedrag voor de regeling betalingsachterstand zorgpremie stijgt per 1 januari 2027 naar € 186,82 per maand.", "2026-01-01": "In 2026 was de zorgpremie € 172,70 per maand."}
+  },
+  "cak-achterstand":
+  {
+    "titel": "Zorgpremie niet betaald: wanneer naar het CAK?",
+    "citaat": "Heeft u een betalingsachterstand op uw zorgpremie van 6 maanden of langer?",
+    "letop": "Ben je het niet eens met de schuld? Zeg dat binnen 4 weken na de brief van je verzekeraar. Dan wacht hij met aanmelden tot hij je antwoord geeft. Heb je via schuldhulp een afspraak op papier over je schulden? Laat die zien. Dan meldt hij je ook niet aan."
+  },
+  "vakantiegeld-deel":
+  {
+    "bij": "van je brutoloon",
+    "citaat": "U heeft recht op vakantiegeld van minimaal 8% van uw brutojaarsalaris van het afgelopen jaar.",
+    "wie": "Iedereen met een arbeidsovereenkomst.",
+    "letop": "In een cao kan staan dat je geen vakantiegeld krijgt. Dan moet je loon minstens 108% van het minimumloon zijn."
+  },
+  "loon-terugvragen":
+  {
+    "titel": "Te weinig loon terugvragen",
+    "citaat": "Dan kunt u uw achterstallig loon nog 5 jaar opeisen bij uw werkgever."
+  },
+  "oproeptermijn":
+  {
+    "titel": "Oproep voor werk: hoe lang van tevoren?",
+    "letop": "Bij seizoenswerk kan in de cao staan dat er geen termijn is."
+  },
+  "proeftijd-kort-contract":
+  {
+    "titel": "Geen proeftijd bij een kort contract",
+    "bij": "of korter",
+    "citaat": "Bij een tijdelijk contract van 6 maanden of korter mag uw werkgever geen proeftijd afspreken."
+  },
+  "basisbeurs-mbo-thuis":
+  {
+    "groep": "Basisbeurs per maand",
+    "kort": "mbo, je woont thuis",
+    "zin": "Doe je mbo en woon je thuis? Dan is de basisbeurs {v}{w} per maand.",
+    "tabel": true,
+    "letop": "Het begint in het kwartaal na je 18e verjaardag. Ben je jarig op 1 januari, 1 april, 1 juli of 1 oktober? Dan begint het op je verjaardag.",
+    "wie": "Wie 18 of ouder is en een voltijd mbo-opleiding (bol) doet.",
+    "periodes": [
+      ["2026-08-01", "2026-12-31", "€ 107,26", "per maand", "duobedr", "Augustus tot en met december 2026 || Thuiswonend | Uitwonend || Basisbeurs | € 107,26 | € 350,03"],
+      ["2027-01-01", "2027-07-31", "€ 110,76", "per maand", "duobedr", "Januari tot en met juli 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 110,76 | € 361,44"],
+      ["2027-08-01", "2027-12-31", "€ 110,76", "per maand", "duobedr", "Augustus tot en met december 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 110,76 | € 361,44"]
+    ]
+  },
+  "basisbeurs-mbo-uit":
+  {
+    "groep": "Basisbeurs per maand",
+    "kort": "mbo, je woont op jezelf",
+    "zin": "Doe je mbo en woon je op jezelf? Dan is de basisbeurs {v}{w} per maand.",
+    "tabel": true,
+    "wie": "Wie 18 of ouder is, een voltijd mbo-opleiding (bol) doet, niet bij een ouder woont en zo staat ingeschreven bij de gemeente.",
+    "periodes": [
+      ["2026-08-01", "2026-12-31", "€ 350,03", "per maand", "duobedr", "Augustus tot en met december 2026 || Thuiswonend | Uitwonend || Basisbeurs | € 107,26 | € 350,03"],
+      ["2027-01-01", "2027-07-31", "€ 361,44", "per maand", "duobedr", "Januari tot en met juli 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 110,76 | € 361,44"],
+      ["2027-08-01", "2027-12-31", "€ 361,44", "per maand", "duobedr", "Augustus tot en met december 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 110,76 | € 361,44"]
+    ],
+    "letop": "Het begint in het kwartaal na je 18e verjaardag. Ben je jarig op 1 januari, 1 april, 1 juli of 1 oktober? Dan begint het op je verjaardag. Een pleegouder telt voor DUO niet als ouder."
+  },
+  "basisbeurs-ho-thuis":
+  {
+    "groep": "Basisbeurs per maand",
+    "kort": "hbo of universiteit, je woont thuis",
+    "zin": "Doe je hbo of universiteit en woon je thuis? Dan is de basisbeurs {v}{w} per maand.",
+    "tabel": true,
+    "periodes": [
+      ["2026-09-01", "2026-12-31", "€ 130,21", "per maand", "duobedr", "September tot en met december 2026 || Thuiswonend | Uitwonend || Basisbeurs | € 130,21 | € 324,52"],
+      ["2027-01-01", "2027-08-31", "€ 134,45", "per maand", "duobedr", "Januari tot en met augustus 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 134,45 | € 335,10"],
+      ["2027-09-01", "2027-12-31", "€ 134,45", "per maand", "duobedr", "September tot en met december 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 134,45 | € 335,10"]
+    ],
+    "letop": "Je krijgt de basisbeurs ook als je nog geen 18 bent. Je krijgt hem 4 jaar. Bij sommige opleidingen is dat langer."
+  },
+  "basisbeurs-ho-uit":
+  {
+    "groep": "Basisbeurs per maand",
+    "kort": "hbo of universiteit, je woont op jezelf",
+    "zin": "Doe je hbo of universiteit en woon je op jezelf? Dan is de basisbeurs {v}{w} per maand.",
+    "tabel": true,
+    "periodes": [
+      ["2026-09-01", "2026-12-31", "€ 324,52", "per maand", "duobedr", "September tot en met december 2026 || Thuiswonend | Uitwonend || Basisbeurs | € 130,21 | € 324,52"],
+      ["2027-01-01", "2027-08-31", "€ 335,10", "per maand", "duobedr", "Januari tot en met augustus 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 134,45 | € 335,10"],
+      ["2027-09-01", "2027-12-31", "€ 335,10", "per maand", "duobedr", "September tot en met december 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 134,45 | € 335,10"]
+    ],
+    "letop": "Je krijgt de basisbeurs ook als je nog geen 18 bent. Je krijgt hem 4 jaar. Bij sommige opleidingen is dat langer. Een pleegouder telt voor DUO niet als ouder."
+  },
+  "lesgeld-mbo":
+  {
+    "titel": "Lesgeld mbo",
+    "zin": "Het lesgeld voor het mbo is {w} in schooljaar {sj}.",
+    "letop": "Begin je later in het schooljaar? Dan betaal je vaak minder. Stop je? Dan krijg je misschien geld terug.",
+    "wie": "Wie op 1 augustus 18 of ouder is en voltijd mbo (bol) doet.",
+    "periodes": [
+      ["2026-08-01", "2027-07-31", "€ 1.511", "per schooljaar", "duolesg", "Voor het schooljaar 2026-2027 is het lesgeld € 1.511,-."],
+      ["2027-08-01", "2028-07-31", "€ 1.554", "per schooljaar", "stcrtles", "Het lesgeld voor het cursusjaar 2027–2028 bedraagt daarom € 1.554"]
+    ]
+  },
+  "rente-studieschuld":
+  {
+    "groep": "Rente op je studieschuld",
+    "kort": "de meeste studenten (SF35)",
+    "zin": "De rente op een studieschuld is in {j} {w} voor de meeste studenten (SF35).",
+    "letop": "In Mijn DUO staat welke regels voor jou gelden. Betaal je al terug? Dan staat je rente telkens 5 jaar vast.",
+    "citaten": {"2026-01-01": "2026 | SF35: 2,33%", "2027-01-01": "2027 | SF35: 2,70%"},
+    "bij": "per jaar",
+    "tabel": true,
+    "wie": "Wie voor het eerst studiefinanciering kreeg in of na studiejaar 2023-2024. Voor hbo of universiteit geldt het al vanaf 2015-2016. Liep je beurs op het mbo door na 1 augustus 2023? Dan ook. Deze regels heten SF35."
+  },
+  "ov-schuld-eerste-maand":
+  {
+    "groep": "Ov-schuld als je te laat stopzet",
+    "kort": "in de eerste maand",
+    "zin": "Zet je je reisproduct te laat stop? Dan is de ov-schuld in {j} in de eerste maand {w} per halve maand.",
+    "letop": null,
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 96,09", "per halve maand", "duoov", "In de 1e maand nadat uw recht op het studentenreisproduct is afgelopen, is de ov-schuld € 96,09 per halve maand in 2026 (€ 92,98 in 2025)."], ["2027-01-01", "2027-12-31", "€ 99,31", "per halve maand", "duoov", "In de 1e maand nadat uw recht op het studentenreisproduct is afgelopen, is de ov-schuld € 99,31 per halve maand in 2027 (€ 96,09 in 2026).", null, "2027-01-01"]
+    ]
+  },
+  "ov-schuld-daarna":
+  {
+    "groep": "Ov-schuld als je te laat stopzet",
+    "kort": "daarna",
+    "zin": "Zet je je reisproduct na de eerste maand nog niet stop? Dan is de ov-schuld in {j} {w} per halve maand.",
+    "letop": null,
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 192,21", "per halve maand", "duoov", "Dan loopt de ov-schuld verder op met in 2026 € 192,21 per halve maand (€ 185,98 in 2025)."], ["2027-01-01", "2027-12-31", "€ 198,65", "per halve maand", "duoov", "Dan loopt de ov-schuld verder op met in 2027 € 198,65 per halve maand (€ 192,21 in 2026).", null, "2027-01-01"]
+    ]
+  },
+  "reisproduct-stopzetten":
+  {
+    "titel": "Reisproduct stopzetten",
+    "w": "de 10e",
+    "bij": "van de maand zonder recht",
+    "citaat": "En u moet uw studentenreisproduct uiterlijk op de 10e dag van deze maand stopzetten.",
+    "letop": "Heb je het reisproduct nooit opgehaald? Dan hoef je het niet stop te zetten."
+  },
+  "eerstejaarsregeling":
+  {
+    "titel": "Stoppen in je eerste jaar",
+    "w": "vóór 1 februari",
+    "bij": "van je eerste jaar",
+    "citaat": "U hoeft uw prestatiebeurs (basisbeurs, aanvullende beurs en studentenreisproduct) niet terug te betalen als uw studiefinanciering stopt voor 1 februari.",
+    "zin": "Stopt je studiefinanciering vóór 1 februari van je 1e jaar? Dan hoef je je prestatiebeurs niet terug te betalen. Krijg je in datzelfde studiejaar opnieuw prestatiebeurs? Dan geldt dit meestal niet.",
+    "letop": "Wat je leende, betaal je altijd terug. Begon je per 1 februari aan hbo of universiteit? Dan is de grens 1 september."
+  },
+  "prestatiebeurs-termijn":
+  {
+    "titel": "Van lening naar gift: diploma halen",
+    "w": "binnen 10 jaar",
+    "citaat": "Pas als u binnen 10 jaar uw diploma haalt, worden deze onderdelen van de studiefinanciering een gift.",
+    "letop": "Lukt het niet in 10 jaar door ziekte, een beperking of iets anders bijzonders? Dan kun je om meer tijd vragen, via je opleiding."
+  },
+  "studiefinanciering-mbo-start":
+  {
+    "titel": "Studiefinanciering mbo: vanaf wanneer?",
+    "w": "het kwartaal",
+    "bij": "na je 18e verjaardag",
+    "citaat": "Uw studiefinanciering gaat in vanaf het kwartaal",
+    "zin": "Op het mbo gaat je studiefinanciering in vanaf het kwartaal na je 18e verjaardag. Ben je jarig op 1 januari, 1 april, 1 juli of 1 oktober? Dan gaat het in op je verjaardag.",
+    "letop": null
+  },
+  "aanmelden-mbo":
+  {
+    "titel": "Aanmelden voor het mbo",
+    "w": "1 april",
+    "bij": "uiterlijk",
+    "citaat": "Meld je uiterlijk 1 april aan via de website van de mbo-school waar je je opleiding wilt doen.",
+    "letop": "Sommige opleidingen vragen meer dan een diploma, zoals een sportopleiding. En soms is er niet genoeg plek."
+  },
+  "aanmelden-ho":
+  {
+    "titel": "Aanmelden voor hbo of universiteit",
+    "w": "1 mei",
+    "bij": "uiterlijk",
+    "citaat": "Iedereen die zich voor het eerst aanmeldt bij een bacheloropleiding of Associate degree-opleiding op een universiteit of hogeschool moet zich uiterlijk 1 mei aanmelden.",
+    "letop": "Kreeg je na 1 mei een negatief studieadvies? Dan mag je je ook daarna nog voor een andere opleiding aanmelden."
+  },
+  "aanmelden-fixus":
+  {
+    "titel": "Aanmelden bij numerus fixus",
+    "w": "15 januari",
+    "bij": "uiterlijk"
+  },
+  "huurtoeslag-huur-jong":
+  {
+    "titel": "Huurtoeslag onder de 21: huur die meetelt",
+    "bij": "per maand",
+    "citaten": {"2026-01-01": "In 2026 was dat € 932,93. (...) In 2026 was dat € 498,20.", "2027-01-01": "En over het deel van de huur boven € 959,71 krijgt u in 2027 geen huurtoeslag. (...) Voor huishoudens waarin iedereen jonger is dan 21 jaar, is dit bedrag € 517,14."},
+    "zinnen": {"2026-01-01": "Is iedereen in huis jonger dan 21? Dan telt in {j} hoogstens {w} huur mee voor de huurtoeslag. Woont er een kind van een van jullie in huis, of heeft een van jullie een handicap? Dan telt hoogstens € 932,93 mee.", "2027-01-01": "Is iedereen in huis jonger dan 21? Dan telt in {j} hoogstens {w} huur mee voor de huurtoeslag. Woont er een kind van een van jullie in huis, of heeft een van jullie een handicap? Dan telt hoogstens € 959,71 mee."},
+    "zin": "Is iedereen in huis jonger dan 21? Dan telt in {j} hoogstens {w} huur mee voor de huurtoeslag. Woont er een kind van een van jullie in huis, of heeft een van jullie een handicap? Dan telt meer huur mee.",
+    "wie": "Huurders van 18 tot 21 jaar met een eigen woning, zonder kind in huis en zonder handicap. Voor een kamer krijg je meestal geen huurtoeslag."
+  },
+  "huurtoeslag-huur":
+  {
+    "titel": "Huurtoeslag: huur die meetelt",
+    "zin": "Voor de huurtoeslag telt in {j} hoogstens {w} huur per maand mee.",
+    "bij": "per maand",
+    "wie": "Huurders van 21 jaar en ouder in een zelfstandige woning. Ook jongere huurders met een kind in huis of met een handicap.",
+    "citaten": {"2027-01-01": "En over het deel van de huur boven € 959,71 krijgt u in 2027 geen huurtoeslag."}
+  },
+  "huurtoeslag-leeftijd":
+  {
+    "titel": "Huurtoeslag: grens voor jongeren",
+    "w": "tot 21 jaar",
+    "zin": "Voor huurders {w} telt bij de huurtoeslag minder huur mee. Dat geldt niet als er een kind in huis woont of als je een handicap hebt.",
+    "ws": {"2025": "tot 23 jaar"},
+    "citaat": "Voor de huurtoeslag geldt vanaf 2026 een nieuwe leeftijdsgrens voor jongeren: tot 21 jaar."
+  },
+  "toeslag-achteraf":
+  {
+    "thema": "zorg",
+    "groep": "Zorgtoeslag of huurtoeslag achteraf aanvragen",
+    "kort": "over 2026",
+    "bij": "uiterlijk",
+    "w": "31 december 2027",
+    "zin": "Zorgtoeslag of huurtoeslag over 2026 kun je aanvragen tot en met 31 december 2027. Met uitstel voor de aangifte kan het langer.",
+    "van": null,
+    "wie": "Wie in 2026 recht had op zorgtoeslag of huurtoeslag en nog niets aanvroeg.",
+    "citaat": "Zorgtoeslag, huurtoeslag en kindgebonden budget over 2026 kunt u nog aanvragen tot en met 31 december 2027.",
+    "letop": "Had je deze toeslag in 2026 al en zette je hem in dat jaar stop? Dan kan het voor 2026 ook later nog. Je vraagt het dan met een brief."
+  },
+  "borg-hoogte":
+  {
+    "titel": "Borg: hoogstens hoeveel?",
+    "w": "2 maanden",
+    "bij": "kale huur",
+    "citaat": "Voor contracten afgesloten vanaf 1 juli 2023 mag dit maximaal 2 maanden kale huur zijn."
+  },
+  "borg-terug":
+  {
+    "titel": "Borg: wanneer krijg je hem terug?",
+    "w": "14 dagen",
+    "bij": "na het einde van de huur",
+    "citaat": "De verhuurder moet de waarborgsom binnen 14 dagen na het einde van de huur aan u terugbetalen.",
+    "zin": "Je krijgt je borg binnen 14 dagen na het einde van de huur terug. Gaan er kosten af, zoals schade of achterstand? Dan is het binnen 30 dagen.",
+    "wie": "Huurders."
+  },
+  "verhuizing-doorgeven":
+  {
+    "titel": "Verhuizing doorgeven",
+    "w": "5 dagen",
+    "bij": "na je verhuizing",
+    "letop": null
+  },
+  "belasting-terug-termijn":
+  {
+    "titel": "Belasting terugvragen: hoe lang?",
+    "w": "5 jaar",
+    "bij": "terug"
+  },
+  "aangifte-datum":
+  {
+    "titel": "Brief gekregen: aangifte doen vóór",
+    "w": "1 mei",
+    "bij": "vaak, kijk in de brief"
+  },
+  "loonheffingskorting":
+  {
+    "titel": "Loonheffingskorting bij twee banen",
+    "w": "bij 1 werkgever",
+    "bij": ""
+  },
+  "algemene-heffingskorting":
+  {
+    "titel": "Algemene heffingskorting, hoogste bedrag",
+    "zin": "De algemene heffingskorting is in {j} hoogstens {w} per jaar.",
+    "tabel": true,
+    "citaten": {"2026-01-01": "Tabel algemene heffingskorting: in 2026 nog niet de AOW-leeftijd || Verzamelinkomen | Algemene heffingskorting || tot en met € 29.736 | € 3.115", "2027-01-01": "Tabel algemene heffingskorting: in 2027 nog niet de AOW-leeftijd || Verzamelinkomen | Algemene heffingskorting || tot en met € 30.910 | € 3.164"}
+  },
+  "aanmaning-termijn":
+  {
+    "titel": "Te laat betaald: eerst 14 dagen",
+    "w": "14 dagen",
+    "bij": "zonder extra kosten"
+  },
+  "incassokosten-deel":
+  {
+    "groep": "Incassokosten",
+    "kort": "bij een schuld tot € 2.500",
+    "w": "15%",
+    "bij": "hoogstens",
+    "tabel": true,
+    "letop": "Het laagste bedrag is € 40. Dat mag altijd, ook als het meer is dan 15%. Soms komt er nog btw bij.",
+    "citaat": "Maximale incassokosten || Over de eerste € 2.500 | 15%"
+  },
+  "incassokosten-minimum":
+  {
+    "groep": "Incassokosten",
+    "kort": "laagste bedrag",
+    "w": "€ 40",
+    "bij": "minstens",
+    "letop": "Soms komt er nog btw bij."
+  },
+  "hoogste-rente-lenen":
+  {
+    "titel": "Rente op een lening of rood staan",
+    "zin": "De rente op een lening of rood staan is {v}hoogstens {w} per jaar.",
+    "letop": null,
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "12%", "hoogstens", "kred", "De maximale rente op kredieten is nu 12%. En wordt per 1 januari 2027 13%."],
+      ["2027-01-01", null, "13%", "hoogstens", "kred", "Vanaf 1 januari 2027 is de rente op krediet 13%.", null, "2027-01-01"]
+    ]
+  },
+  "bkr-grens":
+  {
+    "titel": "BKR: vanaf welk bedrag?",
+    "w": "€ 250",
+    "bij": "meer dan",
+    "citaat": "Als kredietaanbieders een krediet van meer dan € 250 dat langer dan één maand loopt meteen op het moment van verstrekken aan ons doorgeven, is dat een positieve registratie."
+  },
+  "bkr-bewaartermijn":
+  {
+    "titel": "BKR: hoe lang blijft een lening staan?",
+    "w": "5 jaar",
+    "bij": "na het aflossen",
+    "citaat": "Nadat u een krediet heeft afgelost blijven uw gegevens nog 5 jaar staan."
+  },
+  "bedenktijd":
+  {
+    "titel": "Online gekocht: bedenktijd",
+    "w": "14 dagen",
+    "bij": "na de levering",
+    "citaat": "Zij mogen tot en met 14 dagen nadat het product is geleverd of het contract is bevestigd van de koop af.",
+    "letop": "Niet voor alles. Iets dat speciaal voor jou is gemaakt of dat snel bederft, kun je niet zomaar terugsturen."
+  },
+  "abonnement-opzeggen":
+  {
+    "titel": "Abonnement opzeggen",
+    "w": "1 maand",
+    "bij": "hoogstens",
+    "zin": "Na de vaste looptijd mag je een abonnement voor telefoon, internet of tv altijd opzeggen. De opzegtermijn is hoogstens 1 maand.",
+    "wie": "Consumenten met een abonnement voor telefoon, internet of televisie."
+  },
+  "digid-brief":
+  {
+    "titel": "DigiD: wanneer komt de brief?",
+    "w": "5 werkdagen",
+    "bij": "na je aanvraag",
+    "citaat": "Binnen 5 werkdagen ontvangt u een brief met een activeringscode op het adres waar u staat ingeschreven."
+  },
+  "digid-activeren":
+  {
+    "titel": "DigiD: op tijd activeren",
+    "w": "21 dagen",
+    "bij": "",
+    "citaat": "Let op, activeer uw DigiD binnen 21 dagen, anders moet u opnieuw een DigiD aanvragen."
+  },
+  "verkiezingen-2027":
+  {
+    "thema": "leeftijd",
+    "groep": "Volgende verkiezingen",
+    "kort": "Provinciale Staten",
+    "titel": "Verkiezingen Provinciale Staten",
+    "w": "17 maart 2027",
+    "bij": "",
+    "zin": "De verkiezingen voor de Provinciale Staten zijn op 17 maart 2027.",
+    "letop": null,
+    "citaat": "De volgende verkiezingen voor de Provinciale Staten zijn op 17 maart 2027."
+  },
+  "geldfit":
+  {
+    "titel": "Geldfit: vragen over geld",
+    "bij": "gratis"
+  },
+  "juridisch-loket":
+  {
+    "titel": "Juridisch Loket: vragen over je rechten",
+    "bij": "gratis"
+  },
+  "belastingtelefoon":
+  {
+    "titel": "BelastingTelefoon: belasting en toeslagen",
+    "bij": "gratis",
+    "letop": "Kun je niet bellen door een gehoorbeperking of spraakbeperking? Op de officiële pagina staan andere manieren."
+  },
+  "arbeidsinspectie":
+  {
+    "titel": "Arbeidsinspectie: te weinig loon of onveilig werk",
+    "bij": "",
+    "citaat": "U kunt ook telefonisch melden via 0800 5151."
+  }
+},
+"zoek": {
+  "minimumloon-18": "bijbaan salaris verdienen loonstrook",
+  "borg-hoogte": "waarborgsom huisbaas kamer",
+  "borg-terug": "waarborgsom huisbaas kamer",
+  "huurcontract-duur": "huisbaas kamer tijdelijk",
+  "basisbeurs-mbo-thuis": "stufi duo",
+  "basisbeurs-mbo-uit": "stufi duo kamer",
+  "basisbeurs-ho-thuis": "stufi duo",
+  "basisbeurs-ho-uit": "stufi duo kamer",
+  "aanvullende-beurs-mbo-thuis": "stufi duo",
+  "aanvullende-beurs-mbo-uit": "stufi duo",
+  "aanvullende-beurs-ho": "stufi duo",
+  "studiefinanciering-mbo-start": "stufi duo beurs",
+  "reisproduct-stopzetten": "ov kaart studentenreisproduct boete duo",
+  "ov-schuld-eerste-maand": "ov kaart boete duo",
+  "ov-schuld-daarna": "ov kaart boete duo",
+  "rente-studieschuld": "duo lening lenen",
+  "rente-studieschuld-sf15": "duo lening lenen",
+  "lesgeld-mbo": "schoolgeld",
+  "collegegeld": "schoolgeld studeren",
+  "zorgverzekering-regelen": "zorgpolis premie",
+  "eigen-risico": "zorgverzekering",
+  "onverzekerd-boete": "zorgverzekering",
+  "aangifte-2025": "belasting terug bijbaan",
+  "aangifte-start": "belasting terug",
+  "aanmaning-termijn": "incasso rekening herinnering",
+  "hoogste-rente-lenen": "krediet afbetaling",
+  "bkr-grens": "lening telefoon krediet",
+  "bkr-bewaartermijn": "lening schuld krediet",
+  "idkaart-vanaf-18": "identiteitskaart",
+  "idkaart-tot-18": "identiteitskaart",
+  "identificatieplicht": "legitimatie id kaart identiteitskaart paspoort",
+  "alleen-rijden": "rijbewijs",
+  "rijexamen": "rijbewijs",
+  "rijles": "rijbewijs",
+  "naar-school": "leerplicht startkwalificatie",
+  "stemmen": "verkiezingen",
+  "kostendelersnorm": "uitkering huisgenoot",
+  "bijstand-zoektijd": "uitkering",
+  "onderhoudsplicht": "alimentatie",
+  "vakantiegeld-deel": "bijbaan",
+  "oproeptermijn": "rooster nulurencontract",
+  "cbr-theorie": "rijbewijs rijexamen",
+  "cbr-praktijk": "rijbewijs rijexamen",
+  "cbr-gezondheid": "rijbewijs",
+  "onverzekerd-brommer": "scooter wa verzekering",
+  "onverzekerd-auto": "wa verzekering",
+  "cjib-administratiekosten": "verkeersboete bekeuring",
+  "parkeerboete-kosten": "naheffing parkeren bekeuring",
+  "parkeerboete-rechter": "naheffing griffierecht beroep",
+  "huurverhoging-kamer": "huisbaas",
+  "huurverhoging-middenhuur": "huisbaas",
+  "huurverhoging-vrije-sector": "huisbaas",
+  "cursusgeld-niveau-1-2": "schoolgeld",
+  "cursusgeld-niveau-3-4": "schoolgeld",
+  "bijstand-vermogen": "uitkering sparen",
+  "kvk-inschrijving": "zzp ondernemer",
+  "toeslag-studerende-ouder": "alleenstaande ouder verzorging kind",
+  "aangifte-boete": "verzuimboete",
+  "toeslag-rente": "invorderingsrente"
+},
+"nieuw": [
+  {
+    "id": "zorgtoeslag-start",
+    "thema": "zorg",
+    "titel": "Zorgtoeslag: vanaf wanneer?",
+    "zin": "Je kunt zorgtoeslag krijgen vanaf de 1e dag van de maand na je 18e verjaardag.",
+    "wie": "Wie 18 wordt en een Nederlandse zorgverzekering heeft. Je inkomen mag niet te hoog zijn.",
+    "periodes": [
+      [null, null, "de 1e", "van de maand na je 18e verjaardag", "ztro", "De zorgtoeslag gaat in op de 1e dag van de maand die volgt op de maand waarin u 18 bent geworden."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "onverzekerd-termijn",
+    "thema": "zorg",
+    "titel": "Geen zorgverzekering: hoe lang na de brief?",
+    "zin": "Krijg je een brief van het CAK omdat je geen zorgverzekering hebt? Dan heb je 3 maanden om er een te kiezen.",
+    "wie": "Wie een brief kreeg van het CAK over geen zorgverzekering.",
+    "periodes": [
+      [null, null, "3 maanden", "na de brief", "onverz", "U moet dan binnen 3 maanden een zorgverzekering afsluiten"]
+    ],
+    "check": "2027-06-15",
+    "letop": "Hoef je geen zorgverzekering te hebben? Laat dat dan in diezelfde 3 maanden zien."
+  },
+  {
+    "id": "onverzekerd-boete",
+    "thema": "zorg",
+    "titel": "Geen zorgverzekering: boete",
+    "zin": "Heb je na 3 maanden nog geen zorgverzekering? Dan is de boete in {j} {w}.",
+    "wie": "Wie na de brief van het CAK 3 maanden niets regelt.",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 529,74", "per boete", "cakboete", "In 2026 is de boete € 529,74."], ["2027-01-01", "2027-12-31", "€ 571,50", "per boete", "cakboete", "In 2027 is de boete € 571,50 (€ 529,74 in 2026).", null, "2027-01-01"]
+    ],
+    "check": "2027-12-15",
+    "letop": "Denk je dat je geen Nederlandse zorgverzekering hoeft? Vraag dan binnen die 3 maanden een onderzoek Wlz aan. Dan krijg je geen boete. Ben je jonger dan 18? Dan gaat de boete naar je ouder of voogd."
+  },
+  {
+    "id": "toeslag-achteraf-2025",
+    "thema": "zorg",
+    "titel": "Zorgtoeslag of huurtoeslag over 2025 aanvragen",
+    "zin": "Zorgtoeslag of huurtoeslag over 2025 kun je aanvragen tot en met 31 december 2026. Met uitstel voor de aangifte kan het langer.",
+    "wie": "Wie in 2025 recht had op zorgtoeslag of huurtoeslag en nog niets aanvroeg.",
+    "periodes": [
+      [null, "2026-12-31", "31 december 2026", "uiterlijk", "ztaanvr", "Zorgtoeslag, huurtoeslag en kindgebonden budget over 2025 kunt u nog aanvragen tot en met 31 december 2026."],
+      ["2027-01-01", null, "meestal niet", "", "ztaanvr", "Zorgtoeslag, huurtoeslag en kindgebonden budget over 2025 kunt u nog aanvragen tot en met 31 december 2026. (...) Hebt u uitstel voor uw aangifte inkomstenbelasting? Dan hebt u meer tijd om toeslag aan te vragen.", "Zorgtoeslag of huurtoeslag over 2025 aanvragen kan meestal niet meer. Dat kon tot en met 31 december 2026. Heb jij of je toeslagpartner uitstel voor de aangifte over 2025? Dan kan het nog tot het uitstel afloopt. Bij huurtoeslag telt ook uitstel van een huisgenoot."]
+    ],
+    "check": "2027-12-15",
+    "groep": "Zorgtoeslag of huurtoeslag achteraf aanvragen",
+    "kort": "over 2025",
+    "letop": "Had je deze toeslag in 2025 al en zette je hem in dat jaar stop? Dan kan het voor 2025 ook later nog. Je vraagt het dan met een brief."
+  },
+  {
+    "id": "minimumloon-per-maand",
+    "thema": "loon",
+    "titel": "Vast minimumloon per maand",
+    "zin": "Er is geen vast minimumloon per maand. Er is alleen een minimumloon per uur.",
+    "wie": "Iedereen met een arbeidsovereenkomst.",
+    "periodes": [
+      ["2024-01-01", null, "bestaat niet meer", "", "ml26", "Sinds 2024 zijn er geen vaste minimum maand-, week- en daglonen meer."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "werkuren-16-17",
+    "thema": "loon",
+    "titel": "Werken als je 16 of 17 bent: hoeveel uur?",
+    "zin": "Ben je 16 of 17? Dan mag je gemiddeld 40 uur per week werken. School telt mee.",
+    "wie": "Wie 16 of 17 jaar is.",
+    "periodes": [
+      [null, null, "40 uur", "per week, gemiddeld", "uren16", "Als je 16 of 17 bent, mag je gemiddeld 40 uur per week werken."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "nachtwerk",
+    "thema": "loon",
+    "titel": "Werken in de nacht",
+    "zin": "Ben je 16 of 17? Dan mag je niet in de nacht werken, van 23.00 tot 6.00 uur.",
+    "wie": "Wie 16 of 17 jaar is.",
+    "periodes": [
+      [null, null, "verboden", "als je 16 of 17 bent", "uren16", "Als je 16 of 17 bent, mag je gemiddeld 40 uur per week werken. De tijd die je op school bent telt ook mee als arbeidstijd. Je mag niet 's nachts werken"]
+    ],
+    "check": "2027-06-15",
+    "letop": "Leer je voor bakker? Dan mag het soms vanaf 4.00 uur. Dat moet in de cao staan."
+  },
+  {
+    "id": "bijstand-zoektijd",
+    "thema": "loon",
+    "titel": "Bijstand onder de 27: eerst zoeken",
+    "zin": "Ben je jonger dan 27 en vraag je bijstand aan? Dan zoek je eerst 4 weken naar werk of een opleiding.",
+    "wie": "Wie jonger is dan 27 jaar.",
+    "periodes": [
+      [null, null, "4 weken", "na je aanvraag", "bijst", "Vanaf uw aanvraag voor bijstand bij de gemeente moet u eerst 4 weken naar een opleiding of werk zoeken."]
+    ],
+    "check": "2027-06-15",
+    "letop": "Heb je een partner van 27 of ouder en wonen jullie samen? Dan mag je meteen aanvragen. Je zoekt dan nog wel zelf 4 weken naar werk of een opleiding. Ben je kwetsbaar of zit je in een moeilijke situatie? Dan hoef je niet eerst te zoeken. De gemeente beslist."
+  },
+  {
+    "id": "aanvullende-beurs-mbo-thuis",
+    "thema": "studie",
+    "titel": "Aanvullende beurs mbo, je woont thuis",
+    "zin": "Doe je mbo en woon je thuis? Dan is de aanvullende beurs {v}hoogstens {w} per maand.",
+    "wie": "Wie studiefinanciering krijgt. Hoeveel het is, hangt af van het inkomen van je ouders.",
+    "periodes": [
+      ["2026-08-01", "2026-12-31", "€ 442,50", "per maand", "duobedr", "Augustus tot en met december 2026 || Thuiswonend | Uitwonend || Basisbeurs | € 107,26 | € 350,03 || Aanvullende beurs | € 442,50 | € 470,82"],
+      ["2027-01-01", "2027-07-31", "€ 452,81", "per maand", "duobedr", "Januari tot en met juli 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 110,76 | € 361,44 || Aanvullende beurs | € 452,81 | € 482,06"],
+      ["2027-08-01", "2027-12-31", "€ 456,39", "per maand", "duobedr", "Augustus tot en met december 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 110,76 | € 361,44 || Aanvullende beurs | € 456,39 | € 485,64"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Aanvullende beurs per maand, hoogste bedrag",
+    "kort": "mbo, je woont thuis",
+    "tabel": true,
+    "letop": "Betaal je nog geen lesgeld aan DUO? Dan is het hoogste bedrag lager."
+  },
+  {
+    "id": "aanvullende-beurs-mbo-uit",
+    "thema": "studie",
+    "titel": "Aanvullende beurs mbo, je woont op jezelf",
+    "zin": "Doe je mbo en woon je op jezelf? Dan is de aanvullende beurs {v}hoogstens {w} per maand.",
+    "wie": "Wie studiefinanciering krijgt. Hoeveel het is, hangt af van het inkomen van je ouders.",
+    "periodes": [
+      ["2026-08-01", "2026-12-31", "€ 470,82", "per maand", "duobedr", "Augustus tot en met december 2026 || Thuiswonend | Uitwonend || Basisbeurs | € 107,26 | € 350,03 || Aanvullende beurs | € 442,50 | € 470,82"],
+      ["2027-01-01", "2027-07-31", "€ 482,06", "per maand", "duobedr", "Januari tot en met juli 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 110,76 | € 361,44 || Aanvullende beurs | € 452,81 | € 482,06"],
+      ["2027-08-01", "2027-12-31", "€ 485,64", "per maand", "duobedr", "Augustus tot en met december 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 110,76 | € 361,44 || Aanvullende beurs | € 456,39 | € 485,64"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Aanvullende beurs per maand, hoogste bedrag",
+    "kort": "mbo, je woont op jezelf",
+    "tabel": true,
+    "letop": "Betaal je nog geen lesgeld aan DUO? Dan is het hoogste bedrag lager."
+  },
+  {
+    "id": "aanvullende-beurs-ho",
+    "thema": "studie",
+    "titel": "Aanvullende beurs hbo of universiteit",
+    "zin": "Doe je hbo of universiteit? Dan is de aanvullende beurs {v}hoogstens {w} per maand.",
+    "wie": "Wie studiefinanciering krijgt. Hoeveel het is, hangt af van het inkomen van je ouders.",
+    "periodes": [
+      ["2026-09-01", "2026-12-31", "€ 491,08", "per maand", "duobedr", "September tot en met december 2026 || Thuiswonend | Uitwonend || Basisbeurs | € 130,21 | € 324,52 || Aanvullende beurs maximaal | € 491,08 | € 491,08"],
+      ["2027-01-01", "2027-08-31", "€ 507,10", "per maand", "duobedr", "Januari tot en met augustus 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 134,45 | € 335,10 || Aanvullende beurs maximaal | € 507,10 | € 507,10"],
+      ["2027-09-01", "2027-12-31", "€ 507,10", "per maand", "duobedr", "September tot en met december 2027 || Thuiswonend | Uitwonend || Basisbeurs | € 134,45 | € 335,10 || Aanvullende beurs maximaal | € 507,10 | € 507,10"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Aanvullende beurs per maand, hoogste bedrag",
+    "kort": "hbo of universiteit",
+    "tabel": true
+  },
+  {
+    "id": "scholieren-thuis",
+    "thema": "studie",
+    "titel": "Tegemoetkoming scholieren, je woont thuis",
+    "zin": "Zit je op je 18e nog op de middelbare school en woon je thuis? Dan is de basistoelage van DUO {v}{w} per maand.",
+    "wie": "Wie 18 of ouder is en vmbo, havo, vwo, vavo, praktijkonderwijs of vso doet.",
+    "periodes": [
+      ["2026-08-01", "2026-12-31", "€ 147,65", "per maand", "duotgs", "Augustus tot en met december 2026 || Basistoelage | Bedrag per maand || Thuiswonend | € 147,65 || Uitwonend | € 344,26"],
+      ["2027-01-01", "2027-08-31", "€ 152,46", "per maand", "duotgs", "Januari tot en met augustus 2027 || Basistoelage | Bedrag per maand || Thuiswonend | € 152,46 || Uitwonend | € 355,48"],
+      ["2027-09-01", "2027-12-31", "€ 152,46", "per maand", "duotgs", "Augustus tot en met december 2027 || Basistoelage | Bedrag per maand || Thuiswonend | € 152,46 || Uitwonend | € 355,48"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Tegemoetkoming scholieren per maand",
+    "kort": "je woont thuis",
+    "tabel": true,
+    "letop": "Het begint in het kwartaal na je 18e verjaardag. Ben je jarig op 1 januari, 1 april, 1 juli of 1 oktober? Dan begint het op je verjaardag. Doe je vso? Dan moet je jonger dan 20 zijn."
+  },
+  {
+    "id": "scholieren-uit",
+    "thema": "studie",
+    "titel": "Tegemoetkoming scholieren, je woont op jezelf",
+    "zin": "Zit je op je 18e nog op de middelbare school en woon je op jezelf? Dan is de basistoelage van DUO {v}{w} per maand.",
+    "wie": "Wie 18 of ouder is en vmbo, havo, vwo, vavo, praktijkonderwijs of vso doet.",
+    "periodes": [
+      ["2026-08-01", "2026-12-31", "€ 344,26", "per maand", "duotgs", "Augustus tot en met december 2026 || Basistoelage | Bedrag per maand || Thuiswonend | € 147,65 || Uitwonend | € 344,26"],
+      ["2027-01-01", "2027-08-31", "€ 355,48", "per maand", "duotgs", "Januari tot en met augustus 2027 || Basistoelage | Bedrag per maand || Thuiswonend | € 152,46 || Uitwonend | € 355,48"],
+      ["2027-09-01", "2027-12-31", "€ 355,48", "per maand", "duotgs", "Augustus tot en met december 2027 || Basistoelage | Bedrag per maand || Thuiswonend | € 152,46 || Uitwonend | € 355,48"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Tegemoetkoming scholieren per maand",
+    "kort": "je woont op jezelf",
+    "tabel": true,
+    "letop": "Het begint in het kwartaal na je 18e verjaardag. Ben je jarig op 1 januari, 1 april, 1 juli of 1 oktober? Dan begint het op je verjaardag. Doe je vso? Dan moet je jonger dan 20 zijn."
+  },
+  {
+    "id": "collegegeld",
+    "thema": "studie",
+    "titel": "Wettelijk collegegeld hbo en universiteit",
+    "zin": "Het wettelijke collegegeld is {w} in studiejaar {sj}.",
+    "wie": "Voltijd studenten aan hbo of universiteit die aan de voorwaarden voldoen.",
+    "periodes": [
+      ["2026-09-01", "2027-08-31", "€ 2.694", "per studiejaar", "duocoll", "Voor het studiejaar 2026-2027 is het wettelijke collegegeld € 2.694,-."],
+      ["2027-09-01", "2028-08-31", "€ 2.771", "per studiejaar", "stcrtcoll", "Vorm wettelijk collegegeld | Studiejaar 2026–2027 | Studiejaar 2027–2028 || Volledig wettelijk collegegeld, bedoeld in | € 2.694 | € 2.771"]
+    ],
+    "check": "2027-12-15",
+    "letop": "Heb je al een bachelor en begin je aan een tweede bachelor? Dan betaal je vaak meer. Dat geldt ook voor een tweede master. Het heet instellingscollegegeld."
+  },
+  {
+    "id": "rente-studieschuld-sf15",
+    "thema": "studie",
+    "titel": "Rente op je studieschuld, SF15",
+    "zin": "De rente op een studieschuld is in {j} {w} als je onder de oude regels valt (SF15).",
+    "wie": "Wie eerder studiefinanciering kreeg en onder SF15 valt. In Mijn DUO staat welke regels voor jou gelden.",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "2,29%", "per jaar", "duorente", "2026 | SF35: 2,33% | SF15: 2,29%"],
+      ["2027-01-01", "2027-12-31", "3,28%", "per jaar", "duorente", "2027 | SF35: 2,70% | SF15: 3,28%"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Rente op je studieschuld",
+    "kort": "oude regels (SF15)",
+    "tabel": true,
+    "letop": "Betaal je al terug? Dan staat je rente telkens 5 jaar vast."
+  },
+  {
+    "id": "bijverdienen",
+    "thema": "studie",
+    "titel": "Bijverdienen naast je studiefinanciering",
+    "zin": "Naast je studiefinanciering mag je zoveel bijverdienen als je wilt.",
+    "wie": "Wie studiefinanciering krijgt.",
+    "periodes": [
+      ["2020-01-01", null, "geen grens", "", "duobij", "Vanaf 2020 mag u onbeperkt bijverdienen. Er geldt geen bijverdiengrens."]
+    ],
+    "check": "2027-06-15",
+    "letop": "Voor toeslagen telt je loon wel mee."
+  },
+  {
+    "id": "huurcontract-duur",
+    "thema": "wonen",
+    "titel": "Nieuw huurcontract: voor hoe lang?",
+    "zin": "Een nieuw huurcontract is meestal voor onbepaalde tijd. Een tijdelijk contract mag alleen in bepaalde situaties.",
+    "wie": "Wie een nieuwe woning of kamer huurt. Een student die tijdelijk in een andere gemeente huurt, kan een tijdelijk contract krijgen.",
+    "periodes": [
+      [null, null, "onbepaalde tijd", "", "tijdh", "Als nieuwe huurder krijgt u meteen een huurcontract voor onbepaalde tijd."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "huurtoeslag-vanaf",
+    "thema": "wonen",
+    "titel": "Huurtoeslag: vanaf welke leeftijd?",
+    "zin": "Huurtoeslag krijg je meestal pas vanaf 18 jaar.",
+    "wie": "Huurders van een zelfstandige woning.",
+    "periodes": [
+      [null, null, "18 jaar", "", "ht26", "Jongeren onder de 18 jaar hebben geen recht op huurtoeslag behalve bij uitzondering."]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "aangifte-2021",
+    "thema": "belasting",
+    "titel": "Aangifte over 2021",
+    "zin": "Belasting terugvragen over 2021 kan tot en met 31 december 2026.",
+    "wie": "Wie geen brief kreeg dat aangifte moet.",
+    "periodes": [
+      [null, "2026-12-31", "31 december 2026", "uiterlijk", "bd5", "2021 31 december 2026"],
+      ["2027-01-01", null, "kan niet meer", "", "bd5", "2021 31 december 2026", "Belasting terugvragen over 2021 kan niet meer. Dat kon tot en met 31 december 2026."]
+    ],
+    "check": "2027-12-15",
+    "groep": "Aangifte doen zonder brief: uiterste datum",
+    "kort": "over 2021",
+    "tabel": true
+  },
+  {
+    "id": "aangifte-2022",
+    "thema": "belasting",
+    "titel": "Aangifte over 2022",
+    "zin": "Belasting terugvragen over 2022 kan tot en met 31 december 2027.",
+    "wie": "Wie geen brief kreeg dat aangifte moet.",
+    "periodes": [
+      [null, "2027-12-31", "31 december 2027", "uiterlijk", "bd5", "2022 31 december 2027"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Aangifte doen zonder brief: uiterste datum",
+    "kort": "over 2022",
+    "tabel": true
+  },
+  {
+    "id": "aangifte-2023",
+    "thema": "belasting",
+    "titel": "Aangifte over 2023",
+    "zin": "Belasting terugvragen over 2023 kan tot en met 31 december 2028.",
+    "wie": "Wie geen brief kreeg dat aangifte moet.",
+    "periodes": [
+      [null, "2028-12-31", "31 december 2028", "uiterlijk", "bd5", "2023 31 december 2028"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Aangifte doen zonder brief: uiterste datum",
+    "kort": "over 2023",
+    "tabel": true
+  },
+  {
+    "id": "aangifte-2024",
+    "thema": "belasting",
+    "titel": "Aangifte over 2024",
+    "zin": "Belasting terugvragen over 2024 kan tot en met 31 december 2029.",
+    "wie": "Wie geen brief kreeg dat aangifte moet.",
+    "periodes": [
+      [null, "2029-12-31", "31 december 2029", "uiterlijk", "bd5", "2024 31 december 2029"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Aangifte doen zonder brief: uiterste datum",
+    "kort": "over 2024",
+    "tabel": true
+  },
+  {
+    "id": "aangifte-2025",
+    "thema": "belasting",
+    "titel": "Aangifte over 2025",
+    "zin": "Belasting terugvragen over 2025 kan tot en met 31 december 2030.",
+    "wie": "Wie geen brief kreeg dat aangifte moet.",
+    "periodes": [
+      [null, "2030-12-31", "31 december 2030", "uiterlijk", "bd5", "2025 31 december 2030"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Aangifte doen zonder brief: uiterste datum",
+    "kort": "over 2025",
+    "tabel": true
+  },
+  {
+    "id": "aangifte-drempel-terug",
+    "thema": "belasting",
+    "titel": "Belasting terug: vanaf welk bedrag?",
+    "zin": "Krijg je {w} of meer belasting terug? Verstuur dan je aangifte.",
+    "wie": "Wie geen brief kreeg en zelf aangifte doet over 2025.",
+    "periodes": [
+      [null, null, "€ 19", "of meer", "bdmoet", "Krijgt u € 19 of meer terug? Verstuur dan ook de aangifte."]
+    ],
+    "check": "2027-03-01"
+  },
+  {
+    "id": "aangifte-start",
+    "thema": "belasting",
+    "titel": "Aangifte: vanaf wanneer?",
+    "zin": "Aangifte over het jaar ervoor doe je vanaf 1 maart.",
+    "wie": "Iedereen met een bijbaan of ander inkomen.",
+    "periodes": [
+      [null, null, "1 maart", "", "rij18", "Doe vanaf 1 maart aangifte bij de Belastingdienst."]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "digid-leeftijd",
+    "thema": "digid",
+    "titel": "DigiD: vanaf welke leeftijd zelf?",
+    "zin": "Vanaf 14 jaar vraag je zelf je DigiD aan.",
+    "wie": "Iedereen van 14 jaar of ouder.",
+    "periodes": [
+      [null, null, "14 jaar", "", "digid", "Is uw kind 14 jaar of ouder? Dan moet uw kind zelf een DigiD aanvragen en gebruiken."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "identificatieplicht",
+    "thema": "digid",
+    "titel": "Je kunnen legitimeren",
+    "zin": "Vanaf 14 jaar moet je je kunnen legitimeren.",
+    "wie": "Iedereen in Nederland van 14 jaar of ouder.",
+    "periodes": [
+      [null, null, "14 jaar", "", "idmin", "Kinderen tot 14 jaar hoeven zich niet te kunnen identificeren."]
+    ],
+    "check": "2027-06-15",
+    "letop": "In de zorg heb je op elke leeftijd een legitimatiebewijs nodig. In het openbaar vervoer kan het al vanaf 12 jaar."
+  },
+  {
+    "id": "idkaart-tot-18",
+    "thema": "digid",
+    "titel": "ID-kaart, onder de 18, hoogste prijs",
+    "zin": "Een ID-kaart kost in {j} hoogstens {w} als je jonger bent dan 18.",
+    "wie": "Nederlanders die in Nederland wonen. De gemeente bepaalt de prijs en mag minder vragen.",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 43,20", "", "idprijs", "Reisdocumenten voor Nederlanders wonend in Nederland || Document | Aanvrager jonger dan 18 jaar | Aanvrager 18 jaar of ouder || Nederlands paspoort | 2026: € 67,05 | 2026: € 88,65 || Nederlandse identiteitskaart | 2026: € 43,20 | 2026: € 80,10"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Paspoort en ID-kaart, hoogste prijs",
+    "kort": "ID-kaart, onder de 18",
+    "tabel": true,
+    "letop": "Heb je hem met spoed nodig? Dan is het duurder."
+  },
+  {
+    "id": "idkaart-vanaf-18",
+    "thema": "digid",
+    "titel": "ID-kaart, vanaf 18, hoogste prijs",
+    "zin": "Een ID-kaart kost in {j} hoogstens {w} als je 18 of ouder bent.",
+    "wie": "Nederlanders die in Nederland wonen. De gemeente bepaalt de prijs en mag minder vragen.",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 80,10", "", "idprijs", "Reisdocumenten voor Nederlanders wonend in Nederland || Document | Aanvrager jonger dan 18 jaar | Aanvrager 18 jaar of ouder || Nederlands paspoort | 2026: € 67,05 | 2026: € 88,65 || Nederlandse identiteitskaart | 2026: € 43,20 | 2026: € 80,10"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Paspoort en ID-kaart, hoogste prijs",
+    "kort": "ID-kaart, vanaf 18",
+    "tabel": true,
+    "letop": "Heb je hem met spoed nodig? Dan is het duurder."
+  },
+  {
+    "id": "paspoort-tot-18",
+    "thema": "digid",
+    "titel": "Paspoort, onder de 18, hoogste prijs",
+    "zin": "Een paspoort kost in {j} hoogstens {w} als je jonger bent dan 18.",
+    "wie": "Nederlanders die in Nederland wonen. De gemeente bepaalt de prijs en mag minder vragen.",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 67,05", "", "idprijs", "Reisdocumenten voor Nederlanders wonend in Nederland || Document | Aanvrager jonger dan 18 jaar | Aanvrager 18 jaar of ouder || Nederlands paspoort | 2026: € 67,05 | 2026: € 88,65"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Paspoort en ID-kaart, hoogste prijs",
+    "kort": "paspoort, onder de 18",
+    "tabel": true,
+    "letop": "Heb je hem met spoed nodig? Dan is het duurder."
+  },
+  {
+    "id": "paspoort-vanaf-18",
+    "thema": "digid",
+    "titel": "Paspoort, vanaf 18, hoogste prijs",
+    "zin": "Een paspoort kost in {j} hoogstens {w} als je 18 of ouder bent.",
+    "wie": "Nederlanders die in Nederland wonen. De gemeente bepaalt de prijs en mag minder vragen.",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 88,65", "", "idprijs", "Reisdocumenten voor Nederlanders wonend in Nederland || Document | Aanvrager jonger dan 18 jaar | Aanvrager 18 jaar of ouder || Nederlands paspoort | 2026: € 67,05 | 2026: € 88,65"]
+    ],
+    "check": "2027-12-15",
+    "groep": "Paspoort en ID-kaart, hoogste prijs",
+    "kort": "paspoort, vanaf 18",
+    "tabel": true,
+    "letop": "Heb je hem met spoed nodig? Dan is het duurder."
+  },
+  {
+    "id": "kinderbijslag",
+    "thema": "ouders",
+    "titel": "Kinderbijslag: tot welke leeftijd?",
+    "zin": "Je ouders krijgen kinderbijslag tot je 18 bent. De laatste keer is voor het kwartaal waarin je 18 wordt. Ben je jarig op 1 januari, 1 april, 1 juli of 1 oktober? Dan is de laatste keer het kwartaal ervoor.",
+    "wie": "Ouders van een kind jonger dan 18.",
+    "periodes": [
+      [null, null, "18 jaar", "tot", "kb", "Voor de kosten van de opvoeding van uw kind(eren) tot 18 jaar kunt u een bijdrage krijgen."]
+    ],
+    "check": "2027-06-15",
+    "letop": "Ben je 16 of 17 en moet je nog naar school? Dan kan de kinderbijslag stoppen als je niet gaat."
+  },
+  {
+    "id": "kindgebonden-budget",
+    "thema": "ouders",
+    "titel": "Kindgebonden budget: tot welke leeftijd?",
+    "zin": "Je ouders kunnen kindgebonden budget krijgen tot en met de maand waarin je 18 wordt.",
+    "wie": "Ouders van een kind jonger dan 18.",
+    "periodes": [
+      [null, null, "18 jaar", "tot", "kgb", "Kindgebonden budget is een bijdrage in de kosten voor uw kinderen tot 18 jaar."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "onderhoudsplicht",
+    "thema": "ouders",
+    "titel": "Ouders betalen mee: tot welke leeftijd?",
+    "zin": "Je ouders moeten meebetalen aan je levensonderhoud en je studie tot je 21 bent. Kun je door een handicap niet genoeg verdienen? Dan kan het langer duren.",
+    "wie": "Iedereen jonger dan 21, ook als je ouders gescheiden zijn.",
+    "periodes": [
+      [null, null, "21 jaar", "tot", "onderh", "U bent financieel verantwoordelijk voor het levensonderhoud en studie van uw kind tot 21 jaar."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "kostendelersnorm",
+    "thema": "ouders",
+    "titel": "Bijstand van je ouders: wanneer tel je mee?",
+    "zin": "Hebben je ouders bijstand? Dan tel je pas mee als huisgenoot vanaf 27 jaar.",
+    "wie": "Wie bij ouders met bijstand woont.",
+    "periodes": [
+      [null, null, "27 jaar", "vanaf", "kost", "Hoe meer personen van 27 jaar of ouder in uw huis wonen, hoe lager uw uitkering."]
+    ],
+    "check": "2027-06-15",
+    "letop": "Dit heet de kostendelersnorm. Studeer je op je 27e nog, ook bbl? Dan tel je meestal nog niet mee."
+  },
+  {
+    "id": "rijles",
+    "thema": "leeftijd",
+    "titel": "Autorijles",
+    "zin": "Je mag autorijles nemen vanaf 16,5 jaar.",
+    "wie": "Wie een autorijbewijs wil halen.",
+    "periodes": [
+      [null, null, "16,5 jaar", "vanaf", "rijles", "Je mag vanaf 16,5 jaar rijles nemen voor je autorijbewijs."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "rijexamen",
+    "thema": "leeftijd",
+    "titel": "Rijexamen voor de auto",
+    "zin": "Je mag rijexamen doen vanaf 17 jaar.",
+    "wie": "Wie een autorijbewijs wil halen.",
+    "periodes": [
+      [null, null, "17 jaar", "vanaf", "rijles", "Vanaf 17 jaar mag je praktijkexamen doen."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "alleen-rijden",
+    "thema": "leeftijd",
+    "titel": "Alleen autorijden",
+    "zin": "Alleen autorijden mag vanaf 18 jaar. Tot die tijd rijd je met een begeleider.",
+    "wie": "Wie een autorijbewijs heeft.",
+    "periodes": [
+      [null, null, "18 jaar", "vanaf", "rijles", "Tot 18 jaar mag je alleen autorijden met een begeleider."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "stemmen",
+    "thema": "leeftijd",
+    "titel": "Stemmen",
+    "zin": "Vanaf 18 jaar mag je stemmen.",
+    "wie": "Wie op de dag van de verkiezing 18 jaar of ouder is en mag stemmen.",
+    "periodes": [
+      [null, null, "18 jaar", "vanaf", "rij18", "Vanaf 18 jaar mag je stemmen bij verkiezingen."]
+    ],
+    "check": "2027-06-15"
+  },
+  {
+    "id": "verkiezingen-waterschap-2027",
+    "thema": "leeftijd",
+    "titel": "Verkiezingen waterschap",
+    "zin": "De verkiezingen voor het waterschap zijn op 17 maart 2027.",
+    "wie": "Wie op die dag 18 of ouder is en mag stemmen.",
+    "periodes": [
+      [null, "2027-03-17", "17 maart 2027", "", "kiesws", "De volgende waterschapsverkiezingen zijn op 17 maart 2027."]
+    ],
+    "check": "2027-06-15",
+    "groep": "Volgende verkiezingen",
+    "kort": "waterschap"
+  },
+  {
+    "id": "naar-school",
+    "thema": "leeftijd",
+    "titel": "Verplicht naar school",
+    "zin": "Heb je nog geen diploma havo, vwo of mbo niveau 2? Dan moet je tot je 18e naar school.",
+    "wie": "Wie 16 of 17 is en nog geen startkwalificatie heeft.",
+    "periodes": [
+      [null, null, "18 jaar", "tot", "kwal", "Jongeren tussen de 16 en 18 jaar die nog geen startkwalificatie hebben behaald zijn kwalificatieplichtig."]
+    ],
+    "check": "2027-06-15",
+    "letop": "Deed je praktijkonderwijs of bepaald speciaal onderwijs? Dan geldt dit niet. Soms krijg je vrijstelling, bijvoorbeeld door ziekte."
+  },
+  {
+    "id": "dienstplichtbrief",
+    "thema": "leeftijd",
+    "titel": "Brief over de dienstplicht",
+    "zin": "In het jaar dat je 17 wordt, krijg je een brief over de dienstplicht. Je wordt nu niet opgeroepen.",
+    "wie": "Iedereen met de Nederlandse nationaliteit.",
+    "periodes": [
+      [null, null, "17 jaar", "", "dienst", "Jongeren die 17 jaar zijn of het dit jaar worden, kunnen vanaf vandaag de dienstplichtbrief op de mat verwachten."]
+    ],
+    "check": "2027-04-15",
+    "letop": "Sinds 1997 roept Nederland geen dienstplichtigen meer op. In een uitzonderlijke situatie, zoals een oorlog, kan de regering dat weer doen."
+  },
+  {
+    "id": "alcohol",
+    "thema": "leeftijd",
+    "titel": "Alcohol bij je hebben op straat",
+    "zin": "Alcohol bij je hebben op straat mag vanaf 18 jaar.",
+    "wie": "Iedereen.",
+    "periodes": [
+      [null, null, "18 jaar", "vanaf", "alc", "Vanaf 18 jaar. Onder die leeftijd is het strafbaar om alcohol bij je te hebben op openbare plekken."]
+    ],
+    "check": "2027-06-15",
+    "letop": "Op sommige openbare plekken mag je ook vanaf 18 jaar geen alcohol drinken."
+  },
+  {
+    "id": "zorgtoeslag-hoogste-tot",
+    "thema": "zorg",
+    "titel": "Hoogste zorgtoeslag: tot welk inkomen?",
+    "zin": "Verdien je in {j} minder dan {w} en heb je geen toeslagpartner? Dan krijg je de hoogste zorgtoeslag.",
+    "wie": "Wie 18 of ouder is en geen toeslagpartner heeft.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 29.500", "per jaar", "zthoog", "Ik heb geen toeslagpartner (...) Tabel zorgtoeslag per maand 2026 | Toetsingsinkomen tot | Bedrag per maand || € 29.500 | € 129"],
+      ["2027-01-01", "2027-12-31", "€ 30.500", "per jaar", "zthoog", "Ik heb geen toeslagpartner (...) Tabel zorgtoeslag per maand 2027 | Toetsingsinkomen tot | Bedrag per maand || € 30.500 | € 140"]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "wmo-bijdrage",
+    "thema": "zorg",
+    "titel": "Hulp van de gemeente (Wmo): eigen bijdrage",
+    "zin": "Voor de meeste hulp van de gemeente uit de Wmo betaal je in {j} {w} per maand.",
+    "wie": "Wie 18 of ouder is en hulp krijgt uit de Wmo.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 21,80", "per maand", "wmo", "U betaalt in 2026 voor de meeste Wmo hulp en ondersteuning € 21,80 per maand. In 2027 wordt dat € 22,40."],
+      ["2027-01-01", "2027-12-31", "€ 22,40", "per maand", "wmo", "U betaalt in 2026 voor de meeste Wmo hulp en ondersteuning € 21,80 per maand. In 2027 wordt dat € 22,40."]
+    ],
+    "letop": "Woon je samen met je partner? Dan hoef je meestal niets te betalen. Woon je bij je ouders? Dan geldt dat niet. Het CAK weet wat voor jou geldt.",
+    "check": "2027-12-15"
+  },
+  {
+    "id": "tandarts-controle",
+    "thema": "zorg",
+    "titel": "Controle bij de tandarts, hoogste prijs",
+    "zin": "Een gewone controle bij de tandarts kost in {j} hoogstens {w}.",
+    "wie": "Iedereen die naar de tandarts gaat voor een gewone controle.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2027-01-01", "2027-12-31", "€ 29,37", "", "nzatand", "C002 Consult voor een periodieke controle (...) € 29,37 (...) Deze beschikking treedt in werking met ingang van 1 januari 2027 en vervalt met ingang van 1 januari 2028."]
+    ],
+    "check": "2027-12-15",
+    "buiten_pagina": "Wacht op een mens: de site van de NZa laat ons niet toe, en de prijs van 2026 is niet nagekeken.",
+    "letop": "Ben je jonger dan 18? Dan betaalt de zorgverzekering."
+  },
+  {
+    "id": "bijstand-vermogen",
+    "thema": "loon",
+    "titel": "Bijstand: hoogste spaargeld",
+    "zin": "Heb je bijstand, geen partner en geen kind? Dan mag je in {j} hoogstens {w} vermogen hebben.",
+    "wie": "Alleenstaanden zonder kinderen. Spaargeld is vermogen.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 8.000", "aan vermogen", "bijrecht", "Maximaal vermogen 2026 | Maximaal vermogen 2027 (...) Alleenstaande | € 8000 | € 8265"],
+      ["2027-01-01", "2027-12-31", "€ 8.265", "aan vermogen", "bijrecht", "Maximaal vermogen 2026 | Maximaal vermogen 2027 (...) Alleenstaande | € 8000 | € 8265"]
+    ],
+    "check": "2027-12-15",
+    "letop": "Heb je een kind of een partner? Dan is de grens hoger."
+  },
+  {
+    "id": "kvk-inschrijving",
+    "thema": "loon",
+    "titel": "Je bedrijf inschrijven bij de KVK",
+    "zin": "Je nieuwe bedrijf inschrijven bij de KVK kost {w}. Dat betaal je één keer.",
+    "wie": "Wie een eigen bedrijf begint, ook als zzp'er.",
+    "letop": "Het bedrag verandert elk jaar.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2026-12-31", "€ 85,15", "één keer", "kvk", "Voor de inschrijving van een nieuwe onderneming of organisatie in het Handelsregister betaal je een eenmalige inschrijfvergoeding van € 85,15."], ["2027-01-01", "2027-12-31", "€ 87,55", "één keer", "kvk", "Voor de inschrijving van een nieuwe onderneming of organisatie in het Handelsregister betaal je een eenmalige inschrijfvergoeding van € 87,55.", null, "2027-01-01"]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "zzp-tarief",
+    "thema": "loon",
+    "titel": "Zzp'er met een laag tarief",
+    "zin": "Verdien je als zzp'er {w} bruto per uur of minder? Dan kun je vanaf 1 januari 2027 makkelijker een arbeidscontract eisen.",
+    "wie": "Wie als zzp'er werkt voor € 39 per uur of minder.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2027-01-01", null, "€ 39", "per uur, of minder", "zzp39", "Zzp'ers die € 39 of minder bruto per uur verdienen, kunnen vanaf 1 januari 2027 makkelijker een arbeidsovereenkomst claimen."]
+    ],
+    "check": "2027-12-15",
+    "buiten_pagina": "Wacht op een vakmens, net als het punt zzp-39-euro uit de januarilijst."
+  },
+  {
+    "id": "studietoeslag-18",
+    "thema": "studie",
+    "groep": "Studietoeslag per maand, bij een medische beperking",
+    "kort": "18 jaar",
+    "titel": "Studietoeslag, 18 jaar",
+    "zin": "De studietoeslag van de gemeente voor 18 jaar is {v}minstens {w} netto per maand.",
+    "wie": "Studenten die door een medische beperking niet kunnen werken naast hun studie.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-07-01", "2026-12-31", "€ 195,04", "per maand", "studt", "Hoogte studietoeslag per leeftijdscategorie: || per 1 juli 2026 | per 1 januari 2027 (...) 18-jarigen | € 195,04 | € 198,96"],
+      ["2027-01-01", "2027-06-30", "€ 198,96", "per maand", "studt", "Hoogte studietoeslag per leeftijdscategorie: || per 1 juli 2026 | per 1 januari 2027 (...) 18-jarigen | € 195,04 | € 198,96"]
+    ],
+    "check": "2027-06-15",
+    "buiten_pagina": "Wacht op een vakmens, net als het punt studietoeslag uit de januarilijst.",
+    "letop": "Krijg je vanaf 1 januari 2027 meer dan € 238,75 per maand voor je stage? Dan gaat het deel daarboven van de studietoeslag af. Met een Wajong-uitkering krijg je geen studietoeslag."
+  },
+  {
+    "id": "studietoeslag-19",
+    "thema": "studie",
+    "groep": "Studietoeslag per maand, bij een medische beperking",
+    "kort": "19 jaar",
+    "titel": "Studietoeslag, 19 jaar",
+    "zin": "De studietoeslag van de gemeente voor 19 jaar is {v}minstens {w} netto per maand.",
+    "wie": "Studenten die door een medische beperking niet kunnen werken naast hun studie.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-07-01", "2026-12-31", "€ 234,05", "per maand", "studt", "Hoogte studietoeslag per leeftijdscategorie: || per 1 juli 2026 | per 1 januari 2027 (...) 19-jarigen | € 234,05 | € 238,75"],
+      ["2027-01-01", "2027-06-30", "€ 238,75", "per maand", "studt", "Hoogte studietoeslag per leeftijdscategorie: || per 1 juli 2026 | per 1 januari 2027 (...) 19-jarigen | € 234,05 | € 238,75"]
+    ],
+    "check": "2027-06-15",
+    "buiten_pagina": "Wacht op een vakmens, net als het punt studietoeslag uit de januarilijst.",
+    "letop": "Krijg je vanaf 1 januari 2027 meer dan € 238,75 per maand voor je stage? Dan gaat het deel daarboven van de studietoeslag af. Met een Wajong-uitkering krijg je geen studietoeslag."
+  },
+  {
+    "id": "studietoeslag-20",
+    "thema": "studie",
+    "groep": "Studietoeslag per maand, bij een medische beperking",
+    "kort": "20 jaar",
+    "titel": "Studietoeslag, 20 jaar",
+    "zin": "De studietoeslag van de gemeente voor 20 jaar is {v}minstens {w} netto per maand.",
+    "wie": "Studenten die door een medische beperking niet kunnen werken naast hun studie.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-07-01", "2026-12-31", "€ 312,06", "per maand", "studt", "Hoogte studietoeslag per leeftijdscategorie: || per 1 juli 2026 | per 1 januari 2027 (...) 20-jarigen | € 312,06 | € 318,33"],
+      ["2027-01-01", "2027-06-30", "€ 318,33", "per maand", "studt", "Hoogte studietoeslag per leeftijdscategorie: || per 1 juli 2026 | per 1 januari 2027 (...) 20-jarigen | € 312,06 | € 318,33"]
+    ],
+    "check": "2027-06-15",
+    "buiten_pagina": "Wacht op een vakmens, net als het punt studietoeslag uit de januarilijst.",
+    "letop": "Krijg je vanaf 1 januari 2027 meer dan € 238,75 per maand voor je stage? Dan gaat het deel daarboven van de studietoeslag af. Met een Wajong-uitkering krijg je geen studietoeslag."
+  },
+  {
+    "id": "studietoeslag-21",
+    "thema": "studie",
+    "groep": "Studietoeslag per maand, bij een medische beperking",
+    "kort": "21 jaar en ouder",
+    "titel": "Studietoeslag, 21 jaar en ouder",
+    "zin": "De studietoeslag van de gemeente voor 21 jaar en ouder is {v}minstens {w} netto per maand.",
+    "wie": "Studenten die door een medische beperking niet kunnen werken naast hun studie.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-07-01", "2026-12-31", "€ 390,07", "per maand", "studt", "Hoogte studietoeslag per leeftijdscategorie: || per 1 juli 2026 | per 1 januari 2027 (...) 21-jarigen en ouder | € 390,07 | € 397,91"],
+      ["2027-01-01", "2027-06-30", "€ 397,91", "per maand", "studt", "Hoogte studietoeslag per leeftijdscategorie: || per 1 juli 2026 | per 1 januari 2027 (...) 21-jarigen en ouder | € 390,07 | € 397,91"]
+    ],
+    "check": "2027-06-15",
+    "buiten_pagina": "Wacht op een vakmens, net als het punt studietoeslag uit de januarilijst.",
+    "letop": "Krijg je vanaf 1 januari 2027 meer dan € 238,75 per maand voor je stage? Dan gaat het deel daarboven van de studietoeslag af. Met een Wajong-uitkering krijg je geen studietoeslag."
+  },
+  {
+    "id": "cursusgeld-niveau-1-2",
+    "thema": "studie",
+    "groep": "Cursusgeld bbl",
+    "kort": "niveau 1 en 2",
+    "titel": "Cursusgeld bbl, niveau 1 en 2",
+    "zin": "Doe je een bbl-opleiding op niveau 1 en 2? Dan is het cursusgeld in schooljaar {sj} {w}.",
+    "wie": "Wie op 1 augustus 18 jaar of ouder is en een bbl-opleiding doet.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-08-01", "2027-07-31", "€ 314", "per schooljaar", "mbogeld", "Cursusgeld BBL-mbo | Studiejaar | Niveau 1 en 2 (...) Niveau 3 en 4 (...) 2026/2027 | € 314 | € 762"],
+      ["2027-08-01", "2028-07-31", "€ 323", "per schooljaar", "mbogeld", "Cursusgeld BBL-mbo | Studiejaar | Niveau 1 en 2 (...) Niveau 3 en 4 (...) 2027/2028 | € 323 | € 784"]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "cursusgeld-niveau-3-4",
+    "thema": "studie",
+    "groep": "Cursusgeld bbl",
+    "kort": "niveau 3 en 4",
+    "titel": "Cursusgeld bbl, niveau 3 en 4",
+    "zin": "Doe je een bbl-opleiding op niveau 3 en 4? Dan is het cursusgeld in schooljaar {sj} {w}.",
+    "wie": "Wie op 1 augustus 18 jaar of ouder is en een bbl-opleiding doet.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-08-01", "2027-07-31", "€ 762", "per schooljaar", "mbogeld", "Cursusgeld BBL-mbo | Studiejaar | Niveau 1 en 2 (...) Niveau 3 en 4 (...) 2026/2027 | € 314 | € 762"],
+      ["2027-08-01", "2028-07-31", "€ 784", "per schooljaar", "mbogeld", "Cursusgeld BBL-mbo | Studiejaar | Niveau 1 en 2 (...) Niveau 3 en 4 (...) 2027/2028 | € 323 | € 784"]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "staatsexamen-vak",
+    "thema": "studie",
+    "groep": "Staatsexamen in 2027",
+    "kort": "per vak",
+    "titel": "Staatsexamen, prijs per vak",
+    "zin": "Doe je in {j} staatsexamen? Dan kost één vak {w}.",
+    "wie": "Wie staatsexamen doet in Nederland.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2027-12-31", "€ 144", "per vak", "duostaat", "U kunt zich tot en met 31 december 2026 aanmelden voor de staatsexamens in 2027. (...) Deelnemen aan het staatsexamen kost € 144,- per vak."]
+    ],
+    "check": "2027-12-15",
+    "letop": "Heeft een vak alleen een college-examen? Dan kost het minder."
+  },
+  {
+    "id": "staatsexamen-jaar",
+    "thema": "studie",
+    "groep": "Staatsexamen in 2027",
+    "kort": "alles samen, hoogstens",
+    "titel": "Staatsexamen, hoogste prijs per jaar",
+    "zin": "Voor alle vakken samen betaal je in {j} hoogstens {w}.",
+    "wie": "Wie staatsexamen doet in Nederland.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2027-12-31", "€ 720", "per jaar", "duostaat", "U kunt zich tot en met 31 december 2026 aanmelden voor de staatsexamens in 2027. (...) U betaalt maximaal € 720,- per examenjaar."]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "toeslag-studerende-ouder",
+    "thema": "studie",
+    "titel": "Studeren met een kind: extra geld van DUO",
+    "zin": "Heb je studiefinanciering en zorg je alleen voor een kind? Dan is de toeslag van DUO in {j} {w} per maand.",
+    "wie": "Studenten met studiefinanciering, zonder partner, die zorgen voor een kind onder de 18.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 327,15", "per maand", "duokind", "In 2027 is de toeslag € 337,82 per maand. In 2026 is de toeslag € 327,15 per maand."],
+      ["2027-01-01", "2027-12-31", "€ 337,82", "per maand", "duokind", "In 2027 is de toeslag € 337,82 per maand. In 2026 was dit € 327,15 per maand.", null, "2027-01-01"]
+    ],
+    "check": "2027-12-15",
+    "letop": "Je krijgt kinderbijslag voor het kind, of het kind staat op jouw adres. Ben je co-ouder? Dan kan het soms ook."
+  },
+  {
+    "id": "duo-aanmaning",
+    "thema": "studie",
+    "titel": "Aanmaning van DUO: extra kosten",
+    "zin": "Krijg je een aanmaning van DUO voor een achterstand tot € 500? Dan betaal je {w} extra.",
+    "wie": "Wie een schuld bij DUO niet op tijd betaalt.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, null, "€ 9", "per aanmaning", "duoachter", "Bij een achterstand tot € 500,- zijn de aanmaningskosten € 9,-."]
+    ],
+    "check": "2026-12-31",
+    "letop": "Is de achterstand € 500 of meer? Dan zijn de kosten € 20."
+  },
+  {
+    "id": "ov-schuld-verrekenen",
+    "thema": "studie",
+    "titel": "Ov-schuld: wat haalt DUO van je beurs af?",
+    "zin": "Krijg je nog studiefinanciering? Dan haalt DUO in {j} hoogstens {w} per maand van je beurs af voor je ov-schuld.",
+    "wie": "Wie een ov-schuld heeft en nog studiefinanciering krijgt.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 215,64", "per maand, hoogstens", "duoovbet", "In 2026 verrekenen we met maximaal € 215,64 per maand (in 2025 € 208,65 per maand)."], ["2027-01-01", "2027-12-31", "€ 222,67", "per maand, hoogstens", "duoovbet", "In 2027 doen we dat met maximaal € 222,67 per maand (in 2026 € 215,64 per maand).", null, "2027-01-01"]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "huurverhoging-kamer",
+    "thema": "wonen",
+    "groep": "Huurverhoging, hoogstens per jaar",
+    "kort": "kamer",
+    "titel": "Huurverhoging van een kamer",
+    "zin": "De huur van je kamer mag {v}hoogstens {w} omhoog.",
+    "wie": "Wie een kamer huurt.",
+    "letop": "Voor een sociale huurwoning gelden soms andere bedragen. Heeft je verhuurder de woning verbeterd? Dan mag de huur soms meer omhoog.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-07-01", "2027-06-30", "4,1%", "", "huurreg", "Huurt u een kamer, woonwagen of een woonwagenstandplaats? Dan mag de verhuurder de huur vanaf 1 juli 2026 met maximaal 4,1% verhogen."],
+      ["2027-07-01", "2028-06-30", "3,7%", "", "huur27", "Vanaf 1 juli 2027 mag de huur in de meeste gevallen met maximaal 3,7% stijgen, tegenover 4,1% in 2026. Dit geldt ook voor kamers, woonwagens en standplaatsen. (...) en geldt tot 1 juli 2028"]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "huurverhoging-middenhuur",
+    "thema": "wonen",
+    "groep": "Huurverhoging, hoogstens per jaar",
+    "kort": "middenhuur",
+    "titel": "Huurverhoging bij middenhuur",
+    "zin": "Huur je een woning met middenhuur? Dan mag de huur in {j} hoogstens {w} omhoog.",
+    "wie": "Wie een woning met middenhuur huurt.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "6,1%", "", "huur27", "Vanaf 1 januari 2027 geldt een maximale huurverhoging van 5,2%, tegenover 6,1% in 2026."],
+      ["2027-01-01", "2027-12-31", "5,2%", "", "huur27", "Vanaf 1 januari 2027 geldt een maximale huurverhoging van 5,2%, tegenover 6,1% in 2026."]
+    ],
+    "check": "2027-12-15",
+    "letop": "Heeft je verhuurder de woning verbeterd? Dan mag de huur soms meer omhoog."
+  },
+  {
+    "id": "huurverhoging-vrije-sector",
+    "thema": "wonen",
+    "groep": "Huurverhoging, hoogstens per jaar",
+    "kort": "vrije sector",
+    "titel": "Huurverhoging in de vrije sector",
+    "zin": "Huur je in de vrije sector? Dan mag de huur in {j} hoogstens {w} omhoog.",
+    "wie": "Wie een zelfstandige woning huurt in de vrije sector.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "4,4%", "", "huur27", "Vanaf 1 januari 2027 mag de huur met maximaal 4,1% stijgen, tegenover 4,4% in 2026."],
+      ["2027-01-01", "2027-12-31", "4,1%", "", "huur27", "Vanaf 1 januari 2027 mag de huur met maximaal 4,1% stijgen, tegenover 4,4% in 2026."]
+    ],
+    "check": "2027-12-15",
+    "letop": "Heeft je verhuurder de woning verbeterd? Dan mag de huur soms meer omhoog."
+  },
+  {
+    "id": "huurtoeslag-inkomen-kind",
+    "thema": "wonen",
+    "titel": "Je verdient en je ouders hebben huurtoeslag",
+    "zin": "Woon je bij je ouders en ben je jonger dan 23? Dan telt in {j} {w} van je inkomen niet mee voor hun huurtoeslag.",
+    "wie": "Wie jonger is dan 23 en woont bij ouders met huurtoeslag.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 6.218", "telt niet mee", "htkind", "Vrijstelling thuiswonende kinderen tot 23 jaar || Jaar | Vrijstelling per kind (...) 2026 | € 6.218"],
+      ["2027-01-01", "2027-12-31", "€ 6.380", "telt niet mee", "htkind", "Vrijstelling thuiswonende kinderen tot 23 jaar || Jaar | Vrijstelling per kind || 2027 | € 6.380"]
+    ],
+    "check": "2027-12-15",
+    "letop": "Word je dit jaar 23? Dan geldt het nog het hele jaar."
+  },
+  {
+    "id": "aangifte-verplicht-2025",
+    "thema": "belasting",
+    "titel": "Over 2025 bijbetalen: aangifte verplicht",
+    "zin": "Moet je over 2025 {w} of meer belasting betalen? Dan moet je aangifte doen, ook zonder brief.",
+    "wie": "Wie geen brief kreeg en inkomen had in 2025.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, null, "€ 58", "of meer", "bdmoet", "Log in op Mijn Belastingdienst en open uw belastingaangifte 2025. (...) Moet u € 58 of meer betalen? Doe dan zo snel mogelijk aangifte."]
+    ],
+    "check": "2027-03-01"
+  },
+  {
+    "id": "aangifte-boete",
+    "thema": "belasting",
+    "groep": "Te laat met je aangifte",
+    "kort": "boete",
+    "titel": "Geen aangifte na een aanmaning: boete",
+    "zin": "Doe je ook na de aanmaning niet op tijd aangifte? Dan krijg je een boete van {w}.",
+    "wie": "Wie een aanmaning kreeg van de Belastingdienst over de aangifte.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, null, "€ 469", "", "bdlaat", "Dan krijgt u een aanmaning. (...) Dan krijgt u een verzuimboete van € 469."]
+    ],
+    "check": "2026-12-31"
+  },
+  {
+    "id": "aangifte-boete-hoogste",
+    "thema": "belasting",
+    "groep": "Te laat met je aangifte",
+    "kort": "boete als je vaker te laat bent",
+    "titel": "Vaker te laat met je aangifte: hoogste boete",
+    "zin": "Ben je vaker te laat met je aangifte? Dan kan de boete hoogstens {w} worden.",
+    "wie": "Wie vaker te laat aangifte doet.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, null, "€ 6.709", "hoogstens", "bdlaat", "Doet u vaker te laat aangifte? Dan kan deze boete oplopen tot € 6.709."]
+    ],
+    "check": "2026-12-31"
+  },
+  {
+    "id": "toeslag-klein-bedrag",
+    "thema": "geldzorgen",
+    "titel": "Toeslag terugbetalen: een klein bedrag",
+    "zin": "Krijg je in {j} een definitieve berekening van je toeslag? Dan hoef je {w} of minder niet terug te betalen.",
+    "wie": "Wie toeslag kreeg. Het geldt per toeslag.",
+    "letop": "Staat er Voorschotbeschikking boven de brief? Dan moet je altijd terugbetalen.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2027-12-31", "€ 124", "of minder", "toeklein", "Hebt u een definitieve berekening in 2027 gekregen? Dan hoeft u niet terug te betalen als het bedrag € 124 of minder is."]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "toeslag-rente",
+    "thema": "geldzorgen",
+    "titel": "Toeslag te laat terugbetaald: rente",
+    "zin": "Betaal je toeslag te laat terug? Dan is de rente {w} per jaar.",
+    "wie": "Wie toeslag moet terugbetalen en te laat is.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", null, "4,3%", "per jaar", "toelaat", "Sinds 1 januari 2026 is de rente 4,3%."]
+    ],
+    "check": "2026-12-31"
+  },
+  {
+    "id": "cjib-administratiekosten",
+    "thema": "vervoer",
+    "titel": "Boete van het CJIB: extra kosten",
+    "zin": "Krijg je een boete van het CJIB? Dan komt er {w} administratiekosten bij.",
+    "wie": "Wie een verkeersboete krijgt.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, null, "€ 9", "per boete", "boetero", "Het Centraal Justitieel Incasso Bureau (CJIB) int de boetes voor overtredingen. Hiervoor rekent het CJIB € 9 administratiekosten."]
+    ],
+    "check": "2026-12-31"
+  },
+  {
+    "id": "cbr-theorie",
+    "buiten_pagina": "Wacht op een mens: de site van het CBR laat ons niet toe. Open de prijs op cbr.nl en haal deze regel dan weg.",
+    "thema": "vervoer",
+    "groep": "Prijzen van het CBR",
+    "kort": "theorie-examen auto",
+    "titel": "Theorie-examen voor de auto",
+    "zin": "Het theorie-examen voor de auto kost {v}{w}.",
+    "wie": "Wie theorie-examen doet bij het CBR.",
+    "letop": "Je rijschool kan extra kosten vragen.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2026-12-31", "€ 50,50", "", "cbrtheo", "Het theorie-examen heeft bij het CBR een vaste prijs van € 50,50 (vanaf 1 januari 2027: € 52,20)."],
+      ["2027-01-01", "2027-12-31", "€ 52,20", "", "cbrtheo", "Het theorie-examen heeft bij het CBR een vaste prijs van € 50,50 (vanaf 1 januari 2027: € 52,20)."]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "cbr-praktijk",
+    "buiten_pagina": "Wacht op een mens: de site van het CBR laat ons niet toe. Open de prijs op cbr.nl en haal deze regel dan weg.",
+    "thema": "vervoer",
+    "groep": "Prijzen van het CBR",
+    "kort": "praktijkexamen auto",
+    "titel": "Praktijkexamen voor de auto",
+    "zin": "Het praktijkexamen voor de auto kost {v}{w}.",
+    "wie": "Wie rijexamen doet bij het CBR.",
+    "letop": "Je rijschool kan extra kosten vragen.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2026-12-31", "€ 143,50", "", "cbr27", "De tarieven voor producten van het CBR stijgen in 2027 gemiddeld met 2,9 procent. (...) Praktijkexamen en tussentijdse toets auto (B, B-TTT, BE) € 148,45 (huidig tarief € 143,50)"],
+      ["2027-01-01", "2027-12-31", "€ 148,45", "", "cbr27", "De tarieven voor producten van het CBR stijgen in 2027 gemiddeld met 2,9 procent. (...) Praktijkexamen en tussentijdse toets auto (B, B-TTT, BE) € 148,45 (huidig tarief € 143,50)"]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "cbr-gezondheid",
+    "buiten_pagina": "Wacht op een mens: de site van het CBR laat ons niet toe. Open de prijs op cbr.nl en haal deze regel dan weg.",
+    "thema": "vervoer",
+    "groep": "Prijzen van het CBR",
+    "kort": "Gezondheids\u00adverklaring",
+    "titel": "Gezondheidsverklaring voor je rijbewijs",
+    "zin": "De Gezondheidsverklaring van het CBR kost {v}{w}.",
+    "wie": "Wie een rijbewijs haalt en deze verklaring invult.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2026-12-31", "€ 46,90", "", "cbr27", "De tarieven voor producten van het CBR stijgen in 2027 gemiddeld met 2,9 procent. (...) Gezondheidsverklaring medische beoordeling € 48,50 (huidig tarief € 46,90)"],
+      ["2027-01-01", "2027-12-31", "€ 48,50", "", "cbr27", "De tarieven voor producten van het CBR stijgen in 2027 gemiddeld met 2,9 procent. (...) Gezondheidsverklaring medische beoordeling € 48,50 (huidig tarief € 46,90)"]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "onverzekerd-brommer",
+    "thema": "vervoer",
+    "groep": "Boete als je voertuig niet verzekerd is",
+    "kort": "brommer of snorfiets",
+    "titel": "Brommer of snorfiets niet verzekerd: boete",
+    "zin": "Staat een brommer of snorfiets op je naam zonder verzekering? Dan is de boete {v}{w}.",
+    "wie": "Wie een brommer of snorfiets op eigen naam heeft.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2026-12-31", "€ 480", "", "rdwboete", "Boete bij geen verzekering (...) Voor brom- en snorfietsen: € 480,-"],
+      ["2027-01-01", "2027-12-31", "€ 490", "", "stbboete", "A 902 | als bezitter, als houder of als degene op wiens naam | 30 lid 2 WAM | 490 (...) zijnde een bromfiets (...) Dit besluit treedt in werking met ingang van 1 januari 2027."]
+    ],
+    "check": "2027-12-15",
+    "letop": "Is het kenteken geschorst? Dan is een verzekering niet nodig. Het voertuig mag dan niet op de openbare weg staan of rijden."
+  },
+  {
+    "id": "onverzekerd-auto",
+    "thema": "vervoer",
+    "groep": "Boete als je voertuig niet verzekerd is",
+    "kort": "auto of motor",
+    "titel": "Auto of motor niet verzekerd: boete",
+    "zin": "Staat een auto of motor op je naam zonder verzekering? Dan is de boete {v}{w}.",
+    "wie": "Wie een auto of motor op eigen naam heeft.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2026-12-31", "€ 500", "", "rdwboete", "Boete bij geen verzekering (...) Voor personenauto's, kampeerauto's, bedrijfsauto's, motoren, landbouwvoertuigen en mobiele machines : € 500,-"],
+      ["2027-01-01", "2027-12-31", "€ 550", "", "stbboete", "A 915 | als bezitter, als houder of als degene op wiens naam | 30 lid 2 WAM | 550 (...) niet zijnde een bromfiets (...) Dit besluit treedt in werking met ingang van 1 januari 2027."]
+    ],
+    "check": "2027-12-15",
+    "letop": "Is het kenteken geschorst? Dan is een verzekering niet nodig. Het voertuig mag dan niet op de openbare weg staan of rijden."
+  },
+  {
+    "id": "apk-boete",
+    "thema": "vervoer",
+    "titel": "Auto zonder apk: boete",
+    "zin": "Heeft je auto geen geldige apk? Dan is de boete in {j} {w}.",
+    "wie": "Wie een auto op eigen naam heeft.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      [null, "2026-12-31", "€ 190", "", "rdwboete", "Boete bij geen APK-goedkeuring (...) Lichte voertuigen (t/m 3500 kg): € 190,-"],
+      ["2027-01-01", "2027-12-31", "€ 190", "", "stbboete", "toegestane maximummassa van 3.500 kg of minder (...) heeft het keuringsbewijs zijn geldigheid verloren | 72 lid 2 sub b WVW | 190 (...) Dit besluit treedt in werking met ingang van 1 januari 2027."]
+    ],
+    "check": "2027-12-15",
+    "letop": "Is het kenteken geschorst? Dan is een apk niet nodig. De auto mag dan niet op de openbare weg staan of rijden."
+  },
+  {
+    "id": "parkeerboete-kosten",
+    "thema": "vervoer",
+    "titel": "Parkeerboete: hoogste bedrag aan kosten",
+    "zin": "Krijg je een parkeerboete? Dan mag de gemeente in {j} hoogstens {w} aan kosten vragen.",
+    "wie": "Wie een parkeerboete krijgt van de gemeente.",
+    "letop": "Het parkeergeld zelf komt er nog bij.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 82,00", "hoogstens", "stcrtpark", "In 2026 was het maximumbedrag € 82,00."],
+      ["2027-01-01", "2027-12-31", "€ 84,30", "hoogstens", "stcrtpark", "wordt vastgesteld op ten hoogste € 84,30. (...) Dit besluit treedt in werking met ingang van 1 januari 2027."]
+    ],
+    "check": "2027-12-15"
+  },
+  {
+    "id": "parkeerboete-rechter",
+    "thema": "vervoer",
+    "titel": "Parkeerboete: naar de rechter",
+    "zin": "Ga je in {j} naar de rechter over je parkeerboete? Dan betaal je vooraf {w}.",
+    "wie": "Wie het niet eens is met een parkeerboete van de gemeente.",
+    "tabel": true,
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 54", "vooraf", "griffie", "Griffierecht 2027 | Griffierecht 2026 (...) een parkeerboete (naheffingsaanslag parkeerbelasting) (...) € 56 | € 54"],
+      ["2027-01-01", "2027-12-31", "€ 56", "vooraf", "griffie", "Griffierecht 2027 | Griffierecht 2026 (...) een parkeerboete (naheffingsaanslag parkeerbelasting) (...) € 56 | € 54"]
+    ],
+    "check": "2027-12-15",
+    "letop": "Kun je dit niet betalen? Dan kun je vrijstelling vragen. Er zijn eisen voor je inkomen en je vermogen."
+  },
+  {
+    "id": "erfenis-verklaring",
+    "thema": "ouders",
+    "titel": "Erfenis: kosten van je verklaring bij de rechtbank",
+    "zin": "Wil je een erfenis niet, of alleen als er geen schulden zijn? De verklaring bij de rechtbank kost in {j} {w}.",
+    "wie": "Wie een erfenis krijgt en een verklaring moet afleggen.",
+    "gelezen": "2026-12-24",
+    "periodes": [
+      ["2026-01-01", "2026-12-31", "€ 165", "", "erfkost", "In 2027 betaalt u voor de (...) nalatenschap 170 euro (2026: 165 euro)"],
+      ["2027-01-01", "2027-12-31", "€ 170", "", "erfkost", "In 2027 betaalt u voor de (...) nalatenschap 170 euro (2026: 165 euro)"]
+    ],
+    "check": "2027-12-15",
+    "buiten_pagina": "Gevoelig onderwerp (iemand is overleden). Dat vraagt uitleg erbij.",
+    "letop": "Heb je een laag inkomen? Dan kan het gratis zijn. Vraag een inkomensverklaring aan bij de Raad voor Rechtsbijstand."
+  }
+]
+}

@@ -1,0 +1,2 @@
+Caprasimo en Schibsted Grotesk, beide met de SIL Open Font License 1.1 (https://openfontlicense.org).
+Gehaald via npm (@fontsource) en verkleind tot de tekens die deze pagina gebruikt.

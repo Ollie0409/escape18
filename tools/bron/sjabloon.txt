@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl" data-stand="{{STAND}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+{{ROBOTS}}<title>De bron: bedragen, leeftijden en datums rond je 18e</title>
+<meta name="description" content="Elk bedrag, elke leeftijd en elke uiterste datum rond je 18e. Met de officiële zin, de link en de dag waarop we keken.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icoon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caprasimo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>{{CSS}}</style>
+<script>{{KOPJS}}</script>
+</head>
+<body>
+<!-- Gemaakt door tools/bron/bouw.py. Niet met de hand wijzigen. Uitleg: docs/de-bron.md -->
+<a class="sla" href="#inhoud">Naar de lijst</a>
+<div class="blad">
+<header class="nacht"><div class="vel">
+<div class="zeg"><h1>De bron</h1><p>Elk bedrag, elke leeftijd en elke uiterste datum rond je 18e. Met de officiële zin en de dag waarop we keken.</p><p class="maker">Eén student maakte deze lijst met AI, en nog geen vakmens heeft hem nagekeken. Kijk voor je iets regelt altijd op de officiële pagina.</p><p class="maker" id="nagelezen">Laatst nagelezen op {{NAGELEZEN}}.</p><p class="pr" id="geprint">Dit zijn de waarden van {{STANDLANG}}.</p></div>
+<div class="lamp">{{LAMP}}<p class="dag"><span class="d1">{{STANDWOORD}}</span> <b class="d2">{{STANDDAG}}</b> <span class="d3">{{STANDMAAND}}</span></p></div>
+</div></header>
+<div class="vel licht">
+<main id="inhoud">
+<div class="zoek"><form id="zoekform" class="metjs" role="search"><label for="q">Zoek in de lijst</label><div class="veld"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="wis" hidden>Wis</button></div><output id="uitslag" for="q"></output></form><p id="uitstand" hidden></p><noscript><p>Zonder JavaScript zie je de waarden van {{STANDLANG}}. Bij elk feit staat tot wanneer het geldt.</p></noscript></div>
+<div class="start"><nav aria-labelledby="h-nav"><h2 id="h-nav">{{AANTAL}} feiten, {{NTHEMA}} onderwerpen</h2><ul>
+{{NAV}}
+</ul></nav>
+<p class="tel"><span class="t1"></span> <b class="t2"></b> <span class="t3"></span><br><a class="t4" href="#veranderd">Zie wat er verandert</a></p></div>
+{{THEMAS}}
+</main>
+</div>
+<div class="vel slot">
+<section class="lees-stuk log" id="veranderd" aria-labelledby="h-log"><div class="in"><h2 id="h-log">Wat veranderde er, en wat komt er</h2>
+<div id="log">
+{{LOG}}
+</div>
+<h3 id="h-verbeterd">Verbeterd op deze pagina</h3>
+<ul class="st">
+{{LOGBOEK}}
+</ul></div></section>
+</div>
+<footer class="zwart"><div class="vel"><div class="lees-stuk"><div class="in">
+<h2 id="h-over">Zo werkt deze lijst</h2>
+<p>Elk feit heeft een zin van een officiële pagina, een link en de dag waarop we die pagina lazen. Zonder officiële zin zetten we het er niet op.</p>
+<p>Geel betekent: dit geldt vandaag en we hebben het nagekeken. Is een feit te lang niet nagekeken? Dan gaat het geel weg en staat er: Dit moeten we opnieuw nakijken.</p>
+<p>De zinnen met de knop Kopieer zin mag iedereen overnemen, ook in een brief of op een website. Vragen hoeft niet. De knop neemt ook mee voor wie het geldt en waar je op moet letten. Laat dat er alsjeblieft bij staan.</p>
+<h3>Wat deze lijst niet is</h3>
+<p>We zijn niet van de overheid. We geven geen advies en rekenen niets voor je uit. De officiële pagina gaat altijd voor.</p>
+<p>Eén student maakt deze lijst. De officiële pagina's zijn gelezen en nagekeken met AI. Een vakmens heeft de lijst nog niet nagekeken. Er kan dus een uitzondering ontbreken.</p>
+<h3 id="fout">Klopt er iets niet?</h3>
+<p>Meld een fout: {{MELDADRES}}. Zet erbij om welk feit het gaat. Wat we verbeteren, staat met de datum bij <a href="#h-verbeterd">Verbeterd op deze pagina</a>.</p>
+<h3 class="weg">Downloaden en printen</h3>
+<p class="weg"><a href="de-bron.csv" download>Alle feiten voor Excel (csv)</a><br><a href="de-bron.json" download>Alle feiten als json</a></p>
+<p class="knop metjs" id="printen"><button type="button" data-k="print">Print de lijst</button></p>
+<h3 class="weg">Privacy</h3>
+<p class="weg">Geen cookies en geen meting van wat je leest. Je browser bewaart een kopie van deze pagina, zodat hij ook zonder internet opent.</p>
+<p>Gemaakt door Escape 18, een studentenproject in Rotterdam.</p>
+</div></div></div></footer>
+</div>
+<p class="meld" role="status"></p>
+<script>{{JS}}</script>
+</body>
+</html>
