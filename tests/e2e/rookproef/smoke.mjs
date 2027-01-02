@@ -17,7 +17,7 @@ const fails = [], notes = []; const bad = (s, m) => { fails.push(`[${s}] ${m}`);
 const up = (process.env.https_proxy || process.env.HTTPS_PROXY || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^.*@/, '');
 const pac = 'function FindProxyForURL(u,h){if(h==="script.google.com"||dnsDomainIs(h,".googleusercontent.com"))return "PROXY 127.0.0.1:9";return "' + (up ? 'PROXY ' + up : 'DIRECT') + '";}';
 const b = await chromium.launch({ channel: 'chrome', args: ['--proxy-pac-url=data:application/x-ns-proxy-autoconfig;base64,' + Buffer.from(pac).toString('base64')] });
-async function ctx(mode, backend = newBackend()) { const c = await b.newContext({ viewport: { width: 1366, height: 768 }, locale: 'nl-NL' }); const mock = await installGoogleMock(c, { backend, mode });
+async function ctx(mode, backend = newBackend()) { const c = await b.newContext({ viewport: { width: 1366, height: 768 }, locale: 'nl-NL' }); await c.addInitScript(() => { window.E18_REST_MS = 0; }); /* geen rust na een nieuw scherm: de rookproef tikt sneller dan een leerling, net als tests/e2e/lib/fixtures.mjs */ const mock = await installGoogleMock(c, { backend, mode });
   const foreign = []; await c.route(u => !u.href.startsWith(BASE.replace(/escape18\/$/, '')) && !GOOGLE.test(u.href) && !/^(data|blob|about):/.test(u.href), r => { foreign.push(r.request().url()); r.abort(); });
   const errs = []; c.on('page', p => { p.on('pageerror', e => errs.push(e.message.slice(0, 150))); p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) errs.push(m.text().slice(0, 150)); }); });
   return { c, backend, mock, foreign, errs }; }
