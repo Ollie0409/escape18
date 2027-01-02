@@ -760,6 +760,7 @@
      "explain": "De vaste looptijd stopte op 1 maart 2028. Het abonnement loopt door, en Jesse mag altijd opzeggen.",
      "sources": [
       "acmAbo",
+      "cwAbo",
       "opVerleng",
       "roVerleng"
      ]
@@ -865,9 +866,9 @@
     "7": "In juli zeg je op. Tel er nog 1 maand bij.",
     "10": "3 maanden mag niet. Lees regel 2."
    },
-   "remember": "Na de vaste looptijd mag je altijd opzeggen, met hooguit 1 maand opzegtermijn.",
-   "teacherNote": "Zeg erbij: deze regels gelden na de vaste looptijd. Tijdens de vaste looptijd zit je vast, of betaal je een opzegvergoeding. Gespreksvraag: zet de einddatum van een contract in je agenda.",
-   "teacherDetail": "Na de vaste looptijd mag een abonnement doorlopen voor onbepaalde tijd, als het bedrijf dat bij het afsluiten meldde; je mag dan altijd opzeggen met hooguit 1 maand opzegtermijn; opzeggen mag schriftelijk (brief, webformulier, mail) en op dezelfde manier als je het afsloot (ACM, Regels voor het verlengen en opzeggen van abonnementen; Ondernemersplein, Abonnement stilzwijgend verlengen; Rijksoverheid, Mogen abonnementen stilzwijgend verlengd worden?). De wet: Burgerlijk Wetboek Boek 6, art. 236 onder j (Wet van 26 november 2010, Staatsblad 2010, 789). Kranten en tijdschriften: verlengen met hooguit 3 maanden; een proefabonnement stopt vanzelf (Rijksoverheid, zelfde pagina). Tijdens de vaste looptijd kan een opzegvergoeding gelden, hooguit de waarde van de resterende looptijd; voor energie geldt een eigen maximum (ACM, zelfde pagina).",
+   "remember": "Na de vaste looptijd mag je altijd opzeggen, met hooguit 1 maand opzegtermijn. Let op: bij een sportclub (vereniging) gelden de regels van de club.",
+   "teacherNote": "Zeg erbij: deze regels gelden na de vaste looptijd, en niet voor een lidmaatschap van een sportclub (vereniging). Tijdens de vaste looptijd zit je vast, of betaal je een opzegvergoeding. Gespreksvraag: zet de einddatum van een contract in je agenda.",
+   "teacherDetail": "Na de vaste looptijd mag een abonnement doorlopen voor onbepaalde tijd, als het bedrijf dat bij het afsluiten meldde; je mag dan altijd opzeggen met hooguit 1 maand opzegtermijn; opzeggen mag schriftelijk (brief, webformulier, mail) en op dezelfde manier als je het afsloot (ACM, Regels voor het verlengen en opzeggen van abonnementen; Ondernemersplein, Abonnement stilzwijgend verlengen; Rijksoverheid, Mogen abonnementen stilzwijgend verlengd worden?). De wet: Burgerlijk Wetboek Boek 6, art. 236 onder j (Wet van 26 november 2010, Staatsblad 2010, 789). Voor het lidmaatschap van een vereniging, zoals een voetbalclub of hockeyclub, gelden andere regels. Zeggen de statuten niets anders? Dan stopt het lidmaatschap pas aan het eind van het boekjaar, met 4 weken opzegtermijn (ACM ConsuWijzer, Abonnement opzeggen; Burgerlijk Wetboek Boek 2, art. 36). Kranten en tijdschriften: verlengen met hooguit 3 maanden; een proefabonnement stopt vanzelf (Rijksoverheid, zelfde pagina). Tijdens de vaste looptijd kan een opzegvergoeding gelden, hooguit de waarde van de resterende looptijd; voor energie geldt een eigen maximum (ACM, zelfde pagina).",
    "discuss": [
     "Hoe zorg je dat je niet vergeet op te zeggen?"
    ]
@@ -1394,6 +1395,18 @@
    "name": "ACM, Regels voor het verlengen en opzeggen van abonnementen",
    "url": "https://www.acm.nl/nl/onderwerpen/consumentenrecht/prijzen-en-overeenkomsten/regels-voor-het-verlengen-en-opzeggen-van-abonnementen/",
    "checked": "2026-11-19",
+   "until": "No set date"
+  },
+  "cwAbo": {
+   "name": "ACM ConsuWijzer, Abonnement opzeggen (ook: verschil met lidmaatschap van een vereniging)",
+   "url": "https://consument.acm.nl/aankoop-dienst-annuleren/abonnement-opzeggen",
+   "checked": "2026-12-27",
+   "until": "No set date"
+  },
+  "bw236": {
+   "name": "Burgerlijk Wetboek Boek 2, art. 36 (opzeggen van het lidmaatschap van een vereniging)",
+   "url": "https://wetten.overheid.nl/BWBR0003045",
+   "checked": "2026-12-27",
    "until": "No set date"
   },
   "cwTelecom": {

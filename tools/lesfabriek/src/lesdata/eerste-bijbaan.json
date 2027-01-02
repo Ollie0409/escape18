@@ -877,7 +877,7 @@
     }
    },
    "rules": {
-    "title": "Regels als je jonger bent dan 18",
+    "title": "Regels als je 16 of 17 bent",
     "lines": [
      [
       "r1",
@@ -1027,8 +1027,8 @@
     "rules"
    ],
    "digit": "2",
-   "remember": "Onder de 18 werk je nooit na 23:00 uur. School en werk samen: maximaal 9 uur per dag. Werk je meer dan 4,5 uur? Dan krijg je een half uur pauze.",
-   "teacherNote": "De regels gelden voor 16 en 17 jaar. Onder de 16 gelden strengere regels; die zitten niet in deze les. 23:00 is de uiterste eindtijd, maar je hebt ook 12 uur rust achter elkaar nodig. Schooltijd telt als werktijd. Begint school de volgende dag om 08:30? Dan moet je werk om 20:30 klaar zijn. Ook geldt: maximaal 45 uur per week en gemiddeld 40 uur per week over 4 weken, school meegeteld. Pauze: minstens een half uur, zo nodig in twee keer een kwartier (Arbeidstijdenwet, artikel 5:4 lid 1). De Rijksoverheid noemt daarbij een collectieve regeling; de wet doet dat voor 16 en 17 jaar niet."
+   "remember": "Ben je 16 of 17? Dan werk je nooit na 23:00 uur. School en werk samen: maximaal 9 uur per dag. Werk je meer dan 4,5 uur? Dan krijg je een half uur pauze. Ben je 15? Dan zijn de regels strenger: op een schooldag hooguit 2 uur werk, en meestal niet na 19:00 uur.",
+   "teacherNote": "De regels gelden voor 16 en 17 jaar. Voor 15 jaar zijn ze strenger: hooguit 2 uur op een schooldag, 12 uur per schoolweek en werken tussen 7:00 en 19:00 uur, in de vakantie tot 21:00 uur (Rijksoverheid). De vragen gaan daar niet over. 23:00 is de uiterste eindtijd, maar je hebt ook 12 uur rust achter elkaar nodig. Schooltijd telt als werktijd. Begint school de volgende dag om 08:30? Dan moet je werk om 20:30 klaar zijn. Ook geldt: maximaal 45 uur per week en gemiddeld 40 uur per week over 4 weken, school meegeteld. Pauze: minstens een half uur, zo nodig in twee keer een kwartier (Arbeidstijdenwet, artikel 5:4 lid 1). De Rijksoverheid noemt daarbij een collectieve regeling; de wet doet dat voor 16 en 17 jaar niet."
   },
   {
    "id": "belasting",
@@ -1549,7 +1549,12 @@
   "rUren1617": {
    "name": "Rijksoverheid, hoeveel uur werken 16 of 17 jaar",
    "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-uur-werken-16-17-jaar",
-   "checked": "2026-11-06"
+   "checked": "2026-12-27"
+  },
+  "rUren15": {
+   "name": "Rijksoverheid, hoeveel uur werken 15 jaar",
+   "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/bijbaan-vakantiewerk-en-stage-door-jongeren/hoeveel-uur-werken-15-jaar",
+   "checked": "2026-12-27"
   },
   "atw53": {
    "name": "Arbeidstijdenwet art. 5:3 lid 1",

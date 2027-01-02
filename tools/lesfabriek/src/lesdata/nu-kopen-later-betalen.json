@@ -323,7 +323,7 @@
      ],
      [
       "r2",
-      "Achteraf betalen mag pas vanaf 18 jaar. Dat vragen de aanbieders."
+      "Achteraf betalen mag pas vanaf 18 jaar. Dat vragen de aanbieders. Een wet hierover komt waarschijnlijk in 2027."
      ]
     ]
    },
@@ -426,7 +426,8 @@
      "explain": "Achteraf betalen mag pas vanaf 18 jaar. Daan is 16, dus het mag nog niet.",
      "sources": [
       "nibud25",
-      "mvt36924"
+      "mvt36924",
+      "minBrief"
      ]
     }
    ],
@@ -443,7 +444,7 @@
    },
    "remember": "Achteraf betalen is een soort lenen. Het mag pas vanaf 18 jaar.",
    "teacherNote": "Vraag niet wie zelf achteraf betaalt. Goed antwoord op de gespreksvraag: je hebt het spul al, dus het voelt alsof het al betaald is.",
-   "teacherDetail": "Achteraf betalen: je betaalt binnen 14 of 30 dagen na levering, of in 3 termijnen. Bij 3 termijnen betaal je het eerste deel bij de aankoop en de rest binnen maximaal 90 dagen (AFM, Achteraf betalen: Buy Now, Pay Later; Wijzer in geldzaken, Verstandig omgaan met buy now, pay later). De AFM zet achteraf betalen bij lenen. De voorwaarden van Driestap (30 en 60 dagen) zijn verzonnen. Leeftijd: aanbieders eisen nu al dat je 18 bent. Van de scholieren die achteraf betalen, weet 58 procent dat niet (Nibud, Betaalgedrag van scholieren 2025; Memorie van toelichting bij wetsvoorstel 36.924). Wetsvoorstel 36.924 maakt er een wettelijk verbod van, met leeftijdscontrole (nieuw artikel 4:34b Wft). Op 3 december 2026 had de Eerste Kamer nog niet gestemd en gold de wet niet (Eerste Kamer, wetsvoorstel 36.924). Daarom vraagt de les alleen naar de regel van de aanbieders.",
+   "teacherDetail": "Achteraf betalen: je betaalt binnen 14 of 30 dagen na levering, of in 3 termijnen. Bij 3 termijnen betaal je het eerste deel bij de aankoop en de rest binnen maximaal 90 dagen (AFM, Achteraf betalen: Buy Now, Pay Later; Wijzer in geldzaken, Verstandig omgaan met buy now, pay later). De AFM zet achteraf betalen bij lenen. De voorwaarden van Driestap (30 en 60 dagen) zijn verzonnen. Leeftijd: aanbieders eisen nu al dat je 18 bent. Van de scholieren die achteraf betalen, weet 58 procent dat niet (Nibud, Betaalgedrag van scholieren 2025; Memorie van toelichting bij wetsvoorstel 36.924). Wetsvoorstel 36.924 maakt er een wettelijk verbod van, met leeftijdscontrole (nieuw artikel 4:34b Wft). Op 27 december 2026 had de Eerste Kamer nog niet gestemd en gold de wet niet (Eerste Kamer, wetsvoorstel 36.924). De minister verwacht dat de wet begin 2027 ingaat (brief van 23 november 2026). Daarom vraagt de les alleen naar de regel van de aanbieders.",
    "discuss": [
     "Waarom voelt achteraf betalen soms niet als lenen?"
    ]
@@ -1204,7 +1205,7 @@
    },
    {
     "q": "Wanneer gaan de nieuwe regels in?",
-    "a": "Dat stond op 3 december 2026 nog niet vast. De Europese richtlijn vraagt de regels uiterlijk vanaf 20 november 2026, en dat was ook de streefdatum. De Tweede Kamer nam de wet aan op 6 oktober 2026. De Eerste Kamer had nog niet gestemd. De datum komt in een koninklijk besluit."
+    "a": "Dat stond op 27 december 2026 nog niet vast. De minister verwacht begin 2027 (brief van 23 november 2026). De Europese richtlijn vraagt de regels uiterlijk vanaf 20 november 2026, en dat was ook de streefdatum. De Tweede Kamer nam de wet aan op 6 oktober 2026. De Eerste Kamer had nog niet gestemd. De datum komt in een koninklijk besluit."
    },
    {
     "q": "Wat verandert er met de nieuwe wet?",
@@ -1363,8 +1364,14 @@
   "ek36924": {
    "name": "Eerste Kamer, Implementatiewet herziene richtlijn consumentenkrediet (36.924)",
    "url": "https://www.eerstekamer.nl/wetsvoorstel/36924_implementatiewet_herziene",
-   "checked": "2026-11-19",
+   "checked": "2026-12-27",
    "until": "Re-check weekly until in force"
+  },
+  "minBrief": {
+   "name": "Minister van Financiën, brief van 23 november 2026 bij wetsvoorstel 36.924 (wet verwacht begin 2027)",
+   "url": "https://www.eerstekamer.nl/behandeling/20261123/brief_regering_toezeggingen_uit/document3/f=/vn3fih2s2fyg.pdf",
+   "checked": "2026-12-27",
+   "until": "Re-check in February 2027"
   },
   "roBnpl": {
    "name": "Rijksoverheid, Nieuwe regels voor buy now, pay later (31 oktober 2025)",
