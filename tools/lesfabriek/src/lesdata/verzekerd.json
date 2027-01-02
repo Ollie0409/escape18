@@ -1959,6 +1959,21 @@
             "v": "1.2",
             "date": "2026-12-23",
             "text": "Kleine herstelling voor de lessen van januari 2027: op een telefoon blijven de vier sloten in beeld als de sterrenteller langer wordt. Teksten, vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
+        },
+        {
+            "v": "1.2",
+            "date": "2026-12-24",
+            "text": "Kleine herstellingen voor de lessen van januari 2027, op het docentenscherm en het leerlingscherm. Na Stop staat de knop voor een nieuwe klas bovenaan, en opent u het scherm met een les die al klaar is, dan vraagt het: dezelfde klas of een nieuwe klas? Het leerlingscherm toont de klascode en waarschuwt als het vak leeg is. De hulp bij de archiefkast noemt nu de jaarplanner. Een tik in de eerste 0,4 seconde na een nieuw scherm doet niets, zodat een dubbelklik geen antwoord kiest. Vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
+        },
+        {
+            "v": "1.2",
+            "date": "2026-12-25",
+            "text": "Kleine herstelling voor de lessen van januari 2027, alleen op het docentenscherm. Blijft het scherm open staan na een les, of tot de volgende dag, dan vraagt het nu ook: dezelfde klas of een nieuwe klas? Kiest u Dezelfde klas, dan tellen de antwoorden mee, ook als u een dag eerder op Start tikte. Vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
+        },
+        {
+            "v": "1.2",
+            "date": "2026-12-25",
+            "text": "Kleine herstelling voor de lessen van januari 2027, alleen in de opmaak. Op iPad en Mac (Safari) stonden in de sorteerpuzzel de knoppen samengeperst naast elke regel. Nu passen regel en knoppen weer naast of onder elkaar. Vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
         }
     ],
     "accuracy": {

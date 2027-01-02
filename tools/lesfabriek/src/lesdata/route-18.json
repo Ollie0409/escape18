@@ -1154,7 +1154,7 @@
    "clue": "Tel de nummers op van de twee foute regels in Lina's lijst. Schrijf dat cijfer op.",
    "remember": "15 januari: numerus fixus. 1 april: mbo. 1 mei: andere bachelors. 1 mei 2027 is een zaterdag: meld je liever uiterlijk vrijdag 30 april aan. Nog geen eindexamen? Dan gelden dezelfde data in je examenjaar.",
    "teacherNote": "Laat leerlingen nu de aanmelddatum die voor hen geldt in hun agenda zetten.",
-   "teacherDetail": "Te laat bij het mbo: de school mag \"te laat aangemeld\" alleen als reden gebruiken bij wie niet meer kwalificatieplichtig is (WEB 8.1.1c lid 3). Kwalificatieplichtig ben je van 16 tot 18 zonder startkwalificatie (havo, vwo of mbo 2) (Rijksoverheid). Daarom zegt regel 4 in de les \"meestal\". Fixus: tot en met 15 januari, hoogstens 2 fixusopleidingen per studiejaar. Voor geneeskunde, tandheelkunde, fysiotherapie, verloskunde en mondzorgkunde kies je maar 1 instelling (Rijksoverheid). Hoogstens 4 aanmeldingen tegelijk (Studiekeuze123). Andere bachelors en associate degrees met start in september: tot en met 1 mei; selectieopleidingen soms eerder. Voor instroom in februari is er geen landelijke datum. Voor private opleidingen meld je je niet via Studielink aan; ze mogen andere data gebruiken en geven geen recht op een studiekeuzecheck (Studiekeuze123). Bij de Open Universiteit kun je bij de meeste bachelors vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen. Kijk voor het aanmelden bij de OU zelf (ou.nl). Na 1 mei: bij een aantal opleidingen kan het nog, zonder recht op toelating; de opleiding kan je weigeren of een studiekeuzecheck verplichten (WHW 7.31d). Wie zich uiterlijk 1 mei aanmeldt voor een opleiding die niet selecteert, heeft recht op een studiekeuzecheck (Rijksoverheid; WHW 7.31b, Stb. 2013, 298); een opleiding kan die verplicht maken en je weigeren als je niet meedoet; het advies is niet bindend. Bij een numerus fixus gelden 1 mei en de studiekeuzecheck niet; ook bij andere opleidingen met selectie is er geen recht op een studiekeuzecheck. 1 mei 2027 is een zaterdag: raad leerlingen aan om zich uiterlijk vrijdag 30 april aan te melden. Geen bron zegt dat de datum naar maandag 3 mei schuift; reken er niet op. Dit is een advies, geen regel. Mbo: tot en met 1 april (WEB 8.0.1 \"Uiterlijk op 1 april\"), op de site van de school, met DigiD. Extra eisen van een mbo-opleiding staan uiterlijk 1 februari op de site van de school. Ook het mbo kent opleidingen met een vast aantal plekken. Vraag je DigiD op tijd aan: dat kan 5 werkdagen duren.",
+   "teacherDetail": "Te laat bij het mbo: de school mag \"te laat aangemeld\" alleen als reden gebruiken bij wie niet meer kwalificatieplichtig is (WEB 8.1.1c lid 3). Kwalificatieplichtig ben je van 16 tot 18 zonder startkwalificatie (havo, vwo of mbo 2) (Rijksoverheid). Daarom zegt regel 4 in de les \"meestal\". Fixus: tot en met 15 januari, hoogstens 2 fixusopleidingen per studiejaar. Voor geneeskunde, tandheelkunde, fysiotherapie, verloskunde en mondzorgkunde kies je maar 1 instelling (Rijksoverheid). Hoogstens 4 aanmeldingen tegelijk (Studiekeuze123). Andere bachelors en associate degrees met start in september: tot en met 1 mei; selectieopleidingen soms eerder. Voor private opleidingen meld je je niet via Studielink aan; ze mogen andere data gebruiken en geven geen recht op een studiekeuzecheck (Studiekeuze123). Bij de Open Universiteit kun je bij de meeste bachelors vanaf 18 jaar zonder diploma beginnen; voor de bachelor Lerarenopleiding gelden vooropleidingseisen. Kijk voor het aanmelden bij de OU zelf (ou.nl). Na 1 mei: bij een aantal opleidingen kan het nog, zonder recht op toelating; de opleiding kan je weigeren of een studiekeuzecheck verplichten (WHW 7.31d). Wie zich uiterlijk 1 mei aanmeldt voor een opleiding die niet selecteert, heeft recht op een studiekeuzecheck (Rijksoverheid; WHW 7.31b, Stb. 2013, 298); een opleiding kan die verplicht maken en je weigeren als je niet meedoet; het advies is niet bindend. Bij een numerus fixus gelden 1 mei en de studiekeuzecheck niet; ook bij andere opleidingen met selectie is er geen recht op een studiekeuzecheck. 1 mei 2027 is een zaterdag: raad leerlingen aan om zich uiterlijk vrijdag 30 april aan te melden. Geen bron zegt dat de datum naar maandag 3 mei schuift; reken er niet op. Dit is een advies, geen regel. Mbo: tot en met 1 april (WEB 8.0.1 \"Uiterlijk op 1 april\"), op de site van de school, met DigiD. Extra eisen van een mbo-opleiding staan uiterlijk 1 februari op de site van de school. Ook het mbo kent opleidingen met een vast aantal plekken. Vraag je DigiD op tijd aan: dat kan 5 werkdagen duren.",
    "discuss": [
     "Welke van de drie data komt voor jou het eerst? Wat doe je er deze week mee?"
    ],
@@ -1862,9 +1862,9 @@
    "until": "No set date; check Jan 2027"
   },
   "skMboHbo": {
-   "name": "Studiekeuze123, Hoe zit het met de toelatingseisen?",
-   "url": "https://www.studiekeuze123.nl/wegwijzer/van-mbo-naar-hbo/toelatingseisen-en-kosten/hoe-zit-het-met-de-toelatingseisen",
-   "checked": "2026-11-07",
+   "name": "Studiekeuze123, Welke leerroutes zijn er in het onderwijs?",
+   "url": "https://www.studiekeuze123.nl/studiekeuzegids/leerroutes-mbo-hbo-wo",
+   "checked": "2026-12-25",
    "until": "No set date; check Jan 2027"
   },
   "skPropedeuse": {
@@ -1988,9 +1988,9 @@
    "until": "No set date; check Jan 2027"
   },
   "skFeb": {
-   "name": "Studiekeuze123, Stoppen? Voor 1 februari",
-   "url": "https://www.studiekeuze123.nl/wat-ga-jij-kiezen/studie-kiezen/stoppen-voor-1-februari",
-   "checked": "2026-11-07",
+   "name": "Studiekeuze123, Stoppen met je studie",
+   "url": "https://www.studiekeuze123.nl/studiekeuzegids/stoppen-met-je-studie",
+   "checked": "2026-12-25",
    "until": "No set date; check Jan 2027"
   },
   "wsf510": {
@@ -2116,7 +2116,7 @@
     ],
     [
      "pen",
-     "15 januari tot 1 mei: aanmelden"
+     "Uiterlijk 15 januari, 1 april of 1 mei: aanmelden"
     ],
     [
      "pet",
@@ -2150,6 +2150,31 @@
    "v": "1.2",
    "date": "2026-12-23",
    "text": "Kleine herstellingen voor de lessen van januari 2027. Op een telefoon blijven de vier sloten in beeld als de sterrenteller langer wordt. Zaak 4 en de eindbaas: ook bij een open dag kan aanmelden nodig zijn; twee vragen van de eindbaas zijn anders verwoord, met dezelfde antwoorden. Docenttekst bij zaak 2: de bedragen van de ov-schuld zijn van 2026 en te laat stopzetten gaat pas vanaf de volgende maand. Start- en eindcheck, antwoorden en slot zijn niet veranderd."
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-24",
+   "text": "De jaarplanner op de archiefkast zegt nu: Uiterlijk 15 januari, 1 april of 1 mei: aanmelden. De oude regel kon klinken alsof aanmelden pas op 15 januari begint. Start- en eindcheck, antwoorden en slot zijn niet veranderd."
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-24",
+   "text": "Kleine herstellingen voor de lessen van januari 2027, op het docentenscherm en het leerlingscherm. Na Stop staat de knop voor een nieuwe klas bovenaan, en opent u het scherm met een les die al klaar is, dan vraagt het: dezelfde klas of een nieuwe klas? Het leerlingscherm toont de klascode en waarschuwt als het vak leeg is. De hulp bij de archiefkast noemt nu de jaarplanner. Een tik in de eerste 0,4 seconde na een nieuw scherm doet niets, zodat een dubbelklik geen antwoord kiest. Vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-25",
+   "text": "Kleine herstelling voor de lessen van januari 2027, alleen op het docentenscherm. Blijft het scherm open staan na een les, of tot de volgende dag, dan vraagt het nu ook: dezelfde klas of een nieuwe klas? Kiest u Dezelfde klas, dan tellen de antwoorden mee, ook als u een dag eerder op Start tikte. Vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-25",
+   "text": "Kleine herstelling voor de lessen van januari 2027, alleen in de opmaak. Op iPad en Mac (Safari) stonden in de sorteerpuzzel de knoppen samengeperst naast elke regel. Nu passen regel en knoppen weer naast of onder elkaar. Vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
+  },
+  {
+   "v": "1.2",
+   "date": "2026-12-25",
+   "text": "Kleine herstelling voor de lessen van januari 2027, alleen in de bronnen en de docenttekst. De bron over stoppen voor 1 februari wijst nu naar de juiste pagina van Studiekeuze123, en de zin over instroom in februari bij zaak 3 is weg. Vragen, antwoorden, slot en start- en eindcheck zijn niet veranderd."
   }
  ],
  "boss": {

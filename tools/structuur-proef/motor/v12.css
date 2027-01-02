@@ -1,0 +1,85 @@
+/* ===== Route 18 cycli v1.2 (concept-afwijking 13, versie 1.2) ===== */
+/* K4: the big button starts in the level of the letter, the small one under it in the other level */
+.cy-keuze{display:grid;gap:8px;margin:4px 0 10px}.cy-keuze h2{margin:0}.cy-keuze .note{margin:0}
+.cy-kz{display:grid;gap:4px;align-content:center;justify-items:start;min-height:96px;width:100%;padding:12px 18px;border:3px solid var(--ink);border-radius:18px;background:var(--sun);color:var(--sun-ink);text-align:left;font:600 16px/1.25 var(--body);box-shadow:0 5px 0 var(--ink);cursor:pointer}
+.cy-kz b{font:800 clamp(24px,3vw,30px)/1.05 var(--display)}.cy-kz:hover{filter:brightness(1.04)}.cy-kz:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.cy-kz:focus-visible{outline:4px solid var(--teal);outline-offset:3px}.cy-kzo{margin:4px 0 0}.cy-kzo .btn{width:100%;font-weight:600;white-space:normal}
+html:not(.cy-stem) :is(.cy-zeg,.cy-zegt){display:none!important}
+.cy-zeg{display:inline-flex;align-items:center;gap:8px;align-self:center;min-height:48px;padding:8px 18px;border:2px solid var(--teal);border-radius:99px;background:var(--panel);color:var(--ink);font:700 17px/1 var(--body);cursor:pointer}
+.cy-zeg svg{width:24px;height:24px;fill:var(--teal);stroke:var(--teal);stroke-width:2;stroke-linejoin:round}.cy-zeg .w{fill:none;stroke-linecap:round}.cy-zeg:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* the header: locks, clock, Kort, one help button; stuck: the yellow bar */
+.cy-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cy-tools .btn{margin:0;min-height:48px}.cy-tools .cy-lees{margin-left:auto}.cy-tools [hidden],.cy-top [hidden]{display:none!important}
+.cy-lees::before{content:'';flex:none;width:34px;height:20px;margin-right:8px;border-radius:99px;background:radial-gradient(circle at 10px 10px,var(--panel) 7px,transparent 7.5px),var(--muted)}.cy-lees[aria-pressed="true"]::before{background:radial-gradient(circle at 24px 10px,var(--panel) 7px,transparent 7.5px),var(--teal)}.cy-lees{display:inline-flex;align-items:center}
+.cy-peekb small{margin-left:6px;font-weight:600;color:var(--muted)}
+.cy-top .cy-kijkb{flex:1 1 100%;margin:0;min-height:52px;border:0;background:var(--sun);color:var(--sun-ink);font:800 19px/1.1 var(--display)}.cy-kijkb small{margin-left:8px;font:700 15px/1 var(--body)}
+.cy-top.kort .cy-tl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a card in Kort */
+.cy-doe1{margin:0;font:700 clamp(18px,2.2vw,22px)/1.3 var(--body)}
+.cy-kk{display:grid;gap:8px;justify-items:center;width:100%}.cy-kk p{margin:0}.cy-pijl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}.cy-pijl .cy-chip{padding:6px 14px;border-width:3px;border-radius:12px;font:800 clamp(20px,3vw,28px)/1.1 var(--display)}
+.cy-pijl svg{flex:none;width:44px;height:22px;fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.cy-kw{font-size:18px;font-weight:700;color:var(--muted)}
+.cy-km.multi{display:grid;gap:6px;justify-items:center}.cy-km .wie{font-size:.72em;color:var(--muted)}
+.cy-dots{display:inline-flex;gap:6px}.cy-dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.cy-dots i.done{background:var(--teal)}.cy-dots i.now{background:var(--sun);box-shadow:0 0 0 2px var(--ink)}
+.cy-steun{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.cy-steun li{padding:7px 13px;border-radius:99px;background:var(--teal-soft);border:2px solid var(--teal);font-weight:700}
+/* Even samen kijken: one card at a time */
+.cy-kijk{align-items:stretch}.cy-kijkz{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;color:var(--muted);font-weight:600}
+.cy-kijkk{display:grid;gap:10px;justify-items:center;align-content:center;min-height:190px;padding:20px;border-radius:18px;border:3px solid var(--teal);background:var(--teal-soft);text-align:center}.cy-kijkk>b{font:800 clamp(30px,6vw,46px)/1 var(--display);color:var(--ink)}.cy-kijkk p{margin:0}
+.cy-kijkk .cy-tg{margin:0 3px 6px;padding:6px 14px;font-size:clamp(20px,3.4vw,26px)}.cy-kijkn{font-weight:700;font-size:18px}.cy-kijk .row{flex-wrap:wrap;align-items:center}
+/* ahead: one card, one prize */
+.cy-voor{border-style:solid;background:var(--warn-soft)}.cy-voor small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--muted)}.cy-voor b{font-size:1.08em}
+.cy-exn{display:inline-block;text-transform:none;letter-spacing:0;padding:4px 12px;border-radius:10px;background:var(--sun);color:var(--sun-ink);font:800 20px/1.1 var(--mono)!important}.cy-exl{font-weight:700}
+.cy-turbok{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.cy-turbok .cy-exl{font:700 15px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}.cy-genq{font-size:clamp(21px,2.6vw,27px)}
+.cy-3.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:720px){.cy-3.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.cy-3.n5>:last-child{grid-column:1/-1}}
+@media (max-width:640px){.cy-kz{min-height:84px}.cy-top{gap:6px 10px}.cy-top.kort{flex-wrap:nowrap}.cy-top.kort:has(.cy-kijkb:not([hidden])){flex-wrap:wrap}.cy-top .cy-locks{gap:2px}.cy-top .cy-lk{width:21px;height:30px;border-radius:7px}.cy-top .cy-lk svg{width:17px}.cy-top.kort .cy-gered{margin:0 auto}.cy-top .cy-gered small{display:none}.cy-top .cy-clock{padding:3px 8px}.cy-tools{gap:6px}.cy-tools .btn,.cy-tools .cy-zeg{padding:6px 10px;font-size:15px}.cy-tools .cy-lees::before{margin-right:6px}.cy-voor .btn{width:100%}}
+@media (prefers-reduced-motion:no-preference){.cy-top .cy-kijkb{animation:cykijkin .5s cubic-bezier(.3,1.5,.5,1)}.cy-kijkk{animation:cykaart .3s ease-out}.cy-exn{animation:cypop .45s cubic-bezier(.3,1.6,.5,1)}}
+@keyframes cykijkin{from{transform:scaleX(.6);opacity:0}}@keyframes cykaart{from{transform:translateX(24px);opacity:0}}@keyframes cypop{0%{transform:scale(.6)}60%{transform:scale(1.15)}to{transform:none}}
+/* K2: the counter Gered, the price tag, De spijtbalie */
+.cy-gered{display:flex;align-items:center;gap:8px;margin:0;padding:5px 12px;border-radius:99px;background:var(--sun);color:var(--sun-ink);font-variant-numeric:tabular-nums}.cy-gered small{font:700 14px/1 var(--body)}.cy-gered b{white-space:nowrap;font:700 18px/1.2 var(--mono)}.cy-gered b+b{padding-left:8px;border-left:2px solid #0000003d;font-family:var(--body);font-weight:800}
+.cy-red{display:grid;justify-items:center;gap:6px;text-align:center}.cy-red p{margin:0;font-weight:700}.cy-kaartje{padding:14px 26px 14px 48px;background:var(--sun);color:var(--sun-ink);font:800 clamp(24px,4.4vw,38px)/1.05 var(--display)!important;border-radius:12px;clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 50%);transform-origin:0 50%}
+.cy-red .cy-redr{max-width:34em;font-weight:600;color:var(--muted)}
+.cy-bon{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;width:100%;margin:8px 0 0;padding:7px 12px;border:2px dashed var(--stop);border-radius:12px;font-weight:600;font-size:16px}.cy-bon b{white-space:nowrap}
+.cy-toen{display:inline-block;margin-right:8px!important;padding:3px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 14px/1.3 var(--mono)}
+.cy-eind{margin:0;padding:12px 16px;border-radius:14px;background:var(--sun);color:var(--sun-ink);font:800 clamp(19px,2.6vw,26px)/1.25 var(--display);text-wrap:balance}
+@media (max-width:640px){.cy-gered{padding:5px 9px;gap:6px}.cy-gered b{font:800 15px/1.2 var(--body)}.cy-gered b+b{padding-left:6px}}
+@media (prefers-reduced-motion:no-preference){.cy-gered.pop{animation:cypop .5s cubic-bezier(.3,1.6,.5,1)}.cy-kaartje{animation:cyzwaai .7s cubic-bezier(.3,1.5,.5,1) backwards}.cy-terug{animation:cyspoel .55s}}
+@keyframes cyzwaai{from{transform:rotate(-18deg) scale(.4);opacity:0}}@keyframes cyspoel{0%{transform:none}45%{transform:translateX(-26px) skewX(5deg)}100%{transform:none}}
+/* the start screen on a phone: the choice is in the first screen, the long lead and the rules under it */
+@media (max-width:640px){html.cy #app:has(.cy-keuze) :is(.eyebrow,.esc-lead,.esc-map){display:none}html.cy .esc-startf{gap:8px;padding:14px}html.cy .esc-startf .consent{font-size:15px}}
+.cy-steps li:not(.now){padding:5px}
+/* K3: the class round */
+.cy-krkop{justify-content:space-between}.kr{display:grid;gap:14px;max-width:820px;width:100%;margin:0 auto;padding:18px clamp(14px,3vw,28px);justify-items:center;text-align:center}.kr h2{margin:0;font:800 clamp(24px,4.4vw,38px)/1.15 var(--display);text-wrap:balance}.kr p{margin:0}
+.kr-nu{width:min(100%,320px);min-height:clamp(150px,30vh,230px);border:4px solid var(--ink);border-radius:44px;background:var(--sun);color:var(--sun-ink);font:800 84px/1 var(--display);box-shadow:0 10px 0 var(--ink);cursor:pointer;touch-action:manipulation}.kr-nu:active{transform:translateY(8px);box-shadow:0 2px 0 var(--ink)}.kr-nu:focus-visible{outline:5px solid var(--teal);outline-offset:4px}
+.kr-nrs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.kr-nr{min-width:56px;min-height:52px;border:3px solid var(--ink);border-radius:14px;background:var(--panel);color:var(--ink);font:800 22px/1 var(--display);cursor:pointer}
+.kr-pt{display:flex;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}.kr-pt li{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sunk);color:var(--muted);font:800 15px/1 var(--display)}.kr-pt .nu{background:var(--ink);color:var(--bg);transform:scale(1.2)}.kr-pt .ok{background:var(--ok);color:#fff}.kr-pt .no{background:var(--warn-soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sun)}
+.kr-tik{width:100%;height:12px;border-radius:99px;overflow:hidden;background:var(--sunk)}.kr-tik i{display:block;height:100%;border-radius:99px;background:var(--teal);transform-origin:0 50%}
+.kr-post{display:grid;gap:8px;align-content:center;width:100%;min-height:150px;padding:16px 18px;border:3px solid var(--ink);border-radius:22px 22px 22px 6px;background:var(--panel);text-align:left}.kr-post h2{font-size:clamp(23px,4vw,34px)}.kr-van{font:600 15px/1.2 var(--mono);color:var(--muted)}.kr-brief{border-radius:8px;background:var(--cream,#fff6d6)}.kr-brief :is(h2,.kr-van){color:#2a1d00}
+.kr-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}.kr-k{min-height:92px;border:3px solid var(--ink);border-radius:20px;background:var(--panel);color:var(--ink);font:800 clamp(22px,4vw,30px)/1.1 var(--display);box-shadow:0 6px 0 var(--ink);cursor:pointer}.kr-k[aria-pressed="true"]{background:var(--sun);color:var(--sun-ink);transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}.kr-k:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.kr.win{background:var(--ok-soft)}.kr.mis{background:var(--warn-soft)}.kr-uit,.kr.mid{align-content:center;min-height:320px}.kr-ant{font-size:clamp(19px,2.8vw,24px);font-weight:600}.kr-ant b{font:800 1.15em/1.2 var(--display)}.kr-bord{font-size:20px;font-weight:700}.kr-terug{margin:4px 0 0;text-align:center}
+html.cy .v13-st1 .v13-fb{max-width:720px;margin:0 auto}html.cy .v13-st1 #v13endh{text-align:center}html.cy .v13-st1 .cy-uitslag{max-width:720px;margin:0 auto}
+@media (max-width:640px){.kr{gap:12px;padding:14px 12px}.kr-post{min-height:170px}}
+@media (prefers-reduced-motion:no-preference){.kr-uit.win h2{animation:cypop .45s cubic-bezier(.3,1.6,.5,1)}.kr-msg .kr-post{animation:cykaart .3s ease-out}}
+/* K12: the partner looks at one thing */
+.cy-maatje{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-radius:14px;border:3px solid var(--sun);background:var(--warn-soft)}.cy-maatje p{margin:0;flex:1 1 240px;font-size:18px;font-weight:600}.cy-maatje .btn{margin:0;min-height:50px}.cy-gezien{color:var(--ok);font-weight:800}
+@media (prefers-reduced-motion:no-preference){.cy-maatje.nu{animation:cypop .5s cubic-bezier(.3,1.6,.5,1) 2}}
+.cy-solo{max-width:760px;margin:0 auto}
+.kr [hidden],.cy-solo [hidden]{display:none!important}.kr-pt{padding:4px 0 6px}
+html.cy .v13-st1:has([data-act="send-pfb"]) #v13next{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--line)}html.cy .v13-st1 .v13-nav{justify-content:center}
+.kr-gen{justify-items:stretch;text-align:left}.kr-gen .cy-turbok{margin:0}
+/* grade 1.3b: the boss ends with its number, and the number stays on the feedback screen */
+.cy-tijd{text-align:center;padding:clamp(24px,8vh,72px) 16px}.cy-tijd h1{font-size:clamp(28px,5vw,48px);margin:.2em 0 .5em}.cy-tijd .bx-result{justify-content:center}
+.cy-baasn{max-width:720px;margin:0 auto 10px;text-align:center;font-size:18px}.cy-baasn b{font-size:1.15em}
+.cy-rang{display:inline-block;padding:1px 10px;border-radius:99px;background:#f2b43c;color:#0e2329;font-weight:700;white-space:nowrap}
+.cy-groei{max-width:720px;margin:12px auto;padding:14px 18px;border-radius:14px;border:3px solid #0a7d74;font-size:20px;font-weight:700;text-align:center}.cy-groei p{margin:0 0 6px}.cy-groei ul{margin:0;padding:0;list-style:none}.cy-groei li{font-weight:400}.cy-groei li::before{content:'\2713\00a0';font-weight:700}
+.cy-groei span{display:inline-block;white-space:nowrap}
+/* on a phone the card that flies away may not cover the buttons of the next question: shorter, and faded before it gets there */
+@media (max-width:640px){html.cy .vf-ghost{animation:vfR .4s cubic-bezier(.5,0,.8,.4) forwards,cyWeg .4s linear forwards}html.cy .vf-ghost.vf-goL{animation-name:vfL,cyWeg}html.cy .vf-ghost.vf-goR.vf-no{animation-name:vfRno,cyWeg}html.cy .vf-ghost.vf-goL.vf-no{animation-name:vfLno,cyWeg}}
+@keyframes cyWeg{0%{opacity:.9}50%,to{opacity:0}}
+/* Gok eerst per pair: two answers, then Zeker or Gok; the guess that stays; the result on the first screen of the mission. The letter on the end screen. */
+.cy-gok{display:grid;gap:8px;padding:12px 14px;border-radius:14px;border:2px solid var(--sun);background:var(--warn-soft)}.cy-gok p{margin:0}.cy-gok2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cy-gok2 .cy-opt{min-height:52px;font-weight:700}.cy-gok2 .cy-gn{margin-right:6px;font:800 20px/1 var(--mono)}
+.cy-gok2.zg .btn{margin:0;min-height:52px;flex-direction:column;gap:2px;line-height:1.15}.cy-gok2.zg small{display:block;font-weight:600;font-size:14px}
+.cy-gokt{margin:0;padding:10px 14px;border-radius:12px;background:var(--warn-soft);border-left:5px solid var(--sun);font-weight:600}.cy-gokt small{font-weight:600}
+.cy-gokuit{display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;border-radius:12px;font-weight:700;background:var(--warn-soft)}.cy-gokuit.ok{background:var(--ok-soft)}.cy-gs{flex:none;font:800 20px/1 var(--mono)}
+@media (max-width:640px){.cy-gok{gap:6px;padding:8px 12px 10px}.cy-gok2.zg .btn{padding-top:6px;padding-bottom:6px}}
+.cy-letter{margin:0;font-weight:700}.cy-letter b{display:inline-block;min-width:1.5em;margin-left:4px;padding:1px 8px;border:2px solid var(--ink);border-radius:8px;text-align:center;font:800 22px/1.2 var(--mono)}
+/* the four start codes on the teacher screen: large enough to read aloud when the board is dead */
+.cy-tcodes{margin:0;padding:10px 14px;border-radius:12px;border-left:5px solid var(--sun);background:var(--warn-soft);font-size:17px}.cy-tcodes b{font:800 26px/1.4 var(--mono);white-space:nowrap}

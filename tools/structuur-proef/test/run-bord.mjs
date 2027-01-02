@@ -1,17 +1,23 @@
 // Klasbord "Gok, kijk, doe" (route-18-cycli/bord.html) op 1920x1080: alle fasen van de les met de nepklok van Playwright. Sinds de fixes van
 // 20 december 2026: Voorlezen is standaard en de les loopt helemaal zonder video (briefing 1 tot en met 4 voorgelezen; Video kan pas als alle vier de
 // video's er zijn); bij elke missie de startcode, die elke 15 seconden verandert en gelijk is aan wat de lespagina rekent; de kast gaat na 1 minuut
-// vanzelf naar de eindcheck; de nabespreking met twee stellingen die kloppen en twee die niet kloppen; geen CONCEPT in beeld, behalve een
+// vanzelf naar de eindcheck; de klas tegen de Papierberg (versie 1.1); de nabespreking met twee stellingen die kloppen en twee die niet kloppen; geen CONCEPT in beeld, behalve een
 // waarschuwing nadat iemand zelf een conceptvideo laadt. Schermafbeeldingen per fase. Telt verzoeken naar buiten (moet 0 zijn) en fouten in de console.
 //   python3 -m http.server 8766 --bind 127.0.0.1 (root van de repo), dan: BASE=http://127.0.0.1:8766/ node tools/structuur-proef/test/run-bord.mjs <map>
 import fs from 'node:fs';
-const { chromium } = await import('/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
+import { maker, DELEN } from './bord-delen.mjs';
+const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
 const OUT = process.argv[2] || '/tmp/bord'; fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE || 'http://127.0.0.1:8766/';
 const browser = await chromium.launch({ channel: 'chrome' });
-const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const req = new Set(), foreign = new Set();
-await ctx.route('**/*', r => { const u = r.request().url(); req.add(u.replace(BASE, '').replace(/\?.*$/, '')); if (u.endsWith('/config.js')) return r.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={};' }); if (u.startsWith(BASE) || u.startsWith('blob:') || u.startsWith('data:')) return r.continue(); foreign.add(u); return r.abort(); });
-const page = await ctx.newPage(), errs = [], fails = [], ok = (c, w) => { if (!c) fails.push(w); return !!c; };
+const errs = [], fails = [], foreign = new Set(); let N = 0; const ok = (c, w) => { N++; if (!c) { fails.push(w); console.log('FOUT ' + w); } return !!c; };
+// The parts of version 1.2 (bord-delen.mjs), each on boards of its own. `node run-bord.mjs <map> K1 K3` runs only those; `les` is the whole lesson below.
+const WELK = process.argv.slice(3), wil = x => !WELK.length || WELK.includes(x), M = maker({ browser, BASE, OUT, ok, errs, foreign });
+for (const [naam, f] of Object.entries(DELEN)) if (wil(naam)) { const n = N, m = fails.length; await f(M); console.log(`${naam}: ${N - n} controles, ${fails.length - m} fout`); }
+if (!wil('les')) { await browser.close(); console.log(`${N} controles, ${fails.length} fout; console ${errs.slice(0, 3).join(' | ') || 0}; naar buiten ${[...foreign].join(' ') || 0}`); process.exit(fails.length || errs.length || foreign.size ? 1 : 0); }
+const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } }); const req = new Set();
+await ctx.route('**/*', r => { const u = r.request().url(); req.add(u.replace(BASE, '').replace(/\?.*$/, '')); if (u.endsWith('/config.js')) return r.fulfill({ contentType: 'text/javascript', body: 'window.E18_CONFIG={};window.E18_REST_MS=0;' }); if (u.startsWith(BASE) || u.startsWith('blob:') || u.startsWith('data:')) return r.continue(); foreign.add(u); return r.abort(); });
+const page = await ctx.newPage();
 page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
 await page.clock.install({ time: new Date('2027-01-12T14:00:00+01:00') }); await page.clock.pauseAt(new Date('2027-01-12T14:00:00+01:00'));
 let n = 0; const shot = async x => { n++; await page.waitForTimeout(200); await page.screenshot({ path: `${OUT}/${String(n).padStart(2, '0')}-${x}.png` }); };
@@ -22,36 +28,42 @@ await shot('klaarzetten'); const s0 = await st();
 ok(s0.mode === 'voorlees', 'Voorlezen is standaard'); ok(await page.locator('[data-b="mode"][data-v="video"]').isDisabled(), 'Video uit zonder video\'s'); ok(!(await concept()), 'geen CONCEPT op Klaarzetten');
 const vids = await page.evaluate(() => [...document.querySelectorAll('[id^="vs"]')].map(e => e.textContent));
 await page.click('[data-b="test"]'); await page.click('#bstart'); ok((await st()).phase === 'intro', 'start: intro');
-await run(1); await shot('intro-1'); await run(25); await run(14); await run(13); await shot('intro-doelen'); await run(25);
-ok((await st()).phase === 'login', 'intro gaat vanzelf naar inloggen');
+await run(1); await shot('intro-1'); await run(112.5); ok((await st()).phase === 'intro', 'de opening duurt 114 seconden'); await run(1);
+ok((await st()).phase === 'login', 'de opening gaat vanzelf naar inloggen'); // every picture of the opening: part K1
+await run(0.5); await shot('inloggen-qr'); // the QR code: read back with jsqr, it holds the address of the lesson with the class code
+{ const { PNG } = (await import(new URL('../../../tests/e2e/node_modules/pngjs/lib/png.js', import.meta.url))).default, jsQR = (await import(new URL('../../../tests/e2e/node_modules/jsqr/dist/jsQR.js', import.meta.url))).default, png = PNG.sync.read(await page.locator('.b-qr svg').screenshot()), q = (jsQR.default || jsQR)(new Uint8ClampedArray(png.data), png.width, png.height); ok(q && q.data === BASE + 'route-18-cycli/?klas=KQ7MP', 'QR-code: ' + (q && q.data)); }
 await key('Space'); await run(3); await shot('startcheck');
-// the start codes: the board and the lesson page give the same codes (3 class codes x 4 missions x 22 slots)
-const D = await page.evaluate(() => window.E18_BORD), seeds = ['KQ7MP', 'A2B3C', '48213'], board = await page.evaluate(seeds => seeds.flatMap(s => [1, 2, 3, 4].flatMap(m => Array.from({ length: 22 }, (x, k) => window.E18_BORD_CODE(s, m, k)))), seeds);
-const lp = await ctx.newPage(); await lp.goto(BASE + 'route-18-cycli/?speeltest=1'); const lesson = await lp.evaluate(seeds => seeds.flatMap(s => [1, 2, 3, 4].flatMap(m => Array.from({ length: 22 }, (x, k) => window.E18_CYCLI.code(m, k, s)))), seeds); await lp.close();
-ok(JSON.stringify(board) === JSON.stringify(lesson), 'startcodes van bord en lespagina gelijk'); ok(new Set(board.slice(0, 22)).size === 22, '22 verschillende codes in een missie');
-// four briefings read aloud, each mission with its code
+// the start codes: the board and the lesson page give the same codes (3 class codes x 4 missions x 20 slots)
+const D = await page.evaluate(() => window.E18_BORD), seeds = ['KQ7MP', 'A2B3C', '48213'], board = await page.evaluate(seeds => seeds.flatMap(s => [1, 2, 3, 4].flatMap(m => Array.from({ length: 20 }, (x, k) => window.E18_BORD_CODE(s, m, k)))), seeds);
+const lp = await ctx.newPage(); await lp.goto(BASE + 'route-18-cycli/?speeltest=1'); const lesson = await lp.evaluate(seeds => seeds.flatMap(s => [1, 2, 3, 4].flatMap(m => Array.from({ length: 20 }, (x, k) => window.E18_CYCLI.code(m, k, s)))), seeds); await lp.close();
+ok(JSON.stringify(board) === JSON.stringify(lesson), 'startcodes van bord en lespagina gelijk'); ok(new Set(board.slice(0, 80)).size === 80, '80 verschillende codes in een les');
+{ const set = new Set(board.slice(0, 80).map(String)); let bad = 0; for (const c of set) { const d = [...c]; for (const [i, j] of [[0, 1], [1, 2], [0, 2]]) { const x = d.slice(); [x[i], x[j]] = [x[j], x[i]]; if (x.join('') !== c && set.has(x.join(''))) bad++; } for (let i = 0; i < 3; i++) for (let v = 0; v <= 9; v++) { const x = d.slice(); x[i] = String(v); if (x.join('') !== c && set.has(x.join(''))) bad++; } } ok(bad === 0, `verwisselde of verkeerde cijfers: ${bad} keer toch een geldige code`); }
+// four briefings read aloud: the picture plays per sentence, space is the next sentence, the guess stops the picture; each mission with its code
+const Z = await (async () => { const q = await ctx.newPage(); await q.goto(BASE + 'route-18-cycli/briefing.html'); const x = await q.evaluate(() => [1, 2, 3, 4].map(z => window.E18_PODIUM.steps(z))); await q.close(); return x; })(), zin = () => page.locator('#zin').innerText(), frame = () => page.frames().find(f => f.url().endsWith('/briefing.html')); let zinnen = 0, beeld = new Set();
 for (let z = 1; z <= 4; z++) {
-  await key('Space'); if (z === 1) { ok((await st()).phase === 'brief1', 'briefing 1'); }
-  ok((await st()).phase === 'brief' + z, `briefing ${z}`); if (z <= 2) await shot(`voorlezen-${z}-titel`);
-  await key('Space'); await run(1.1); if (z === 1) await shot('voorlezen-gok-aftellen'); await run(3); await key('Space'); if (z === 1) await shot('voorlezen-antwoord');
-  await key('Space'); if (z === 1) await shot('voorlezen-dit-neem-je-mee'); await key('Space'); if (z === 1) await shot('voorlezen-missie'); await key('Space');
-  ok((await st()).phase === 'mis' + z, `voorlezen: naar missie ${z}`); await run(2);
-  const c0 = await page.locator('#mcodev').textContent(); ok(+c0 === board[(z - 1) * 22], `missie ${z}: code van slot 0`);
-  await run(15); const c1 = await page.locator('#mcodev').textContent(); ok(+c1 === board[(z - 1) * 22 + 1] && c1 !== c0, `missie ${z}: na 15 s de code van slot 1`);
-  if (z === 1) await shot('missie-1-klok-en-code'); if (z === 2) ok(!(await concept()), 'geen CONCEPT in een missie');
+  await key('Space'); await page.waitForTimeout(500); await run(1); ok((await st()).phase === 'brief' + z, `briefing ${z}`); const X = Z[z - 1]; ok(/bod/i.test(await page.locator('#stage').innerText()), `briefing ${z}: eerst het prijskaartje`); for (let i = 0; i < 80 && !(await page.evaluate(() => !!((document.getElementById('podium') || {}).contentWindow || {}).E18_PODIUM)); i++) { await page.waitForTimeout(100); await run(.05); } await key('Space'); await key('Space'); // the tag, the first sentence (part K2)
+ 
+  for (let i = 0; i < X.length; i++) { ok(await zin() === X[i].say, `briefing ${z}, zin ${i + 1}: ${await zin()}`); zinnen++; await run(Math.min(7, X[i].t1 - X[i].t0 + .2)); const f = frame(); beeld.add(z + (await f.evaluate(() => document.getElementById('shots').innerText)).slice(0, 60)); if (z === 1 && i === 5 || X[i].mark === 'gok' && z === 1 || i === X.length - 2 || z === 2 && i === 9) await shot(`voorlezen-${z}-zin-${i + 1}`);
+    if (i === 3 && z === 1) { await key('ArrowUp'); ok(await zin() === X[2].say, 'pijl omhoog: een zin terug'); await key('Space'); } if (i < X.length - 1) await key('Space'); }
+  ok(!(await concept()) && !/CONCEPT/.test(await frame().evaluate(() => document.body.innerText)), `geen CONCEPT in briefing ${z}`); await key('Space'); ok((await st()).phase === 'mis' + z, `na de laatste zin: missie ${z}`); await run(2);
+  const c0 = await page.locator('#mcodev').textContent(); ok(+c0 === board[(z - 1) * 20], `missie ${z}: code van slot 0`);
+  await run(15); const c1 = await page.locator('#mcodev').textContent(); ok(+c1 === board[(z - 1) * 20 + 1] && c1 !== c0, `missie ${z}: na 15 s de code van slot 1`);
+  if (z === 1) { await shot('missie-1-klok-en-code'); const a = await st(); await key('p'); ok(/laptops loopt door/.test(await page.locator('#pauze').innerText()), 'pauze: het bord zegt dat de laptops doorlopen'); await run(5); await shot('pauze'); await key('p'); const b = await st(); ok(Math.abs(b.inPhase - a.inPhase) < 1 && await page.locator('#pauze').isHidden(), 'na de pauze verder waar het bord was'); }
   await run(D.brief[z - 1].sec - 17 + 1);
-  if (z < 4) { ok((await st()).phase === 'reveal' + (z + 1), `om 0:00: slot ${z} open`); if (z === 1) { await run(1.2); await shot('slot-1-open'); } }
+  if (z < 4) { ok((await st()).phase === 'reveal' + (z + 1), `om 0:00: slot ${z} open`); const hp0 = Number(await page.locator('#hp').getAttribute('aria-valuenow')); await key('1'); await key('0'); await run(0.4); const hp1 = Number(await page.locator('#hp').getAttribute('aria-valuenow')); ok((await st()).slots[z - 1] === 10 && hp0 - hp1 === 20, `slot ${z}: 10 tweetallen, 20 klappen (${hp0} naar ${hp1})`); await run(1.2); if (z === 1) await shot('slot-1-open'); await page.click('[data-slot="1"]'); ok((await st()).slots[z - 1] === 11, 'knop: eentje erbij');
+    if (z === 2) { await page.evaluate(() => document.activeElement.blur()); await key('Space'); ok(/Echt of nep/.test(await page.locator('#stage h1').innerText()) && await page.locator('.b-mailbox li.key').count() === 0, 'na missie 2: de nepmail voor de hele klas'); await shot('nepmail'); await key('Space'); ok(await page.locator('.b-mailbox li.key').count() === 3, 'de drie tekens van nep'); await shot('nepmail-tekens'); } else await page.evaluate(() => document.activeElement.blur()); }
 }
-ok((await st()).phase === 'kast', 'na missie 4: de kast'); await run(1.2); await shot('kast');
-await run((D.after || {}).kastSec - 5); ok((await st()).phase === 'kast', 'kast nog net'); await run(4); ok((await st()).phase === 'eindcheck', 'na 1 minuut vanzelf de eindcheck'); await shot('eindcheck');
-await key('ArrowRight'); await page.fill('#rec', '478'); await page.press('#rec', 'Enter'); await shot('eindbaas-klasrecord');
-await key('ArrowRight'); await shot('eindscherm'); ok(/1\s*Wat jullie bereikten[\s\S]*2\s*Nabespreken[\s\S]*3\s*Jouw plan/.test(await page.locator('#stage').innerText()), 'eindscherm: volgorde 1 bereikt, 2 nabespreken, 3 plan');
-await key('ArrowRight'); await shot('nabespreken-stelling-1');
-const truth = [];
-for (let k = 0; k < D.debrief.length; k++) { await key('Space'); await run(3.2); await key('Space'); if (k === 0) await shot('nabespreken-antwoord-1'); if (k === 1) await shot('nabespreken-antwoord-2');
-  const cls = await page.evaluate(() => [...document.querySelectorAll('.b-deb .b-two li')].map(l => l.className)); truth.push(cls[0] === 'ok'); ok(cls[0] === (D.debrief[k][2] ? 'ok' : 'no') && cls[1] === (D.debrief[k][2] ? 'no' : 'ok'), `stelling ${k + 1}: het goede antwoord groen`); await key('Space'); }
-ok(truth.filter(Boolean).length === 2 && truth.filter(x => !x).length === 2, 'twee stellingen kloppen, twee niet'); await shot('nabespreken-slot');
-await key('Space'); await shot('strook'); await key('ArrowRight'); await shot('einde');
+ok(zinnen >= 60 && beeld.size >= 20, `bewegend beeld: ${zinnen} zinnen, ${beeld.size} verschillende beelden`);
+ok((await st()).phase === 'kast', 'na missie 4: de kast'); await key('9'); ok((await st()).slots[3] === 9, 'slot 4 geteld in de kast'); await run(1.2); await shot('kast');
+await run((D.after || {}).kastSec - 5); ok((await st()).phase === 'kast', 'kast nog net'); await run(4); ok((await st()).phase === 'eindcheck', 'na 2 minuten vanzelf de eindcheck'); await shot('eindcheck');
+// from the end check on the board runs by itself, up to the button of the class round (parts K3 and K12 look at every screen)
+const P = Object.fromEntries(D.plan.map(p => [p[0], p[1]])), fase = async () => { const x = await st(); return [x.phase, x.clock - x.inPhase]; }, tot = async (k, max) => { for (let t = 0; t < max && (await st()).phase !== k; t += max > 400 ? 5 : 1) await run(max > 400 ? 5 : 1); return (await st()).phase === k; };
+ok(await tot('eindbaas', 125), 'eindcheck gaat vanzelf naar de eindbaas'); await shot('eindbaas'); { const s = await st(), left = (s.bossEnd - s.at) / 1000; ok(left > 60 && left < 360, `eindbaas loopt tot het eind op de laptops (${Math.round(left)} s)`); await run(left - D.sprintSec + 1); ok(/Eindsprint/.test(await page.locator('#bbt').innerText()), 'laatste 30 seconden: eindsprint op het bord'); await shot('eindsprint'); }
+ok(await tot('klasronde', 40), 'eindbaas gaat vanzelf naar de klasronde'); await run(12); await key('Space'); await run(3 + 75.3); ok((await st()).sub === 2, 'klasronde: na vijf berichten de handen'); const hp = () => page.evaluate(() => [Number(document.getElementById('hp').getAttribute('aria-valuenow')), Number(document.getElementById('hp').getAttribute('aria-valuemax'))]), K = D.berg, y = await hp(); ok(y[1] === K.perPair * K.pairs && y[0] < y[1] / 2, `papieren over na de sloten en de eindbaas: ${y}`); ok(!/\d+ (punten|klappen)|ranglijst|winnaar/i.test(await page.locator('#stage').innerText()), 'geen punten en geen ranglijst op het bord'); await key('9'); await key('Space'); await run(3.4); { const w = await st(); ok(w.sub === 4 && w.won, 'de laatste klap: de Papierberg is weg'); } await shot('papierberg-weg');
+ok(await tot('eindscherm', 12), 'vanzelf naar stap 1 van het eindscherm'); await shot('eindscherm'); ok(await tot('nabespreken', 95), 'vanzelf nabespreken'); await shot('nabespreken-stelling-1');
+for (let k = 0; k < D.debrief.length; k++) { await key('Space'); await run(3.2); await key('Space'); await shot(`nabespreken-antwoord-${k + 1}`); const cls = await page.evaluate(() => [...document.querySelectorAll('.b-deb .b-two li')].map(l => l.className)); ok(cls[0] === (D.debrief[k][2] ? 'ok' : 'no') && cls[1] === (D.debrief[k][2] ? 'no' : 'ok'), `stelling ${k + 1}: het goede antwoord groen`); if (k < D.debrief.length - 1) await key('Space'); }
+ok(D.debriefReserve.length === 2, 'twee stellingen als reserve op de A4'); await key('Space'); ok((await st()).phase === 'strook', 'na de laatste stelling: Van Kai naar jou'); await shot('van-kai-naar-jou');
+ok(await tot('laatzien', 1500), 'vanzelf Laat zien'); ok(await tot('einde', 100), 'vanzelf het einde'); { const [ph, c] = await fase(); ok(c >= 2699 && c <= 2705, `het bord sluit de les om 45:00 (${ph}, ${Math.round(c)})`); } await shot('einde');
 await page.reload(); await run(0.5); ok((await st()).phase === 'einde', 'herladen houdt de fase');
 const overflow = await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 2 || document.documentElement.scrollWidth > innerWidth + 1);
 // a fresh board: a draft video loaded by hand is named as a draft on Klaarzetten; Video stays off until all four are there
@@ -59,7 +71,18 @@ const p2 = await ctx.newPage(); await p2.goto(BASE + 'route-18-cycli/bord.html?k
 await p2.setInputFiles('#files', { name: 'briefing-zaak1-concept-zonder-stem.mp4', mimeType: 'video/mp4', buffer: Buffer.from('00') }); await p2.waitForTimeout(300);
 ok(await p2.locator('#draftwarn').count() === 1, 'conceptvideo geladen: waarschuwing op Klaarzetten'); await p2.screenshot({ path: `${OUT}/zz-conceptvideo-geladen.png` });
 ok(await p2.locator('[data-b="mode"][data-v="video"]').isDisabled(), 'Video blijft uit met een video die niet speelt');
+// axe-core and reduced motion on the new phases (own context: the board's CSP blocks a script from the test otherwise)
+const AXE = fs.readFileSync(new URL('../../../tests/e2e/node_modules/axe-core/axe.min.js', import.meta.url), 'utf8'), c3 = await browser.newContext({ viewport: { width: 1366, height: 768 }, bypassCSP: true, reducedMotion: 'reduce' }), p3 = await c3.newPage(), ax = {};
+await p3.goto(BASE + 'route-18-cycli/bord.html?klas=KQ7MP'); for (const ph of ['setup', 'intro', 'login', 'brief1', 'brief2-2', 'mis2', 'reveal2', 'reveal3', 'kast', 'eindbaas', 'klasronde', 'klasronde-2', 'klasronde-4', 'eindscherm', 'nabespreken', 'nabespreken-2', 'strook', 'strook-1', 'laatzien', 'laatzien-1', 'laatzien-3', 'einde']) {
+  await p3.evaluate(ph => { const x = JSON.parse(sessionStorage.getItem('e18-bord-cycli-v12') || '{"v":3,"s":{}}'); const t = Date.now(); Object.assign(x.s, { phase: ph.split('-')[0], t0: t - 2000e3, at: t - 1000, sub: Number(ph.split('-')[1] || 0), k: 0, hand: ph === 'klasronde-4' ? 9 : null, last: ph === 'klasronde-4', handAt: t, klapAt: t, skip: 0, kai: {}, pos: {}, slots: [null, null, null, null], bossEnd: 0, won: ph === 'klasronde-4', mode: 'voorlees', snd: false, paused: false, klas: 'KQ7MP', vid: {} }); sessionStorage.setItem('e18-bord-cycli-v12', JSON.stringify(x)); }, ph);
+  await p3.reload(); await p3.waitForTimeout(ph.startsWith('brief') ? 1500 : 700); await p3.evaluate(AXE); ax[ph] = await p3.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations.map(v => `${v.id} ${v.nodes.length}x ${v.nodes[0].target}`)); ok(!ax[ph].length, `axe ${ph}: ${ax[ph].join(' | ')}`);
+  const an = await p3.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length); ok(an === 0, `minder beweging ${ph}: ${an} animaties`); const of = await p3.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(of <= 1, `1366 breed ${ph}: ${of}`); }
+// every phase fits the board without scrolling: 1366x768 and 1920x1080
+const fit = []; for (const [w, h] of [[1366, 768], [1920, 1080]]) { await p3.setViewportSize({ width: w, height: h }); for (const [ph, sub, k] of [['setup', 0, 0], ['login', 0, 0], ['startcheck', 0, 0], ['mis1', 0, 0], ['mis2', 0, 0], ['mis3', 0, 0], ['mis4', 0, 0], ['reveal3', 1, 0], ['reveal3', 2, 0], ['kast', 0, 0], ['eindcheck', 0, 0], ['eindbaas', 0, 0], ['eindscherm', 0, 0], ...D.debrief.flatMap((x, i) => [['nabespreken', 0, i], ['nabespreken', 1, i], ['nabespreken', 2, i]]), ['einde', 0, 0]]) {
+  await p3.evaluate(([ph, sub, k]) => { const x = JSON.parse(sessionStorage.getItem('e18-bord-cycli-v12')), t = Date.now(); Object.assign(x.s, { phase: ph, t0: t - 2000e3, at: t - 100, sub, k, hand: null, last: false, won: false, pos: {}, bossEnd: t + 200e3 }); sessionStorage.setItem('e18-bord-cycli-v12', JSON.stringify(x)); }, [ph, sub, k]); await p3.reload(); await p3.waitForTimeout(ph.startsWith('brief') ? 700 : 150);
+  const o = await p3.evaluate(() => { const s = document.getElementById('stage'), H = document.documentElement, clip = [...s.querySelectorAll('h1,p,li,button,svg,iframe,.b-kbody')].filter(e => { const b = e.getBoundingClientRect(), c = s.getBoundingClientRect(); return b.width && !e.closest('.b-conf, details:not([open])') && (b.bottom > c.bottom + 3 || b.right > c.right + 3 || b.top < c.top - 3); }).map(e => e.tagName + ':' + (e.textContent || '').trim().slice(0, 24)); const sc = s.firstElementChild.getBoundingClientRect(), ln = document.getElementById('line').getBoundingClientRect(); if (sc.top < ln.bottom - 1) clip.push('over de fasebalk ' + Math.round(ln.bottom - sc.top)); if (ln.height < 18) clip.push('fasebalk geknepen'); return [H.scrollHeight - innerHeight, H.scrollWidth - innerWidth, s.scrollHeight - s.clientHeight, clip.slice(0, 2).join('; ')]; }); if (o[0] > 2 || o[1] > 1 || o[2] > 3 || o[3]) fit.push(`${w} ${ph}.${sub}.${k}: ${o.join(' ')}`); } }
+ok(!fit.length, 'past niet op het bord: ' + fit.join(' | '));
 await browser.close();
-const out = { fails, errors: errs, videos: vids, foreign: [...foreign], requests: [...req].sort(), overflowAtEnd: overflow, shots: n, codes: board.slice(0, 6) };
+const out = { axe: ax, fails, errors: errs, videos: vids, foreign: [...foreign], requests: [...req].sort(), overflowAtEnd: overflow, shots: n, codes: board.slice(0, 6) };
 fs.writeFileSync(`${OUT}/bord.json`, JSON.stringify(out, null, 1)); console.log(JSON.stringify(out, null, 1));
 process.exit(fails.length || errs.length || foreign.size ? 1 : 0);

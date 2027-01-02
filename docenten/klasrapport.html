@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZC9oupfBCy+c5vEbZJRtGBYwxbuDG9ko+pyEl6VtGbQ='; style-src 'self' 'sha256-Ibrb8aokLQRYK7psM9bhCfCdAsP3bZ1tuAmbAWWyiFE='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-sqIryZbSxCdfmBRohUWDn2h4fbj0f+Eq57+SUXjJvZ8='; style-src 'self' 'sha256-Ibrb8aokLQRYK7psM9bhCfCdAsP3bZ1tuAmbAWWyiFE='; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -253,6 +253,9 @@ details summary{cursor:pointer;font-weight:700;margin:.6em 0}
         // Route 18: a class of v1.0 or v1.1 (room ids of that version) reads its rooms and questions from the v1.1 reserve page (same rooms as v1.0).
         var ids = (S.rooms || []).map(function (R) { return R.room; }), has = function (X) { return X && X.rooms && ids.every(function (id) { return X.rooms.some(function (R) { return R.id === id; }); }); };
         if (slug === 'route-18' && ids.length && !has(L)) return get('../route-18-v11/index.html', false).then(lessonOrTitle, function () { return null; }).then(function (O) { if (has(O)) { S.olderTitle = true; render(S, O); } else render(S, L); });
+        // Route 18 v1.3 has its own address (afwijking 12): the cases keep their ids, some puzzles are new. A puzzle id that this page does not have: read the page of v1.3.
+        var qOk = function (X) { return has(X) && (S.rooms || []).every(function (R) { var XR = X.rooms.filter(function (Y) { return Y.id === R.room; })[0]; return (R.questions || []).every(function (q) { return XR.questions.some(function (Q) { return Q.id === q.q; }); }); }); };
+        if (slug === 'route-18' && ids.length && !qOk(L)) return get('../route-18-v13/index.html', false).then(lessonOrTitle, function () { return null; }).then(function (O) { render(S, qOk(O) ? O : L); });
         render(S, L); });
     }).catch(function () {
       msg('De resultaten konden niet worden opgehaald. Blokkeert het schoolnetwerk script.google.com? Open deze pagina dan op uw telefoon of thuis.');

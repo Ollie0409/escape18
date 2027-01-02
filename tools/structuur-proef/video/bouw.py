@@ -107,7 +107,7 @@ def plan(vid):
         caps[-1]['t1'] = round(min(t1 - 0.05, ve + V['post'] * 0.9 + (0.8 if last else 0)), 3)
         beeps.append(vs)
         if f: voice.append((vs, f))
-        blocks_out.append(dict(id=b['id'], t0=round(t0, 3), t1=round(t1, 3), vo_start=round(vs, 3), vo_dur=round(vo, 3), est=round(est, 2), file=os.path.basename(f) if f else None, say=say, tts=tts_of(b), note=b.get('note', '')))
+        blocks_out.append(dict(id=b['id'], t0=round(t0, 3), t1=round(t1, 3), vo_start=round(vs, 3), vo_dur=round(vo, 3), est=round(est, 2), file=os.path.basename(f) if f else None, say=say, tts=tts_of(b), note=b.get('note', ''), segs=[dict(t0=round(vis[i], 3), t1=round(vis[i + 1], 3), say=x['say']) for i, x in enumerate(b['segs'])]))
         t = t1
     # sfx: absolute times
     for s in shots:

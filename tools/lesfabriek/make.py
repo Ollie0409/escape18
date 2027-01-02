@@ -9,7 +9,9 @@
                                                       3. every page with a CSP meta tag passes tools/csp.py, and every les/ page has one;
                                                       4. every relative href and src in the site resolves (linkcheck.py);
                                                       5. Route 18 and Verzekerd: no room text takes over 5 or more words of a
-                                                         check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8).
+                                                         check question (checkoverlap.py, pilotafwijking 4 and concept-afwijking 8);
+                                                      Route 18 v1.3 on route-18-v13/ too;
+                                                      6. the tests of tools/pilot_versies.py (tests/pilot, made-up classes, about 15 s).
   python3 tools/lesfabriek/make.py build [page ...]   build topic-engine pages from src into the repository (all pages if none
                                                       given), then run the CSP check on them.
   python3 tools/lesfabriek/make.py pdf <slug> ...     rebuild docent.pdf, and for a listed lesson also the checklist dag 1 and the
@@ -17,6 +19,8 @@
                                                       pypdf and reportlab. Older-engine lessons (eerste-maand, je-eerste-maand-vmbo,
                                                       je-eerste-maand-a2) have their own scripts here: make_vmbo_eerste_maand.py,
                                                       make_a2_eerste_maand.py, vmbo_docentpdf.py, vmbo_pack_2026_12_05.py.
+                                                      A version on its own address (lesson field `adres`, route-18-v13) gets all its files in its own
+                                                      folder: docent, spelleiderskaart, strookje, terugblik, printpakket and checklist-dag-1.
 
 After any change to lesson data or an engine template: build, pdf for every lesson that changed, check, then the e2e tests
 (tests/e2e, `npx playwright test --project=chromium`). dates.spec.mjs fails when a PDF stamp no longer matches its lesson."""
@@ -73,8 +77,10 @@ def check():
     print('4. relative links')
     bad += run([PY, f'{F}/linkcheck.py', REPO]) != 0
     print('5. no lesson on the test (Route 18 and Verzekerd, pilotafwijking 4 and 8): no room text takes over 5 or more words of a check question')
-    for k in ('route-18', 'verzekerd'):
+    for k in ('route-18', 'route-18-v13', 'verzekerd'):
         bad += run([PY, f'{F}/checkoverlap.py', f'{F}/src/lesdata/{k}.json', '--quiet']) != 0
+    print('6. tests/pilot: the comparison of the Route 18 versions (tools/pilot_versies.py) on made-up classes')
+    bad += run([PY, '-B', '-m', 'unittest', 'discover', '-s', f'{REPO}/tests/pilot'], quiet=True) != 0
     print('check: ' + ('OK' if not bad else f'{bad} problem(s)'))
     return 1 if bad else 0
 
@@ -94,6 +100,11 @@ def pdf(slugs):
         if not os.path.exists(data):
             print(f'{s}: no lesson data in src (older engine? see the scripts named in the help)'); rc = 1; continue
         rc |= run([PY, f'{F}/docentpdf.py', s, data, f'{REPO}/{s}/docent.pdf'])
+        if json.load(open(data, encoding='utf-8')).get('adres') == s:  # a version on its own address (route-18-v13): all its files in its own folder
+            for k in ('spelleiderskaart', 'strookje', 'terugblik'):
+                rc |= run([PY, f'{REPO}/tools/html2pdf.py', f'{REPO}/tools/{k}-{s}.html', f'{REPO}/{s}/{k}.pdf'])
+            rc |= run([PY, f'{F}/printpakket.py', s])
+            rc |= run([PY, f'{F}/checklist.py', s], env={'CL_REPO': REPO, 'CL_OUT': f'{REPO}/{s}'})
         if s in listed:
             rc |= run([PY, f'{F}/checklist.py', s], env={'CL_REPO': REPO, 'CL_OUT': f'{REPO}/docenten'})
             rc |= run([PY, f'{F}/pilotpack.py', s, '--out', f'{REPO}/pilotpakket/{s}.pdf'], env={'PP_REPO': REPO})

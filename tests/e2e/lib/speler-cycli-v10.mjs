@@ -1,0 +1,182 @@
+// Vaste kopie van tools/structuur-proef/test/speler.mjs zoals die bij versie 1.0 hoort (januari 2027, route-18-cycli-v10/); de speler zelf volgt versie 1.3b.
+// Speler voor de cyclusversie "Gok, kijk, doe" van Route 18 (structuurproef, concept): speelt de leerlingpagina met de muis of het toetsenbord,
+// met een tijdmodel (lezen en denken) op een nepklok van Playwright (page.clock), zodat 45 minuten les in een paar minuten echte tijd lopen.
+// Gebruikt door run-les.mjs (hele les, twee persona's) en run-missies.mjs (rookproef per missie). Verstuurt niets: config.js heeft geen endpoint,
+// of de test zet er een nepadres in en vangt alles af (zie run-les.mjs).
+export const OVERLAP = [];
+export async function tap(page, sel) {
+  const l = page.locator(sel).first();
+  try { await l.click({ timeout: 4000 }); } catch (e) { if (!/intercepts pointer events|outside of the viewport/.test(e.message)) throw e; const who = (e.message.match(/(<[^\n]{0,160}?>)[^\n]*intercepts pointer events/) || [])[1] || (/outside of the viewport/.test(e.message) ? 'buiten beeld' : '?'); OVERLAP.push(sel + ' @ ' + (page.viewportSize() || {}).width + ' door ' + who); await l.evaluate(b => b.click()); }
+}
+export const words = s => String(s || '').split(/\s+/).filter(w => /[A-Za-zÀ-ÿ0-9]/.test(w)).length;
+
+// Persona's. wpm: woorden per minuut hardop samen lezen (alles wat nieuw in beeld komt); think: seconden per keuze.
+// fout: welke opdrachten het tweetal eerst fout doet; peek: bij welke opdrachten het Terugkijken opent; turbo: doet de Turbo als er tijd is.
+export const PERSONAS = {
+  // Since 20 Dec 2026 the personas of the grade (rubric-grade-route18-cycli.md: 220 and 105 words a minute, 4 and 8 s per decision, the same slips).
+  sterk: { name: 'sterk tweetal, Chromebook', viewport: { width: 1366, height: 768 }, wpm: 220, think: 4, turbo: true, peek: [],
+    fout: { 'm2-kaartjes': ['k2'] }, check: { start: 2, end: 4 }, kast: 1, boss: { wrong: 7 } },
+  zwak: { name: 'traag, zwak lezend tweetal, telefoon', viewport: { width: 360, height: 740 }, isMobile: true, wpm: 105, think: 8, turbo: false, peek: ['m1-route', 'm2-kaartjes'],
+    fout: { 'm1-veeg': ['i3'], 'm1-route': 1, 'm2-kaartjes': ['k2', 'k3'], 'm2-fenna': 1, 'm3-lijst': 1, 'm4-wensen': ['i2'], rc2: 1 },
+    check: { start: 1, end: 2 }, kast: 2, boss: { wrong: 3 } }
+};
+
+for (const k of ['sterk', 'zwak']) PERSONAS[k + '-dec'] = Object.assign({}, PERSONAS[k], { name: PERSONAS[k].name + ', decembertempo', wpm: PERSONAS[k].wpm / 0.375, think: PERSONAS[k].think * 0.375 });
+
+export function makeClock(page, log) {
+  let t = 0; // model seconds since the lesson start (minute 0)
+  return {
+    now: () => t,
+    async adv(sec, what) { sec = Math.max(0, sec); if (!sec) return; t += sec; if (log) log.push([Math.round(t), what || '']); await page.clock.runFor(Math.round(sec * 1000)); },
+    async until(at, what) { if (at > t) await this.adv(at - t, what || 'wachten'); }
+  };
+}
+const read = (P, n) => n * 60 / P.wpm;
+async function txt(page, sel) { return page.evaluate(s => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel); }
+export async function state(page) { return page.evaluate(() => window.E18_CYCLI && window.E18_CYCLI.state()); }
+// The start code of mission i (0-based) as the board shows it in 15-second slot `slot` (fix 20 Dec 2026): typed into the brief screen, then Start.
+export async function startCode(page, i, slot = 0, kb = false) {
+  const code = await page.evaluate(([n, k]) => window.E18_CYCLI.code(n, k), [i + 1, slot]);
+  await page.locator('#cycode').fill(String(code));
+  if (kb) { await page.focus('#cycode'); await page.keyboard.press('Enter'); } else await tap(page, '#cystart');
+  return code;
+}
+
+// After a mission: the fake mail first when its time ran out before it (fix 20 Dec 2026, MUST 5), then on to the next brief or the cabinet.
+export async function finishMission(page, i, P, C, shot = async () => {}) {
+  await doFree(page, i, P, C, shot, 'na de tijd');
+  await tap(page, '#cynext');
+}
+// The fake mail (fix 20 Dec 2026, MUST 5): on the open lock a task (tap the 3 signs); after the time a short read with the signs shown.
+export async function doFree(page, i, P, C, shot = async () => {}, tag = '') {
+  if (!(await page.locator('#cyfree').count())) return false;
+  const M = await page.evaluate(i => window.E18_CYCLI.missions[i], i), F = M.free; await tap(page, '#cyfree');
+  await C.adv(read(P, words(await txt(page, '.cy-mis'))) + P.think, `nepmail ${tag}`); await shot(`m${i + 1}-nepmail${tag ? '-' + tag.replace(/ /g, '-') : ''}`);
+  if (await page.locator('[data-cy="tik-ok"]').count()) { for (const id of F.correct) { await C.adv(P.think, 'teken'); await tap(page, `[data-cy="tik"][data-v="${id}"]`); } await tap(page, '[data-cy="tik-ok"]'); await C.adv(read(P, 45), 'waarom en wat doe je'); }
+  if (await page.locator('#cyafter').count()) await tap(page, '#cyafter');
+  return true;
+}
+
+// One mission, from "Start missie" to the open or half-open lock (and the Turbo when there is time). Returns a summary.
+export async function playMission(page, i, P, C, opts = {}) {
+  const M = await page.evaluate(i => window.E18_CYCLI.missions[i], i), out = { mission: i + 1, steps: [], peeks: 0, timeUp: false };
+  const shot = opts.shot || (async () => {}), kb = !!opts.keyboard;
+  await C.adv(P.think, `missie ${i + 1}: start`); await startCode(page, i, opts.slot ? opts.slot(i, C.now()) : 0, kb);
+  const st = async () => (await state(page)).cy, timeUp = async () => { const c = await st(); return !c || c.timeUp || (await state(page)).view !== 'mis'; };
+  if (M.recall) { await C.adv(read(P, words(M.recall.s) + 12) + P.think, 'weet je nog');
+    const wrong = !!(P.fout[`rc${i + 1}`]); const v = (M.recall.ok !== wrong) ? 'ja' : 'nee';
+    if (kb) await page.keyboard.press(v === 'ja' ? 'ArrowRight' : 'ArrowLeft'); else await tap(page, `.vf-b[data-v="${v}"]`);
+    await shot(`m${i + 1}-weet-je-nog`); await C.adv(read(P, words(M.recall.fix) + 6), 'uitleg weet je nog'); await tap(page, '#cyrcnext'); }
+  for (let k = 0; k < M.steps.length; k++) {
+    if (await timeUp()) { out.timeUp = true; break; }
+    const S = M.steps[k]; await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 1.0, `${S.id}: lezen`); // the task text (the cards are read one by one below)
+    if (await timeUp()) { out.timeUp = true; break; }
+    if (P.peek.includes(S.id) && await page.locator('#cypeek').count()) { await tap(page, '#cypeek'); out.peeks++; await shot(`m${i + 1}-terugkijken`); await C.adv(read(P, words(await txt(page, '.cy-dlgbox'))), 'terugkijken'); await tap(page, '#cypeekx'); }
+    await playStep(page, S, P, C, kb, shot, i);
+    out.steps.push(S.id);
+    if (await timeUp()) { out.timeUp = true; break; }
+    const c = await st(); if (c && c.ph === 'clue') { await shot(`m${i + 1}-briefje`); await C.adv(read(P, 20) + P.think, 'briefje'); if (await page.locator('#cygo').count()) await tap(page, '#cygo'); else { out.timeUp = true; break; } }
+  }
+  let c = await st();
+  if (c && c.ph === 'open' && !c.timeUp) { await doFree(page, i, P, C, shot); c = await st(); out.free = true; }
+  if (c && c.ph === 'open' && !c.timeUp && P.turbo && M.turbo) {
+    await shot(`m${i + 1}-slot-open`);
+    await C.adv(read(P, 40), 'slot open lezen'); if (!(await page.locator('#cyturbo').count())) { out.lock = (await state(page)).lock[i]; out.end = Math.round(C.now()); out.turbo = false; return out; } await tap(page, '#cyturbo');
+    await C.adv(read(P, words(await txt(page, '.cy-mis'))) * 1.0, 'turbo lezen');
+    if (!(await timeUp())) { await playStep(page, M.turbo, P, C, kb, shot, i); out.turbo = true; }
+  }
+  c = await st(); out.timeUp = out.timeUp || !!(c && c.timeUp); out.lock = (await state(page)).lock[i]; out.end = Math.round(C.now());
+  return out;
+}
+
+async function playStep(page, S, P, C, kb, shot, i) {
+  const f = P.fout[S.id], tag = `m${i + 1}`;
+  const alive = async () => { const s = await state(page); return s && s.view === 'mis' && s.cy && !s.cy.timeUp; };
+  const after = async () => { if ((await alive()) && (await page.locator('#cyafter').count())) await tap(page, '#cyafter'); };
+  if (S.kind === 'veeg' || S.kind === 'kies') {
+    const wrongIds = Array.isArray(f) ? f : [];
+    for (let n = 0; n < 20; n++) {
+      if (!(await alive())) return; const c = (await state(page)).cy, s = c.st[S.id]; if (!s || s.done) return;
+      const id = s.queue[s.i], card = S.cards.find(x => x.id === id);
+      await C.adv(read(P, words(await txt(page, '#cycard')) + 4) + P.think, `${S.id} ${id}`); if (!(await alive())) return;
+      const vals = S.kind === 'veeg' ? [S.left[0], S.right[0]] : S.buckets.map(b => b[0]);
+      const v = !s.redo && wrongIds.includes(id) ? vals.find(x => x !== card.good) : card.good;
+      if (kb && S.kind === 'veeg') await page.keyboard.press(v === S.left[0] ? 'ArrowLeft' : 'ArrowRight');
+      else if (kb) await page.keyboard.press(String(vals.indexOf(v) + 1));
+      else await tap(page, `[data-act="cy-${S.kind}"][data-v="${v}"]`);
+      if (v !== card.good) { await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, words(card.why) + 4), 'waarom lezen'); }
+    }
+  } else if (S.kind === 'lijn') {
+    const nWrong = typeof f === 'number' ? f : 0;
+    for (let tr = 0; tr < 2; tr++) {
+      if (!(await alive())) return; let s = (await state(page)).cy.st[S.id]; if (s.done) return;
+      const order = S.rows.map(r => r[0]).filter(id => !(s.line && s.line.put && s.line.put[id]));
+      const want = { ...S.correct }; if (tr < nWrong) { const ids = S.rows.map(r => r[0]), a = ids[0], b = ids.find(x => S.correct[x] !== S.correct[a]); want[a] = S.correct[b]; want[b] = S.correct[a]; }
+      for (const id of order) { await C.adv(read(P, words((S.rows.find(r => r[0] === id) || [, ''])[1]) + 3) + P.think, `${S.id} ${id}`); if (!(await alive())) return;
+        await tap(page, `#cylc-${id}`); await tap(page, `#cyls-${want[id]}`); }
+      await C.adv(P.think, 'controleer'); if (!(await alive())) return; await tap(page, '[data-cy="line-ok"]');
+      s = (await state(page)).cy.st[S.id];
+      if (s.done) { if (!s.right) { await shot(`${tag}-${S.id}-getoond`); await C.adv(read(P, words(await txt(page, '.cy-whys')) + 10), 'waarom lezen'); await after(); } return; }
+      await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, words(await txt(page, '.cy-whys')) + 10), 'waarom lezen');
+    }
+  } else if (S.kind === 'tik') {
+    const nWrong = typeof f === 'number' ? f : 0;
+    for (let tr = 0; tr < 2; tr++) {
+      if (!(await alive())) return; const s0 = (await state(page)).cy.st[S.id]; if (s0.done) break;
+      if (tr === 0) await C.adv(read(P, words(await txt(page, '.cy-doc'))) + P.think * 2, `${S.id} lezen`);
+      const want = tr < nWrong ? [S.lines.find(l => !S.correct.includes(l[0]))[0], S.correct[0]] : S.correct;
+      const on = s0.on || []; for (const id of new Set([...on, ...want])) if (on.includes(id) !== want.includes(id)) { if (!(await alive())) return; await tap(page, `[data-cy="tik"][data-v="${id}"]`); }
+      await C.adv(P.think, 'controleer'); if (!(await alive())) return; await tap(page, '[data-cy="tik-ok"]');
+      const s = (await state(page)).cy.st[S.id]; if (!s.done) { await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, 12), 'nog eens'); }
+    }
+    const s = (await state(page)).cy && (await state(page)).cy.st[S.id];
+    if (s && s.done && (await page.locator('#cyafter').count())) { await shot(`${tag}-${S.id}-klaar`); await C.adv(read(P, words(await txt(page, '.cy-doc')) / 2 + 20), 'waarom lezen'); await after(); }
+  } else if (S.kind === 'chat') {
+    await C.adv(read(P, words(await txt(page, '.cy-chat')) + words(S.options.map(o => o[1]).join(' '))) + P.think * 2, `${S.id} lezen`); if (!(await alive())) return;
+    if (f) { const w = S.options.find(o => o[0] !== S.correct)[0]; await tap(page, `[data-cy="chat"][data-v="${w}"]`); await shot(`${tag}-${S.id}-fout`); await C.adv(read(P, words(S.why[w]) + 4) + P.think, 'nog eens'); if (!(await alive())) return; }
+    await tap(page, `[data-cy="chat"][data-v="${S.correct}"]`); await shot(`${tag}-${S.id}-klaar`);
+    await C.adv(read(P, words((S.after || []).map(a => a[2]).join(' ')) + 4), 'chat lezen'); await after();
+  } else if (S.kind === 'schuif') {
+    const tries = f ? [S.answer + 1, S.answer] : [S.answer];
+    for (const goal of tries) {
+      if (!(await alive())) return; const s = (await state(page)).cy.st[S.id]; if (s.done) break;
+      await C.adv(P.think * 2, `${S.id} rekenen`);
+      const cur = s.v; const dir = goal > cur ? 1 : -1; for (let x = cur; x !== goal; x += dir) await tap(page, dir > 0 ? '#cysinc' : '#cysdec');
+      await shot(`${tag}-${S.id}-gekozen`); await tap(page, '[data-cy="slider-ok"]');
+    }
+    if (await page.locator('#cyafter').count()) { await shot(`${tag}-${S.id}-klaar`); await C.adv(read(P, words(S.why)), 'waarom lezen'); await after(); }
+  }
+}
+
+// The boss (eindbaas v1.3 with the forms of claude/boss-interactie): every n-th item wrong, with a modeled time per item.
+export async function playBoss(page, L, P, C, shot = async () => {}) {
+  const B = L.boss, norm2 = s => String(s || '').replace(/\s+/g, ' ').trim(); let n = 0;
+  if (await page.locator('#bossgo').count()) { await C.adv(read(P, 50), 'eindbaas intro'); await tap(page, '#bossgo'); }
+  for (let step = 0; step < 120; step++) {
+    const kind = await page.evaluate(() => { const e = document.querySelector('[data-boss]'); return e ? e.dataset.boss : document.querySelector('.bx-hud') ? 'hud' : 'none'; });
+    if (kind === 'end' || kind === 'skip' || kind === 'none') { await shot('eindbaas-einde'); if (await page.locator('#bossdone').count()) { await C.adv(read(P, 40), 'eindbaas uitslag'); await tap(page, '#bossdone'); } return { items: n, kind }; }
+    if (kind === 'pause') { await tap(page, '#bossresume'); continue; }
+    if (kind === 'mail-review') { await C.adv(read(P, 30), 'nepmail uitleg'); await tap(page, '#bossmailnext'); continue; }
+    n++; const wrong = P.boss.wrong && n % P.boss.wrong === 0; if (n === 2) await shot('eindbaas-vraag');
+    if (kind === 'mail') { await shot('eindbaas-nepmail'); const signs = B.mail.parts.filter(p => p[3]).map(p => p[0]); for (const id of signs) { await C.adv(P.think + 1, 'teken'); const sel = `[data-act="boss-part"][data-v="${id}"]:not([aria-disabled="true"])`; if (!(await page.locator(sel).count())) break; /* the mail clock ran out: the review follows */ await tap(page, sel); } continue; }
+    const q = norm2(await page.locator('#bq').textContent()); const it = B.items.find(x => norm2(x.text || x.prompt) === q); if (!it) throw new Error('boss item not found: ' + q);
+    await C.adv(read(P, words(q) + 6) + P.think, `eindbaas ${it.type}`);
+    if (await page.evaluate(() => { const e = document.querySelector('[data-boss]'); return !e || e.dataset.boss === 'end'; })) continue;
+    if (it.type === 'tf' || it.type === 'ptf') await tap(page, `[data-act="boss-tf"][data-v="${(it.answer !== !!wrong) ? 1 : 0}"]`);
+    else if (it.type === 'tap') { const want = wrong ? [it.options.find(o => !it.correct.includes(o[0]))[0]] : it.correct; for (const v of want) await tap(page, `[data-act="boss-tog"][data-v="${v}"]`); await tap(page, '#bossok'); }
+    else if (it.type === 'sort') { for (const [id] of it.rows) { const w2 = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await page.locator(`input[data-bsort="${id}"][value="${w2}"]`).check(); } await tap(page, '#bossok'); }
+    else if (it.type === 'line') { for (const [id] of it.rows) { const w2 = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await tap(page, `#blc-${id}`); await tap(page, `#bls-${w2}`); } await tap(page, '#bossok'); }
+    else if (it.type === 'slider') { const goal = wrong ? it.answer + 2 : it.answer; const cur = await page.evaluate(() => Number(document.getElementById('bsrange').value)); for (let x = cur; x !== goal; x += goal > cur ? 1 : -1) await tap(page, goal > cur ? '#bsinc' : '#bsdec'); await tap(page, '#bossok'); }
+  }
+  throw new Error('boss: too many steps');
+}
+
+// Start or end check: `right` of the four questions right (the control question always right), the rest the first wrong option.
+export async function playCheck(page, L, right, P, C, phase) {
+  const form = await page.locator('form[data-form="check"]').getAttribute('data-f'), qs = L.check[form];
+  await C.adv(read(P, words(await txt(page, 'form[data-form="check"]'))) + P.think * qs.length, `${phase}check`);
+  let k = 0;
+  for (const Q of qs) { const ok = Q.control || k++ < right; const v = ok ? Q.correct : Q.options.find(o => o[0] !== Q.correct)[0]; await page.locator(`input[name="c-${Q.id}"][value="${v}"]`).check(); }
+  const sub = page.locator('form[data-form="check"] button[type="submit"]'); try { await sub.click({ timeout: 5000 }); } catch (e) { await sub.evaluate(b => b.click()); } // a phone: the button can sit under the sticky bar
+  return form;
+}

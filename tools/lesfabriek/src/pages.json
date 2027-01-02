@@ -145,15 +145,21 @@
  },
  "route-18": {
   "engine": "route-18.html.tpl",
-  "build": "route-18-v1.2-20261223-8e70fca",
-  "data_sha1": "beefb8ed89f007ea9d2f2a20f231c66edbd39925",
-  "engine_sha1": "7d601be31fa2027159bb187497346dcdae69d352"
+  "build": "route-18-v1.2-20261225-ed211f6",
+  "data_sha1": "a06b2fb002c429b81f9f62c721ef35e4add71833",
+  "engine_sha1": "c5f089471c38d40d8a77c1fc87d9408e7bd7def7"
  },
  "route-18-v11": {
   "engine": "route-18-v11.html.tpl",
   "build": "route-18-v1.1-20261218-3151163",
   "data_sha1": "71ef9c3a5d5a92fcc14d690fbc80ada0bc22d081",
   "engine_sha1": "52b87c63cd8bb9c2f7d75673848a63cd1c9c9561"
+ },
+ "route-18-v13": {
+  "engine": "route-18-v13.html.tpl",
+  "build": "route-18-v1.3-20261226-f03b3d5",
+  "data_sha1": "c35dc6a7a8b3261596094a057edea8929f1abee7",
+  "engine_sha1": "1b7c7ce1a0564ff45c05a1a54f14184af7027db9"
  },
  "studiefinanciering": {
   "engine": "eerste-bijbaan.html.tpl",
@@ -181,9 +187,9 @@
  },
  "verzekerd": {
   "engine": "route-18.html.tpl",
-  "build": "verzekerd-v1.2-20261223-a9790be",
-  "data_sha1": "d565a1d6c75ee83b2f4e51aa8bf14c6840b571f2",
-  "engine_sha1": "7d601be31fa2027159bb187497346dcdae69d352"
+  "build": "verzekerd-v1.2-20261225-043edb5",
+  "data_sha1": "85602afb85e79bca74f4697c52072711ed118298",
+  "engine_sha1": "c5f089471c38d40d8a77c1fc87d9408e7bd7def7"
  },
  "verzekerd-v11": {
   "engine": "belasting-terug.html.tpl",
@@ -236,8 +242,20 @@
  },
  "route-18-cycli": {
   "engine": "route-18-cycli.html.tpl",
-  "build": "route-18-vcycli-1.0-20261220-5770c73",
-  "data_sha1": "4afb9db4b33cd4a9410061d4b547b321f643478e",
-  "engine_sha1": "a8a79597fa09ee2c7f0028998d4f6f7d534afa4d"
+  "build": "route-18-vcycli-1.2-20261226-0ebdb2b",
+  "data_sha1": "907202e54049aa7f26b9eaccbce7af98528b72a7",
+  "engine_sha1": "04ec748aec082a45dfaaed4807414bca9de1436e"
+ },
+ "route-18-cycli-v10": {
+  "engine": "route-18-cycli-v10.html.tpl",
+  "build": "route-18-vcycli-1.0-20261225-4e21210",
+  "data_sha1": "208885386dfebfe84a4c44609cee33a531f6b32e",
+  "engine_sha1": "06ed835fba9ead89482b25bb1fd857f9152fc087"
+ },
+ "route-18-yara": {
+  "engine": "route-18-yara.html.tpl",
+  "build": "route-18-vyara-1.1-20261226-4a6be0c",
+  "data_sha1": "af287c442c1e0a6fceaaa0d112515b4e54ca6e44",
+  "engine_sha1": "129b68edbc6764acb32eafe46fc08ce0e77bb300"
  }
 }

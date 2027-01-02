@@ -2,7 +2,7 @@
 // telt de woorden en controleert dat de pagina niets naar buiten stuurt (alleen eigen bestanden, geen fout in de console).
 //   python3 -m http.server 8765 (vanuit de root van de repo), dan: node tools/structuur-proef/test/run-missie.mjs <map voor schermafbeeldingen>
 import fs from 'node:fs';
-const { chromium } = await import('/home/claude/escape18/tests/e2e/node_modules/playwright/index.mjs');
+const { chromium } = await import(new URL('../../../tests/e2e/node_modules/playwright/index.mjs', import.meta.url));
 const OUT = process.argv[2] || '/tmp/missie-shots'; fs.mkdirSync(OUT, { recursive: true });
 const BASE = process.env.BASE || 'http://127.0.0.1:8765/tools/structuur-proef/missie/';
 const browser = await chromium.launch({ channel: 'chrome' });

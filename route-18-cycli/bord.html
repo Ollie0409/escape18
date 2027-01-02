@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Klasbord · Route 18 · Gok, kijk, doe</title>
+<title>Klasbord · Gok, kijk, doe · Route 18</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="bord.css">
 </head>
 <body class="bord">
 <!-- Klasbord voor de computer van het digibord (structuurproef "Gok, kijk, doe", concept-afwijking 13, concept). Het bord verstuurt niets en praat
      niet met de laptops van de leerlingen: geen fetch, geen opslag buiten deze computer (alleen de stand van de les in sessionStorage, zodat een
-     herlaadknop de les niet kwijtraakt). Toetsen: spatie = de volgende stap, pijl rechts en links = fase vooruit en terug, M = geluid, F = volledig scherm. -->
+     herlaadknop de les niet kwijtraakt). Toetsen: spatie = de volgende stap, pijl omhoog = een stap terug, pijl rechts en links = een hele fase vooruit en terug, P = pauze, M = geluid, F = volledig scherm. -->
 <header class="b-top" id="top">
   <p class="b-brand"><span class="b-mark" aria-hidden="true">18</span><b>Route 18</b> <span class="b-sub">gok, kijk, doe</span></p>
   <p class="b-phase" id="phase" aria-live="polite"></p>
@@ -21,10 +21,12 @@
   <div class="b-btns"><button type="button" class="b-btn" id="prev" aria-label="Vorige fase">◀</button><button type="button" class="b-btn" id="next" aria-label="Volgende fase">▶</button><button type="button" class="b-btn" id="snd" aria-pressed="true">Geluid aan</button><button type="button" class="b-btn" id="full">Volledig scherm</button></div>
 </header>
 <ol class="b-line" id="line" aria-label="Fasen van de les"></ol>
+<p class="b-pauze" id="pauze" role="status" hidden></p>
 <main id="stage" tabindex="-1"></main>
-<p class="b-hint" id="hint"></p>
+<p class="b-hint"><b>Docent</b> <span id="hint"></span> <small>↑ stap terug · ← → hele fase · P pauze · M geluid · F groot</small></p>
 <p class="sr" id="say" aria-live="polite"></p>
 <script src="bord-data.js"></script>
+<script src="bord-motor.js"></script>
 <script src="bord.js"></script>
 </body>
 </html>

@@ -77,7 +77,7 @@ test('v1.2 keeps the start and end check byte for byte, lock code 4379 and the v
 test('v1.2: version route-18-v1.2-<date>-<sha>; the shared engine, the other lessons and the event whitelist are unchanged', async ({ page }) => {
   await page.goto(SITE() + 'route-18/');
   const v = await page.evaluate(() => window.E18_BUILD.version);
-  expect(v).toMatch(/^route-18-v1\.2-20261223-[0-9a-f]{7}$/);
+  expect(v).toMatch(/^route-18-v1\.2-20261225-[0-9a-f]{7}$/);
   const man = JSON.parse(fs.readFileSync(path.join(LF, 'src', 'pages.json'), 'utf8'));
   expect(man['route-18'].build).toBe(v);
   const shared = crypto.createHash('sha1').update(tpl('belasting-terug.html.tpl'), 'utf8').digest('hex');
@@ -396,14 +396,14 @@ test('Chromebook 1366 x 768: in the sort puzzles of case 1 and 3 the rules head 
         const rules = document.querySelector('.esc-qv .esc-rules-box'), sort = document.querySelector('.v12-sort'), go = document.querySelector('[data-act="sort-ok"]');
         return { n: document.querySelectorAll('.esc-qv .esc-rules-box').length, inDocs: !!rules.closest('.esc-docs'), firstInDocs: !!rules.closest('.esc-docs') && rules.closest('.esc-docs').firstElementChild === rules,
           beforeSort: !!(rules.compareDocumentPosition(sort) & Node.DOCUMENT_POSITION_FOLLOWING), rulesTop: y(rules), rulesBottom: b(rules), sortTop: y(sort), goTop: y(go), goBottom: b(go),
-          rows: getComputedStyle(document.querySelector('.v12-item')).display }; });
+          rows: [...document.querySelectorAll('.v12-rows .v12-item')].every(it => { const n = it.querySelector('legend').getBoundingClientRect(), o = it.querySelector('.opts').getBoundingClientRect(); return o.left >= n.right && o.top < n.bottom; }) }; });
       expect(m.n, id).toBe(1);
       expect(m.rulesTop, id).toBeLessThan(m.goTop);
       if (vp.width === 1366) {
         expect(m.firstInDocs, id).toBe(true);
         expect(m.rulesBottom, id).toBeLessThanOrEqual(768);
         expect(m.goBottom, id).toBeLessThanOrEqual(1.5 * 768);
-        expect(m.rows, id).toBe('grid'); // name and buckets on one row
+        expect(m.rows, id).toBe(true); // name left, buckets next to it, in every engine (Safari ignores grid and flex on a fieldset with a legend)
       } else {
         expect(m.inDocs, id).toBe(false);
         expect(m.beforeSort, id).toBe(true);
@@ -628,7 +628,8 @@ test.describe('axe on the v1.2 screens', () => {
       const b = await context.newPage();
       await b.emulateMedia({ colorScheme: scheme });
       await b.goto(SITE() + 'route-18/');
-      const cb = async name => expect(await axe(b), name).toEqual([]);
+      // the star and the ticks fade in (r18pop): measure the contrast of the end state, at most 1.5 s later (an endless animation never settles)
+      const cb = async name => { await Promise.race([settled(b), b.waitForTimeout(1500)]); expect(await axe(b), name).toEqual([]); };
       let Q = await toPuzzle(b, L, 'z1a-inbox'); await answerQ(b, Q, false); await cb('sort, right');
       await b.locator('[data-act="next-q"]').click(); await answerQ(b, await qOf(b, L), false); await b.locator('[data-act="next-q"]').click();
       await expect(b.locator('#bonus')).toBeVisible(); await cb('note with the bonus offer');
@@ -708,7 +709,7 @@ test('slow Chromebook (CPU 4x slower): from a tap to the new screen under 100 ms
   const js = n => n.slice(n.indexOf('<script>window.E18_BUILD'), n.lastIndexOf('</script>')), css = n => part(n, '<style>', '</style>');
   const extraJs = gz(js(now)) - gz(js(old)), extraCss = gz(css(now)) - gz(css(old));
   test.info().annotations.push({ type: 'extra gzip bytes', description: `JS ${extraJs}, CSS ${extraCss}` });
-  expect(extraJs).toBeLessThan(26.5 * 1024); // 25 kB until 19 Dec 2026; Weet je nog? (ronde leren en belang, A14) adds about 0.9 kB gzip, the tap-to-render limit above is unchanged
+  expect(extraJs).toBeLessThan(28.5 * 1024); // 25 kB until 19 Dec 2026, 26.5 kB until 24 Dec 2026, 28 kB until 25 Dec 2026; pilotafwijking 17 adds about 2 kB gzip (texts and the question for a next class), 21 about 0.8 kB (the question on a screen that stayed open), the tap-to-render limit above is unchanged
   expect(extraCss).toBeLessThan(8 * 1024);
 });
 

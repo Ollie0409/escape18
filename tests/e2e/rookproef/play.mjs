@@ -35,7 +35,10 @@ export async function playLesson(page, L, opts = {}) {
       const $ = s => document.querySelector(s);
       if ($('form[data-form="start"]')) return 'start';
       if ($('form[data-form="check"]')) return 'check-' + $('form[data-form="check"]').dataset.phase;
+      if ($('.v13-win')) return 'win'; // Route 18 v1.3: the end screen in three steps
       if ($('[data-boss]') || $('.bx-hud')) return 'boss'; // Route 18 v1.2 eindbaas
+      if ($('[data-act="call"]')) return 'call'; // Route 18 v1.3 (23 Dec 2026): a phone call inside case 3 and 4
+      if ($('#rcnext')) return 'recall-next'; // Route 18 v1.3 (26 Dec 2026): a wrong Weet je nog?: the reason, then on
       if ($('#opennext')) return 'open';
       if ($('#pskip')) return 'stop';
       if ($('form[data-form="lock"]')) return 'lock';
@@ -65,10 +68,13 @@ export async function playLesson(page, L, opts = {}) {
       await page.locator('#progo').click();
     } else if (view === 'recall') { // no star, no penalty, nothing sent: opts.recallWrong taps a wrong option
       const rc = await page.locator('#rcq').textContent();
-      const hit = L.rooms.find(x => x.recall && x.recall.q === rc.trim());
+      const short = L.rooms.find(x => x.recall && x.recall.short && norm(rc).endsWith(norm(x.recall.short.s))); // Route 18 v1.3: the short form (Klopt / Klopt niet)
+      const hit = short || L.rooms.find(x => x.recall && x.recall.q === rc.trim());
       if (!hit) throw new Error('recall question not in lesson data: ' + rc);
-      const v = opts.recallWrong ? hit.recall.options.find(o => o[0] !== hit.recall.correct)[0] : hit.recall.correct;
+      const v = short ? ((short.recall.short.ok !== !!opts.recallWrong) ? 'ja' : 'nee') : opts.recallWrong ? hit.recall.options.find(o => o[0] !== hit.recall.correct)[0] : hit.recall.correct;
       await page.locator(`[data-act="recall"][data-v="${v}"]`).click();
+    } else if (view === 'recall-next') {
+      await page.locator('#rcnext').click();
     } else if (view === 'intro') {
       await page.locator('[data-act="go-q"]').click();
     } else if (view === 'q') {
@@ -81,6 +87,13 @@ export async function playLesson(page, L, opts = {}) {
       const wrong = (opts.wrongTwice && tries < 2) || (opts.wrongFirst && tries === 0);
       await answerQ(page, Q, wrong);
     } else if (view === 'clue') {
+      // Route 18 v1.3: the fake mail after case 2 (every pair): tap the signs
+      if (await page.locator('[data-v13scam]').count() && !(await page.locator('#v13todo').count())) {
+        const M = L.rooms.map(x => x.v13 && x.v13.scam).find(Boolean);
+        for (const p of M.parts.filter(x => x[2])) { const b = page.locator(`[data-v13scam="${p[0]}"][aria-pressed="false"]`); if (await b.count() && !(await page.locator('#v13todo').count())) await b.click(); }
+        if (!(await page.locator('#v13todo').count())) await page.locator('#v13scamdone').click();
+        continue;
+      }
       // Route 18 v1.2: the note of a case; a pair ahead of the guide time is offered a bonus puzzle (opts.bonus: take it, else skip it)
       if (await page.locator('[data-act="bonus-go"]').count()) { await page.locator(opts.bonus ? '[data-act="bonus-go"]' : '[data-act="bonus-skip"]').click(); continue; }
       if (await page.locator('[data-act="next-room"]').count()) { await page.locator('[data-act="next-room"]').click(); continue; }
@@ -96,6 +109,8 @@ export async function playLesson(page, L, opts = {}) {
       await page.locator('form[data-form="lock"] button[type="submit"]').click();
     } else if (view === 'open') {
       await page.locator('#opennext').click();
+    } else if (view === 'call') {
+      if (await page.locator('#callnext').count()) await page.locator('#callnext').click(); else await page.locator('[data-act="call"]').first().click();
     } else if (view === 'stop') {
       await page.locator('#pskip').click();
     } else if (view === 'boss') { // Route 18 v1.2 eindbaas, after the end check: opts.boss 'play' plays it (opts.bossOpts), else it is skipped
@@ -105,6 +120,7 @@ export async function playLesson(page, L, opts = {}) {
       if (await page.locator('#bosspause').count()) { await page.locator('#bosspause').click(); await page.locator('#bossstop').click(); continue; } // started at once (little class time): stop it
       throw new Error('boss: no way out of ' + (await page.evaluate(() => (document.querySelector('[data-boss]') || {}).dataset?.boss)));
     } else if (view === 'win') {
+      if (opts.feedback) for (let k = 0; k < 2 && !(await page.locator('[data-act="send-pfb"], #pfb').count()) && await page.locator('.v13-win #v13next').count(); k++) await page.locator('#v13next').click(); // v1.3: the feedback is step 3
       if (opts.feedback && await page.locator('[data-act="send-pfb"]').count()) {
         await page.locator('[data-act="tap"][data-k="fun"][data-v="4"]').click();
         await page.locator('[data-act="tap"][data-k="learned"][data-v="5"]').click();
@@ -145,31 +161,46 @@ export async function playBoss(page, L, opts = {}) {
     if (it.type === 'tf' || it.type === 'ptf') await page.locator(`[data-act="boss-tf"][data-v="${(it.answer !== !!wrong) ? 1 : 0}"]`).click();
     else if (it.type === 'tap') { const want = wrong ? [it.options.find(o => !it.correct.includes(o[0]))[0]] : it.correct; for (const v of want) await page.locator(`[data-act="boss-tog"][data-v="${v}"]`).click(); await page.locator('#bossok').click(); }
     else if (it.type === 'sort') { for (const [id] of it.rows) { const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id]; await page.locator(`input[data-bsort="${id}"][value="${want}"]`).check(); } await page.locator('#bossok').click(); }
+    else if (it.type === 'line') { // concept-afwijking 11: tap a card, then its pin; then Klaar
+      for (const [id] of it.rows) { const want = wrong && id === it.rows[0][0] ? it.buckets.find(b => b[0] !== it.correct[id])[0] : it.correct[id];
+        await page.locator(`[data-act="boss-l-pick"][data-v="${id}"]`).click(); await page.locator(`[data-act="boss-l-put"][data-v="${want}"]`).click(); }
+      await page.locator('#bossok').click();
+    } else if (it.type === 'slider') { // concept-afwijking 11: - or + until the value, then Zet vast
+      const value = wrong ? it.answer + (it.near || 0) + 1 : it.answer, now = Number(await page.locator('[data-vs]').inputValue()), n = Math.round((value - now) / (it.step || 1));
+      for (let i = 0; i < Math.abs(n); i++) await page.locator(n > 0 ? '#bsinc' : '#bsdec').click();
+      await page.locator('#bossok').click();
+    }
   }
   throw new Error('boss: too many steps');
 }
 
+// Route 18 v1.3 (23 Dec 2026): the first answer closes with Zeker or Gok; without those buttons Controleer as before.
+async function okBtn(page, act) { const c = page.locator(`[data-act="${act}"][data-conf="z"]`); await (await c.count() ? c : page.locator(`[data-act="${act}"]`)).click(); }
 export async function answerQ(page, Q, wrong) {
   if (Q.type === 'single') {
     const pick = wrong ? (await page.$$eval('[data-act="pick"]:not([disabled])', (els, c) => els.map(e => e.dataset.v).filter(v => v !== c), Q.correct))[0] : Q.correct;
     await page.locator(`[data-act="pick"][data-v="${pick}"]`).click();
+    if (await page.locator('[data-act="single-ok"]').count()) await okBtn(page, 'single-ok');
   } else if (Q.type === 'multi') {
     const want = wrong ? [Q.options.find(o => !Q.correct.includes(o[0]))[0]] : Q.correct;
     const pressed = await page.$$eval('[data-act="tog"][aria-pressed="true"]', els => els.map(e => e.dataset.v));
     for (const v of new Set([...pressed, ...want])) if (pressed.includes(v) !== want.includes(v)) await page.locator(`[data-act="tog"][data-v="${v}"]`).click();
-    await page.locator('[data-act="multi-ok"]').click();
+    await okBtn(page, 'multi-ok');
   } else if (Q.type === 'number') {
     await page.locator('#num').fill(String(wrong ? Q.correct + 1 + (Q.tolerance || 0) * 2 : Q.correct).replace('.', ','));
     await page.locator('form[data-form="num"] button[type="submit"]').click();
   } else if (Q.type === 'sort') { // Route 18 v1.2: one radio group per item; wrong = the first item in another bucket
-    for (const [i] of Q.items) { const want = wrong && i === Q.items[0][0] ? Q.buckets.find(b => b[0] !== Q.correct[i])[0] : Q.correct[i];
+    const wantOf = i => wrong && i === Q.items[0][0] ? Q.buckets.find(b => b[0] !== Q.correct[i])[0] : Q.correct[i];
+    for (let k = 0; k < Q.items.length && await page.locator('[data-veeg]').count(); k++) { const i = await page.locator('[data-veeg]').getAttribute('data-veeg'); await page.locator(`[data-act="veeg"][data-v="${wantOf(i)}"]`).click(); await page.waitForFunction(x => { const e = document.querySelector('[data-veeg]'); return !e || e.dataset.veeg !== x; }, i); } // v1.3: swipe cards
+    if (await page.locator('#zlvl').count()) { for (const [i] of Q.items) { await page.locator(`[data-act="zl-pick"][data-v="${i}"]`).click(); await page.locator(`[data-act="zl-put"][data-v="${wantOf(i)}"]`).click(); } await okBtn(page, 'sort-ok'); return; } // v1.3: the time line
+    for (const [i] of Q.items) { const want = wantOf(i);
       const r = page.locator(`input[data-sort="${i}"][value="${want}"]`); if (!(await r.isChecked())) await r.check(); }
-    await page.locator('[data-act="sort-ok"]').click();
+    await okBtn(page, 'sort-ok');
   } else if (Q.type === 'spot') { // Route 18 v1.2: tap the wrong lines; wrong = one line that is no error
     const want = wrong ? [Q.lines.find(l => !Q.correct.includes(l[0]))[0]] : Q.correct;
     const pressed = await page.$$eval('[data-act="spot"][aria-pressed="true"]', els => els.map(e => e.dataset.v));
     for (const v of new Set([...pressed, ...want])) if (pressed.includes(v) !== want.includes(v)) await page.locator(`[data-act="spot"][data-v="${v}"]`).click();
-    await page.locator('[data-act="spot-ok"]').click();
+    await okBtn(page, 'spot-ok');
   } else throw new Error('question type ' + Q.type);
 }
 
